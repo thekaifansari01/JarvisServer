@@ -62,8 +62,8 @@
   --bg-elev: #0e101a;
   --bg-card: #0a0b13;
   --surface: rgba(255,255,255,0.032);
-  --surface-hover: rgba(255,255,255,0.065);
-  --line: rgba(255,255,255,0.085);
+  --surface-hover: rgba(255,255,255,0.068);
+  --line: rgba(255,255,255,0.082);
   --line-strong: rgba(255,255,255,0.16);
   --text: #f5f6fa;
   --text-sub: #9ea0b4;
@@ -73,23 +73,26 @@
   --accent-rgb: 0,212,255;
   --btn-bg: #f5f6fa;
   --btn-fg: #05050a;
-  --specular: inset 0 1px 0 rgba(255,255,255,0.1), 0 18px 46px -24px rgba(0,0,0,0.85);
-  --specular-strong: inset 0 1px 0 rgba(255,255,255,0.14), 0 32px 84px -26px rgba(0,0,0,0.92);
+  --specular: inset 0 1px 0 rgba(255,255,255,0.1), 0 18px 46px -24px rgba(0,0,0,0.86);
+  --specular-strong: inset 0 1px 0 rgba(255,255,255,0.15), 0 32px 86px -26px rgba(0,0,0,0.92);
+  --stage-shell-border: rgba(255,255,255,0.12);
+  --stage-shell-ring: 0 0 0 0 transparent;
   --radius-sm: 10px;
   --radius: 14px;
   --radius-lg: 20px;
   --radius-xl: 24px;
   --max-w: 1180px;
-  --nav-h: 56px;
+  --nav-h: 58px;
   --ease: cubic-bezier(0.16,1,0.3,1);
+  --spring: cubic-bezier(0.22,1,0.36,1);
 }
 :root[data-jarvis-theme="light"] {
   --bg: #fafaf8;
   --bg-2: #f3f3ef;
   --bg-elev: #ffffff;
   --bg-card: #ffffff;
-  --surface: rgba(10,12,24,0.035);
-  --surface-hover: rgba(10,12,24,0.068);
+  --surface: rgba(10,12,24,0.036);
+  --surface-hover: rgba(10,12,24,0.072);
   --line: rgba(10,12,24,0.095);
   --line-strong: rgba(10,12,24,0.18);
   --text: #0f1018;
@@ -100,8 +103,10 @@
   --accent-rgb: 0,136,179;
   --btn-bg: #0f1018;
   --btn-fg: #ffffff;
-  --specular: inset 0 1px 0 rgba(255,255,255,0.95), 0 16px 38px -22px rgba(10,12,24,0.14);
-  --specular-strong: inset 0 1px 0 rgba(255,255,255,1), 0 28px 66px -26px rgba(10,12,24,0.2);
+  --specular: inset 0 1px 0 rgba(255,255,255,0.96), 0 16px 38px -22px rgba(10,12,24,0.14);
+  --specular-strong: inset 0 1px 0 rgba(255,255,255,1), 0 30px 72px -28px rgba(10,12,24,0.24);
+  --stage-shell-border: rgba(15,16,24,0.22);
+  --stage-shell-ring: 0 0 0 4px rgba(15,16,24,0.045);
 }
 
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -117,50 +122,62 @@ ul { list-style: none; }
 .inline-code { font-family: 'JetBrains Mono', monospace; font-size: 0.83em; padding: 2px 6px; border-radius: 5px; background: var(--surface); border: 1px solid var(--line); color: var(--text); }
 .icon { width: 16px; height: 16px; stroke: currentColor; stroke-width: 1.6; fill: none; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; }
 .icon-sm { width: 14px; height: 14px; }
+[data-zoom] { cursor: zoom-in; transition: transform 0.3s var(--ease), opacity 0.2s ease; }
+[data-zoom]:hover { opacity: 0.94; }
 
 h1, h2, h3, h4 { font-family: 'Space Grotesk', 'Inter', sans-serif; font-weight: 600; letter-spacing: -0.034em; line-height: 1.06; color: var(--text); text-wrap: balance; }
-h1 { font-size: clamp(2.65rem, 5.8vw, 4.7rem); letter-spacing: -0.046em; line-height: 1.02; }
-h2 { font-size: clamp(1.85rem, 3.6vw, 2.8rem); }
-h3 { font-size: clamp(1.2rem, 1.8vw, 1.46rem); letter-spacing: -0.024em; }
+h1 { font-size: clamp(2.65rem, 5.8vw, 4.75rem); letter-spacing: -0.048em; line-height: 1.02; }
+h2 { font-size: clamp(1.85rem, 3.5vw, 2.78rem); }
+h3 { font-size: clamp(1.18rem, 1.75vw, 1.44rem); letter-spacing: -0.024em; }
 
-.scroll-progress { position: fixed; top: 0; left: 0; height: 2px; width: 0; background: var(--accent); z-index: 240; transition: width 0.05s linear; }
 .bg-stage { position: fixed; inset: 0; pointer-events: none; z-index: -1; overflow: hidden; }
 .bg-beam { position: absolute; top: -180px; left: 50%; transform: translateX(-50%); width: min(1240px,130vw); height: 620px; background: radial-gradient(ellipse 62% 54% at 50% 24%, rgba(var(--accent-rgb),0.14), transparent 68%), radial-gradient(ellipse 38% 36% at 50% 18%, rgba(168,85,247,0.09), transparent 72%); }
 .bg-grain { position: absolute; inset: 0; opacity: 0.036; background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 160 160' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
 :root[data-jarvis-theme="light"] .bg-grain { opacity: 0.02; }
 
-.nav { position: fixed; top: 12px; left: 50%; transform: translateX(-50%); width: calc(100% - 28px); max-width: var(--max-w); z-index: 160; transition: top 0.25s var(--ease); }
-.nav.scrolled { top: 8px; }
-.nav-inner { height: var(--nav-h); padding: 0 8px 0 16px; display: flex; align-items: center; justify-content: space-between; gap: 12px; border-radius: 13px; background: rgba(8,9,16,0.74); backdrop-filter: blur(22px) saturate(165%); -webkit-backdrop-filter: blur(22px) saturate(165%); border: 1px solid var(--line); box-shadow: inset 0 1px 0 rgba(255,255,255,0.08), 0 14px 36px -14px rgba(0,0,0,0.62); }
-.nav.scrolled .nav-inner { background: rgba(5,5,10,0.9); border-color: var(--line-strong); }
-:root[data-jarvis-theme="light"] .nav-inner { background: rgba(255,255,255,0.82); box-shadow: inset 0 1px 0 rgba(255,255,255,0.95), 0 12px 30px -14px rgba(10,12,24,0.12); }
-:root[data-jarvis-theme="light"] .nav.scrolled .nav-inner { background: rgba(255,255,255,0.95); }
+.nav { position: fixed; top: 0; left: 50%; transform: translateX(-50%); width: 100%; max-width: var(--max-w); z-index: 160; padding: 0; transition: top 0.42s var(--ease), max-width 0.42s var(--ease), width 0.42s var(--ease); }
+.nav.scrolled { top: 12px; width: calc(100% - 28px); max-width: 900px; }
+.nav-inner { position: relative; height: var(--nav-h); padding: 0 14px 0 20px; display: flex; align-items: center; justify-content: space-between; gap: 12px; border-radius: 0; background: rgba(5,5,10,0.68); backdrop-filter: blur(24px) saturate(175%); -webkit-backdrop-filter: blur(24px) saturate(175%); border-bottom: 1px solid var(--line); border-left: 1px solid var(--line); border-right: 1px solid var(--line); border-top: 1px solid transparent; transition: border-radius 0.42s var(--ease), height 0.42s var(--ease), padding 0.42s var(--ease), background 0.3s ease, border-color 0.3s ease, box-shadow 0.42s var(--ease); }
+.nav.scrolled .nav-inner { height: 50px; padding: 0 7px 0 14px; border-radius: 999px; background: rgba(9,10,18,0.86); border: 1px solid var(--line-strong); box-shadow: inset 0 1px 0 rgba(255,255,255,0.16), 0 20px 54px -18px rgba(0,0,0,0.85), 0 0 0 1px rgba(var(--accent-rgb),0.08); }
+:root[data-jarvis-theme="light"] .nav-inner { background: rgba(250,250,248,0.78); }
+:root[data-jarvis-theme="light"] .nav.scrolled .nav-inner { background: rgba(255,255,255,0.9); box-shadow: inset 0 1px 0 rgba(255,255,255,1), 0 16px 42px -18px rgba(10,12,24,0.18), 0 0 0 1px rgba(10,12,24,0.06); }
+.nav-laser-track { position: absolute; left: 22px; right: 22px; bottom: 0; height: 1px; pointer-events: none; overflow: hidden; border-radius: 999px; }
+.nav:not(.scrolled) .nav-laser-track { left: 0; right: 0; }
+.nav-laser { height: 100%; width: 0%; background: linear-gradient(90deg, rgba(var(--accent-rgb),0.2), var(--accent), #a855f7); box-shadow: 0 0 10px var(--accent); transition: width 0.06s linear; }
 
-.brand { display: inline-flex; align-items: center; gap: 10px; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 0.96rem; letter-spacing: -0.02em; }
-.brand-mark { width: 27px; height: 27px; border-radius: 7px; background: linear-gradient(135deg,#00d4ff,#a855f7); display: grid; place-items: center; flex-shrink: 0; }
-.brand-mark svg { width: 14px; height: 14px; fill: #05050a; }
-.brand-ver { font-family: 'JetBrains Mono', monospace; font-size: 0.63rem; padding: 2px 6px; border-radius: 5px; background: var(--surface); border: 1px solid var(--line); color: var(--text-muted); }
+.brand { display: inline-flex; align-items: center; gap: 10px; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 0.96rem; letter-spacing: -0.02em; flex-shrink: 0; }
+.brand-mark { width: 26px; height: 26px; border-radius: 7px; background: linear-gradient(135deg,#00d4ff,#a855f7); display: grid; place-items: center; flex-shrink: 0; transition: box-shadow 0.25s ease, transform 0.25s var(--ease); }
+.brand:hover .brand-mark { box-shadow: 0 0 18px rgba(var(--accent-rgb),0.5); transform: scale(1.04); }
+.brand-mark svg { width: 13px; height: 13px; fill: #05050a; }
+.brand-ver { font-family: 'JetBrains Mono', monospace; font-size: 0.62rem; padding: 2px 7px; border-radius: 999px; background: var(--surface); border: 1px solid var(--line); color: var(--text-muted); transition: opacity 0.25s ease, width 0.25s ease; white-space: nowrap; }
+.nav.scrolled .brand-ver { display: none; }
 
-.nav-links { display: flex; align-items: center; gap: 4px; }
-.nav-links > a { padding: 7px 12px; font-size: 0.84rem; font-weight: 500; color: var(--text-sub); border-radius: 8px; transition: color 0.16s ease, background 0.16s ease; }
-.nav-links > a:hover, .nav-links > a.active { color: var(--text); background: var(--surface); }
+.nav-links { position: relative; display: flex; align-items: center; gap: 2px; padding: 3px; border-radius: 999px; }
+.nav-pill { position: absolute; top: 3px; bottom: 3px; left: 0; width: 0; border-radius: 999px; background: var(--surface-hover); border: 1px solid var(--line-strong); box-shadow: inset 0 1px 0 rgba(255,255,255,0.09); opacity: 0; pointer-events: none; transition: transform 0.34s var(--spring), width 0.34s var(--spring), opacity 0.2s ease; }
+.nav-pill.ready { opacity: 1; }
+.nav-links > a { position: relative; z-index: 1; padding: 6px 13px; font-size: 0.83rem; font-weight: 500; color: var(--text-sub); border-radius: 999px; transition: color 0.18s ease; }
+.nav-links > a:hover, .nav-links > a.active { color: var(--text); }
 .nav-mobile-actions { display: none; }
 
-.nav-actions { display: flex; align-items: center; gap: 6px; }
-.cmd-pill { display: inline-flex; align-items: center; gap: 8px; padding: 6px 10px; border-radius: 8px; background: var(--surface); border: 1px solid var(--line); font-family: 'JetBrains Mono', monospace; font-size: 0.71rem; color: var(--text-sub); transition: border-color 0.18s ease, color 0.18s ease; }
-.cmd-pill:hover { border-color: var(--line-strong); color: var(--text); }
-.cmd-pill kbd { font-family: inherit; font-size: 0.66rem; padding: 2px 5px; border-radius: 4px; background: var(--bg-elev); border: 1px solid var(--line-strong); color: var(--text); }
-.icon-btn { width: 34px; height: 34px; border-radius: 8px; display: inline-flex; align-items: center; justify-content: center; color: var(--text-sub); background: var(--surface); border: 1px solid var(--line); transition: color 0.18s ease, border-color 0.18s ease, background 0.18s ease; }
-.icon-btn:hover { color: var(--text); border-color: var(--line-strong); background: var(--surface-hover); }
-.mobile-toggle { display: none; }
+.nav-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+.util-cluster { display: inline-flex; align-items: center; height: 34px; border-radius: 999px; background: var(--surface); border: 1px solid var(--line); overflow: hidden; }
+.util-btn { display: inline-flex; align-items: center; justify-content: center; gap: 7px; height: 100%; padding: 0 11px; color: var(--text-sub); font-family: 'JetBrains Mono', monospace; font-size: 0.69rem; transition: color 0.16s ease, background 0.16s ease; }
+.util-btn:hover { color: var(--text); background: var(--surface-hover); }
+.util-btn + .util-btn { border-left: 1px solid var(--line); }
+.util-btn.icon-only { width: 34px; padding: 0; }
+.util-kbd { font-size: 0.63rem; padding: 1px 5px; border-radius: 4px; background: var(--bg-elev); border: 1px solid var(--line-strong); color: var(--text); }
+.nav.scrolled .util-label { display: none; }
+.mobile-toggle { display: none; width: 34px; height: 34px; border-radius: 999px; align-items: center; justify-content: center; color: var(--text-sub); background: var(--surface); border: 1px solid var(--line); }
 
-.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 9px 16px; border-radius: 9px; font-size: 0.86rem; font-weight: 500; border: 1px solid transparent; white-space: nowrap; transition: background 0.18s ease, border-color 0.18s ease, transform 0.18s var(--ease), opacity 0.18s ease; }
+.btn { position: relative; overflow: hidden; display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 9px 16px; border-radius: 10px; font-size: 0.86rem; font-weight: 500; border: 1px solid transparent; white-space: nowrap; transition: background 0.18s ease, border-color 0.18s ease, transform 0.18s var(--ease), opacity 0.18s ease, box-shadow 0.25s ease; }
 .btn-primary { background: var(--btn-bg); color: var(--btn-fg); font-weight: 600; }
-.btn-primary:hover { opacity: 0.92; transform: translateY(-1px); }
+.btn-primary::after { content: ''; position: absolute; inset: 0; background: linear-gradient(110deg, transparent 20%, rgba(var(--accent-rgb),0.32) 50%, transparent 80%); transform: translateX(-120%); transition: transform 0.65s var(--ease); pointer-events: none; }
+.btn-primary:hover::after { transform: translateX(120%); }
+.btn-primary:hover { transform: translateY(-1px); box-shadow: 0 10px 26px -10px rgba(var(--accent-rgb),0.45); }
 .btn-ghost { background: var(--surface); border-color: var(--line); color: var(--text); }
 .btn-ghost:hover { background: var(--surface-hover); border-color: var(--line-strong); transform: translateY(-1px); }
-.btn-lg { padding: 11px 20px; font-size: 0.9rem; border-radius: 10px; }
-.nav-cta { padding: 7px 14px; font-size: 0.82rem; }
+.btn-lg { padding: 11px 20px; font-size: 0.9rem; border-radius: 11px; }
+.nav-cta { height: 34px; padding: 0 15px; font-size: 0.81rem; border-radius: 999px; }
 
 .frame { width: 100%; max-width: var(--max-w); margin: 0 auto; border-left: 1px solid var(--line); border-right: 1px solid var(--line); position: relative; }
 .band { padding: clamp(68px,8.5vw,116px) clamp(20px,4vw,52px); border-bottom: 1px solid var(--line); position: relative; }
@@ -172,53 +189,80 @@ h3 { font-size: clamp(1.2rem, 1.8vw, 1.46rem); letter-spacing: -0.024em; }
 .eyebrow-dot { width: 5px; height: 5px; border-radius: 50%; background: var(--accent); }
 .section-head { max-width: 660px; margin-bottom: clamp(36px,4.5vw,56px); }
 .section-head.center { margin-left: auto; margin-right: auto; text-align: center; }
-.section-head p { margin-top: 14px; color: var(--text-sub); font-size: 1rem; line-height: 1.66; }
+.section-head p { margin-top: 14px; color: var(--text-sub); font-size: 0.99rem; line-height: 1.66; }
+.section-head-split { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: clamp(20px,4vw,56px); align-items: end; margin-bottom: clamp(36px,4.5vw,54px); }
+.section-head-split .split-right { display: flex; flex-direction: column; gap: 14px; }
+.section-head-split p { color: var(--text-sub); font-size: 0.96rem; line-height: 1.66; }
 .link-arrow { display: inline-flex; align-items: center; gap: 6px; font-size: 0.85rem; font-weight: 500; color: var(--accent); width: fit-content; transition: gap 0.18s ease, opacity 0.18s ease; }
 .link-arrow:hover { gap: 9px; opacity: 0.88; }
 
-.hero-band { padding-top: calc(var(--nav-h) + 84px); text-align: center; }
+.hero-band { padding-top: calc(var(--nav-h) + 86px); text-align: center; }
+.hero-stagger { opacity: 0; transform: translateY(14px); animation: heroIn 0.58s var(--ease) forwards; animation-delay: var(--delay, 0ms); }
+@keyframes heroIn { to { opacity: 1; transform: translateY(0); } }
 .hero-tag { display: inline-flex; align-items: center; gap: 8px; padding: 5px 13px; border-radius: 999px; background: var(--surface); border: 1px solid var(--line); font-family: 'JetBrains Mono', monospace; font-size: 0.69rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-sub); margin-bottom: 24px; }
 .hero-tag-pulse { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 10px var(--accent); }
-.hero-band h1 { max-width: 840px; margin: 0 auto 20px; }
+.hero-band h1 { max-width: 850px; margin: 0 auto 20px; }
 .h1-dim { display: block; color: var(--text-sub); }
 .hero-sub { max-width: 620px; margin: 0 auto 30px; font-size: clamp(0.98rem,1.35vw,1.1rem); color: var(--text-sub); line-height: 1.66; }
 .hero-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px; margin-bottom: 18px; }
 .hero-meta-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px; margin-bottom: 48px; }
-.hero-copy-chip, .hero-kbd-btn { display: inline-flex; align-items: center; gap: 8px; padding: 7px 12px; border-radius: 9px; background: var(--surface); border: 1px solid var(--line); font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; color: var(--text-sub); transition: border-color 0.18s ease, color 0.18s ease, background 0.18s ease; }
+.hero-copy-chip, .hero-kbd-btn { display: inline-flex; align-items: center; gap: 8px; padding: 7px 13px; border-radius: 999px; background: var(--surface); border: 1px solid var(--line); font-family: 'JetBrains Mono', monospace; font-size: 0.71rem; color: var(--text-sub); transition: border-color 0.18s ease, color 0.18s ease, background 0.18s ease; }
 .hero-copy-chip:hover, .hero-kbd-btn:hover { border-color: var(--line-strong); color: var(--text); background: var(--surface-hover); }
-.hero-copy-chip.copied { border-color: rgba(16,185,129,0.45); color: #10b981; }
+.hero-copy-chip.copied { border-color: rgba(16,185,129,0.48); color: #10b981; }
 
-.os-stage { --stage-mode: #BF5AF2; --stage-mode-rgb: 191,90,242; max-width: 980px; margin: 0 auto; border-radius: var(--radius-xl); background: radial-gradient(ellipse 64% 50% at 50% 6%, rgba(var(--stage-mode-rgb),0.18), transparent 65%), #07080f; border: 1px solid rgba(255,255,255,0.12); box-shadow: inset 0 1px 0 rgba(255,255,255,0.14), 0 36px 96px -26px rgba(0,0,0,0.92), 0 0 80px -36px rgba(var(--stage-mode-rgb),0.42); overflow: hidden; text-align: left; transition: border-color 0.45s var(--ease), box-shadow 0.45s var(--ease); }
-.os-topbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 16px; border-bottom: 1px solid rgba(255,255,255,0.07); background: rgba(255,255,255,0.02); flex-wrap: wrap; }
+.os-stage { --stage-mode: #BF5AF2; --stage-mode-rgb: 191,90,242; max-width: 980px; margin: 0 auto; border-radius: var(--radius-xl); background: radial-gradient(ellipse 64% 50% at 50% 6%, rgba(var(--stage-mode-rgb),0.19), transparent 65%), #07080f; border: 1px solid var(--stage-shell-border); box-shadow: var(--stage-shell-ring), inset 0 1px 0 rgba(255,255,255,0.16), 0 38px 98px -28px rgba(0,0,0,0.92), 0 0 84px -38px rgba(var(--stage-mode-rgb),0.44); overflow: hidden; text-align: left; transition: border-color 0.45s var(--ease), box-shadow 0.45s var(--ease); }
+.os-topbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 16px; border-bottom: 1px solid rgba(255,255,255,0.08); background: rgba(255,255,255,0.02); flex-wrap: wrap; }
 .os-mode-pills { display: flex; flex-wrap: wrap; gap: 6px; }
-.orb-mode-btn { display: inline-flex; align-items: center; gap: 7px; padding: 5px 10px; border-radius: 999px; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); font-family: 'JetBrains Mono', monospace; font-size: 0.68rem; color: #9a9cb2; transition: all 0.2s ease; }
-.orb-mode-btn:hover { color: #f5f6fa; border-color: rgba(255,255,255,0.18); }
-.orb-mode-btn.active { background: rgba(var(--stage-mode-rgb),0.16); border-color: rgba(var(--stage-mode-rgb),0.55); color: #ffffff; }
+.orb-mode-btn { position: relative; overflow: hidden; display: inline-flex; align-items: center; gap: 7px; padding: 6px 11px; border-radius: 999px; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); font-family: 'JetBrains Mono', monospace; font-size: 0.68rem; color: #9a9cb2; transition: all 0.2s ease; }
+.orb-mode-btn:hover { color: #f5f6fa; border-color: rgba(255,255,255,0.2); }
+.orb-mode-btn.active { background: rgba(var(--stage-mode-rgb),0.16); border-color: rgba(var(--stage-mode-rgb),0.58); color: #ffffff; }
 .orb-swatch { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; }
+.orb-progress { position: absolute; left: 10px; right: 10px; bottom: 0; height: 1.5px; background: var(--stage-mode); transform-origin: left center; transform: scaleX(0); opacity: 0; }
+.orb-mode-btn.active.cycling .orb-progress { opacity: 1; animation: orbCycle 4.6s linear forwards; }
+@keyframes orbCycle { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 .view-switch { display: inline-flex; gap: 4px; padding: 3px; border-radius: 8px; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); }
 .view-switch-btn { padding: 4px 10px; border-radius: 6px; font-family: 'JetBrains Mono', monospace; font-size: 0.67rem; color: #8c8ea6; transition: all 0.18s ease; }
-.view-switch-btn.active { background: rgba(255,255,255,0.12); color: #ffffff; }
+.view-switch-btn.active { background: rgba(255,255,255,0.13); color: #ffffff; }
 
-.os-desktop { padding: clamp(24px,4vw,42px) clamp(16px,4vw,40px) clamp(22px,3vw,32px); position: relative; min-height: 370px; display: flex; flex-direction: column; align-items: center; justify-content: space-between; gap: 24px; background-image: linear-gradient(rgba(255,255,255,0.022) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.022) 1px, transparent 1px); background-size: 36px 36px; }
-.os-live-view { width: 100%; display: flex; flex-direction: column; align-items: center; gap: 24px; }
-.os-capture-view { width: 100%; display: flex; flex-direction: column; align-items: center; gap: 18px; }
+.os-desktop { padding: clamp(26px,4vw,44px) clamp(16px,4vw,40px) clamp(22px,3vw,32px); position: relative; min-height: 410px; display: flex; flex-direction: column; align-items: center; justify-content: space-between; gap: 22px; overflow: hidden; }
+.ide-ghost { position: absolute; inset: 18px 24px 18px 24px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.045); background: rgba(12,14,24,0.45); display: grid; grid-template-columns: 150px 1fr; pointer-events: none; filter: blur(1.4px); opacity: 0.62; mask-image: radial-gradient(ellipse 90% 85% at 50% 48%, #000 45%, transparent 100%); -webkit-mask-image: radial-gradient(ellipse 90% 85% at 50% 48%, #000 45%, transparent 100%); }
+.ide-side { border-right: 1px solid rgba(255,255,255,0.05); padding: 16px 14px; display: flex; flex-direction: column; gap: 10px; }
+.ide-side span { height: 7px; border-radius: 4px; background: rgba(255,255,255,0.08); width: var(--w,70%); }
+.ide-code { padding: 18px 20px; display: flex; flex-direction: column; gap: 11px; }
+.ide-line { display: flex; gap: 10px; align-items: center; }
+.ide-line i { display: block; height: 7px; border-radius: 4px; width: var(--w,40%); background: var(--c,rgba(255,255,255,0.08)); }
+
+.os-live-view, .os-capture-view { position: relative; z-index: 2; width: 100%; display: flex; flex-direction: column; align-items: center; gap: 22px; }
 .hidden { display: none !important; }
 .capture-main { width: 100%; max-width: 710px; border-radius: 13px; overflow: hidden; border: 1px solid rgba(255,255,255,0.12); box-shadow: 0 24px 64px -20px rgba(0,0,0,0.9); }
 .capture-stt { width: 100%; max-width: 410px; border-radius: 11px; overflow: hidden; border: 1px solid rgba(255,255,255,0.1); }
 
-.agent-island { width: 100%; max-width: 680px; border-radius: 18px; background: linear-gradient(180deg, rgba(18,19,30,0.94), rgba(10,11,18,0.96)); border: 1px solid rgba(var(--stage-mode-rgb),0.45); box-shadow: inset 0 1px 0 rgba(255,255,255,0.12), 0 26px 70px -20px rgba(0,0,0,0.9), 0 0 42px -16px rgba(var(--stage-mode-rgb),0.36); overflow: hidden; transition: border-color 0.4s ease, box-shadow 0.4s ease; }
+.agent-island { width: 100%; max-width: 680px; border-radius: 18px; background: linear-gradient(180deg, rgba(18,19,30,0.95), rgba(10,11,18,0.97)); border: 1px solid rgba(var(--stage-mode-rgb),0.48); box-shadow: inset 0 1px 0 rgba(255,255,255,0.14), 0 28px 74px -20px rgba(0,0,0,0.92), 0 0 46px -16px rgba(var(--stage-mode-rgb),0.4); overflow: hidden; transition: border-color 0.4s ease, box-shadow 0.4s ease; }
 .island-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 18px; border-bottom: 1px solid rgba(255,255,255,0.07); flex-wrap: wrap; }
 .island-left { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
 .status-orb { width: 11px; height: 11px; border-radius: 50%; background: var(--stage-mode); box-shadow: 0 0 14px var(--stage-mode); transition: background 0.35s ease, box-shadow 0.35s ease; }
 .island-status { font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 0.92rem; color: #ffffff; }
-.island-tool { font-family: 'JetBrains Mono', monospace; font-size: 0.7rem; padding: 3px 9px; border-radius: 999px; background: rgba(var(--stage-mode-rgb),0.14); border: 1px solid rgba(var(--stage-mode-rgb),0.35); color: #e4e5f2; }
+.island-tool { font-family: 'JetBrains Mono', monospace; font-size: 0.7rem; padding: 3px 9px; border-radius: 999px; background: rgba(var(--stage-mode-rgb),0.15); border: 1px solid rgba(var(--stage-mode-rgb),0.36); color: #e4e5f2; }
 .island-meta { font-family: 'JetBrains Mono', monospace; font-size: 0.7rem; color: #8a8ca4; }
 .island-body { padding: 16px 18px 18px; display: flex; flex-direction: column; gap: 12px; }
 .island-thought { font-size: 0.9rem; line-height: 1.65; color: #d6d8e8; }
 .island-thought code { font-family: 'JetBrains Mono', monospace; font-size: 0.82em; padding: 2px 6px; border-radius: 5px; background: rgba(255,255,255,0.07); color: #ffffff; }
 .island-obs { padding: 10px 13px; border-radius: 9px; background: rgba(255,255,255,0.035); border-left: 2.5px solid var(--stage-mode); font-family: 'JetBrains Mono', monospace; font-size: 0.74rem; color: #aeb0c6; transition: border-color 0.35s ease; }
 
-.stt-pill-live { display: inline-flex; align-items: center; gap: 12px; padding: 10px 16px; border-radius: 999px; background: rgba(13,14,24,0.92); border: 1px solid rgba(10,132,255,0.38); box-shadow: inset 0 1px 0 rgba(255,255,255,0.1), 0 14px 36px -12px rgba(0,0,0,0.85); max-width: 100%; flex-wrap: wrap; justify-content: center; }
+.island-hitl { display: none; flex-direction: column; gap: 10px; padding: 13px 14px; border-radius: 12px; background: rgba(37,211,102,0.07); border: 1px solid rgba(37,211,102,0.34); animation: fadeSlide 0.25s var(--ease); }
+.island-hitl.show { display: flex; }
+.hitl-row-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; font-family: 'JetBrains Mono', monospace; font-size: 0.7rem; color: #b8e8c8; flex-wrap: wrap; }
+.hitl-to { display: inline-flex; align-items: center; gap: 6px; color: #ffffff; font-weight: 600; }
+.hitl-msg-box { padding: 9px 11px; border-radius: 8px; background: rgba(0,0,0,0.34); border: 1px solid rgba(255,255,255,0.08); font-size: 0.83rem; color: #e2e6f0; }
+.hitl-actions { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.hitl-state-note { font-family: 'JetBrains Mono', monospace; font-size: 0.69rem; color: #8be0a8; }
+.hitl-btn-group { display: inline-flex; gap: 8px; }
+.hitl-cancel { padding: 6px 12px; border-radius: 8px; font-family: 'JetBrains Mono', monospace; font-size: 0.71rem; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12); color: #cfd2e2; }
+.hitl-cancel:hover { background: rgba(239,68,68,0.16); border-color: rgba(239,68,68,0.45); color: #fca5a5; }
+.hitl-approve { padding: 6px 13px; border-radius: 8px; font-family: 'JetBrains Mono', monospace; font-size: 0.71rem; font-weight: 600; background: #25D366; color: #05130a; }
+.hitl-approve:hover { opacity: 0.92; }
+
+.stt-pill-live { display: inline-flex; align-items: center; gap: 12px; padding: 10px 16px; border-radius: 999px; background: rgba(13,14,24,0.94); border: 1px solid rgba(10,132,255,0.42); box-shadow: inset 0 1px 0 rgba(255,255,255,0.12), 0 16px 38px -12px rgba(0,0,0,0.88); max-width: 100%; flex-wrap: wrap; justify-content: center; }
 .stt-wave { display: inline-flex; align-items: center; gap: 3px; height: 18px; }
 .stt-wave span { width: 2.5px; border-radius: 99px; background: #0A84FF; animation: sttBar 1.2s ease-in-out infinite; }
 .stt-wave span:nth-child(1) { height: 7px; animation-delay: 0s; }
@@ -228,9 +272,9 @@ h3 { font-size: clamp(1.2rem, 1.8vw, 1.46rem); letter-spacing: -0.024em; }
 .stt-wave span:nth-child(5) { height: 9px; animation-delay: 0.56s; }
 @keyframes sttBar { 0%, 100% { transform: scaleY(0.5); opacity: 0.7; } 50% { transform: scaleY(1.15); opacity: 1; } }
 .stt-text { font-size: 0.84rem; color: #f2f3fa; font-weight: 500; }
-.stt-lang { font-family: 'JetBrains Mono', monospace; font-size: 0.65rem; color: #7c809a; padding-left: 6px; border-left: 1px solid rgba(255,255,255,0.1); }
+.stt-lang { font-family: 'JetBrains Mono', monospace; font-size: 0.65rem; color: #7c809a; padding-left: 8px; border-left: 1px solid rgba(255,255,255,0.1); }
 
-.os-taskbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 11px 18px; background: rgba(10,11,19,0.94); border-top: 1px solid rgba(255,255,255,0.07); flex-wrap: wrap; }
+.os-taskbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 11px 18px; background: rgba(10,11,19,0.95); border-top: 1px solid rgba(255,255,255,0.07); flex-wrap: wrap; }
 .win-label { display: inline-flex; align-items: center; gap: 9px; font-family: 'JetBrains Mono', monospace; font-size: 0.69rem; color: #9698b0; }
 .win-squares { width: 12px; height: 12px; display: grid; grid-template-columns: 1fr 1fr; gap: 1.5px; }
 .win-squares span { background: #00d4ff; border-radius: 1px; opacity: 0.85; }
@@ -238,6 +282,10 @@ h3 { font-size: clamp(1.2rem, 1.8vw, 1.46rem); letter-spacing: -0.024em; }
 .t-chip { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px; background: rgba(255,255,255,0.045); border: 1px solid rgba(255,255,255,0.09); font-family: 'JetBrains Mono', monospace; font-size: 0.67rem; color: #c8cae0; }
 .t-dot { width: 5px; height: 5px; border-radius: 50%; background: #00d4ff; }
 .t-dot.green { background: #30d158; }
+
+[data-glow] { position: relative; --gx: -240px; --gy: -240px; }
+[data-glow]::before { content: ''; position: absolute; inset: -1px; border-radius: inherit; padding: 1px; background: radial-gradient(240px circle at var(--gx) var(--gy), rgba(var(--accent-rgb),0.72), transparent 68%); -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; pointer-events: none; opacity: 0; transition: opacity 0.28s ease; z-index: 2; }
+[data-glow]:hover::before { opacity: 1; }
 
 .surface-nav { display: inline-flex; flex-wrap: wrap; gap: 6px; padding: 5px; border-radius: 12px; background: var(--bg-2); border: 1px solid var(--line); margin-bottom: 22px; }
 .surface-btn { display: inline-flex; align-items: center; gap: 8px; padding: 9px 14px; border-radius: 8px; font-size: 0.84rem; font-weight: 500; color: var(--text-sub); border: 1px solid transparent; transition: all 0.18s ease; }
@@ -272,7 +320,7 @@ h3 { font-size: clamp(1.2rem, 1.8vw, 1.46rem); letter-spacing: -0.024em; }
 .bullet-list .icon { color: var(--accent); margin-top: 3px; }
 .bullet-list strong { color: var(--text); font-weight: 500; }
 
-.sim-card { border-radius: var(--radius-lg); background: #06070d; border: 1px solid rgba(255,255,255,0.12); box-shadow: inset 0 1px 0 rgba(255,255,255,0.12), 0 28px 70px -26px rgba(0,0,0,0.85); overflow: hidden; }
+.sim-card { border-radius: var(--radius-lg); background: #06070d; border: 1px solid var(--stage-shell-border); box-shadow: var(--stage-shell-ring), inset 0 1px 0 rgba(255,255,255,0.12), 0 28px 70px -26px rgba(0,0,0,0.85); overflow: hidden; }
 .sim-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 12px 16px; border-bottom: 1px solid rgba(255,255,255,0.08); flex-wrap: wrap; }
 .sim-title { display: inline-flex; align-items: center; gap: 8px; font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; color: #c4c6da; }
 .sim-status-dot { width: 7px; height: 7px; border-radius: 50%; background: #bf5af2; box-shadow: 0 0 10px #bf5af2; }
@@ -314,16 +362,26 @@ h3 { font-size: clamp(1.2rem, 1.8vw, 1.46rem); letter-spacing: -0.024em; }
 .bento-tag { font-family: 'JetBrains Mono', monospace; font-size: 0.67rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); }
 .bento-card > p { color: var(--text-sub); font-size: 0.9rem; line-height: 1.62; }
 .artifact { margin-top: auto; border-radius: 12px; background: #06070d; border: 1px solid rgba(255,255,255,0.08); padding: 14px; color: #d4d6e6; }
-.graph-svg { width: 100%; height: 114px; display: block; }
-.pulse-node { animation: nodeGlow 2.8s ease-in-out infinite; }
-@keyframes nodeGlow { 0%, 100% { opacity: 0.72; } 50% { opacity: 1; } }
 
-.voice-meter { display: flex; flex-direction: column; gap: 12px; }
-.voice-row { display: flex; align-items: center; justify-content: space-between; font-family: 'JetBrains Mono', monospace; font-size: 0.7rem; color: #9698b0; }
-.voice-badge { color: #30d158; background: rgba(48,209,88,0.12); border: 1px solid rgba(48,209,88,0.3); padding: 2px 8px; border-radius: 999px; font-size: 0.65rem; }
-.voice-eq { display: grid; grid-template-columns: repeat(22,1fr); align-items: end; gap: 3px; height: 46px; }
+.graph-svg { width: 100%; height: 112px; display: block; }
+.g-edge { stroke: rgba(255,255,255,0.18); stroke-width: 1.4; transition: stroke 0.25s ease, stroke-width 0.25s ease; }
+.g-edge.lit { stroke: #00d4ff; stroke-width: 2.1; }
+.g-node { cursor: pointer; transition: transform 0.2s ease; }
+.g-node rect { transition: stroke 0.2s ease, fill 0.2s ease; }
+.g-node.active rect, .g-node:hover rect { stroke: #00d4ff; fill: rgba(0,212,255,0.18); }
+.graph-meta { margin-top: 8px; padding-top: 8px; border-top: 1px solid rgba(255,255,255,0.07); font-family: 'JetBrains Mono', monospace; font-size: 0.67rem; color: #9ea4be; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+.voice-meter { display: flex; flex-direction: column; gap: 11px; }
+.voice-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-family: 'JetBrains Mono', monospace; font-size: 0.69rem; color: #9698b0; flex-wrap: wrap; }
+.wake-btn { padding: 4px 10px; border-radius: 999px; background: rgba(0,212,255,0.14); border: 1px solid rgba(0,212,255,0.42); color: #00d4ff; font-family: 'JetBrains Mono', monospace; font-size: 0.66rem; font-weight: 600; transition: background 0.18s ease; }
+.wake-btn:hover { background: rgba(0,212,255,0.24); }
+.voice-eq { display: grid; grid-template-columns: repeat(22,1fr); align-items: end; gap: 3px; height: 38px; }
 .voice-eq span { background: linear-gradient(180deg,#00d4ff,rgba(0,212,255,0.2)); border-radius: 2px; height: var(--h,40%); animation: eqPulse 1.8s ease-in-out infinite; animation-delay: var(--d,0s); }
+.voice-eq.hot span { background: linear-gradient(180deg,#30d158,rgba(48,209,88,0.25)); animation-duration: 0.45s; }
 @keyframes eqPulse { 0%, 100% { transform: scaleY(0.55); opacity: 0.65; } 50% { transform: scaleY(1); opacity: 1; } }
+.wake-pipe { display: grid; grid-template-columns: repeat(4,1fr); gap: 6px; }
+.wake-step { padding: 5px 6px; border-radius: 6px; text-align: center; background: rgba(255,255,255,0.035); border: 1px solid rgba(255,255,255,0.07); font-family: 'JetBrains Mono', monospace; font-size: 0.61rem; color: #7e819a; transition: all 0.2s ease; }
+.wake-step.lit { background: rgba(48,209,88,0.14); border-color: rgba(48,209,88,0.45); color: #9af4b4; }
 
 .mcp-list { display: flex; flex-direction: column; gap: 8px; }
 .mcp-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 8px 10px; border-radius: 8px; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.06); font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; }
@@ -345,22 +403,26 @@ h3 { font-size: clamp(1.2rem, 1.8vw, 1.46rem); letter-spacing: -0.024em; }
 .bridge-chip { font-family: 'JetBrains Mono', monospace; font-size: 0.66rem; padding: 3px 8px; border-radius: 5px; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); color: #9c9eb4; }
 
 .arch-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 16px; flex-wrap: wrap; }
-.route-tabs { display: inline-flex; gap: 6px; padding: 4px; border-radius: 10px; background: var(--bg-2); border: 1px solid var(--line); flex-wrap: wrap; }
-.route-btn { padding: 7px 13px; border-radius: 7px; font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; color: var(--text-sub); border: 1px solid transparent; transition: all 0.2s ease; }
+.route-tabs { display: inline-flex; gap: 5px; padding: 4px; border-radius: 10px; background: var(--bg-2); border: 1px solid var(--line); flex-wrap: wrap; }
+.route-btn { padding: 7px 12px; border-radius: 7px; font-family: 'JetBrains Mono', monospace; font-size: 0.71rem; color: var(--text-sub); border: 1px solid transparent; transition: all 0.2s ease; }
 .route-btn:hover { color: var(--text); }
 .route-btn.active { background: var(--bg-elev); border-color: var(--line-strong); color: var(--accent); }
+.route-btn[data-route-btn="failover"].active { color: #f59e0b; border-color: rgba(245,158,11,0.42); }
 .route-caption { font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; color: var(--text-muted); }
 
-.arch-panel { border-radius: var(--radius-lg); background: #06070d; border: 1px solid rgba(255,255,255,0.11); box-shadow: inset 0 1px 0 rgba(255,255,255,0.1), 0 28px 70px -28px rgba(0,0,0,0.8); padding: clamp(18px,3vw,32px); overflow-x: auto; }
+.arch-panel { border-radius: var(--radius-lg); background: #06070d; border: 1px solid var(--stage-shell-border); box-shadow: var(--stage-shell-ring), inset 0 1px 0 rgba(255,255,255,0.12), 0 28px 70px -28px rgba(0,0,0,0.82); padding: clamp(18px,3vw,32px); overflow-x: auto; }
 .arch-svg { width: 100%; min-width: 740px; height: auto; display: block; }
 .wire { stroke: rgba(255,255,255,0.16); stroke-width: 1.5; fill: none; }
 .wire-flow { fill: none; stroke-width: 2; stroke-dasharray: 8 10; opacity: 0; transition: opacity 0.3s ease; }
 .arch-panel[data-route="fast"] .wire-fast { stroke: #00d4ff; opacity: 1; animation: dashMove 1.1s linear infinite; }
 .arch-panel[data-route="agentic"] .wire-agentic { stroke: #bf5af2; opacity: 1; animation: dashMove 1.1s linear infinite; }
+.arch-panel[data-route="failover"] .wire-failover { stroke: #f59e0b; opacity: 1; animation: dashMove 0.9s linear infinite; }
 @keyframes dashMove { to { stroke-dashoffset: -36; } }
 .node-box { fill: rgba(255,255,255,0.035); stroke: rgba(255,255,255,0.13); stroke-width: 1; transition: stroke 0.3s ease, fill 0.3s ease; }
 .arch-panel[data-route="fast"] .node-fast { fill: rgba(0,212,255,0.1); stroke: rgba(0,212,255,0.62); }
 .arch-panel[data-route="agentic"] .node-agentic { fill: rgba(191,90,242,0.12); stroke: rgba(191,90,242,0.65); }
+.arch-panel[data-route="failover"] .node-failover { fill: rgba(245,158,11,0.12); stroke: rgba(245,158,11,0.72); }
+.arch-panel[data-route="failover"] .node-err { fill: rgba(239,68,68,0.14); stroke: rgba(239,68,68,0.65); }
 .arch-bottom { margin-top: 16px; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
 .arch-bottom span { font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; color: var(--text-muted); }
 
@@ -391,7 +453,7 @@ h3 { font-size: clamp(1.2rem, 1.8vw, 1.46rem); letter-spacing: -0.024em; }
 .cmp-table td.col-j { color: var(--text); font-weight: 500; background: rgba(var(--accent-rgb),0.032); }
 
 .install-shell { max-width: 820px; margin: 0 auto; }
-.code-box { border-radius: var(--radius); background: #06070d; border: 1px solid rgba(255,255,255,0.13); box-shadow: inset 0 1px 0 rgba(255,255,255,0.12), 0 24px 60px -26px rgba(0,0,0,0.8); overflow: hidden; }
+.code-box { border-radius: var(--radius); background: #06070d; border: 1px solid var(--stage-shell-border); box-shadow: var(--stage-shell-ring), inset 0 1px 0 rgba(255,255,255,0.12), 0 24px 60px -26px rgba(0,0,0,0.8); overflow: hidden; }
 .code-top { display: flex; align-items: center; justify-content: space-between; padding: 11px 15px; border-bottom: 1px solid rgba(255,255,255,0.08); font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; color: #9698b0; }
 .code-top-l { display: inline-flex; align-items: center; gap: 8px; }
 .code-top-l .icon { color: #00d4ff; }
@@ -440,11 +502,11 @@ h3 { font-size: clamp(1.2rem, 1.8vw, 1.46rem); letter-spacing: -0.024em; }
 .back-top { display: inline-flex; align-items: center; gap: 6px; padding: 7px 12px; border-radius: 8px; background: var(--surface); border: 1px solid var(--line); font-family: 'JetBrains Mono', monospace; font-size: 0.71rem; color: var(--text-sub); transition: color 0.18s ease, border-color 0.18s ease; }
 .back-top:hover { color: var(--text); border-color: var(--line-strong); }
 
-.palette-backdrop { position: fixed; inset: 0; z-index: 260; background: rgba(3,4,9,0.68); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); display: flex; align-items: flex-end; justify-content: center; padding: 24px 16px 36px; opacity: 0; pointer-events: none; transition: opacity 0.24s var(--ease); }
+.palette-backdrop { position: fixed; inset: 0; z-index: 260; background: rgba(3,4,9,0.7); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); display: flex; align-items: flex-end; justify-content: center; padding: 24px 16px 36px; opacity: 0; pointer-events: none; transition: opacity 0.24s var(--ease); }
 .palette-backdrop.open { opacity: 1; pointer-events: auto; }
 .input-popup { width: 100%; max-width: 680px; border-radius: 18px; background: linear-gradient(180deg, rgba(16,17,28,0.96), rgba(9,10,18,0.98)); border: 1px solid rgba(191,90,242,0.45); box-shadow: inset 0 1px 0 rgba(255,255,255,0.14), 0 32px 90px -16px rgba(0,0,0,0.92), 0 0 42px -12px rgba(191,90,242,0.35); overflow: hidden; transform: translateY(24px) scale(0.98); transition: transform 0.3s var(--ease), border-color 0.3s ease, box-shadow 0.3s ease; }
 .palette-backdrop.open .input-popup { transform: translateY(0) scale(1); }
-.input-popup.clarify { border-color: rgba(0,212,255,0.55); box-shadow: inset 0 1px 0 rgba(255,255,255,0.14), 0 32px 90px -16px rgba(0,0,0,0.92), 0 0 42px -12px rgba(0,212,255,0.4); }
+.input-popup.clarify { border-color: rgba(0,212,255,0.58); box-shadow: inset 0 1px 0 rgba(255,255,255,0.14), 0 32px 90px -16px rgba(0,0,0,0.92), 0 0 46px -12px rgba(0,212,255,0.45); }
 .popup-head { display: flex; align-items: center; justify-content: space-between; padding: 10px 16px; border-bottom: 1px solid rgba(255,255,255,0.07); font-family: 'JetBrains Mono', monospace; font-size: 0.69rem; color: #9c9eb6; }
 .popup-mode { color: #bf5af2; font-weight: 600; }
 .input-popup.clarify .popup-mode { color: #00d4ff; }
@@ -459,10 +521,23 @@ h3 { font-size: clamp(1.2rem, 1.8vw, 1.46rem); letter-spacing: -0.024em; }
 .popup-out { display: none; padding: 14px 16px; border-top: 1px solid rgba(255,255,255,0.07); background: rgba(255,255,255,0.025); font-family: 'JetBrains Mono', monospace; font-size: 0.75rem; line-height: 1.65; color: #d6d8ea; }
 .popup-out.show { display: block; animation: fadeSlide 0.2s var(--ease); }
 
+.lightbox { position: fixed; inset: 0; z-index: 290; background: rgba(3,4,9,0.88); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; padding: 28px 20px; opacity: 0; pointer-events: none; transition: opacity 0.22s ease; }
+.lightbox.open { opacity: 1; pointer-events: auto; }
+.lightbox-img { max-width: min(1120px,94vw); max-height: 82vh; border-radius: 14px; border: 1px solid rgba(255,255,255,0.16); box-shadow: 0 36px 96px rgba(0,0,0,0.92); transform: scale(0.97); transition: transform 0.26s var(--ease); }
+.lightbox.open .lightbox-img { transform: scale(1); }
+.lightbox-cap { font-family: 'JetBrains Mono', monospace; font-size: 0.75rem; color: #b8bad0; text-align: center; }
+.lightbox-close { position: absolute; top: 18px; right: 20px; width: 38px; height: 38px; border-radius: 999px; background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.16); color: #ffffff; display: grid; place-items: center; }
+.lightbox-close:hover { background: rgba(255,255,255,0.16); }
+
+.toast { position: fixed; left: 50%; bottom: 24px; transform: translate(-50%, 16px); z-index: 300; display: inline-flex; align-items: center; gap: 9px; padding: 10px 16px; border-radius: 999px; background: rgba(12,13,22,0.92); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); border: 1px solid rgba(255,255,255,0.15); box-shadow: inset 0 1px 0 rgba(255,255,255,0.12), 0 18px 42px -12px rgba(0,0,0,0.85); font-family: 'JetBrains Mono', monospace; font-size: 0.74rem; color: #f5f6fa; opacity: 0; pointer-events: none; transition: opacity 0.24s var(--ease), transform 0.24s var(--ease); }
+.toast.show { opacity: 1; transform: translate(-50%, 0); }
+.toast-dot { width: 7px; height: 7px; border-radius: 50%; background: #30d158; box-shadow: 0 0 8px #30d158; }
+
 .reveal { opacity: 0; transform: translateY(16px); transition: opacity 0.65s var(--ease), transform 0.65s var(--ease); }
 .reveal.visible { opacity: 1; transform: translateY(0); }
 
 @media (max-width: 980px) {
+  .section-head-split { grid-template-columns: 1fr; gap: 14px; }
   .surface-pane.active { grid-template-columns: 1fr; }
   .surface-visual { border-right: none; border-bottom: 1px solid var(--line); min-height: 250px; }
   .split-row { grid-template-columns: 1fr; }
@@ -481,16 +556,19 @@ h3 { font-size: clamp(1.2rem, 1.8vw, 1.46rem); letter-spacing: -0.024em; }
   :root { --nav-h: 54px; }
   .frame { border-left: none; border-right: none; }
   .band::before, .band::after { display: none; }
-  .nav { top: 8px; width: calc(100% - 18px); }
-  .brand-ver, .cmd-pill, .nav-cta { display: none; }
+  .nav, .nav.scrolled { top: 8px; width: calc(100% - 18px); max-width: none; }
+  .nav-inner, .nav.scrolled .nav-inner { height: 50px; padding: 0 8px 0 14px; border-radius: 999px; border: 1px solid var(--line-strong); }
+  .brand-ver, .util-btn.launcher-btn, .nav-cta, .nav-pill { display: none; }
   .mobile-toggle { display: inline-flex; }
-  .nav-links { position: absolute; top: calc(100% + 8px); left: 0; right: 0; flex-direction: column; align-items: stretch; padding: 8px; border-radius: 14px; background: var(--bg-elev); border: 1px solid var(--line-strong); box-shadow: 0 24px 60px -16px rgba(0,0,0,0.72); opacity: 0; transform: translateY(-6px); pointer-events: none; transition: opacity 0.2s var(--ease), transform 0.22s var(--ease); }
+  .nav-links { position: absolute; top: calc(100% + 8px); left: 0; right: 0; flex-direction: column; align-items: stretch; padding: 8px; border-radius: 16px; background: var(--bg-elev); border: 1px solid var(--line-strong); box-shadow: 0 24px 60px -16px rgba(0,0,0,0.72); opacity: 0; transform: translateY(-6px); pointer-events: none; transition: opacity 0.2s var(--ease), transform 0.22s var(--ease); }
   .nav.mobile-open .nav-links { opacity: 1; transform: translateY(0); pointer-events: auto; }
-  .nav-links > a { padding: 11px 14px; font-size: 0.92rem; }
+  .nav-links > a { padding: 11px 14px; font-size: 0.92rem; border-radius: 10px; }
   .nav-mobile-actions { display: flex; flex-direction: column; gap: 8px; margin-top: 8px; padding-top: 10px; border-top: 1px solid var(--line); }
   .nav-mobile-actions .btn { width: 100%; }
   .hero-band { padding-top: calc(var(--nav-h) + 64px); }
+  .ide-ghost { display: none; }
   .step-trio { grid-template-columns: 1fr; }
+  .wake-pipe { grid-template-columns: repeat(2,1fr); }
   .sim-step { grid-template-columns: 22px 1fr; }
   .sim-tag, .sim-msg { grid-column: 2; }
   .os-taskbar { justify-content: center; }
@@ -505,13 +583,12 @@ h3 { font-size: clamp(1.2rem, 1.8vw, 1.46rem); letter-spacing: -0.024em; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
-  .reveal { opacity: 1; transform: none; }
+  .reveal, .hero-stagger { opacity: 1; transform: none; }
 }
 </style>
 </head>
 <body>
 
-<div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
 <div class="bg-stage" aria-hidden="true">
   <div class="bg-beam"></div>
   <div class="bg-grain"></div>
@@ -522,55 +599,63 @@ h3 { font-size: clamp(1.2rem, 1.8vw, 1.46rem); letter-spacing: -0.024em; }
     <a href="/" class="brand">
       <span class="brand-mark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6l7 7-7 5V6zm14 0l-7 7 7 5V6z"/></svg></span>
       <span>JARVIS</span>
-      <span class="brand-ver">v1.0</span>
+      <span class="brand-ver">v1.0 · GPLv3</span>
     </a>
+
     <div class="nav-links" id="navLinks">
+      <span class="nav-pill" id="navPill" aria-hidden="true"></span>
       <a href="#surfaces">Surfaces</a>
       <a href="#control">Control</a>
       <a href="#architecture">Architecture</a>
       <a href="/documentation">Docs</a>
       <div class="nav-mobile-actions">
+        <button type="button" class="btn btn-ghost open-palette">Test Ctrl+Shift+J Launcher</button>
         <a href="https://github.com/thekaifansari01/Jarvis-OS-Agent" class="btn btn-ghost" target="_blank" rel="noopener noreferrer">Star on GitHub</a>
         <a href="#install" class="btn btn-primary">Install</a>
       </div>
     </div>
+
     <div class="nav-actions">
-      <button type="button" class="cmd-pill open-palette" aria-label="Open interactive command launcher">
-        <span>Try launcher</span>
-        <kbd>Ctrl+Shift+J</kbd>
-      </button>
-      <a href="https://github.com/thekaifansari01/Jarvis-OS-Agent" class="icon-btn" target="_blank" rel="noopener noreferrer" aria-label="GitHub repository">
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56v-2c-3.2.69-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.23-1.28-5.23-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18.92-.26 1.91-.39 2.89-.39.98 0 1.97.13 2.89.39 2.21-1.49 3.18-1.18 3.18-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.69 5.39-5.25 5.68.41.35.78 1.05.78 2.11v3.13c0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
-      </a>
-      <button type="button" class="icon-btn" id="themeToggle" aria-label="Toggle theme">
-        <svg class="icon" id="themeIcon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
-      </button>
+      <div class="util-cluster">
+        <button type="button" class="util-btn launcher-btn open-palette" aria-label="Open interactive command launcher">
+          <span class="util-label">Launcher</span>
+          <kbd class="util-kbd">Ctrl+Shift+J</kbd>
+        </button>
+        <a href="https://github.com/thekaifansari01/Jarvis-OS-Agent" class="util-btn icon-only" target="_blank" rel="noopener noreferrer" aria-label="GitHub repository">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56v-2c-3.2.69-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.23-1.28-5.23-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18.92-.26 1.91-.39 2.89-.39.98 0 1.97.13 2.89.39 2.21-1.49 3.18-1.18 3.18-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.69 5.39-5.25 5.68.41.35.78 1.05.78 2.11v3.13c0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
+        </a>
+        <button type="button" class="util-btn icon-only" id="themeToggle" aria-label="Toggle theme">
+          <svg class="icon icon-sm" id="themeIcon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+        </button>
+      </div>
       <a href="#install" class="btn btn-primary nav-cta">Install</a>
-      <button type="button" class="icon-btn mobile-toggle" id="mobileToggle" aria-label="Toggle navigation menu" aria-expanded="false">
+      <button type="button" class="mobile-toggle" id="mobileToggle" aria-label="Toggle navigation menu" aria-expanded="false">
         <svg class="icon" id="menuIcon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
       </button>
     </div>
+
+    <div class="nav-laser-track" aria-hidden="true"><div class="nav-laser" id="navLaser"></div></div>
   </div>
 </nav>
 
 <main class="frame">
 
 <section class="band hero-band">
-  <div class="hero-tag">
+  <div class="hero-tag hero-stagger" style="--delay:0ms">
     <span class="hero-tag-pulse"></span>
     Open Source · GPLv3 · Windows 10/11
   </div>
 
-  <h1>
+  <h1 class="hero-stagger" style="--delay:80ms">
     An autonomous OS agent.
     <span class="h1-dim">Built for Windows.</span>
   </h1>
 
-  <p class="hero-sub">
+  <p class="hero-sub hero-stagger" style="--delay:160ms">
     Four isolated desktop overlays, live mid-execution correction, ZMQ-locked confirmation gates, lifelong graph memory, and 18,000+ MCP tools — engineered to run on 4 GB RAM.
   </p>
 
-  <div class="hero-actions">
+  <div class="hero-actions hero-stagger" style="--delay:240ms">
     <a href="#install" class="btn btn-primary btn-lg">
       <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17l6-6-6-6M12 19h8"/></svg>
       1-Click Install
@@ -585,8 +670,8 @@ h3 { font-size: clamp(1.2rem, 1.8vw, 1.46rem); letter-spacing: -0.024em; }
     </a>
   </div>
 
-  <div class="hero-meta-row">
-    <button type="button" class="hero-copy-chip copy-trigger" data-copy="Set-ExecutionPolicy Bypass -Scope Process -Force; [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; &amp; ([scriptblock]::Create((Invoke-RestMethod -Uri 'https://github.com/thekaifansari01/Jarvis-OS-Agent/releases/latest/download/install.ps1')))">
+  <div class="hero-meta-row hero-stagger" style="--delay:320ms">
+    <button type="button" class="hero-copy-chip copy-trigger" data-toast="Installer copied — paste in Windows PowerShell" data-copy="Set-ExecutionPolicy Bypass -Scope Process -Force; [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; &amp; ([scriptblock]::Create((Invoke-RestMethod -Uri 'https://github.com/thekaifansari01/Jarvis-OS-Agent/releases/latest/download/install.ps1')))">
       <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
       <span>Copy PowerShell installer</span>
     </button>
@@ -596,14 +681,14 @@ h3 { font-size: clamp(1.2rem, 1.8vw, 1.46rem); letter-spacing: -0.024em; }
     </button>
   </div>
 
-  <div class="os-stage reveal" id="osStage">
+  <div class="os-stage hero-stagger" style="--delay:420ms" id="osStage">
     <div class="os-topbar">
       <div class="os-mode-pills" role="tablist" aria-label="Agent Panel action-coded orb modes">
-        <button type="button" class="orb-mode-btn active" role="tab" aria-selected="true" data-mode="thinking"><span class="orb-swatch" style="background:#BF5AF2"></span>Thinking</button>
-        <button type="button" class="orb-mode-btn" role="tab" aria-selected="false" data-mode="terminal"><span class="orb-swatch" style="background:#32D74B"></span>Terminal</button>
-        <button type="button" class="orb-mode-btn" role="tab" aria-selected="false" data-mode="whatsapp"><span class="orb-swatch" style="background:#25D366"></span>WhatsApp HITL</button>
-        <button type="button" class="orb-mode-btn" role="tab" aria-selected="false" data-mode="search"><span class="orb-swatch" style="background:#0A84FF"></span>Search</button>
-        <button type="button" class="orb-mode-btn" role="tab" aria-selected="false" data-mode="memory"><span class="orb-swatch" style="background:#AF52DE"></span>Memory Graph</button>
+        <button type="button" class="orb-mode-btn active cycling" role="tab" aria-selected="true" data-mode="thinking"><span class="orb-swatch" style="background:#BF5AF2"></span>Thinking<span class="orb-progress"></span></button>
+        <button type="button" class="orb-mode-btn" role="tab" aria-selected="false" data-mode="terminal"><span class="orb-swatch" style="background:#32D74B"></span>Terminal<span class="orb-progress"></span></button>
+        <button type="button" class="orb-mode-btn" role="tab" aria-selected="false" data-mode="whatsapp"><span class="orb-swatch" style="background:#25D366"></span>WhatsApp HITL<span class="orb-progress"></span></button>
+        <button type="button" class="orb-mode-btn" role="tab" aria-selected="false" data-mode="search"><span class="orb-swatch" style="background:#0A84FF"></span>Search<span class="orb-progress"></span></button>
+        <button type="button" class="orb-mode-btn" role="tab" aria-selected="false" data-mode="memory"><span class="orb-swatch" style="background:#AF52DE"></span>Memory Graph<span class="orb-progress"></span></button>
       </div>
       <div class="view-switch" role="tablist" aria-label="Stage view mode">
         <button type="button" class="view-switch-btn active" role="tab" aria-selected="true" data-stage-view="live">Live Interactive</button>
@@ -612,6 +697,23 @@ h3 { font-size: clamp(1.2rem, 1.8vw, 1.46rem); letter-spacing: -0.024em; }
     </div>
 
     <div class="os-desktop">
+      <div class="ide-ghost" aria-hidden="true">
+        <div class="ide-side">
+          <span style="--w:64%"></span><span style="--w:82%"></span><span style="--w:54%"></span><span style="--w:74%"></span><span style="--w:48%"></span><span style="--w:78%"></span><span style="--w:60%"></span><span style="--w:86%"></span>
+        </div>
+        <div class="ide-code">
+          <div class="ide-line"><i style="--w:16%;--c:rgba(191,90,242,0.28)"></i><i style="--w:34%"></i><i style="--w:22%;--c:rgba(0,212,255,0.2)"></i></div>
+          <div class="ide-line"><i style="--w:8%"></i><i style="--w:42%"></i></div>
+          <div class="ide-line"><i style="--w:12%;--c:rgba(0,212,255,0.24)"></i><i style="--w:52%"></i></div>
+          <div class="ide-line"><i style="--w:24%"></i><i style="--w:30%;--c:rgba(48,209,88,0.22)"></i></div>
+          <div class="ide-line"><i style="--w:18%"></i><i style="--w:46%"></i></div>
+          <div class="ide-line"><i style="--w:10%;--c:rgba(191,90,242,0.24)"></i><i style="--w:38%"></i><i style="--w:18%"></i></div>
+          <div class="ide-line"><i style="--w:28%"></i><i style="--w:26%"></i></div>
+          <div class="ide-line"><i style="--w:14%"></i><i style="--w:48%;--c:rgba(0,212,255,0.18)"></i></div>
+          <div class="ide-line"><i style="--w:22%"></i><i style="--w:36%"></i></div>
+        </div>
+      </div>
+
       <div class="os-live-view" id="osLiveView">
         <div class="agent-island">
           <div class="island-head">
@@ -626,9 +728,27 @@ h3 { font-size: clamp(1.2rem, 1.8vw, 1.46rem); letter-spacing: -0.024em; }
             <div class="island-thought" id="islandThought">
               Mapping repository AST via <code>repo_map</code> and isolating SQLite migration handler before applying exact block diff via <code>replace_block</code>.
             </div>
+            <div class="island-hitl" id="islandHitl">
+              <div class="hitl-row-top">
+                <span class="hitl-to">
+                  <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+                  To: Rohan (Locked · ZMQ :5556)
+                </span>
+                <span>Expires in 84s</span>
+              </div>
+              <div class="hitl-msg-box" id="hitlMsgBox">"Release v1.0 passed all 12 tests — build is live on GitHub Releases."</div>
+              <div class="hitl-actions">
+                <span class="hitl-state-note" id="hitlStateNote">Cannot auto-approve · explicit action required</span>
+                <div class="hitl-btn-group">
+                  <button type="button" class="hitl-cancel" id="heroHitlCancel">Cancel (Esc)</button>
+                  <button type="button" class="hitl-approve" id="heroHitlApprove">Send Now</button>
+                </div>
+              </div>
+            </div>
             <div class="island-obs" id="islandObs">[OK] 4 files indexed · zero syntax errors · awaiting live interrupt check</div>
           </div>
         </div>
+
         <div class="stt-pill-live" aria-live="polite">
           <span class="stt-wave" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></span>
           <span class="stt-text" id="sttSample">"...priority field add karo aur list sort kar do"</span>
@@ -637,8 +757,8 @@ h3 { font-size: clamp(1.2rem, 1.8vw, 1.46rem); letter-spacing: -0.024em; }
       </div>
 
       <div class="os-capture-view hidden" id="osCaptureView">
-        <div class="capture-main"><img src="/screenshots/ui/agent-panel-hero.png" alt="Real Windows capture of JARVIS Agent Panel streaming thoughts over ZMQ" /></div>
-        <div class="capture-stt"><img src="/screenshots/ui/stt-popup-hero.png" alt="Real Windows capture of JARVIS click-through STT Pill" /></div>
+        <div class="capture-main"><img src="/screenshots/ui/agent-panel-hero.png" alt="Real Windows capture of JARVIS Agent Panel streaming thoughts over ZMQ" data-zoom /></div>
+        <div class="capture-stt"><img src="/screenshots/ui/stt-popup-hero.png" alt="Real Windows capture of JARVIS click-through STT Pill" data-zoom /></div>
       </div>
     </div>
 
@@ -657,10 +777,15 @@ h3 { font-size: clamp(1.2rem, 1.8vw, 1.46rem); letter-spacing: -0.024em; }
 </section>
 
 <section class="band" id="surfaces">
-  <div class="section-head reveal">
-    <span class="eyebrow"><span class="eyebrow-dot"></span>Native Surfaces</span>
-    <h2>Four isolated processes. Built for the desktop.</h2>
-    <p>Every overlay runs standalone over its own IPC transport. A frozen popup never interrupts the reasoning loop, and ServiceWatchdog auto-recovers any failed surface.</p>
+  <div class="section-head-split reveal">
+    <div>
+      <span class="eyebrow"><span class="eyebrow-dot"></span>Native Surfaces</span>
+      <h2>Four isolated processes. Built for the desktop.</h2>
+    </div>
+    <div class="split-right">
+      <p>Every overlay runs standalone over its own IPC transport. A frozen popup never interrupts the reasoning loop, and ServiceWatchdog auto-recovers any failed surface.</p>
+      <a href="/documentation/ui-comparison" class="link-arrow">Compare all four UI transports <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    </div>
   </div>
 
   <div class="surface-nav reveal" role="tablist" aria-label="Desktop surfaces">
@@ -684,7 +809,7 @@ h3 { font-size: clamp(1.2rem, 1.8vw, 1.46rem); letter-spacing: -0.024em; }
 
   <div class="surface-shell reveal">
     <div class="surface-pane active" data-surface-pane="agent">
-      <div class="surface-visual"><img src="/screenshots/ui/agent-panel-hero.png" alt="JARVIS Agent Panel live thought stream on Windows" loading="lazy" /></div>
+      <div class="surface-visual"><img src="/screenshots/ui/agent-panel-hero.png" alt="JARVIS Agent Panel live thought stream on Windows" loading="lazy" data-zoom /></div>
       <div class="surface-copy">
         <span class="surface-proto">ZMQ TCP · Ports 5555–5557</span>
         <h3>Live observability over the autonomous loop.</h3>
@@ -699,7 +824,7 @@ h3 { font-size: clamp(1.2rem, 1.8vw, 1.46rem); letter-spacing: -0.024em; }
     </div>
 
     <div class="surface-pane" data-surface-pane="typing">
-      <div class="surface-visual"><img src="/screenshots/ui/typing-popup-hero.png" alt="JARVIS Typing Popup streaming markdown and media preview cards" loading="lazy" /></div>
+      <div class="surface-visual"><img src="/screenshots/ui/typing-popup-hero.png" alt="JARVIS Typing Popup streaming markdown and media preview cards" loading="lazy" data-zoom /></div>
       <div class="surface-copy">
         <span class="surface-proto">File JSON IPC · 16ms Master Loop</span>
         <h3>Token streaming synced to every spoken word.</h3>
@@ -714,7 +839,7 @@ h3 { font-size: clamp(1.2rem, 1.8vw, 1.46rem); letter-spacing: -0.024em; }
     </div>
 
     <div class="surface-pane" data-surface-pane="stt">
-      <div class="surface-visual"><img src="/screenshots/ui/stt-popup-hero.png" alt="JARVIS click-through STT voice pill with live waveform" loading="lazy" /></div>
+      <div class="surface-visual"><img src="/screenshots/ui/stt-popup-hero.png" alt="JARVIS click-through STT voice pill with live waveform" loading="lazy" data-zoom /></div>
       <div class="surface-copy">
         <span class="surface-proto">UDP Datagram · Port 5556</span>
         <h3>Click-through voice feedback while you code.</h3>
@@ -729,7 +854,7 @@ h3 { font-size: clamp(1.2rem, 1.8vw, 1.46rem); letter-spacing: -0.024em; }
     </div>
 
     <div class="surface-pane" data-surface-pane="input">
-      <div class="surface-visual"><img src="/screenshots/ui/input-popup-clarification.png" alt="JARVIS Input Popup in cyan ask_user Clarification Mode" loading="lazy" /></div>
+      <div class="surface-visual"><img src="/screenshots/ui/input-popup-clarification.png" alt="JARVIS Input Popup in cyan ask_user Clarification Mode" loading="lazy" data-zoom /></div>
       <div class="surface-copy">
         <span class="surface-proto">Subprocess Stdout · Base64 UTF-8</span>
         <h3>Global Ctrl+Shift+J launcher and ask_user channel.</h3>
@@ -746,7 +871,7 @@ h3 { font-size: clamp(1.2rem, 1.8vw, 1.46rem); letter-spacing: -0.024em; }
 
   <div class="surface-note reveal">
     <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
-    <span>Four processes, four IPC mechanisms — zero shared crash domain across the UI layer.</span>
+    <span>Click any Windows overlay capture to inspect full-resolution UI details in lightbox view.</span>
   </div>
 </section>
 
@@ -816,9 +941,9 @@ h3 { font-size: clamp(1.2rem, 1.8vw, 1.46rem); letter-spacing: -0.024em; }
             </span>
           </div>
           <div class="hitl-stage">
-            <img src="/screenshots/ui/agent-panel-hitl-whatsapp.png" alt="WhatsApp HITL confirmation card with locked recipient" class="hitl-img active" data-hitl-img="whatsapp" loading="lazy" />
-            <img src="/screenshots/ui/agent-panel-hitl-telegram.png" alt="Telegram HITL confirmation card with editable body" class="hitl-img" data-hitl-img="telegram" loading="lazy" />
-            <img src="/screenshots/ui/agent-panel-hitl-email.png" alt="Email HITL confirmation card with editable subject and body" class="hitl-img" data-hitl-img="email" loading="lazy" />
+            <img src="/screenshots/ui/agent-panel-hitl-whatsapp.png" alt="WhatsApp HITL confirmation card with locked recipient" class="hitl-img active" data-hitl-img="whatsapp" loading="lazy" data-zoom />
+            <img src="/screenshots/ui/agent-panel-hitl-telegram.png" alt="Telegram HITL confirmation card with editable body" class="hitl-img" data-hitl-img="telegram" loading="lazy" data-zoom />
+            <img src="/screenshots/ui/agent-panel-hitl-email.png" alt="Email HITL confirmation card with editable subject and body" class="hitl-img" data-hitl-img="email" loading="lazy" data-zoom />
           </div>
           <div class="hitl-foot">
             <span>ZMQ PUSH/PULL · Ports 5556 / 5557</span>
@@ -831,14 +956,19 @@ h3 { font-size: clamp(1.2rem, 1.8vw, 1.46rem); letter-spacing: -0.024em; }
 </section>
 
 <section class="band" id="systems">
-  <div class="section-head reveal">
-    <span class="eyebrow"><span class="eyebrow-dot"></span>Core Subsystems</span>
-    <h2>Local-first depth across every layer.</h2>
-    <p>Every subsystem is engineered for zero vendor lock-in, low RAM footprint, and real daily utility on Windows.</p>
+  <div class="section-head-split reveal">
+    <div>
+      <span class="eyebrow"><span class="eyebrow-dot"></span>Core Subsystems</span>
+      <h2>Local-first depth across every layer.</h2>
+    </div>
+    <div class="split-right">
+      <p>Every subsystem is engineered for zero vendor lock-in, low RAM footprint, and real daily utility on Windows. Hover nodes, trigger wake checks, or hot-reload MCP tools directly below.</p>
+      <a href="/documentation/data-model" class="link-arrow">Inspect local data model <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    </div>
   </div>
 
   <div class="bento-grid">
-    <article class="bento-card reveal">
+    <article class="bento-card reveal" data-glow>
       <div class="bento-head">
         <span class="bento-tag">01 / Memory &amp; Local RAG</span>
         <span class="mono" style="font-size:0.69rem;color:var(--text-muted)">Portal :8000</span>
@@ -846,26 +976,33 @@ h3 { font-size: clamp(1.2rem, 1.8vw, 1.46rem); letter-spacing: -0.024em; }
       <h3>5-Tier Lifelong Memory Graph</h3>
       <p>Rolling 15-day episodic logs, a weighted NetworkX property graph (365-day auto-archive), behavioral pattern extraction, 10m TTL artifacts, and local CPU hybrid search via <code class="inline-code">BAAI/bge-small-en-v1.5</code> (BM25 + ChromaDB + RRF).</p>
       <div class="artifact">
-        <svg class="graph-svg" viewBox="0 0 420 114" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="NetworkX semantic memory graph visualization">
-          <line x1="78" y1="57" x2="196" y2="27" stroke="rgba(0,212,255,0.38)" stroke-width="1.4"/>
-          <line x1="78" y1="57" x2="206" y2="85" stroke="rgba(191,90,242,0.38)" stroke-width="1.4"/>
-          <line x1="256" y1="27" x2="346" y2="55" stroke="rgba(48,209,88,0.38)" stroke-width="1.4"/>
-          <line x1="266" y1="85" x2="346" y2="55" stroke="rgba(0,212,255,0.3)" stroke-width="1.4"/>
-          <text x="134" y="33" fill="#7c7c96" font-family="JetBrains Mono, monospace" font-size="8.5">USES · w=4</text>
-          <text x="128" y="87" fill="#7c7c96" font-family="JetBrains Mono, monospace" font-size="8.5">PREFERS · w=5</text>
-          <rect x="22" y="41" width="76" height="32" rx="8" fill="rgba(0,212,255,0.12)" stroke="rgba(0,212,255,0.55)"/>
-          <text x="60" y="60" text-anchor="middle" fill="#ffffff" font-family="JetBrains Mono, monospace" font-size="10">User</text>
-          <rect x="180" y="11" width="94" height="32" rx="8" fill="rgba(255,255,255,0.05)" stroke="rgba(255,255,255,0.16)"/>
-          <text x="227" y="30" text-anchor="middle" fill="#d8d8ea" font-family="JetBrains Mono, monospace" font-size="9.5">BGE-Small</text>
-          <rect x="180" y="69" width="106" height="32" rx="8" fill="rgba(191,90,242,0.12)" stroke="rgba(191,90,242,0.45)"/>
-          <text x="233" y="88" text-anchor="middle" fill="#e6d4ff" font-family="JetBrains Mono, monospace" font-size="9.5">Dark Minimal</text>
-          <rect x="320" y="39" width="84" height="32" rx="8" fill="rgba(48,209,88,0.1)" stroke="rgba(48,209,88,0.45)" class="pulse-node"/>
-          <text x="362" y="58" text-anchor="middle" fill="#9cf2b2" font-family="JetBrains Mono, monospace" font-size="9.5">RRF Index</text>
+        <svg class="graph-svg" id="memGraph" viewBox="0 0 420 112" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Interactive NetworkX semantic memory graph">
+          <line class="g-edge lit" data-edges="user bge" x1="98" y1="56" x2="180" y2="27"/>
+          <line class="g-edge lit" data-edges="user dark" x1="98" y1="56" x2="180" y2="85"/>
+          <line class="g-edge" data-edges="bge rrf" x1="274" y1="27" x2="320" y2="55"/>
+          <line class="g-edge" data-edges="dark rrf" x1="286" y1="85" x2="320" y2="55"/>
+          <g class="g-node active" data-node="user" tabindex="0" role="button" aria-label="Inspect User node">
+            <rect x="20" y="40" width="78" height="32" rx="8" fill="rgba(0,212,255,0.12)" stroke="rgba(0,212,255,0.55)"/>
+            <text x="59" y="59" text-anchor="middle" fill="#ffffff" font-family="JetBrains Mono, monospace" font-size="10">User</text>
+          </g>
+          <g class="g-node" data-node="bge" tabindex="0" role="button" aria-label="Inspect BGE-Small node">
+            <rect x="180" y="11" width="94" height="32" rx="8" fill="rgba(255,255,255,0.05)" stroke="rgba(255,255,255,0.18)"/>
+            <text x="227" y="30" text-anchor="middle" fill="#d8d8ea" font-family="JetBrains Mono, monospace" font-size="9.5">BGE-Small</text>
+          </g>
+          <g class="g-node" data-node="dark" tabindex="0" role="button" aria-label="Inspect Dark Minimal node">
+            <rect x="180" y="69" width="106" height="32" rx="8" fill="rgba(191,90,242,0.12)" stroke="rgba(191,90,242,0.45)"/>
+            <text x="233" y="88" text-anchor="middle" fill="#e6d4ff" font-family="JetBrains Mono, monospace" font-size="9.5">Dark Minimal</text>
+          </g>
+          <g class="g-node" data-node="rrf" tabindex="0" role="button" aria-label="Inspect RRF Index node">
+            <rect x="320" y="39" width="84" height="32" rx="8" fill="rgba(48,209,88,0.1)" stroke="rgba(48,209,88,0.45)"/>
+            <text x="362" y="58" text-anchor="middle" fill="#9cf2b2" font-family="JetBrains Mono, monospace" font-size="9.5">RRF Index</text>
+          </g>
         </svg>
+        <div class="graph-meta" id="graphMeta">lifetime_graph.json · node: User · 2 active edges · archived: false</div>
       </div>
     </article>
 
-    <article class="bento-card reveal">
+    <article class="bento-card reveal" data-glow>
       <div class="bento-head">
         <span class="bento-tag">02 / On-Device Voice</span>
         <span class="mono" style="font-size:0.69rem;color:var(--text-muted)">0ms cloud wake</span>
@@ -874,16 +1011,24 @@ h3 { font-size: clamp(1.2rem, 1.8vw, 1.46rem); letter-spacing: -0.024em; }
       <p>Azure Custom Keyword (97%+ accuracy) runs offline with DSP conditioning and automatic Vosk KWS fallback. Deepgram Nova-2 auto-syncs names and jargon from your memory graph, paired with Sarvam and Edge TTS.</p>
       <div class="artifact">
         <div class="voice-meter">
-          <div class="voice-row"><span>Azure Custom Keyword · Vosk Fallback</span><span class="voice-badge">97%+ LOCAL</span></div>
-          <div class="voice-eq" aria-hidden="true">
+          <div class="voice-row">
+            <span>Azure Custom Keyword · Vosk Fallback</span>
+            <button type="button" class="wake-btn" id="wakeTestBtn">Test Wake</button>
+          </div>
+          <div class="voice-eq" id="voiceEq" aria-hidden="true">
             <span style="--h:30%;--d:0s"></span><span style="--h:55%;--d:0.08s"></span><span style="--h:42%;--d:0.16s"></span><span style="--h:76%;--d:0.24s"></span><span style="--h:92%;--d:0.32s"></span><span style="--h:64%;--d:0.4s"></span><span style="--h:88%;--d:0.48s"></span><span style="--h:48%;--d:0.56s"></span><span style="--h:96%;--d:0.64s"></span><span style="--h:70%;--d:0.72s"></span><span style="--h:52%;--d:0.8s"></span><span style="--h:84%;--d:0.88s"></span><span style="--h:60%;--d:0.96s"></span><span style="--h:90%;--d:1.04s"></span><span style="--h:45%;--d:1.12s"></span><span style="--h:72%;--d:1.2s"></span><span style="--h:58%;--d:1.28s"></span><span style="--h:80%;--d:1.36s"></span><span style="--h:38%;--d:1.44s"></span><span style="--h:66%;--d:1.52s"></span><span style="--h:46%;--d:1.6s"></span><span style="--h:28%;--d:1.68s"></span>
           </div>
-          <div class="voice-row"><span>Deepgram Nova-2 · Dual WebRTC VAD</span><span>Sarvam / Edge TTS</span></div>
+          <div class="wake-pipe" id="wakePipe">
+            <span class="wake-step" data-wake="0">WebRTC VAD</span>
+            <span class="wake-step" data-wake="1">Azure 97.4%</span>
+            <span class="wake-step" data-wake="2">LTM Vocab</span>
+            <span class="wake-step" data-wake="3">0.81s Audio</span>
+          </div>
         </div>
       </div>
     </article>
 
-    <article class="bento-card reveal">
+    <article class="bento-card reveal" data-glow>
       <div class="bento-head">
         <span class="bento-tag">03 / Extensibility</span>
         <span class="mono" style="font-size:0.69rem;color:var(--text-muted)">18,000+ servers</span>
@@ -900,7 +1045,7 @@ h3 { font-size: clamp(1.2rem, 1.8vw, 1.46rem); letter-spacing: -0.024em; }
       </div>
     </article>
 
-    <article class="bento-card reveal">
+    <article class="bento-card reveal" data-glow>
       <div class="bento-head">
         <span class="bento-tag">04 / Cross-Device &amp; Vision</span>
         <span class="mono" style="font-size:0.69rem;color:var(--text-muted)">LAN :8090</span>
@@ -930,32 +1075,36 @@ h3 { font-size: clamp(1.2rem, 1.8vw, 1.46rem); letter-spacing: -0.024em; }
   <div class="section-head reveal">
     <span class="eyebrow"><span class="eyebrow-dot"></span>System Architecture</span>
     <h2>Two brains. Three-tier failover. Zero single points of failure.</h2>
-    <p>Switch between a fast OS toggle and a multi-step engineering request to trace how packets route through the 3-tier Semantic Router, dual brains, provider failover, and ServiceWatchdog.</p>
+    <p>Trace live execution across FastBrain, AgenticBrain, or trigger a Primary API 503 outage to watch automatic provider failover and ServiceWatchdog resilience.</p>
   </div>
 
   <div class="arch-toolbar reveal">
     <div class="route-tabs" role="tablist" aria-label="Architecture execution paths">
-      <button type="button" class="route-btn active" role="tab" aria-selected="true" data-route-btn="agentic">Agentic Path · "Refactor repo &amp; email diff"</button>
-      <button type="button" class="route-btn" role="tab" aria-selected="false" data-route-btn="fast">Fast Path · "Mute volume &amp; open VS Code"</button>
+      <button type="button" class="route-btn active" role="tab" aria-selected="true" data-route-btn="agentic">Agentic · "Refactor &amp; email diff"</button>
+      <button type="button" class="route-btn" role="tab" aria-selected="false" data-route-btn="fast">Fast · "Mute &amp; open VS Code"</button>
+      <button type="button" class="route-btn" role="tab" aria-selected="false" data-route-btn="failover">Failover · "Primary API 503 Timeout"</button>
     </div>
     <span class="route-caption" id="routeCaption">Active: AgenticBrain · stateful 50-step loop + HITL + MCP</span>
   </div>
 
   <div class="arch-panel reveal" id="archPanel" data-route="agentic">
-    <svg class="arch-svg" viewBox="0 0 960 390" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Interactive JARVIS architecture schematic">
+    <svg class="arch-svg" viewBox="0 0 960 398" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Interactive JARVIS architecture schematic">
       <path class="wire" d="M127 64 V88 H833 V64 M359 64 V88 M591 64 V88 M480 88 V112"/>
-      <path class="wire-flow wire-fast wire-agentic" d="M127 64 V88 H480 V112"/>
+      <path class="wire-flow wire-fast wire-agentic wire-failover" d="M127 64 V88 H480 V112"/>
       <path class="wire" d="M350 158 V176 H240 V194"/>
       <path class="wire-flow wire-fast" d="M350 158 V176 H240 V194"/>
       <path class="wire" d="M610 158 V176 H720 V194"/>
-      <path class="wire-flow wire-agentic" d="M610 158 V176 H720 V194"/>
-      <path class="wire" d="M240 252 V276 M720 252 V276"/>
+      <path class="wire-flow wire-agentic wire-failover" d="M610 158 V176 H720 V194"/>
+      <path class="wire" d="M240 252 V276 M720 252 V276 M460 297 H500"/>
       <path class="wire-flow wire-fast" d="M240 252 V276"/>
-      <path class="wire-flow wire-agentic" d="M720 252 V276"/>
-      <path class="wire" d="M170 318 V338 M480 318 V338 M790 318 V338"/>
-      <path class="wire-flow wire-fast" d="M170 318 V338"/>
-      <path class="wire-flow wire-agentic" d="M170 318 V338 M480 318 V338 M790 318 V338"/>
-      <rect class="node-box node-fast node-agentic" x="20" y="20" width="214" height="44" rx="9"/>
+      <path class="wire-flow wire-agentic" d="M720 252 V264 H240 V276"/>
+      <path class="wire-flow wire-failover" d="M720 252 V264 H240 V276 M460 297 H500"/>
+      <path class="wire" d="M170 322 V344 M480 322 V344 M790 322 V344"/>
+      <path class="wire-flow wire-fast" d="M170 322 V344"/>
+      <path class="wire-flow wire-agentic" d="M170 322 V344 M480 322 V344"/>
+      <path class="wire-flow wire-failover" d="M720 322 V333 H170 V344 M720 322 V333 H790 V344"/>
+
+      <rect class="node-box node-fast node-agentic node-failover" x="20" y="20" width="214" height="44" rx="9"/>
       <text x="127" y="46" text-anchor="middle" fill="#f0f0f8" font-family="JetBrains Mono, monospace" font-size="11.5">Voice (Azure / Vosk)</text>
       <rect class="node-box" x="252" y="20" width="214" height="44" rx="9"/>
       <text x="359" y="46" text-anchor="middle" fill="#c6c6da" font-family="JetBrains Mono, monospace" font-size="11.5">Hotkey (Ctrl+Shift+J)</text>
@@ -963,28 +1112,40 @@ h3 { font-size: clamp(1.2rem, 1.8vw, 1.46rem); letter-spacing: -0.024em; }
       <text x="591" y="46" text-anchor="middle" fill="#c6c6da" font-family="JetBrains Mono, monospace" font-size="11.5">Telegram Remote Bot</text>
       <rect class="node-box" x="716" y="20" width="224" height="44" rx="9"/>
       <text x="828" y="46" text-anchor="middle" fill="#c6c6da" font-family="JetBrains Mono, monospace" font-size="11.5">Proactive Listeners</text>
-      <rect class="node-box node-fast node-agentic" x="210" y="112" width="540" height="46" rx="10"/>
+
+      <rect class="node-box node-fast node-agentic node-failover" x="210" y="112" width="540" height="46" rx="10"/>
       <text x="480" y="132" text-anchor="middle" fill="#ffffff" font-family="Space Grotesk, sans-serif" font-weight="600" font-size="13">3-Tier Semantic Router</text>
       <text x="480" y="148" text-anchor="middle" fill="#a2a2b8" font-family="JetBrains Mono, monospace" font-size="10.2">Tier 1 Cloud LLM → Tier 2 FastBrain → Tier 3 Local Rules (&lt;100ms failover)</text>
+
       <rect class="node-box node-fast" x="20" y="194" width="440" height="58" rx="10"/>
       <text x="40" y="218" fill="#00d4ff" font-family="Space Grotesk, sans-serif" font-weight="600" font-size="13.5">FastBrain</text>
       <text x="440" y="218" text-anchor="end" fill="#84849c" font-family="JetBrains Mono, monospace" font-size="10.2">STATELESS · &lt;2s</text>
       <text x="40" y="238" fill="#b4b4c8" font-family="Inter, sans-serif" font-size="11.5">OS toggles, app launch, quick web search, casual chat</text>
-      <rect class="node-box node-agentic" x="500" y="194" width="440" height="58" rx="10"/>
+
+      <rect class="node-box node-agentic node-failover" x="500" y="194" width="440" height="58" rx="10"/>
       <text x="520" y="218" fill="#bf5af2" font-family="Space Grotesk, sans-serif" font-weight="600" font-size="13.5">AgenticBrain</text>
       <text x="920" y="218" text-anchor="end" fill="#84849c" font-family="JetBrains Mono, monospace" font-size="10.2">STATEFUL · 50 STEPS</text>
       <text x="520" y="238" fill="#b4b4c8" font-family="Inter, sans-serif" font-size="11.5">Engineering, live interruption, ask_user, HITL, MCP &amp; vision</text>
-      <rect class="node-box node-fast node-agentic" x="20" y="276" width="920" height="42" rx="9"/>
-      <text x="480" y="301" text-anchor="middle" fill="#e6e6f2" font-family="JetBrains Mono, monospace" font-size="11.2">OpenAI-Compatible Failover · Primary → Fallback (Groq · OpenRouter · Regolo · Gemini · Ollama · LM Studio · vLLM)</text>
-      <rect class="node-box node-fast node-agentic" x="20" y="338" width="296" height="44" rx="9"/>
-      <text x="168" y="357" text-anchor="middle" fill="#ffffff" font-family="Space Grotesk, sans-serif" font-weight="600" font-size="11.8">Native Tools &amp; 18K+ MCP</text>
-      <text x="168" y="372" text-anchor="middle" fill="#8e8ea6" font-family="JetBrains Mono, monospace" font-size="9.8">Code · Comms · GUI · Android · Hot-Reload</text>
-      <rect class="node-box node-agentic" x="332" y="338" width="296" height="44" rx="9"/>
-      <text x="480" y="357" text-anchor="middle" fill="#ffffff" font-family="Space Grotesk, sans-serif" font-weight="600" font-size="11.8">5-Tier Memory &amp; Hybrid RAG</text>
-      <text x="480" y="372" text-anchor="middle" fill="#8e8ea6" font-family="JetBrains Mono, monospace" font-size="9.8">NetworkX Graph · BGE-Small CPU · Portal :8000</text>
-      <rect class="node-box node-agentic" x="644" y="338" width="296" height="44" rx="9"/>
-      <text x="792" y="357" text-anchor="middle" fill="#ffffff" font-family="Space Grotesk, sans-serif" font-weight="600" font-size="11.8">Watchdog &amp; 2.6s Shutdown</text>
-      <text x="792" y="372" text-anchor="middle" fill="#8e8ea6" font-family="JetBrains Mono, monospace" font-size="9.8">5s Health Polls · Tree Kill · 7 Exit Paths</text>
+
+      <rect class="node-box node-fast node-agentic node-err" x="20" y="276" width="440" height="46" rx="9"/>
+      <text x="240" y="297" text-anchor="middle" fill="#f0f1f8" font-family="JetBrains Mono, monospace" font-size="11">Primary Provider (OpenAI-Compat)</text>
+      <text x="240" y="312" text-anchor="middle" fill="#8e8ea6" font-family="JetBrains Mono, monospace" font-size="9.6">Groq · Regolo · OpenRouter · Gemini</text>
+
+      <rect class="node-box node-failover" x="500" y="276" width="440" height="46" rx="9"/>
+      <text x="720" y="297" text-anchor="middle" fill="#f0f1f8" font-family="JetBrains Mono, monospace" font-size="11">Fallback Provider · Auto-Reroute</text>
+      <text x="720" y="312" text-anchor="middle" fill="#8e8ea6" font-family="JetBrains Mono, monospace" font-size="9.6">Secondary Cloud or Local Ollama · LM Studio · vLLM</text>
+
+      <rect class="node-box node-fast node-agentic node-failover" x="20" y="344" width="296" height="44" rx="9"/>
+      <text x="168" y="363" text-anchor="middle" fill="#ffffff" font-family="Space Grotesk, sans-serif" font-weight="600" font-size="11.8">Native Tools &amp; 18K+ MCP</text>
+      <text x="168" y="378" text-anchor="middle" fill="#8e8ea6" font-family="JetBrains Mono, monospace" font-size="9.8">Code · Comms · GUI · Android · Hot-Reload</text>
+
+      <rect class="node-box node-agentic" x="332" y="344" width="296" height="44" rx="9"/>
+      <text x="480" y="363" text-anchor="middle" fill="#ffffff" font-family="Space Grotesk, sans-serif" font-weight="600" font-size="11.8">5-Tier Memory &amp; Hybrid RAG</text>
+      <text x="480" y="378" text-anchor="middle" fill="#8e8ea6" font-family="JetBrains Mono, monospace" font-size="9.8">NetworkX Graph · BGE-Small CPU · Portal :8000</text>
+
+      <rect class="node-box node-failover" x="644" y="344" width="296" height="44" rx="9"/>
+      <text x="792" y="363" text-anchor="middle" fill="#ffffff" font-family="Space Grotesk, sans-serif" font-weight="600" font-size="11.8">Watchdog &amp; 2.6s Shutdown</text>
+      <text x="792" y="378" text-anchor="middle" fill="#8e8ea6" font-family="JetBrains Mono, monospace" font-size="9.8">5s Health Polls · Tree Kill · 7 Exit Paths</text>
     </svg>
   </div>
 
@@ -1002,7 +1163,7 @@ h3 { font-size: clamp(1.2rem, 1.8vw, 1.46rem); letter-spacing: -0.024em; }
   <div class="hw-caption reveal">Measured on Windows 11 · Intel i5-3210M (2012) · 4 GB RAM · CPU-only local embeddings</div>
 
   <div class="runs-grid reveal">
-    <article class="run-card">
+    <article class="run-card" data-glow>
       <span class="run-kicker">Run 01 · Principal Architect</span>
       <h4>Production Snake UI + Mid-Build HITL</h4>
       <p>Voice prompt built a full Snake game across 24 steps while intercepting an incoming WhatsApp video mid-build to ask explicit user consent before acting.</p>
@@ -1011,13 +1172,13 @@ h3 { font-size: clamp(1.2rem, 1.8vw, 1.46rem); letter-spacing: -0.024em; }
         <a href="https://snakegamebyjarvis.netlify.app/" class="link-arrow" target="_blank" rel="noopener noreferrer">Play build <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
       </div>
     </article>
-    <article class="run-card">
+    <article class="run-card" data-glow>
       <span class="run-kicker">Run 02 · Autonomous Dev</span>
       <h4>SQLite CLI + Live Mid-Run Override</h4>
       <p>Built a SQLite todo app and pytest suite, self-corrected a Windows path error, absorbed a spoken priority-sorting override mid-flight, and passed every test without restarting.</p>
       <div class="run-foot"><span><strong>12/12</strong> tests · <strong>7</strong> steps</span><span><strong>0.81s</strong> audio</span></div>
     </article>
-    <article class="run-card">
+    <article class="run-card" data-glow>
       <span class="run-kicker">Run 03 · Deep Planner</span>
       <h4>8-Minute Security Audit Utility</h4>
       <p>One vague voice command triggered 8 minutes of autonomous reasoning to emit a 12,513-char DPAPI + AES-256-GCM diagnostic tool across two files in one pass.</p>
@@ -1053,7 +1214,7 @@ h3 { font-size: clamp(1.2rem, 1.8vw, 1.46rem); letter-spacing: -0.024em; }
     <div class="code-box">
       <div class="code-top">
         <span class="code-top-l"><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17l6-6-6-6M12 19h8"/></svg>PowerShell · 1-Click Installer</span>
-        <button type="button" class="copy-btn copy-trigger" data-copy="Set-ExecutionPolicy Bypass -Scope Process -Force; [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; &amp; ([scriptblock]::Create((Invoke-RestMethod -Uri 'https://github.com/thekaifansari01/Jarvis-OS-Agent/releases/latest/download/install.ps1')))">
+        <button type="button" class="copy-btn copy-trigger" data-toast="Installer copied — paste in Windows PowerShell" data-copy="Set-ExecutionPolicy Bypass -Scope Process -Force; [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; &amp; ([scriptblock]::Create((Invoke-RestMethod -Uri 'https://github.com/thekaifansari01/Jarvis-OS-Agent/releases/latest/download/install.ps1')))">
           <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
           <span>Copy</span>
         </button>
@@ -1062,9 +1223,9 @@ h3 { font-size: clamp(1.2rem, 1.8vw, 1.46rem); letter-spacing: -0.024em; }
     </div>
 
     <div class="step-trio">
-      <div class="step-box"><div class="step-n">01 / INSTALL</div><h4>Run in PowerShell</h4><p>Clones to <code class="inline-code">%USERPROFILE%\Jarvis-OS-Agent</code> and fetches missing runtimes via winget.</p></div>
-      <div class="step-box"><div class="step-n">02 / CONFIGURE</div><h4>Connect any model</h4><p>Interactive prompt configures <code class="inline-code">.env</code> for Groq, OpenRouter, Gemini, or local Ollama.</p></div>
-      <div class="step-box"><div class="step-n">03 / LAUNCH</div><h4>Type jarvis</h4><p>Open a new terminal, run <code class="inline-code">jarvis</code>, then say <strong>"Jarvis"</strong> or hit <code class="inline-code">Ctrl+Shift+J</code>.</p></div>
+      <div class="step-box" data-glow><div class="step-n">01 / INSTALL</div><h4>Run in PowerShell</h4><p>Clones to <code class="inline-code">%USERPROFILE%\Jarvis-OS-Agent</code> and fetches missing runtimes via winget.</p></div>
+      <div class="step-box" data-glow><div class="step-n">02 / CONFIGURE</div><h4>Connect any model</h4><p>Interactive prompt configures <code class="inline-code">.env</code> for Groq, OpenRouter, Gemini, or local Ollama.</p></div>
+      <div class="step-box" data-glow><div class="step-n">03 / LAUNCH</div><h4>Type jarvis</h4><p>Open a new terminal, run <code class="inline-code">jarvis</code>, then say <strong>"Jarvis"</strong> or hit <code class="inline-code">Ctrl+Shift+J</code>.</p></div>
     </div>
 
     <p class="install-note">Need upgrades or clean removal? See <a href="/documentation/update">jarvis update</a> and <a href="/documentation/uninstall">jarvis uninstall</a> — both auto-backup <code class="inline-code">.env</code>, memory graph, and MCP config.</p>
@@ -1173,13 +1334,26 @@ h3 { font-size: clamp(1.2rem, 1.8vw, 1.46rem); letter-spacing: -0.024em; }
         <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
       </button>
     </div>
-    <div class="popup-prompts">
+    <div class="popup-prompts" id="popupPrompts">
       <button type="button" class="sample-q" data-q="Mute volume and open VS Code">Mute volume &amp; open VS Code</button>
       <button type="button" class="sample-q" data-q="Email the pytest summary to client">Email pytest summary (HITL)</button>
-      <button type="button" class="sample-q" data-q="Deploy build to server">Deploy build (ask_user)</button>
+      <button type="button" class="sample-q" data-q="Deploy build to server">Deploy build (ask_user 2-step)</button>
     </div>
     <div class="popup-out" id="popupOut"></div>
   </div>
+</div>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Screenshot preview">
+  <button type="button" class="lightbox-close" id="lightboxClose" aria-label="Close preview">
+    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+  </button>
+  <img class="lightbox-img" id="lightboxImg" src="" alt="" />
+  <div class="lightbox-cap" id="lightboxCap"></div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite">
+  <span class="toast-dot"></span>
+  <span id="toastText">Copied</span>
 </div>
 
 <script>
@@ -1187,59 +1361,97 @@ h3 { font-size: clamp(1.2rem, 1.8vw, 1.46rem); letter-spacing: -0.024em; }
   'use strict';
   var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var scrollOpt = reduced ? 'auto' : 'smooth';
+  var toastEl = document.getElementById('toast');
+  var toastText = document.getElementById('toastText');
+  var toastTimer = null;
 
-  (function () {
-    var bar = document.getElementById('scrollProgress');
-    if (!bar) return;
-    var raf = null;
-    function tick() {
-      var max = document.documentElement.scrollHeight - window.innerHeight;
-      bar.style.width = (max > 0 ? (window.scrollY / max) * 100 : 0) + '%';
-      raf = null;
-    }
-    window.addEventListener('scroll', function () { if (!raf) raf = requestAnimationFrame(tick); }, { passive: true });
-    tick();
-  })();
+  function showToast(msg) {
+    if (!toastEl || !toastText) return;
+    toastText.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toastEl.classList.remove('show'); }, 2200);
+  }
 
   (function () {
     var nav = document.getElementById('nav');
     var toggle = document.getElementById('mobileToggle');
-    var links = document.getElementById('navLinks');
+    var linksWrap = document.getElementById('navLinks');
+    var pill = document.getElementById('navPill');
+    var laser = document.getElementById('navLaser');
     var icon = document.getElementById('menuIcon');
-    if (!nav || !toggle || !links) return;
+    if (!nav || !linksWrap) return;
+    var anchors = Array.prototype.slice.call(linksWrap.querySelectorAll(':scope > a'));
+    var activeAnchor = null;
+
+    function movePill(target) {
+      if (!pill || window.innerWidth <= 768) return;
+      if (!target) { pill.classList.remove('ready'); return; }
+      var r = target.getBoundingClientRect();
+      var p = linksWrap.getBoundingClientRect();
+      pill.style.width = r.width + 'px';
+      pill.style.transform = 'translateX(' + (r.left - p.left) + 'px)';
+      pill.classList.add('ready');
+    }
+
+    anchors.forEach(function (a) {
+      a.addEventListener('mouseenter', function () { movePill(a); });
+      a.addEventListener('focus', function () { movePill(a); });
+    });
+    linksWrap.addEventListener('mouseleave', function () { movePill(activeAnchor); });
+
     function setOpen(v) {
       nav.classList.toggle('mobile-open', v);
-      toggle.setAttribute('aria-expanded', v ? 'true' : 'false');
+      if (toggle) toggle.setAttribute('aria-expanded', v ? 'true' : 'false');
       if (icon) icon.innerHTML = v ? '<path d="M6 6l12 12M18 6L6 18"/>' : '<path d="M4 7h16M4 12h16M4 17h16"/>';
     }
-    toggle.addEventListener('click', function (e) { e.stopPropagation(); setOpen(!nav.classList.contains('mobile-open')); });
-    links.addEventListener('click', function (e) { if (e.target.closest('a')) setOpen(false); });
+    if (toggle) toggle.addEventListener('click', function (e) { e.stopPropagation(); setOpen(!nav.classList.contains('mobile-open')); });
+    linksWrap.addEventListener('click', function (e) { if (e.target.closest('a,button')) setOpen(false); });
     document.addEventListener('click', function (e) { if (nav.classList.contains('mobile-open') && !nav.contains(e.target)) setOpen(false); });
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && nav.classList.contains('mobile-open')) setOpen(false); });
-    window.addEventListener('resize', function () { if (window.innerWidth > 768 && nav.classList.contains('mobile-open')) setOpen(false); });
-    var raf = null;
-    function onScroll() { nav.classList.toggle('scrolled', window.scrollY > 18); raf = null; }
-    window.addEventListener('scroll', function () { if (!raf) raf = requestAnimationFrame(onScroll); }, { passive: true });
-    onScroll();
-  })();
 
-  (function () {
-    var navLinks = document.querySelectorAll('.nav-links > a[href^="#"]');
-    if (!navLinks.length) return;
-    var map = {}, targets = [];
-    navLinks.forEach(function (a) {
-      var id = a.getAttribute('href').slice(1), el = document.getElementById(id);
-      if (el) { map[id] = a; targets.push(el); }
+    var raf = null;
+    function onScroll() {
+      var y = window.scrollY;
+      var was = nav.classList.contains('scrolled');
+      var now = y > 28;
+      if (was !== now) {
+        nav.classList.toggle('scrolled', now);
+        setTimeout(function () { movePill(activeAnchor); }, 220);
+      }
+      if (laser) {
+        var max = document.documentElement.scrollHeight - window.innerHeight;
+        laser.style.width = (max > 0 ? (y / max) * 100 : 0) + '%';
+      }
+      raf = null;
+    }
+    window.addEventListener('scroll', function () { if (!raf) raf = requestAnimationFrame(onScroll); }, { passive: true });
+    window.addEventListener('resize', function () {
+      if (window.innerWidth > 768 && nav.classList.contains('mobile-open')) setOpen(false);
+      movePill(activeAnchor);
     });
-    if (!targets.length) return;
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (e) {
-        if (!e.isIntersecting) return;
-        navLinks.forEach(function (l) { l.classList.remove('active'); });
-        if (map[e.target.id]) map[e.target.id].classList.add('active');
-      });
-    }, { rootMargin: '-32% 0px -56% 0px' });
-    targets.forEach(function (t) { io.observe(t); });
+    onScroll();
+
+    var map = {}, targets = [];
+    anchors.forEach(function (a) {
+      var h = a.getAttribute('href');
+      if (h && h.charAt(0) === '#') {
+        var el = document.getElementById(h.slice(1));
+        if (el) { map[el.id] = a; targets.push(el); }
+      }
+    });
+    if (targets.length && typeof IntersectionObserver !== 'undefined') {
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          if (!e.isIntersecting) return;
+          anchors.forEach(function (l) { l.classList.remove('active'); });
+          activeAnchor = map[e.target.id] || null;
+          if (activeAnchor) activeAnchor.classList.add('active');
+          movePill(activeAnchor);
+        });
+      }, { rootMargin: '-30% 0px -56% 0px' });
+      targets.forEach(function (t) { io.observe(t); });
+    }
   })();
 
   (function () {
@@ -1273,39 +1485,105 @@ h3 { font-size: clamp(1.2rem, 1.8vw, 1.46rem); letter-spacing: -0.024em; }
     var thoughtEl = document.getElementById('islandThought');
     var obsEl = document.getElementById('islandObs');
     var sttText = document.getElementById('sttSample');
-    var modeBtns = document.querySelectorAll('.orb-mode-btn');
+    var hitlBox = document.getElementById('islandHitl');
+    var hitlNote = document.getElementById('hitlStateNote');
+    var hitlApprove = document.getElementById('heroHitlApprove');
+    var hitlCancel = document.getElementById('heroHitlCancel');
+    var modeBtns = Array.prototype.slice.call(document.querySelectorAll('.orb-mode-btn'));
     var viewBtns = document.querySelectorAll('.view-switch-btn');
     var liveView = document.getElementById('osLiveView');
     var captureView = document.getElementById('osCaptureView');
+    var keys = ['thinking', 'terminal', 'whatsapp', 'search', 'memory'];
+    var idx = 0, autoTimer = null, manualLocked = false;
     var modes = {
       thinking: { hex: '#BF5AF2', rgb: '191,90,242', status: 'Thinking', tool: 'AgenticBrain · step_plan', meta: 'Step 03 / 50 · 1.2k tok', thought: 'Mapping repository AST via <code>repo_map</code> and isolating SQLite migration handler before applying exact block diff via <code>replace_block</code>.', obs: '[OK] 4 files indexed · zero syntax errors · awaiting live interrupt check', stt: '"...priority field add karo aur list sort kar do"' },
       terminal: { hex: '#32D74B', rgb: '50,215,75', status: 'Terminal', tool: 'execute_terminal_command', meta: 'Step 05 / 50 · 1.9k tok', thought: 'Running full test suite via <code>pytest test_tasks.py -v</code> after absorbing mid-run priority override without restarting earlier scaffolds.', obs: '[OK] 12 passed in 0.42s · 4 new override assertions verified', stt: '"...saare tests run karke result suna do"' },
-      whatsapp: { hex: '#25D366', rgb: '37,211,102', status: 'WhatsApp HITL', tool: 'whatsapp_action · LOCKED', meta: 'Awaiting Consent · 84s TTL', thought: 'Drafted update message for locked recipient via ZMQ boundary <code>:5556</code>. Execution halted until explicit <code>Ctrl+Enter</code> approval.', obs: '[HITL] Recipient locked · prompt bypass disabled at socket boundary', stt: '"...build ready hai, client ko confirm bhejo"' },
+      whatsapp: { hex: '#25D366', rgb: '37,211,102', status: 'WhatsApp HITL', tool: 'whatsapp_action · LOCKED', meta: 'Awaiting Consent · 84s TTL', thought: 'Outgoing message paused at ZMQ boundary <code>:5556</code>. Prompt-level bypass is disabled by design.', obs: '[HITL] Recipient locked · click Send Now or Cancel above to test gate', stt: '"...build ready hai, Rohan ko update bhej do"' },
       search: { hex: '#0A84FF', rgb: '10,132,255', status: 'Search', tool: 'search_actions · Tavily', meta: 'Step 02 / 50 · 640 tok', thought: 'Querying live release notes and cross-referencing local RAG chunks via Reciprocal Rank Fusion before drafting the architecture patch.', obs: '[OK] 6 web sources + 3 local ChromaDB chunks merged via RRF', stt: '"...latest PyQt5 high-DPI scaling fix check karo"' },
       memory: { hex: '#AF52DE', rgb: '175,82,222', status: 'Memory Graph', tool: 'memory_actions · LTM', meta: 'Local CPU · 0 cloud calls', thought: 'Traversing weighted NetworkX subgraph via <code>BAAI/bge-small-en-v1.5</code> to recall active behavioral routines and project preferences.', obs: '[OK] 2 active patterns injected · confidence 0.94 · 0ms API cost', stt: '"...mere last week ke deployment notes nikaalo"' }
     };
+
+    function applyMode(k, isAuto) {
+      var m = modes[k];
+      if (!m || !stage) return;
+      idx = keys.indexOf(k);
+      stage.style.setProperty('--stage-mode', m.hex);
+      stage.style.setProperty('--stage-mode-rgb', m.rgb);
+      statusEl.textContent = m.status;
+      toolEl.textContent = m.tool;
+      metaEl.textContent = m.meta;
+      thoughtEl.innerHTML = m.thought;
+      obsEl.textContent = m.obs;
+      sttText.textContent = m.stt;
+      if (hitlBox) {
+        hitlBox.classList.toggle('show', k === 'whatsapp');
+        if (hitlNote) hitlNote.textContent = 'Cannot auto-approve · explicit action required';
+      }
+      modeBtns.forEach(function (b) {
+        var a = b.dataset.mode === k;
+        b.classList.remove('cycling');
+        b.classList.toggle('active', a);
+        b.setAttribute('aria-selected', a ? 'true' : 'false');
+        if (a && isAuto && !reduced) {
+          void b.offsetWidth;
+          b.classList.add('cycling');
+        }
+      });
+    }
+
+    function stopAuto() {
+      clearInterval(autoTimer);
+      autoTimer = null;
+      modeBtns.forEach(function (b) { b.classList.remove('cycling'); });
+    }
+
+    function startAuto() {
+      if (reduced || manualLocked) return;
+      stopAuto();
+      var activeBtn = modeBtns[idx];
+      if (activeBtn) { void activeBtn.offsetWidth; activeBtn.classList.add('cycling'); }
+      autoTimer = setInterval(function () {
+        idx = (idx + 1) % keys.length;
+        applyMode(keys[idx], true);
+      }, 4600);
+    }
+
     modeBtns.forEach(function (btn) {
       btn.addEventListener('click', function () {
-        var k = btn.dataset.mode, m = modes[k];
-        if (!m || !stage) return;
-        stage.style.setProperty('--stage-mode', m.hex);
-        stage.style.setProperty('--stage-mode-rgb', m.rgb);
-        statusEl.textContent = m.status;
-        toolEl.textContent = m.tool;
-        metaEl.textContent = m.meta;
-        thoughtEl.innerHTML = m.thought;
-        obsEl.textContent = m.obs;
-        sttText.textContent = m.stt;
-        modeBtns.forEach(function (b) {
-          var a = b.dataset.mode === k;
-          b.classList.toggle('active', a);
-          b.setAttribute('aria-selected', a ? 'true' : 'false');
-        });
+        manualLocked = true;
+        stopAuto();
+        applyMode(btn.dataset.mode, false);
       });
     });
+
+    if (stage) {
+      stage.addEventListener('mouseenter', stopAuto);
+      stage.addEventListener('mouseleave', startAuto);
+    }
+
+    if (hitlApprove) {
+      hitlApprove.addEventListener('click', function () {
+        manualLocked = true;
+        stopAuto();
+        hitlNote.textContent = 'Approved via ZMQ :5557 · message dispatched';
+        obsEl.textContent = '[OK] WhatsApp message sent to locked recipient Rohan';
+        showToast('HITL approved — dispatched via ZMQ :5557');
+      });
+    }
+    if (hitlCancel) {
+      hitlCancel.addEventListener('click', function () {
+        manualLocked = true;
+        stopAuto();
+        hitlNote.textContent = 'Rejected via Esc · zero side effects';
+        obsEl.textContent = '[ABORTED] Outgoing WhatsApp action cancelled by user';
+        showToast('HITL rejected — outgoing message blocked');
+      });
+    }
+
     viewBtns.forEach(function (btn) {
       btn.addEventListener('click', function () {
         var v = btn.dataset.stageView;
+        if (v === 'capture') { manualLocked = true; stopAuto(); }
         viewBtns.forEach(function (b) {
           var a = b.dataset.stageView === v;
           b.classList.toggle('active', a);
@@ -1313,6 +1591,19 @@ h3 { font-size: clamp(1.2rem, 1.8vw, 1.46rem); letter-spacing: -0.024em; }
         });
         if (liveView) liveView.classList.toggle('hidden', v !== 'live');
         if (captureView) captureView.classList.toggle('hidden', v !== 'capture');
+      });
+    });
+
+    startAuto();
+  })();
+
+  (function () {
+    if (reduced || window.matchMedia('(hover: none)').matches) return;
+    document.querySelectorAll('[data-glow]').forEach(function (card) {
+      card.addEventListener('pointermove', function (e) {
+        var r = card.getBoundingClientRect();
+        card.style.setProperty('--gx', (e.clientX - r.left) + 'px');
+        card.style.setProperty('--gy', (e.clientY - r.top) + 'px');
       });
     });
   })();
@@ -1399,6 +1690,53 @@ h3 { font-size: clamp(1.2rem, 1.8vw, 1.46rem); letter-spacing: -0.024em; }
   })();
 
   (function () {
+    var nodes = document.querySelectorAll('#memGraph .g-node');
+    var edges = document.querySelectorAll('#memGraph .g-edge');
+    var meta = document.getElementById('graphMeta');
+    var info = {
+      user: 'lifetime_graph.json · node: User · 2 active edges · archived: false',
+      bge: 'BAAI/bge-small-en-v1.5 · 33M params · CPU-only · 0 cloud API calls',
+      dark: 'relation: PREFERS · topic: ui_theme · weight: 5 · confidence: 0.94',
+      rrf: 'Hybrid RAG · BM25 + ChromaDB merged via RRF · Portal :8000'
+    };
+    function focusNode(k) {
+      nodes.forEach(function (n) { n.classList.toggle('active', n.dataset.node === k); });
+      edges.forEach(function (e) {
+        var pair = (e.dataset.edges || '').split(' ');
+        e.classList.toggle('lit', pair.indexOf(k) !== -1);
+      });
+      if (meta && info[k]) meta.textContent = info[k];
+    }
+    nodes.forEach(function (n) {
+      n.addEventListener('mouseenter', function () { focusNode(n.dataset.node); });
+      n.addEventListener('click', function () { focusNode(n.dataset.node); });
+      n.addEventListener('focus', function () { focusNode(n.dataset.node); });
+    });
+  })();
+
+  (function () {
+    var btn = document.getElementById('wakeTestBtn');
+    var eq = document.getElementById('voiceEq');
+    var steps = document.querySelectorAll('#wakePipe .wake-step');
+    if (!btn || !steps.length) return;
+    var timers = [];
+    btn.addEventListener('click', function () {
+      timers.forEach(clearTimeout);
+      timers = [];
+      steps.forEach(function (s) { s.classList.remove('lit'); });
+      if (eq) eq.classList.add('hot');
+      btn.textContent = 'Detecting...';
+      steps.forEach(function (step, i) {
+        timers.push(setTimeout(function () { step.classList.add('lit'); }, i * 260));
+      });
+      timers.push(setTimeout(function () {
+        if (eq) eq.classList.remove('hot');
+        btn.textContent = 'Test Wake';
+      }, 1650));
+    });
+  })();
+
+  (function () {
     var toggles = document.querySelectorAll('.mcp-toggle');
     var status = document.getElementById('mcpStatus');
     var counts = { github: 40, sqlite: 6, brave_search: 4 };
@@ -1418,6 +1756,11 @@ h3 { font-size: clamp(1.2rem, 1.8vw, 1.46rem); letter-spacing: -0.024em; }
     var panel = document.getElementById('archPanel');
     var caption = document.getElementById('routeCaption');
     var btns = document.querySelectorAll('.route-btn');
+    var caps = {
+      agentic: 'Active: AgenticBrain · stateful 50-step loop + HITL + MCP',
+      fast: 'Active: FastBrain · stateless <2s · direct OS toggle',
+      failover: 'Active: Primary 503 Timeout → auto-rerouted to Fallback Provider + Watchdog'
+    };
     if (!panel) return;
     btns.forEach(function (btn) {
       btn.addEventListener('click', function () {
@@ -1428,7 +1771,7 @@ h3 { font-size: clamp(1.2rem, 1.8vw, 1.46rem); letter-spacing: -0.024em; }
           b.classList.toggle('active', a);
           b.setAttribute('aria-selected', a ? 'true' : 'false');
         });
-        if (caption) caption.textContent = r === 'fast' ? 'Active: FastBrain · stateless <2s · direct OS toggle' : 'Active: AgenticBrain · stateful 50-step loop + HITL + MCP';
+        if (caption && caps[r]) caption.textContent = caps[r];
       });
     });
   })();
@@ -1439,37 +1782,88 @@ h3 { font-size: clamp(1.2rem, 1.8vw, 1.46rem); letter-spacing: -0.024em; }
     var modeEl = document.getElementById('popupMode');
     var input = document.getElementById('popupInput');
     var send = document.getElementById('popupSend');
+    var prompts = document.getElementById('popupPrompts');
     var out = document.getElementById('popupOut');
-    if (!backdrop || !popup || !input || !out) return;
-    function openP() { backdrop.classList.add('open'); setTimeout(function () { input.focus(); }, 60); }
-    function closeP() { backdrop.classList.remove('open'); popup.classList.remove('clarify'); modeEl.textContent = 'INPUT POPUP · COMMAND MODE (Ctrl+Shift+J)'; }
+    if (!backdrop || !popup || !input || !out || !prompts) return;
+    var defaultPromptsHTML = prompts.innerHTML;
+    var awaitingClarify = false;
+
+    function bindPromptButtons() {
+      prompts.querySelectorAll('.sample-q').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          input.value = btn.dataset.q;
+          runQ(btn.dataset.q);
+        });
+      });
+    }
+
+    function resetPaletteState() {
+      awaitingClarify = false;
+      popup.classList.remove('clarify');
+      modeEl.textContent = 'INPUT POPUP · COMMAND MODE (Ctrl+Shift+J)';
+      input.placeholder = 'Type a command or pick a sample below...';
+      prompts.innerHTML = defaultPromptsHTML;
+      bindPromptButtons();
+    }
+
+    function openP() {
+      backdrop.classList.add('open');
+      setTimeout(function () { input.focus(); }, 60);
+    }
+
+    function closeP() {
+      backdrop.classList.remove('open');
+      resetPaletteState();
+    }
+
     function runQ(raw) {
       var q = (raw || input.value || '').trim();
       if (!q) return;
+      var safe = q.replace(/</g, '&lt;');
+
+      if (awaitingClarify) {
+        awaitingClarify = false;
+        popup.classList.remove('clarify');
+        modeEl.textContent = 'AGENTICBRAIN · RESUMED IN-PLACE';
+        out.innerHTML = '◆ Confirmed_Facts pinned: target="' + safe + '"<br/>▶ Resumed Step 03/50 without restarting · STT unmuted<br/>✓ Deployed build to ' + safe + ' · Typing Popup notified';
+        out.classList.add('show');
+        input.value = '';
+        input.placeholder = 'Type a command or pick a sample below...';
+        prompts.innerHTML = defaultPromptsHTML;
+        bindPromptButtons();
+        showToast('ask_user reply pinned — loop resumed');
+        return;
+      }
+
       var low = q.toLowerCase();
       popup.classList.remove('clarify');
       if (low.indexOf('deploy') !== -1 || low.indexOf('server') !== -1) {
+        awaitingClarify = true;
         popup.classList.add('clarify');
         modeEl.textContent = 'CLARIFICATION MODE · ask_user PAUSED LOOP';
-        out.innerHTML = '◆ Router → AGENTIC (0.79s)<br/>ask_user: "Target environment missing — deploy to staging or production?"<br/>Loop timeout paused · background STT muted · reply pins to &lt;Confirmed_Facts&gt;';
+        out.innerHTML = '◆ Router → AGENTIC (0.79s)<br/>ask_user: "Target environment missing — deploy to staging or production?"<br/>Loop timeout paused · background STT muted · reply below to resume';
+        input.value = '';
+        input.placeholder = 'Reply to ask_user (e.g. staging or production)...';
+        prompts.innerHTML = '<button type="button" class="sample-q" data-q="staging">Reply: staging</button><button type="button" class="sample-q" data-q="production">Reply: production</button>';
+        bindPromptButtons();
+        input.focus();
       } else if (low.indexOf('email') !== -1 || low.indexOf('whatsapp') !== -1 || low.indexOf('telegram') !== -1) {
         modeEl.textContent = 'AGENT PANEL · HITL CONSENT GATE';
         out.innerHTML = '◆ Router → AGENTIC · email_action queued<br/>ZMQ :5556 raised recipient-locked HITL card (90s TTL)<br/>Press Ctrl+Enter to send or Esc to abort — never auto-approved';
       } else {
         modeEl.textContent = 'FASTBRAIN · STATELESS EXECUTION';
-        out.innerHTML = '◆ Router → FASTBRAIN (0.68s)<br/>system_controller: executed "' + q.replace(/</g, '&lt;') + '"<br/>Completed in 1.1s · Typing Popup synced with TTS';
+        out.innerHTML = '◆ Router → FASTBRAIN (0.68s)<br/>system_controller: executed "' + safe + '"<br/>Completed in 1.1s · Typing Popup synced with TTS';
       }
       out.classList.add('show');
     }
+
+    bindPromptButtons();
     document.querySelectorAll('.open-palette').forEach(function (el) { el.addEventListener('click', openP); });
     backdrop.addEventListener('click', function (e) { if (e.target === backdrop) closeP(); });
     send.addEventListener('click', function () { runQ(); });
     input.addEventListener('keydown', function (e) {
       if (e.key === 'Enter') { e.preventDefault(); runQ(); }
       else if (e.key === 'Escape') closeP();
-    });
-    document.querySelectorAll('.sample-q').forEach(function (btn) {
-      btn.addEventListener('click', function () { input.value = btn.dataset.q; runQ(btn.dataset.q); });
     });
     document.addEventListener('keydown', function (e) {
       if (e.key === 'Escape' && backdrop.classList.contains('open')) { closeP(); return; }
@@ -1478,6 +1872,26 @@ h3 { font-size: clamp(1.2rem, 1.8vw, 1.46rem); letter-spacing: -0.024em; }
         if (backdrop.classList.contains('open')) closeP(); else openP();
       }
     });
+  })();
+
+  (function () {
+    var lb = document.getElementById('lightbox');
+    var img = document.getElementById('lightboxImg');
+    var cap = document.getElementById('lightboxCap');
+    var closeBtn = document.getElementById('lightboxClose');
+    if (!lb || !img) return;
+    function closeLb() { lb.classList.remove('open'); }
+    document.addEventListener('click', function (e) {
+      var target = e.target.closest('img[data-zoom]');
+      if (!target) return;
+      img.src = target.src;
+      img.alt = target.alt || '';
+      if (cap) cap.textContent = target.alt || '';
+      lb.classList.add('open');
+    });
+    if (closeBtn) closeBtn.addEventListener('click', closeLb);
+    lb.addEventListener('click', function (e) { if (e.target === lb) closeLb(); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && lb.classList.contains('open')) closeLb(); });
   })();
 
   (function () {
@@ -1506,6 +1920,7 @@ h3 { font-size: clamp(1.2rem, 1.8vw, 1.46rem); letter-spacing: -0.024em; }
         copyText(text).then(function () {
           btn.classList.add('copied');
           if (span) span.textContent = 'Copied';
+          showToast(btn.dataset.toast || 'Copied to clipboard');
           clearTimeout(btn._t);
           btn._t = setTimeout(function () { btn.classList.remove('copied'); if (span) span.textContent = orig; }, 1800);
         }).catch(function () {});
@@ -1531,7 +1946,7 @@ h3 { font-size: clamp(1.2rem, 1.8vw, 1.46rem); letter-spacing: -0.024em; }
         var t = document.querySelector(href);
         if (!t) return;
         e.preventDefault();
-        window.scrollTo({ top: Math.max(0, t.getBoundingClientRect().top + window.scrollY - 78), behavior: scrollOpt });
+        window.scrollTo({ top: Math.max(0, t.getBoundingClientRect().top + window.scrollY - 76), behavior: scrollOpt });
       });
     });
     var backTop = document.getElementById('backTop');
