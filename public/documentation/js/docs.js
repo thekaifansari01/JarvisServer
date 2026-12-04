@@ -44,6 +44,43 @@
     'changelog': 'Changelog'
   };
 
+  const PAGE_STATES = {
+    'introduction': 'idle',
+    'quick-start': 'fast',
+    'installation': 'fast',
+    'environment': 'thinking',
+    'voice': 'listening',
+    'memory': 'thinking',
+    'mcp': 'thinking',
+    'android': 'fast',
+    'telegram': 'listening',
+    'cli': 'fast',
+    'tools': 'fast',
+    'architecture': 'thinking',
+    'agent-panel': 'hitl',
+    'typing-popup': 'fast',
+    'stt-popup': 'listening',
+    'input-popup': 'listening',
+    'ui-comparison': 'idle',
+    'lifecycle-shutdown': 'interrupt',
+    'troubleshooting': 'interrupt',
+    'faq': 'idle',
+    'update': 'interrupt',
+    'uninstall': 'hitl',
+    'custom-prompt': 'thinking',
+    'byo-tool': 'thinking',
+    'data-model': 'thinking',
+    'glossary': 'idle',
+    'limitations': 'hitl',
+    'changelog': 'verified'
+  };
+
+  function syncBrandForPage(pageId) {
+    if (window.setJarvisState) {
+      window.setJarvisState(PAGE_STATES[pageId] || 'idle', 540);
+    }
+  }
+
   const state = {
     currentPage: null,
     searchIndex: [],
@@ -252,6 +289,7 @@
     if (page) page.classList.add('active');
 
     state.currentPage = pageId;
+    syncBrandForPage(pageId);
 
     document.querySelectorAll('.sidebar-list a[data-page]').forEach(function (a) {
       a.classList.toggle('active', a.dataset.page === pageId);
@@ -613,6 +651,8 @@
           }).catch(function () {});
 
           if (value === 'yes') {
+            if (window.setJarvisState) window.setJarvisState('verified', 480);
+            setTimeout(function () { syncBrandForPage(state.currentPage); }, 2200);
             showToast('Thanks for the feedback!');
           } else {
             showToast('Thanks — please open an issue if we can improve.');
@@ -1321,6 +1361,7 @@
     function openSearch() {
       modal.classList.add('open');
       document.body.style.overflow = 'hidden';
+      if (window.setJarvisState) window.setJarvisState('thinking', 460);
       setTimeout(function () { input.focus(); }, 60);
       render(input.value);
       releaseSearchFocus = trapFocus(modal.querySelector('.search-panel'), closeSearch);
@@ -1331,6 +1372,7 @@
       input.value = '';
       state.searchFocus = -1;
       document.body.style.overflow = '';
+      syncBrandForPage(state.currentPage);
       if (releaseSearchFocus) {
         releaseSearchFocus();
         releaseSearchFocus = null;

@@ -125,17 +125,15 @@ img, svg { display: block; max-width: 100%; }
 .brand-mark {
   width: 28px; height: 28px;
   border-radius: 7px;
-  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+  background: none;
   display: grid; place-items: center;
-  box-shadow: 0 0 20px rgba(0, 212, 255, 0.35);
   flex-shrink: 0;
-  transition: transform 0.3s var(--ease-out);
+  transition: transform 0.25s var(--ease-out);
 }
-.brand:hover .brand-mark { transform: rotate(-8deg) scale(1.06); }
-.brand-mark .material-symbols-outlined {
-  color: #05050a;
-  font-size: 17px;
-  font-variation-settings: 'FILL' 1, 'wght' 600;
+.brand:hover .brand-mark { transform: scale(1.06); }
+.brand-mark svg {
+  width: 100%;
+  height: 100%;
 }
 .brand-sep {
   color: var(--text-muted);
