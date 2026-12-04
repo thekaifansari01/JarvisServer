@@ -29,6 +29,10 @@
       "use": "@vercel/static"
     },
     {
+      "src": "public/js/**",
+      "use": "@vercel/static"
+    },
+    {
       "src": "public/robots.txt",
       "use": "@vercel/static"
     },
@@ -204,6 +208,10 @@
     {
       "source": "/screenshots/:path*",
       "destination": "/public/screenshots/:path*"
+    },
+    {
+      "source": "/js/:path*",
+      "destination": "/public/js/:path*"
     },
     {
       "source": "/robots.txt",
