@@ -1549,7 +1549,7 @@ FALLBACK_MODEL=llama3.1</code></pre>
         <p>Switch to the <strong>Knowledge Indexer</strong> tab in the portal sidebar. On first boot, the indexer auto-adds your <code>Documents</code> folder. You can add more from the <strong>Folders</strong> sub-tab — paste any absolute path and click <strong>Add &amp; Index</strong>.</p>
         <div class="callout info">
           <span class="material-symbols-outlined">info</span>
-          <div class="callout-body"><p><strong>Internal ports still active.</strong> Behind the portal, the Indexer API runs on <code>127.0.0.1:8080</code> and the Mobile Bridge on <code>127.0.0.1:8090</code>. The portal aggregates both — you only need to remember <code>8000</code>.</p></div>
+          <div class="callout-body"><p><strong>Internal ports still active.</strong> Behind the portal, the Indexer API runs on <code>127.0.0.1:8080</code> and the Mobile Bridge binds to <code>0.0.0.0:8090</code> (LAN-accessible for phone pairing). The portal aggregates both — you only need to remember <code>8000</code>.</p></div>
         </div>
         <h2 id="memory-add-folder">Adding a new folder<a href="#memory-add-folder" class="anchor material-symbols-outlined">link</a></h2>
         <ol class="steps">
@@ -1748,10 +1748,10 @@ MCP: ready with <span class="code-var">46</span> tools from <span class="code-va
         </div>
         <h2 id="android-setup">Setup<a href="#android-setup" class="anchor material-symbols-outlined">link</a></h2>
         <ol class="steps">
-          <li><strong>Install Termux and Termux:API</strong> on your phone via F-Droid (not Google Play — that version is outdated).</li>
-          <li><strong>Connect both devices to the same WiFi.</strong> The bridge runs over local network only.</li>
-          <li><strong>Open the Unified Portal</strong> on your PC: <code>http://127.0.0.1:8000</code> → click the <strong>Mobile Bridge</strong> tab.</li>
-          <li><strong>Scan the QR code</strong> with your phone, or copy the setup command into Termux.</li>
+          <li><strong>Install Termux and Termux:API</strong> on your phone via F-Droid (not Google Play — that version is outdated), then run <code>pkg install python termux-api</code> and <code>termux-setup-storage</code> inside Termux.</li>
+          <li><strong>Connect both devices to the same WiFi.</strong> The bridge runs over your local network only.</li>
+          <li><strong>Open the Unified Portal</strong> on your PC: <code>http://127.0.0.1:8000</code> → click the <strong>Mobile Bridge</strong> tab. If your PC has multiple network adapters or a VPN, pick your WiFi LAN IP from the IP dropdown.</li>
+          <li><strong>Scan the QR code</strong> with your phone, or copy the setup command into Termux. It saves the client to <code>~/.jarvis_bridge.py</code> and connects with live status logs.</li>
           <li><strong>Approve Termux:API prompts</strong> as they appear — SMS, contacts, storage, location.</li>
         </ol>
         <h2 id="android-capabilities">What you can do<a href="#android-capabilities" class="anchor material-symbols-outlined">link</a></h2>
@@ -1769,9 +1769,18 @@ MCP: ready with <span class="code-var">46</span> tools from <span class="code-va
         </div>
         <h2 id="android-persistent">Persistent background mode<a href="#android-persistent" class="anchor material-symbols-outlined">link</a></h2>
         <p>The bridge runs a wake-lock that keeps it alive even when your phone is locked. It survives app switches and network changes.</p>
+        <h2 id="android-firewall">Windows Firewall (port 8090)<a href="#android-firewall" class="anchor material-symbols-outlined">link</a></h2>
+        <p>On mobile hotspots or WiFi networks marked <strong>Public</strong>, Windows Defender Firewall may silently block inbound traffic on port <code>8090</code>, causing Termux pairing to time out. Run this once in an elevated PowerShell window to allow LAN access:</p>
+        <div class="code-block">
+          <div class="code-block-header">
+            <span class="code-block-lang"><span class="material-symbols-outlined">terminal</span>powershell (Admin)</span>
+            <button type="button" class="code-copy" data-copy-target>Copy</button>
+          </div>
+<pre><code>New-NetFirewallRule -DisplayName <span class="code-str">"Jarvis Mobile Bridge 8090"</span> -Direction Inbound -Protocol TCP -LocalPort 8090 -Action Allow -Profile Any</code></pre>
+        </div>
         <div class="callout danger">
           <span class="material-symbols-outlined">security</span>
-          <div class="callout-body"><p><strong>LAN-only.</strong> The bridge binds to <code>127.0.0.1:8090</code>. It is never exposed to the internet. If you need remote control, use the Telegram bot instead.</p></div>
+          <div class="callout-body"><p><strong>LAN-only.</strong> The bridge binds to <code>0.0.0.0:8090</code> so devices on your local WiFi can connect, and is never exposed to the public internet unless you port-forward your router. For remote access outside your WiFi, use the Telegram bot instead.</p></div>
         </div>
         <div class="feedback-bar" data-feedback="android">
           <span class="feedback-label">Was this page helpful?</span>
@@ -3717,6 +3726,22 @@ style group_proactive fill:#818cf81a,stroke:#818cf866,stroke-width:1.5px,color:#
               <div class="decision-fix"><strong>Fix:</strong> Run <code>jarvis bot --status</code>. If unconfigured, run <code>jarvis bot --activate</code> with JARVIS off.</div>
               <div class="decision-symptom"><strong>Login popups on every boot:</strong> Annoying QR prompts.</div>
               <div class="decision-fix"><strong>Fix:</strong> Run <code>jarvis logout --service</code> for unused integrations. Listeners only start if credentials exist.</div>
+            </div>
+          </details>
+
+          <details class="decision-node">
+            <summary>
+              <span class="material-symbols-outlined">phone_android</span>
+              <span>Android / Mobile Bridge issues</span>
+              <span class="material-symbols-outlined">expand_more</span>
+            </summary>
+            <div class="decision-body">
+              <div class="decision-symptom"><strong>Termux pairing times out or hangs:</strong> Phone cannot reach PC on port 8090.</div>
+              <div class="decision-fix"><strong>Fix:</strong> Confirm both devices are on the same WiFi, pick your WiFi LAN IP in the Unified Portal dropdown (if a VPN/virtual adapter is active), and allow inbound TCP port <code>8090</code> in Windows Defender Firewall.</div>
+              <div class="decision-symptom"><strong>Ring, Clipboard, Photo, or Screen action fails:</strong> Missing Termux permissions or API package.</div>
+              <div class="decision-fix"><strong>Fix:</strong> Install Termux:API from F-Droid, then run <code>pkg install termux-api</code> and <code>termux-setup-storage</code> inside Termux.</div>
+              <div class="decision-symptom"><strong>Mobile Bridge shows Down in portal:</strong> Server crashed or port 8090 is busy.</div>
+              <div class="decision-fix"><strong>Fix:</strong> Inspect <code>Data/logs/mobile_bridge.log</code> for bind or startup errors.</div>
             </div>
           </details>
 
