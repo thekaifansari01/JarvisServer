@@ -4,9 +4,9 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <title>JARVIS — Autonomous AI OS Agent for Windows | Open Source</title>
-<meta name="description" content="JARVIS is an open-source autonomous AI operating system for Windows. Four isolated desktop overlays, live mid-execution correction, ZMQ-enforced HITL consent gates, 5-tier memory, dual-engine voice, and 18,000+ MCP tools." />
+<meta name="description" content="JARVIS is an open-source autonomous AI operating system for Windows. Four isolated desktop overlays, live mid-execution correction, ZMQ-enforced HITL consent gates, privacy-first Proactive Alerts, 5-tier memory, dual-engine voice, and 18,000+ MCP tools." />
 <meta name="author" content="Kaif Ansari" />
-<meta name="keywords" content="JARVIS OS Agent, Windows AI agent, autonomous AI operating system, MCP tools, Model Context Protocol, local LLM, offline voice AI, HITL safety, open source AI, GPLv3" />
+<meta name="keywords" content="JARVIS OS Agent, Windows AI agent, autonomous AI operating system, proactive AI alerts, MCP tools, Model Context Protocol, local LLM, offline voice AI, HITL safety, open source AI, GPLv3" />
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
 <meta name="googlebot" content="index, follow" />
 <link rel="canonical" href="https://jarvis-os-agent.vercel.app/" />
@@ -410,6 +410,7 @@ h3 { font-size: clamp(1.18rem, 1.75vw, 1.44rem); letter-spacing: -0.024em; }
 .route-btn { padding: 7px 12px; border-radius: 7px; font-family: 'JetBrains Mono', monospace; font-size: 0.71rem; color: var(--text-sub); border: 1px solid transparent; transition: all 0.2s ease; }
 .route-btn:hover { color: var(--text); }
 .route-btn.active { background: var(--bg-elev); border-color: var(--line-strong); color: var(--accent); }
+.route-btn[data-route-btn="proactive"].active { color: #30d158; border-color: rgba(48,209,88,0.42); }
 .route-btn[data-route-btn="failover"].active { color: #f59e0b; border-color: rgba(245,158,11,0.42); }
 .route-caption { font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; color: var(--text-muted); }
 
@@ -419,11 +420,13 @@ h3 { font-size: clamp(1.18rem, 1.75vw, 1.44rem); letter-spacing: -0.024em; }
 .wire-flow { fill: none; stroke-width: 2; stroke-dasharray: 8 10; opacity: 0; transition: opacity 0.3s ease; }
 .arch-panel[data-route="fast"] .wire-fast { stroke: #00d4ff; opacity: 1; animation: dashMove 1.1s linear infinite; }
 .arch-panel[data-route="agentic"] .wire-agentic { stroke: #bf5af2; opacity: 1; animation: dashMove 1.1s linear infinite; }
+.arch-panel[data-route="proactive"] .wire-proactive { stroke: #30d158; opacity: 1; animation: dashMove 1.1s linear infinite; }
 .arch-panel[data-route="failover"] .wire-failover { stroke: #f59e0b; opacity: 1; animation: dashMove 0.9s linear infinite; }
 @keyframes dashMove { to { stroke-dashoffset: -36; } }
 .node-box { fill: rgba(255,255,255,0.035); stroke: rgba(255,255,255,0.13); stroke-width: 1; transition: stroke 0.3s ease, fill 0.3s ease; }
 .arch-panel[data-route="fast"] .node-fast { fill: rgba(0,212,255,0.1); stroke: rgba(0,212,255,0.62); }
 .arch-panel[data-route="agentic"] .node-agentic { fill: rgba(191,90,242,0.12); stroke: rgba(191,90,242,0.65); }
+.arch-panel[data-route="proactive"] .node-proactive { fill: rgba(48,209,88,0.12); stroke: rgba(48,209,88,0.68); }
 .arch-panel[data-route="failover"] .node-failover { fill: rgba(245,158,11,0.12); stroke: rgba(245,158,11,0.72); }
 .arch-panel[data-route="failover"] .node-err { fill: rgba(239,68,68,0.14); stroke: rgba(239,68,68,0.65); }
 .arch-bottom { margin-top: 16px; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
@@ -981,7 +984,7 @@ h3 { font-size: clamp(1.18rem, 1.75vw, 1.44rem); letter-spacing: -0.024em; }
         <span class="mono" style="font-size:0.69rem;color:var(--text-muted)">Portal :8000</span>
       </div>
       <h3>5-Tier Lifelong Memory Graph</h3>
-      <p>Rolling 15-day episodic logs, a weighted NetworkX property graph (365-day auto-archive), behavioral pattern extraction, 10m TTL artifacts, and local CPU hybrid search via <code class="inline-code">BAAI/bge-small-en-v1.5</code> (BM25 + ChromaDB + RRF).</p>
+      <p>Rolling 15-day episodic logs, a weighted NetworkX property graph (365-day auto-archive), behavioral pattern extraction, 20m RAM proactive inbox &amp; 10m TTL artifacts, and local CPU hybrid search via <code class="inline-code">BAAI/bge-small-en-v1.5</code> (BM25 + ChromaDB + RRF).</p>
       <div class="artifact">
         <svg class="graph-svg" id="memGraph" viewBox="0 0 420 112" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Interactive NetworkX semantic memory graph">
           <line class="g-edge lit" data-edges="user bge" x1="98" y1="56" x2="180" y2="27"/>
@@ -1089,6 +1092,7 @@ h3 { font-size: clamp(1.18rem, 1.75vw, 1.44rem); letter-spacing: -0.024em; }
     <div class="route-tabs" role="tablist" aria-label="Architecture execution paths">
       <button type="button" class="route-btn active" role="tab" aria-selected="true" data-route-btn="agentic">Agentic · "Refactor &amp; email diff"</button>
       <button type="button" class="route-btn" role="tab" aria-selected="false" data-route-btn="fast">Fast · "Mute &amp; open VS Code"</button>
+      <button type="button" class="route-btn" role="tab" aria-selected="false" data-route-btn="proactive">Proactive · "WhatsApp / Reminder"</button>
       <button type="button" class="route-btn" role="tab" aria-selected="false" data-route-btn="failover">Failover · "Primary API 503 Timeout"</button>
     </div>
     <span class="route-caption" id="routeCaption">Active: AgenticBrain · stateful 50-step loop + HITL + MCP</span>
@@ -1098,17 +1102,19 @@ h3 { font-size: clamp(1.18rem, 1.75vw, 1.44rem); letter-spacing: -0.024em; }
     <svg class="arch-svg" viewBox="0 0 960 398" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Interactive JARVIS architecture schematic">
       <path class="wire" d="M127 64 V88 H833 V64 M359 64 V88 M591 64 V88 M480 88 V112"/>
       <path class="wire-flow wire-fast wire-agentic wire-failover" d="M127 64 V88 H480 V112"/>
+      <path class="wire-flow wire-proactive" d="M833 64 V88 H480 V112"/>
       <path class="wire" d="M350 158 V176 H240 V194"/>
-      <path class="wire-flow wire-fast" d="M350 158 V176 H240 V194"/>
+      <path class="wire-flow wire-fast wire-proactive" d="M350 158 V176 H240 V194"/>
       <path class="wire" d="M610 158 V176 H720 V194"/>
       <path class="wire-flow wire-agentic wire-failover" d="M610 158 V176 H720 V194"/>
       <path class="wire" d="M240 252 V276 M720 252 V276 M460 297 H500"/>
-      <path class="wire-flow wire-fast" d="M240 252 V276"/>
+      <path class="wire-flow wire-fast wire-proactive" d="M240 252 V276"/>
       <path class="wire-flow wire-agentic" d="M720 252 V264 H240 V276"/>
       <path class="wire-flow wire-failover" d="M720 252 V264 H240 V276 M460 297 H500"/>
       <path class="wire" d="M170 322 V344 M480 322 V344 M790 322 V344"/>
       <path class="wire-flow wire-fast" d="M170 322 V344"/>
       <path class="wire-flow wire-agentic" d="M170 322 V344 M480 322 V344"/>
+      <path class="wire-flow wire-proactive" d="M480 322 V344"/>
       <path class="wire-flow wire-failover" d="M720 322 V333 H170 V344 M720 322 V333 H790 V344"/>
 
       <rect class="node-box node-fast node-agentic node-failover" x="20" y="20" width="214" height="44" rx="9"/>
@@ -1117,24 +1123,24 @@ h3 { font-size: clamp(1.18rem, 1.75vw, 1.44rem); letter-spacing: -0.024em; }
       <text x="359" y="46" text-anchor="middle" fill="#c6c6da" font-family="JetBrains Mono, monospace" font-size="11.5">Hotkey (Ctrl+Shift+J)</text>
       <rect class="node-box" x="484" y="20" width="214" height="44" rx="9"/>
       <text x="591" y="46" text-anchor="middle" fill="#c6c6da" font-family="JetBrains Mono, monospace" font-size="11.5">Telegram Remote Bot</text>
-      <rect class="node-box" x="716" y="20" width="224" height="44" rx="9"/>
+      <rect class="node-box node-proactive" x="716" y="20" width="224" height="44" rx="9"/>
       <text x="828" y="46" text-anchor="middle" fill="#c6c6da" font-family="JetBrains Mono, monospace" font-size="11.5">Proactive Listeners</text>
 
-      <rect class="node-box node-fast node-agentic node-failover" x="210" y="112" width="540" height="46" rx="10"/>
+      <rect class="node-box node-fast node-agentic node-proactive node-failover" x="210" y="112" width="540" height="46" rx="10"/>
       <text x="480" y="132" text-anchor="middle" fill="#ffffff" font-family="Space Grotesk, sans-serif" font-weight="600" font-size="13">3-Tier Semantic Router</text>
       <text x="480" y="148" text-anchor="middle" fill="#a2a2b8" font-family="JetBrains Mono, monospace" font-size="10.2">Tier 1 Cloud LLM → Tier 2 FastBrain → Tier 3 Local Rules (&lt;100ms failover)</text>
 
-      <rect class="node-box node-fast" x="20" y="194" width="440" height="58" rx="10"/>
+      <rect class="node-box node-fast node-proactive" x="20" y="194" width="440" height="58" rx="10"/>
       <text x="40" y="218" fill="#00d4ff" font-family="Space Grotesk, sans-serif" font-weight="600" font-size="13.5">FastBrain</text>
       <text x="440" y="218" text-anchor="end" fill="#84849c" font-family="JetBrains Mono, monospace" font-size="10.2">STATELESS · &lt;2s</text>
-      <text x="40" y="238" fill="#b4b4c8" font-family="Inter, sans-serif" font-size="11.5">OS toggles, app launch, quick web search, casual chat</text>
+      <text x="40" y="238" fill="#b4b4c8" font-family="Inter, sans-serif" font-size="11.5">OS toggles, app launch, quick web search, proactive reveals</text>
 
       <rect class="node-box node-agentic node-failover" x="500" y="194" width="440" height="58" rx="10"/>
       <text x="520" y="218" fill="#bf5af2" font-family="Space Grotesk, sans-serif" font-weight="600" font-size="13.5">AgenticBrain</text>
       <text x="920" y="218" text-anchor="end" fill="#84849c" font-family="JetBrains Mono, monospace" font-size="10.2">STATEFUL · 50 STEPS</text>
       <text x="520" y="238" fill="#b4b4c8" font-family="Inter, sans-serif" font-size="11.5">Engineering, live interruption, ask_user, HITL, MCP &amp; vision</text>
 
-      <rect class="node-box node-fast node-agentic node-err" x="20" y="276" width="440" height="46" rx="9"/>
+      <rect class="node-box node-fast node-agentic node-proactive node-err" x="20" y="276" width="440" height="46" rx="9"/>
       <text x="240" y="297" text-anchor="middle" fill="#f0f1f8" font-family="JetBrains Mono, monospace" font-size="11">Primary Provider (OpenAI-Compat)</text>
       <text x="240" y="312" text-anchor="middle" fill="#8e8ea6" font-family="JetBrains Mono, monospace" font-size="9.6">Groq · Regolo · OpenRouter · Gemini</text>
 
@@ -1146,7 +1152,7 @@ h3 { font-size: clamp(1.18rem, 1.75vw, 1.44rem); letter-spacing: -0.024em; }
       <text x="168" y="363" text-anchor="middle" fill="#ffffff" font-family="Space Grotesk, sans-serif" font-weight="600" font-size="11.8">Native Tools &amp; 18K+ MCP</text>
       <text x="168" y="378" text-anchor="middle" fill="#8e8ea6" font-family="JetBrains Mono, monospace" font-size="9.8">Code · Comms · GUI · Android · Hot-Reload</text>
 
-      <rect class="node-box node-agentic" x="332" y="344" width="296" height="44" rx="9"/>
+      <rect class="node-box node-agentic node-proactive" x="332" y="344" width="296" height="44" rx="9"/>
       <text x="480" y="363" text-anchor="middle" fill="#ffffff" font-family="Space Grotesk, sans-serif" font-weight="600" font-size="11.8">5-Tier Memory &amp; Hybrid RAG</text>
       <text x="480" y="378" text-anchor="middle" fill="#8e8ea6" font-family="JetBrains Mono, monospace" font-size="9.8">NetworkX Graph · BGE-Small CPU · Portal :8000</text>
 
@@ -1202,6 +1208,7 @@ h3 { font-size: clamp(1.18rem, 1.75vw, 1.44rem); letter-spacing: -0.024em; }
         <tr><td>Mid-execution correction</td><td class="col-j">Interruptible in-place + ask_user</td><td>Restart-based</td><td>No</td></tr>
         <tr><td>Lifelong memory</td><td class="col-j">5-tier graph + local CPU RAG</td><td>Session-scoped</td><td>Limited</td></tr>
         <tr><td>OS, Android &amp; comms</td><td class="col-j">Windows GUI, Termux, Gmail, WA, TG</td><td>Codebase &amp; terminal</td><td>Via plugins</td></tr>
+        <tr><td>Proactive background alerts</td><td class="col-j">Privacy-first teaser + &lt;1s FastBrain reveal</td><td>No</td><td>No</td></tr>
         <tr><td>Safety boundary</td><td class="col-j">ZMQ-enforced HITL + locked recipient</td><td>CLI prompt approval</td><td>Varies</td></tr>
         <tr><td>Model &amp; hardware support</td><td class="col-j">Any OpenAI-compat / Ollama · 4 GB RAM</td><td>Anthropic cloud</td><td>Varies</td></tr>
         <tr><td>License &amp; cost</td><td class="col-j">GPLv3 · Free &amp; self-hosted</td><td>Paid subscription</td><td>Mixed</td></tr>
@@ -1310,6 +1317,7 @@ h3 { font-size: clamp(1.18rem, 1.75vw, 1.44rem); letter-spacing: -0.024em; }
       <h5>Documentation</h5>
       <ul>
         <li><a href="/documentation">Developer Guide</a></li>
+        <li><a href="/documentation/proactive">Proactive Engine</a></li>
         <li><a href="/documentation/mcp">MCP Servers</a></li>
         <li><a href="/documentation/lifecycle-shutdown">Lifecycle &amp; Shutdown</a></li>
         <li><a href="/documentation/update">Update &amp; Rollback</a></li>
@@ -1804,10 +1812,11 @@ h3 { font-size: clamp(1.18rem, 1.75vw, 1.44rem); letter-spacing: -0.024em; }
     var caps = {
       agentic: 'Active: AgenticBrain · stateful 50-step loop + HITL + MCP',
       fast: 'Active: FastBrain · stateless <2s · direct OS toggle',
+      proactive: 'Active: Proactive Scout · 1-line teaser → 20m RAM inbox → <1s tool-free FastBrain reveal',
       failover: 'Active: Primary 503 Timeout → auto-rerouted to Fallback Provider + Watchdog'
     };
     if (!panel) return;
-    var routeBrand = { agentic: 'thinking', fast: 'fast', failover: 'interrupt' };
+    var routeBrand = { agentic: 'thinking', fast: 'fast', proactive: 'listening', failover: 'interrupt' };
     btns.forEach(function (btn) {
       btn.addEventListener('click', function () {
         var r = btn.dataset.routeBtn;

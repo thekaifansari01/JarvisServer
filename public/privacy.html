@@ -345,28 +345,7 @@ h3 { font-size: clamp(1.02rem, 1.4vw, 1.16rem); letter-spacing: -0.02em; }
 <nav class="nav" id="nav" aria-label="Primary navigation">
   <div class="nav-inner">
     <a href="/" class="brand">
-      <span class="brand-mark">
-          <svg viewBox="0 0 512 512" role="img" aria-label="JARVIS Infinity-J">
-            <defs>
-              <linearGradient id="jgFoot1" x1="16" y1="16" x2="496" y2="496" gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stop-color="#00f0ff"/>
-                <stop offset="52%" stop-color="#0066ff"/>
-                <stop offset="100%" stop-color="#a855f7"/>
-              </linearGradient>
-              <linearGradient id="jgFoot2" x1="496" y1="16" x2="16" y2="496" gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stop-color="#a855f7"/>
-                <stop offset="52%" stop-color="#0066ff"/>
-                <stop offset="100%" stop-color="#00f0ff"/>
-              </linearGradient>
-            </defs>
-            <path d="M168 24 L348 14 Q298 44 252 60 L204 92 L168 24 Z" fill="url(#jgFoot1)" fill-rule="evenodd" stroke="rgba(6,8,18,0.55)" stroke-width="1.15" stroke-linejoin="round"/>
-            <path d="M348 14 C338 72 338 176 340 272 L298 232 L298 136 L260 186 L260 92 L302 58 C314 38 330 24 348 14 Z" fill="url(#jgFoot2)" fill-rule="evenodd" stroke="rgba(6,8,18,0.55)" stroke-width="1.15" stroke-linejoin="round"/>
-            <path d="M172 110 C84 94 12 152 12 232 C12 310 70 350 132 346 C76 330 38 286 38 230 C38 164 98 118 172 110 Z" fill="url(#jgFoot1)" fill-rule="evenodd" stroke="rgba(6,8,18,0.55)" stroke-width="1.15" stroke-linejoin="round"/>
-            <path d="M128 326 C74 322 46 280 46 230 C46 156 98 112 156 114 C194 115 224 138 258 172 L352 266 C392 306 434 300 456 266 C446 314 402 344 352 328 C316 316 288 288 216 214 C188 186 168 164 146 160 C104 154 78 188 78 230 C78 274 100 308 128 326 Z" fill="url(#jgFoot2)" fill-rule="evenodd" stroke="rgba(6,8,18,0.55)" stroke-width="1.15" stroke-linejoin="round"/>
-            <path d="M346 114 C420 94 500 150 500 228 C500 302 448 354 386 348 C442 336 476 292 476 228 C476 164 412 122 346 138 L346 168 C402 152 450 184 450 236 C450 290 416 326 370 332 C410 318 432 284 432 236 C432 192 396 170 346 184 Z" fill="url(#jgFoot1)" fill-rule="evenodd" stroke="rgba(6,8,18,0.55)" stroke-width="1.15" stroke-linejoin="round"/>
-            <path d="M228 234 L256 262 L176 346 C176 392 204 414 234 408 C256 404 260 378 260 342 L260 276 L300 314 L336 342 C332 422 282 478 216 478 C154 478 110 426 108 352 Z" fill="url(#jgFoot2)" fill-rule="evenodd" stroke="rgba(6,8,18,0.55)" stroke-width="1.15" stroke-linejoin="round"/>
-          </svg>
-        </span>
+      <span class="brand-mark"><span data-jarvis-logo data-jarvis-group="global" data-jarvis-init="idle" style="width:26px;height:26px;display:block;"></span></span>
       <span>JARVIS</span>
       <span class="brand-ver">v1.0 · GPLv3</span>
     </a>
@@ -442,6 +421,7 @@ h3 { font-size: clamp(1.02rem, 1.4vw, 1.16rem); letter-spacing: -0.02em; }
         <li><svg class="icon ok" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span>ChromaDB RAG vectors &amp; <code class="inline-code">BAAI/bge-small-en-v1.5</code> CPU embeddings</span></li>
         <li><svg class="icon ok" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span>Azure Custom Keyword &amp; Vosk wake-word detection models</span></li>
         <li><svg class="icon ok" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span>Android Termux WebSocket bridge (bound strictly to LAN <code class="inline-code">:8090</code>)</span></li>
+        <li><svg class="icon ok" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span>20-minute RAM-only Pending Proactive Inbox Buffer (never written to disk)</span></li>
       </ul>
     </article>
 
@@ -451,7 +431,7 @@ h3 { font-size: clamp(1.02rem, 1.4vw, 1.16rem); letter-spacing: -0.02em; }
         <span class="matrix-tag opt">Opt-In API</span>
       </div>
       <ul class="matrix-list">
-        <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg><span>Prompt context to your configured cloud LLM (zero if using Ollama/LM Studio)</span></li>
+        <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg><span>Prompt context &amp; proactive batch checks to your configured LLM / <code class="inline-code">PROACTIVE_MODEL</code> (zero if local Ollama/LM Studio)</span></li>
         <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg><span>Spoken audio to Deepgram Nova-2 &amp; response text to Sarvam/Edge TTS</span></li>
         <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg><span>Web queries to Tavily and link-card metadata fetches via Microlink/OG</span></li>
         <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg><span>Authenticated Gmail (direct IMAP/SMTP), Calendar, WhatsApp, Telegram, or MCP calls</span></li>
@@ -467,7 +447,7 @@ h3 { font-size: clamp(1.02rem, 1.4vw, 1.16rem); letter-spacing: -0.02em; }
         <li><svg class="icon ok" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg><span>No central JARVIS cloud database or user accounts</span></li>
         <li><svg class="icon ok" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg><span>No usage analytics, crash telemetry, or background phone-home pings</span></li>
         <li><svg class="icon ok" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg><span>No training on your files, memory graph, or conversations</span></li>
-        <li><svg class="icon ok" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg><span>No auto-approved outgoing messages or silent credential exfiltration</span></li>
+        <li><svg class="icon ok" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg><span>No auto-approved outgoing messages or speaker leakage of private messages, OTPs, or bank alerts</span></li>
       </ul>
     </article>
   </div>
@@ -669,6 +649,7 @@ FALLBACK_MODEL=llama3.1</code></pre>
       <h5>Documentation</h5>
       <ul>
         <li><a href="/documentation">Developer Guide</a></li>
+        <li><a href="/documentation/proactive">Proactive Engine</a></li>
         <li><a href="/documentation/mcp">MCP Servers</a></li>
         <li><a href="/documentation/lifecycle-shutdown">Lifecycle &amp; Shutdown</a></li>
         <li><a href="/documentation/update">Update &amp; Rollback</a></li>

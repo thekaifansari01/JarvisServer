@@ -8,7 +8,7 @@
     'introduction', 'quick-start', 'installation', 'environment', 'voice',
     'memory', 'mcp', 'android', 'telegram', 'cli', 'tools', 'architecture',
     'agent-panel', 'typing-popup', 'stt-popup', 'input-popup',
-    'ui-comparison', 'lifecycle-shutdown', 'troubleshooting', 'faq', 'update', 'uninstall',
+    'ui-comparison', 'proactive', 'lifecycle-shutdown', 'troubleshooting', 'faq', 'update', 'uninstall',
     'custom-prompt', 'byo-tool', 'data-model',
     'glossary', 'limitations', 'changelog'
   ];
@@ -32,6 +32,7 @@
     'stt-popup': 'STT Popup',
     'input-popup': 'Input Popup',
     'ui-comparison': 'UI Comparison',
+    'proactive': 'Proactive Engine',
     'lifecycle-shutdown': 'Lifecycle & Shutdown',
     'troubleshooting': 'Troubleshooting',
     'faq': 'Frequently Asked Questions',
@@ -62,6 +63,7 @@
     'stt-popup': 'listening',
     'input-popup': 'listening',
     'ui-comparison': 'idle',
+    'proactive': 'listening',
     'lifecycle-shutdown': 'interrupt',
     'troubleshooting': 'interrupt',
     'faq': 'idle',
@@ -502,10 +504,8 @@
         const heading = anchor.closest('h2, h3');
         if (!heading || !heading.id) return;
         const pageId = state.currentPage;
-        const url = new URL(window.location.href);
-        url.searchParams.set('section', pageId);
-        url.hash = '#' + heading.id;
-        const shareUrl = url.toString();
+        const basePath = pageId === 'introduction' ? '/documentation' : '/documentation/' + pageId;
+        const shareUrl = window.location.origin + basePath + '#' + heading.id;
         copyToClipboard(shareUrl).then(function () {
           showToast('Link copied!');
           scrollToAnchor(heading.id);

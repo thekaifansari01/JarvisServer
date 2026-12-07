@@ -456,8 +456,8 @@ h3 { font-size: clamp(1.12rem, 1.6vw, 1.32rem); letter-spacing: -0.022em; }
         <span class="p-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span>
       </div>
       <h3>Safety enforced in transport, not prompts</h3>
-      <p>WhatsApp, Telegram, Email, and destructive file ops pause at the ZMQ PUSH/PULL boundary with locked recipients and a 90-second expiry. Prompt injection cannot bypass consent or redirect recipients.</p>
-      <div class="p-foot">HITL Gates · Locked Recipient · DPAPI / AES Token Storage</div>
+      <p>Outgoing WhatsApp, Telegram, Email, and destructive file ops pause at the ZMQ PUSH/PULL boundary with locked recipients and a 90-second expiry — while inbound proactive alerts enforce sender-only teasers so private messages, OTPs, and bank alerts never leak aloud over speakers.</p>
+      <div class="p-foot">HITL Gates · Inbound Teaser Privacy · Fernet AES Token Storage</div>
     </article>
 
     <article class="principle-card reveal" data-glow>
@@ -520,7 +520,7 @@ h3 { font-size: clamp(1.12rem, 1.6vw, 1.32rem); letter-spacing: -0.022em; }
       <div class="log-date">2026</div>
       <div class="log-content">
         <h3>v1.0 Public Release (GPLv3)</h3>
-        <p>Shipped four isolated PyQt5 desktop overlays, live hot-reload MCP integration for 18,000+ community servers, ZMQ-enforced HITL consent gates, the Android Termux bridge, Unified Portal on <code class="inline-code">:8000</code>, and automated PowerShell install, update, and uninstall pipelines.</p>
+        <p>Shipped four isolated PyQt5 desktop overlays, a privacy-first Proactive Engine across Gmail IMAP, WhatsApp, Telegram, and Calendar with a 20-minute RAM inbox buffer and sub-second FastBrain reveals, live hot-reload MCP integration for 18,000+ community servers, ZMQ-enforced HITL consent gates, the Android Termux bridge, Unified Portal on <code class="inline-code">:8000</code>, and automated PowerShell install, update, and uninstall pipelines.</p>
       </div>
     </div>
   </div>
@@ -650,6 +650,7 @@ h3 { font-size: clamp(1.12rem, 1.6vw, 1.32rem); letter-spacing: -0.022em; }
       <h5>Documentation</h5>
       <ul>
         <li><a href="/documentation">Developer Guide</a></li>
+        <li><a href="/documentation/proactive">Proactive Engine</a></li>
         <li><a href="/documentation/mcp">MCP Servers</a></li>
         <li><a href="/documentation/lifecycle-shutdown">Lifecycle &amp; Shutdown</a></li>
         <li><a href="/documentation/update">Update &amp; Rollback</a></li>

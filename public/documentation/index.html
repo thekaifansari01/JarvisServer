@@ -4,8 +4,8 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <title>Documentation — JARVIS OS Agent | Complete Developer Guide</title>
-<meta name="description" content="Complete documentation for JARVIS OS Agent — installation, update and rollback, environment, voice setup, memory and RAG, MCP integration, Android bridge, Telegram bot, CLI reference, Agent Panel, Typing Popup, STT Popup, Input Popup, lifecycle and shutdown, troubleshooting, FAQ, glossary, and developer guides." />
-<meta name="keywords" content="JARVIS documentation, JARVIS OS Agent docs, AI agent documentation, Windows AI assistant, autonomous AI operating system, jarvis update, jarvis rollback, update channel, MCP integration, dual-engine voice, AgenticBrain, FastBrain, memory RAG, Android bridge, Telegram bot, agent panel, lifecycle shutdown" />
+<meta name="description" content="Complete documentation for JARVIS OS Agent — installation, update and rollback, environment, voice setup, memory and RAG, MCP integration, Android bridge, Telegram bot, privacy-first Proactive Engine, CLI reference, Agent Panel, Typing Popup, STT Popup, Input Popup, lifecycle and shutdown, troubleshooting, FAQ, glossary, and developer guides." />
+<meta name="keywords" content="JARVIS documentation, JARVIS OS Agent docs, AI agent documentation, Windows AI assistant, autonomous AI operating system, proactive AI alerts, privacy-first teaser, jarvis update, jarvis rollback, update channel, MCP integration, dual-engine voice, AgenticBrain, FastBrain, memory RAG, Android bridge, Telegram bot, agent panel, lifecycle shutdown" />
 <meta name="author" content="Kaif Ansari" />
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
 <meta name="googlebot" content="index, follow" />
@@ -43,7 +43,7 @@
 <meta property="og:site_name" content="JARVIS OS Agent" />
 <meta property="og:locale" content="en_US" />
 <meta property="og:title" content="Documentation — JARVIS OS Agent | Complete Developer Guide" />
-<meta property="og:description" content="Complete documentation for JARVIS OS Agent — from installation and update to advanced configuration. 27 topics: setup, update and rollback, voice, memory, MCP, Android bridge, all four premium UIs, lifecycle, troubleshooting, and developer guides." />
+<meta property="og:description" content="Complete documentation for JARVIS OS Agent — from installation and update to advanced configuration. 29 topics: setup, update and rollback, voice, memory, MCP, Android bridge, privacy-first Proactive Engine, all four premium UIs, lifecycle, troubleshooting, and developer guides." />
 <meta property="og:url" content="https://jarvis-os-agent.vercel.app/documentation" />
 <meta property="og:image" content="https://jarvis-os-agent.vercel.app/screenshots/ui/agent-panel-hero.png" />
 <meta property="og:image:width" content="1200" />
@@ -54,7 +54,7 @@
 <meta name="twitter:site" content="@thekaifansari01" />
 <meta name="twitter:creator" content="@thekaifansari01" />
 <meta name="twitter:title" content="Documentation — JARVIS OS Agent | Complete Developer Guide" />
-<meta name="twitter:description" content="Complete documentation for JARVIS OS Agent — from installation and update to advanced configuration. 27 topics: setup, update and rollback, voice, memory, MCP, Android bridge, all four premium UIs, lifecycle, troubleshooting, and developer guides." />
+<meta name="twitter:description" content="Complete documentation for JARVIS OS Agent — from installation and update to advanced configuration. 29 topics: setup, update and rollback, voice, memory, MCP, Android bridge, privacy-first Proactive Engine, all four premium UIs, lifecycle, troubleshooting, and developer guides." />
 <meta name="twitter:image" content="https://jarvis-os-agent.vercel.app/screenshots/ui/agent-panel-hero.png" />
 <meta name="twitter:image:alt" content="JARVIS Agent Panel showing live thought stream via ZMQ" />
 
@@ -84,7 +84,7 @@
       "url": "https://jarvis-os-agent.vercel.app/",
       "logo": {
         "@type": "ImageObject",
-        "url": "https://jarvis-os-agent.vercel.app/screenshots/agent_panel.PNG",
+        "url": "https://jarvis-os-agent.vercel.app/screenshots/ui/agent-panel-hero.png",
         "width": 1200,
         "height": 630
       },
@@ -144,6 +144,7 @@
         "Dual-engine wake word (Azure Custom Keyword + Vosk)",
         "Android bridge via Termux and WebSocket",
         "Telegram bot for remote PC control",
+        "Privacy-first Proactive Engine (Gmail, WhatsApp, Telegram, Calendar)",
         "Four premium UIs: Agent Panel, Typing Popup, STT Popup, Input Popup",
         "Runs on 4GB RAM",
         "Open source GPLv3"
@@ -154,7 +155,7 @@
       "@id": "https://jarvis-os-agent.vercel.app/documentation#webpage",
       "url": "https://jarvis-os-agent.vercel.app/documentation",
       "name": "Documentation — JARVIS OS Agent | Complete Developer Guide",
-      "description": "Complete documentation for JARVIS OS Agent — installation, environment, voice setup, memory and RAG, MCP integration, Android bridge, Telegram bot, CLI, all four premium UIs, lifecycle and shutdown, troubleshooting, FAQ, glossary, and developer guides.",
+      "description": "Complete documentation for JARVIS OS Agent — installation, environment, voice setup, memory and RAG, MCP integration, Android bridge, Telegram bot, privacy-first Proactive Engine, CLI, all four premium UIs, lifecycle and shutdown, troubleshooting, FAQ, glossary, and developer guides.",
       "isPartOf": { "@id": "https://jarvis-os-agent.vercel.app/#website" },
       "about": { "@id": "https://jarvis-os-agent.vercel.app/#software" },
       "primaryImageOfPage": {
@@ -162,7 +163,7 @@
         "url": "https://jarvis-os-agent.vercel.app/screenshots/ui/agent-panel-hero.png"
       },
       "datePublished": "2026-11-01",
-      "dateModified": "2026-11-07",
+      "dateModified": "2026-12-07",
       "breadcrumb": { "@id": "https://jarvis-os-agent.vercel.app/documentation#breadcrumb" },
       "inLanguage": "en-US",
       "isAccessibleForFree": true,
@@ -553,9 +554,37 @@
       "isPartOf": { "@id": "https://jarvis-os-agent.vercel.app/documentation#webpage" },
       "author": { "@id": "https://jarvis-os-agent.vercel.app/#organization" },
       "datePublished": "2026-11-01",
-      "dateModified": "2026-11-07",
+      "dateModified": "2026-12-07",
       "inLanguage": "en-US",
       "proficiencyLevel": "Advanced"
+    },
+    {
+      "@type": "TechArticle",
+      "@id": "https://jarvis-os-agent.vercel.app/documentation#proactive",
+      "headline": "Proactive Engine",
+      "description": "JARVIS privacy-first Proactive Engine: real-time Gmail IMAP, WhatsApp Baileys, Telegram Telethon, and Google Calendar listeners with two-tier voice alerts, 20-minute Pending Inbox Buffer, and instant tool-free FastBrain reveal.",
+      "articleSection": "System",
+      "position": 28,
+      "isPartOf": { "@id": "https://jarvis-os-agent.vercel.app/documentation#webpage" },
+      "author": { "@id": "https://jarvis-os-agent.vercel.app/#organization" },
+      "datePublished": "2026-12-07",
+      "dateModified": "2026-12-07",
+      "inLanguage": "en-US",
+      "proficiencyLevel": "Intermediate"
+    },
+    {
+      "@type": "TechArticle",
+      "@id": "https://jarvis-os-agent.vercel.app/documentation#uninstall",
+      "headline": "Uninstalling JARVIS",
+      "description": "Complete removal of JARVIS OS Agent on Windows using jarvis uninstall or uninstall.ps1 with automatic Desktop backup for .env, memory graph, and MCP configuration.",
+      "articleSection": "Help",
+      "position": 29,
+      "isPartOf": { "@id": "https://jarvis-os-agent.vercel.app/documentation#webpage" },
+      "author": { "@id": "https://jarvis-os-agent.vercel.app/#organization" },
+      "datePublished": "2026-11-13",
+      "dateModified": "2026-12-07",
+      "inLanguage": "en-US",
+      "proficiencyLevel": "Beginner"
     },
     {
       "@type": "HowTo",
@@ -635,6 +664,8 @@
         { "@type": "DefinedTerm", "name": "HITL", "description": "Human-In-The-Loop. Safety mechanism where JARVIS pauses before irreversible actions and asks for explicit confirmation." },
         { "@type": "DefinedTerm", "name": "LTM", "description": "Long-Term Memory. Weighted semantic graph storing facts, people, contacts, and relationships with temporal decay." },
         { "@type": "DefinedTerm", "name": "MCP", "description": "Model Context Protocol. Anthropic open standard for connecting AI applications to external tools." },
+        { "@type": "DefinedTerm", "name": "Pending Inbox Buffer", "description": "In-memory 20-minute TTL queue storing full incoming proactive messages and attachment paths for instant tool-free FastBrain reveal or follow-up Agentic replies." },
+        { "@type": "DefinedTerm", "name": "Proactive Scout", "description": "Lightweight background event evaluator that filters spam, announces Calendar Reminders directly, and emits privacy-safe sender-only teasers for incoming emails, WhatsApp, Telegram, OTPs, and bank alerts." },
         { "@type": "DefinedTerm", "name": "RAG", "description": "Retrieval-Augmented Generation. JARVIS hybrid RAG combines BM25 keyword search with vector similarity." },
         { "@type": "DefinedTerm", "name": "RRF", "description": "Reciprocal Rank Fusion. Score-merging algorithm that blends BM25 and vector results into a single ranked list." },
         { "@type": "DefinedTerm", "name": "SOM", "description": "Set-of-Mark. Computer vision technique dividing the screen into labeled regions for reliable GUI automation." },
@@ -756,6 +787,7 @@
       <span class="material-symbols-outlined">expand_more</span>
     </button>
     <ul class="sidebar-list">
+      <li><a href="/documentation/proactive" data-page="proactive"><span class="material-symbols-outlined">notifications_active</span>Proactive Engine</a></li>
       <li><a href="/documentation/lifecycle-shutdown" data-page="lifecycle-shutdown"><span class="material-symbols-outlined">power_settings_new</span>Lifecycle &amp; Shutdown</a></li>
     </ul>
   </div>
@@ -822,7 +854,7 @@
           </div>
         </nav>
         <h1 id="introduction">Introduction</h1>
-        <p class="lead">JARVIS is an open-source autonomous AI operating system for Windows. It reads codebases, sends emails, controls your Android phone, remembers you across months, and re-plans mid-task when you interrupt. This documentation covers everything from installation to advanced configuration.</p>
+        <p class="lead">JARVIS is an open-source autonomous AI operating system for Windows. It reads codebases, sends emails, monitors incoming messages and reminders proactively without leaking private content aloud, controls your Android phone, remembers you across months, and re-plans mid-task when you interrupt. This documentation covers everything from installation to advanced configuration.</p>
         <div class="feature-grid">
           <div class="feature-tile"><span class="material-symbols-outlined">sync</span><h4>Live Correction + ask_user</h4><p>Interrupt mid-run. Missing info? The agent pauses and asks.</p></div>
           <div class="feature-tile"><span class="material-symbols-outlined">memory</span><h4>Lifelong Memory</h4><p>Five-tier memory with weighted graph + hybrid RAG.</p></div>
@@ -835,6 +867,7 @@
         <p>JARVIS is built for developers and power users who want an AI that actually does things — not just chats. If you want to:</p>
         <ul class="bullets">
           <li>Automate real work across your PC, phone, and communications</li>
+          <li>Receive privacy-first background alerts for Gmail, WhatsApp, Telegram, and Calendar without leaking message bodies or OTPs over speakers</li>
           <li>Run an AI agent on modest hardware (no GPU required)</li>
           <li>Extend capabilities without touching code (via MCP)</li>
           <li>Keep all memory and data on your own disk</li>
@@ -1391,8 +1424,9 @@ npm install
         <h2 id="env-optional">Optional variables<a href="#env-optional" class="anchor material-symbols-outlined">link</a></h2>
         <p>The following are only needed for the integrations you actually use:</p>
         <ul class="bullets">
+          <li><strong>Proactive Engine:</strong> <code>PROACTIVE_API_KEY</code>, <code>PROACTIVE_MODEL</code>, <code>PROACTIVE_ENDPOINT</code> (lightweight Scout model for spam filtering, reminder announcements, and privacy-first teasers)</li>
           <li><strong>Voice:</strong> <code>AZURE_SPEECH_KEY</code>, <code>AZURE_SPEECH_REGION</code>, <code>AZURE_KEYWORD_MODEL_PATH</code></li>
-          <li><strong>Telegram:</strong> <code>TELEGRAM_API_ID</code>, <code>TELEGRAM_API_HASH</code></li>
+          <li><strong>Telegram:</strong> <code>TELEGRAM_API_ID</code>, <code>TELEGRAM_API_HASH</code>, <code>TELEGRAM_BOT_USERNAME</code></li>
           <li><strong>Image generation:</strong> <code>IMAGE_GEN_API_KEY</code>, <code>IMAGE_GEN_ENDPOINT</code></li>
           <li><strong>TTS:</strong> <code>TTS_API_KEY</code> (falls back to Edge TTS if absent)</li>
         </ul>
@@ -2053,6 +2087,9 @@ jarvis bot --deactivate  <span class="code-cmt"># revoke &amp; offline the bot</
         </ul>
         <p>Crashes trigger a cooldown backoff. Unauthenticated services are skipped, not restarted endlessly. The Unified Portal will not restart if either backend is down.</p>
 
+        <h2 id="arch-proactive">Proactive Scout &amp; FastBrain reveal<a href="#arch-proactive" class="anchor material-symbols-outlined">link</a></h2>
+        <p>Incoming Gmail, WhatsApp, Telegram, and Google Calendar events never wake the heavy AgenticBrain just to announce a notification. Instead, structured events flow into a priority-aware queue evaluated by a lightweight <strong>Proactive Scout</strong>: Calendar Reminders are announced in full, while all incoming messages (including OTPs and bank alerts) emit a 1-line sender-only teaser and park their full payload in a RAM-only 20-minute Pending Inbox Buffer for sub-second tool-free FastBrain reveal. Full breakdown: <a href="#proactive">Proactive Engine</a>.</p>
+
         <h2 id="arch-flow">System flow diagram<a href="#arch-flow" class="anchor material-symbols-outlined">link</a></h2>
         <p>The complete end-to-end wiring — command runtime, memory, voice interfaces, tools, and proactive services — rendered from source. Every node is clickable and jumps to its file on GitHub. Colors are action-coded: blue for runtime, amber for memory, mint for voice and interfaces, rose for tools and integrations, indigo for proactive.</p>
         <div class="mermaid-wrapper">
@@ -2125,8 +2162,10 @@ node_agentbrain -.->|"uses MCP tools"| node_mcp
 node_main -->|"starts service"| node_rag
 node_rag -->|"loads index settings"| node_indexer
 node_main -->|"starts"| node_proactive
-node_proactive -->|"queues events"| node_events
-node_proactive -->|"dispatches outreach"| node_channels
+node_channels -->|"pushes events"| node_events
+node_events -->|"batches for"| node_proactive
+node_proactive -.->|"announces / teases"| node_tts
+node_proactive -->|"buffers inbox"| node_memory
 node_main -->|"starts service"| node_mcp
 node_tools -.->|"includes bridge"| node_mobile
 node_handler -.->|"speaks response"| node_tts
@@ -3235,7 +3274,7 @@ style group_proactive fill:#818cf81a,stroke:#818cf866,stroke-width:1.5px,color:#
           </div>
 <pre><code>JARVIS_CMD_B64::&lt;base64-encoded-utf8-command&gt;</code></pre>
         </div>
-        <p>Example: user types <code>Open VS Code and find the test file</code> → popup outputs <code>JARVIS_CMD_B64:::T3BlbiBWUyBDb2RlIGFuZCBmaW5kIHRoZSB0ZXN0IGZpbGU=</code> → parent decodes back to the original command.</p>
+        <p>Example: user types <code>Open VS Code and find the test file</code> → popup outputs <code>JARVIS_CMD_B64::T3BlbiBWUyBDb2RlIGFuZCBmaW5kIHRoZSB0ZXN0IGZpbGU=</code> → parent decodes back to the original command.</p>
         <h3>Why stdout, not file/IPC?</h3>
         <ul class="bullets">
           <li><strong>Modal subprocess</strong> — popup's lifetime is exactly one command</li>
@@ -3392,6 +3431,148 @@ style group_proactive fill:#818cf81a,stroke:#818cf866,stroke-width:1.5px,color:#
         <div class="pager" data-pager></div>
       </section>
 
+      <section class="doc-page" data-page="proactive" data-title="Proactive Engine" data-updated="2026-12-07">
+        <nav class="page-breadcrumb" aria-label="Breadcrumb">
+          <div class="breadcrumb-trail">
+            <span class="breadcrumb-group">System</span>
+            <span class="breadcrumb-sep">›</span>
+            <strong class="breadcrumb-current">Proactive Engine</strong>
+          </div>
+          <div class="breadcrumb-actions">
+            <span class="page-read" data-read></span>
+            <button type="button" class="copy-page-btn" data-copy-page="proactive">
+              <span class="material-symbols-outlined">content_copy</span>
+              <span class="copy-page-label">Copy as Markdown</span>
+            </button>
+          </div>
+        </nav>
+        <h1 id="proactive">Proactive Engine</h1>
+        <div class="ui-hero-banner">
+          <div class="badge-row">
+            <span class="ui-hero-badge live"><span class="dot"></span>Live</span>
+            <span class="ui-hero-badge"><span class="material-symbols-outlined">shield</span>Privacy-First</span>
+            <span class="ui-hero-badge"><span class="material-symbols-outlined">hub</span>4 Real-Time Listeners</span>
+            <span class="ui-hero-badge"><span class="material-symbols-outlined">bolt</span>&lt;1s FastBrain Reveal</span>
+          </div>
+          <div class="ui-hero-title">The Proactive Engine</div>
+          <p>JARVIS silently monitors your authenticated Gmail, WhatsApp, Telegram, and Google Calendar in the background. Calendar Reminders are announced clearly with full details, while every incoming message, email, OTP, or bank alert is strictly gated behind a 1-line sender-only teaser so private information is never read aloud over speakers without your permission.</p>
+        </div>
+        <div class="ui-feature-grid">
+          <div class="ui-feature-card"><div class="icon-wrap"><span class="material-symbols-outlined">visibility_off</span></div><h4>Zero Speaker Leaks</h4><p>Message bodies, subjects, OTP codes, and bank amounts stay silent until you explicitly ask to hear them.</p></div>
+          <div class="ui-feature-card"><div class="icon-wrap"><span class="material-symbols-outlined">notifications_active</span></div><h4>Two-Tier Routing</h4><p>Reminders announce in full immediately; all personal messages, emails, and alerts use TEASE_AND_ASK.</p></div>
+          <div class="ui-feature-card"><div class="icon-wrap"><span class="material-symbols-outlined">inbox</span></div><h4>Pending Inbox Buffer</h4><p>RAM-only 10-item buffer with 20-minute TTL prevents message overwrites and supports delayed reveals.</p></div>
+          <div class="ui-feature-card"><div class="icon-wrap"><span class="material-symbols-outlined">bolt</span></div><h4>Zero Agentic Overhead</h4><p>Announcements never wake AgenticBrain — saving thousands of tokens and revealing messages in under 1 second.</p></div>
+        </div>
+
+        <h2 id="proactive-tiers">Two-Tier Privacy Model<a href="#proactive-tiers" class="anchor material-symbols-outlined">link</a></h2>
+        <p>Incoming batched events are evaluated by <strong>Proactive Scout</strong> (configured via <code>PROACTIVE_MODEL</code> in <code>.env</code>) using a strict three-decision schema in <code>Proactive/prompts.py</code>:</p>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead><tr><th>Decision</th><th>Applies To</th><th>Spoken Output</th><th>Inbox Buffer</th></tr></thead>
+            <tbody>
+              <tr><td><code>IGNORE</code></td><td>Promotional blasts, newsletters, automated marketing clutter</td><td>Silent (dropped)</td><td>Not stored</td></tr>
+              <tr><td><code>ANNOUNCE_FULL</code></td><td><strong>Calendar Reminders only</strong></td><td>Full title, readable local time, and details (starts with <code>[focused]</code>)</td><td>Not needed</td></tr>
+              <tr><td><code>TEASE_AND_ASK</code></td><td><strong>All genuine Emails, WhatsApp, Telegram messages, OTPs, and bank alerts</strong></td><td>1-line sender + channel teaser only: <em>"Rahul ki taraf se WhatsApp message aaya hai. Aap bolo to bataun kya hai?"</em></td><td>Full payload queued (20m TTL)</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="callout success">
+          <span class="material-symbols-outlined">verified_user</span>
+          <div class="callout-body"><p><strong>Mixed batches stay clean.</strong> If a promotional email and a genuine WhatsApp message arrive in the same 4-second batch window, Scout returns only the genuine <code>keep_event_ids</code> so spam is discarded and never pollutes your Pending Inbox Buffer.</p></div>
+        </div>
+
+        <h2 id="proactive-listeners">The Four Background Listeners<a href="#proactive-listeners" class="anchor material-symbols-outlined">link</a></h2>
+        <p>Listeners are strictly opt-in — each thread starts only if its local credentials exist inside <code>Data/SessionCookies/</code>. Every listener pushes a structured <code>ProactiveEvent</code> carrying sender name, exact contact (phone, email, or username), subject, body, attachment paths, and unique message ID.</p>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead><tr><th>Channel</th><th>Transport</th><th>Deduplication</th><th>Credential Gate</th><th>Key Safeguards</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Gmail</strong></td><td>IMAP polling (10s)</td><td><code>UIDVALIDITY:UID</code></td><td><code>token.enc</code></td><td>Never auto-marks emails as read; skips inline tracking pixels &lt;25 KB</td></tr>
+              <tr><td><strong>WhatsApp</strong></td><td>Baileys Node.js <code>:3000</code></td><td>Unique Baileys message <code>id</code></td><td><code>auth_info_baileys/creds.json</code></td><td>Structured JSON alerts with phone number; ignores protocol/reaction ghost events; 200-item queue cap</td></tr>
+              <tr><td><strong>Telegram</strong></td><td>Telethon real-time <code>events.NewMessage</code></td><td><code>(chat_id, msg_id)</code> tuple</td><td><code>jarvis_telegram_session.session</code></td><td>Zero polling lag or FloodWait risk; skips bot self-chat &amp; channels; group toggle via <code>INCLUDE_GROUP_MESSAGES</code></td></tr>
+              <tr><td><strong>Calendar</strong></td><td>Google Calendar API (60s, 15m window)</td><td>Persistent <code>announced_reminders.json</code></td><td><code>calendar_token.enc</code></td><td>Survives restarts without duplicate alerts; 0.25s priority flush; local time formatting</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="callout info">
+          <span class="material-symbols-outlined">folder</span>
+          <div class="callout-body"><p><strong>Automatic attachment vaulting.</strong> Real email attachments and incoming WhatsApp or Telegram media are downloaded automatically to <code>Documents/Jarvis/MediaVault/</code> (<code>Email_Attachments</code>, <code>WhatsApp_Media</code>, <code>Telegram_Media</code>) with exact file paths preserved for follow-up inspection or forwarding.</p></div>
+        </div>
+
+        <h2 id="proactive-flow">Pending Inbox Buffer &amp; Instant FastBrain Reveal<a href="#proactive-flow" class="anchor material-symbols-outlined">link</a></h2>
+        <p>Once a teaser is spoken, the full structured message payload is appended to a thread-safe, RAM-only <strong>Pending Proactive Inbox Buffer</strong> inside <code>Memory.py</code> (up to 10 items, 20-minute TTL, never overwriting earlier unread messages). A 180-second confirmation window listens for your next reply:</p>
+        <div class="arch-flow">
+          <div class="arch-flow-row">
+            <span class="arch-flow-label">Ingest</span>
+            <span class="arch-flow-node accent">4 Listeners</span>
+            <span class="arch-flow-arrow">→</span>
+            <span class="arch-flow-node">Priority Queue</span>
+            <span class="arch-flow-arrow">→</span>
+            <span class="arch-flow-node purple">Proactive Scout</span>
+          </div>
+          <div class="arch-flow-row">
+            <span class="arch-flow-label">Notify</span>
+            <span class="arch-flow-node purple">TEASE_AND_ASK</span>
+            <span class="arch-flow-arrow">→</span>
+            <span class="arch-flow-node green">Busy-Safe TTS</span>
+            <span class="arch-flow-arrow">+</span>
+            <span class="arch-flow-node">RAM Inbox (20m)</span>
+          </div>
+          <div class="arch-flow-row">
+            <span class="arch-flow-label">Reveal</span>
+            <span class="arch-flow-node accent">"Haan batao"</span>
+            <span class="arch-flow-arrow">→</span>
+            <span class="arch-flow-node green">FastBrain (Tool-Free, &lt;1s)</span>
+            <span class="arch-flow-arrow">→</span>
+            <span class="arch-flow-node">Memory Logged</span>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead><tr><th>What You Say</th><th>Route</th><th>What Happens</th></tr></thead>
+            <tbody>
+              <tr><td><em>"Haan batao"</em>, <em>"Sunao"</em>, <em>"Kya hai?"</em>, <em>"Rahul wala batao"</em></td><td><strong>FastBrain</strong> (tool-free)</td><td>Streams the full message, OTP, or alert cleanly in under 1 second, shows Typing Popup, and records sender contact + attachment paths to memory</td></tr>
+              <tr><td><em>"Rehne de"</em>, <em>"Mat batao"</em>, <em>"Baad mein"</em></td><td><strong>Instant Reply</strong> (0 API calls)</td><td>Dismisses confirmation immediately with a brief acknowledgment while keeping the item buffered for 20 minutes</td></tr>
+              <tr><td><em>"Wo message batao"</em> (minutes later)</td><td><strong>FastBrain</strong> (delayed reveal)</td><td>Matches buffered unread items by sender or channel even after the 180-second prompt window has expired</td></tr>
+              <tr><td><em>"Isko reply kar de"</em>, <em>"Attachment kholo"</em></td><td><strong>AgenticBrain</strong></td><td>Injects exact sender phone/email, message body, and saved file paths directly into AgenticBrain (still gated by ZMQ HITL before sending)</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="storyboard">
+          <div class="frame"><div class="frame-time">0.0s</div><div class="frame-desc">WhatsApp / Email arrives</div></div>
+          <span class="arrow">→</span>
+          <div class="frame"><div class="frame-time">~0.8s</div><div class="frame-desc">Scout emits 1-line teaser</div></div>
+          <span class="arrow">→</span>
+          <div class="frame"><div class="frame-time">User</div><div class="frame-desc">"Haan batao"</div></div>
+          <span class="arrow">→</span>
+          <div class="frame"><div class="frame-time">&lt;1.0s</div><div class="frame-desc">FastBrain reads full message</div></div>
+          <span class="arrow">→</span>
+          <div class="frame"><div class="frame-time">Optional</div><div class="frame-desc">"Reply kar de" → Agentic HITL</div></div>
+        </div>
+
+        <h2 id="proactive-resilience">Resilience, Busy Guards &amp; Fallbacks<a href="#proactive-resilience" class="anchor material-symbols-outlined">link</a></h2>
+        <ul class="bullets">
+          <li><strong>Non-blocking queue drain:</strong> The Scout loop never blocks on active user sessions. Only the dedicated speech worker waits on <code>is_jarvis_busy_callback()</code> right before calling <code>speak()</code>, preventing voice collisions while keeping the queue live.</li>
+          <li><strong>Zero-loss Reminder fallback:</strong> If <code>PROACTIVE_MODEL</code> times out or hits a quota limit while a Calendar Reminder is queued, a deterministic fallback formatter announces the reminder directly instead of dropping it.</li>
+          <li><strong>Direct message fallback:</strong> If the Scout API is unreachable, genuine WhatsApp and Telegram messages still emit a deterministic privacy-safe teaser rather than disappearing silently.</li>
+          <li><strong>Smart spam filtering:</strong> Dumb body-level <code>"unsubscribe"</code> keyword drops are disabled so genuine bank, GitHub, and security emails are never discarded; only obvious promotional Gmail subjects are fast-filtered before Scout evaluation.</li>
+          <li><strong>HUD isolation:</strong> Background speech announcements never overwrite or clear an active AgenticBrain HUD status on the Agent Panel.</li>
+        </ul>
+
+        <h2 id="proactive-trouble">Troubleshooting Proactive Alerts<a href="#proactive-trouble" class="anchor material-symbols-outlined">link</a></h2>
+        <details class="faq"><summary>No proactive alerts are firing at all<span class="material-symbols-outlined">add</span></summary><div class="faq-body">Verify <code>PROACTIVE_API_KEY</code> is set in <code>.env</code> and that at least one integration is authenticated via <code>jarvis login --mail</code>, <code>--whatsapp</code>, <code>--telegram</code>, or <code>--calendar</code>. Unauthenticated listeners are intentionally skipped on boot.</div></details>
+        <details class="faq"><summary>Emails arrive in Gmail but JARVIS stays silent<span class="material-symbols-outlined">add</span></summary><div class="faq-body">Confirm IMAP is enabled in Gmail settings and <code>Data/SessionCookies/token.enc</code> exists. Only brand-new unread emails arriving after JARVIS starts are evaluated; newsletters and promotional blasts are silently ignored by Scout.</div></details>
+        <details class="faq"><summary>Telegram group chats are too noisy<span class="material-symbols-outlined">add</span></summary><div class="faq-body">Set <code>INCLUDE_GROUP_MESSAGES = False</code> at the top of <code>Proactive/Telegram/TelegramProactive.py</code> and restart JARVIS to restrict Telegram proactive alerts strictly to personal DMs.</div></details>
+        <details class="faq"><summary>I said "batao" late and JARVIS didn't read the older message<span class="material-symbols-outlined">add</span></summary><div class="faq-body">The Pending Inbox Buffer holds up to 10 items in RAM for 20 minutes. After 20 minutes (or a restart), ask JARVIS directly to fetch recent emails or chats (e.g., <em>"Aaj ki unread emails check karo"</em>).</div></details>
+
+        <div class="feedback-bar" data-feedback="proactive">
+          <span class="feedback-label">Was this page helpful?</span>
+          <button type="button" class="feedback-btn" data-value="yes"><span class="material-symbols-outlined">thumb_up</span><span>Yes</span></button>
+          <button type="button" class="feedback-btn" data-value="no"><span class="material-symbols-outlined">thumb_down</span><span>No</span></button>
+        </div>
+        <div class="pager" data-pager></div>
+      </section>
+
       <section class="doc-page" data-page="lifecycle-shutdown" data-title="Lifecycle &amp; Shutdown">
         <nav class="page-breadcrumb" aria-label="Breadcrumb">
           <div class="breadcrumb-trail">
@@ -3453,7 +3634,7 @@ style group_proactive fill:#818cf81a,stroke:#818cf866,stroke-width:1.5px,color:#
           <div class="arch-flow-row"><span class="arch-flow-label">Phase 2</span><span class="arch-flow-node accent">Graceful Signals</span><span class="arch-flow-arrow">→</span><span style="color: var(--text-dim); font-size: 0.88rem;">Restore console, set shutdown event, remove lock file, stop tray</span></div>
           <div class="arch-flow-row"><span class="arch-flow-label">Phase 3</span><span class="arch-flow-node purple">Save State</span><span class="arch-flow-arrow">→</span><span style="color: var(--text-dim); font-size: 0.88rem;">Persist LTM graph + Behavioral Pattern Engine</span></div>
           <div class="arch-flow-row"><span class="arch-flow-label">Phase 4</span><span class="arch-flow-node purple">Stop Workers</span><span class="arch-flow-arrow">→</span><span style="color: var(--text-dim); font-size: 0.88rem;">Thread pool cancel, TTS cleanup, pygame quit, watchdog stop</span></div>
-          <div class="arch-flow-row"><span class="arch-flow-label">Phase 5</span><span class="arch-flow-node green">Parallel Teardown</span><span class="arch-flow-arrow">→</span><span style="color: var(--text-dim); font-size: 0.88rem;">7 services killed in parallel, 2.5s max each</span></div>
+          <div class="arch-flow-row"><span class="arch-flow-label">Phase 5</span><span class="arch-flow-node green">Parallel Teardown</span><span class="arch-flow-arrow">→</span><span style="color: var(--text-dim); font-size: 0.88rem;">8 services killed in parallel, 2.5s max each</span></div>
           <div class="arch-flow-row"><span class="arch-flow-label">Phase 6</span><span class="arch-flow-node green">Hard Exit</span><span class="arch-flow-arrow">→</span><span style="color: var(--text-dim); font-size: 0.88rem;">Process tree cleanup, <code>os._exit(0)</code></span></div>
         </div>
         <div class="callout success">
@@ -3473,7 +3654,7 @@ style group_proactive fill:#818cf81a,stroke:#818cf866,stroke-width:1.5px,color:#
           <span class="arrow">→</span>
           <div class="frame"><div class="frame-time">800 ms</div><div class="frame-desc">Thread pool cancelled, TTS stopped</div></div>
           <span class="arrow">→</span>
-          <div class="frame"><div class="frame-time">2.5 s</div><div class="frame-desc">All 7 services terminated in parallel</div></div>
+          <div class="frame"><div class="frame-time">2.5 s</div><div class="frame-desc">All 8 services terminated in parallel</div></div>
           <span class="arrow">→</span>
           <div class="frame"><div class="frame-time">2.6 s</div><div class="frame-desc"><code>os._exit(0)</code> — clean exit</div></div>
         </div>
@@ -3901,7 +4082,11 @@ pip install -r requirements.txt</code></pre>
         </details>
         <details class="faq">
           <summary>Can I add capabilities without editing code?<span class="material-symbols-outlined">add</span></summary>
-          <div class="faq-body">Yes — via MCP. Add a JSON entry to <code>Data/mcp_servers.json</code>, restart once, and the server's tools appear in the Agentic Brain automatically as <code>mcp__&lt;server&gt;__&lt;tool&gt;</code>.</div>
+          <div class="faq-body">Yes — via MCP. Run <code>jarvis mcp add</code> or edit <code>Data/mcp_servers.json</code>, and <code>MCPWatcher</code> hot-reloads the server's tools into the Agentic Brain within ~2 seconds as <code>mcp__&lt;server&gt;__&lt;tool&gt;</code> with zero restarts.</div>
+        </details>
+        <details class="faq">
+          <summary>Do proactive alerts read my private messages or OTPs aloud?<span class="material-symbols-outlined">add</span></summary>
+          <div class="faq-body">Never. Calendar Reminders are announced with full details, while every incoming Email, WhatsApp, Telegram message, OTP, or bank alert emits only a 1-line sender-and-channel teaser (<code>TEASE_AND_ASK</code>). Full content is stored in a RAM-only 20-minute Pending Inbox Buffer and revealed by FastBrain only when you confirm. See <a href="#proactive">Proactive Engine</a>.</div>
         </details>
         <details class="faq">
           <summary>How is this different from ChatGPT or Claude?<span class="material-symbols-outlined">add</span></summary>
@@ -4033,6 +4218,17 @@ pip install -r requirements.txt</code></pre>
           </table>
         </div>
 
+        <h2 class="glossary-letter">P</h2>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead><tr><th>Term</th><th>Definition</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Pending Inbox Buffer</strong></td><td>A RAM-only 10-item queue (20-minute TTL) inside <code>Memory.py</code> that holds full incoming proactive messages, sender contacts, and saved attachment paths until you ask FastBrain to reveal them or tell AgenticBrain to reply.</td></tr>
+              <tr><td><strong>Proactive Scout</strong></td><td>The lightweight background evaluator (<code>Proactive/proactive_agent.py</code>) that filters spam, announces Calendar Reminders in full, and speaks 1-line privacy-safe teasers for incoming Gmail, WhatsApp, Telegram, OTP, and bank alerts.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
         <h2 class="glossary-letter">R</h2>
         <div class="table-wrap">
           <table class="data-table">
@@ -4146,7 +4342,7 @@ pip install -r requirements.txt</code></pre>
         <ul class="bullets">
           <li><strong>No multi-user support.</strong> JARVIS is single-user, single-machine. No shared memory, no team features.</li>
           <li><strong>No web UI for commands.</strong> You must use voice, hotkey, or Telegram bot. No browser-based agent interface.</li>
-          <li><strong>No automatic upgrades.</strong> You manage updates via <code>git pull</code>. No auto-update mechanism.</li>
+          <li><strong>No silent background auto-updates.</strong> Upgrades are intentionally user-triggered via <code>jarvis update</code> (with automatic Desktop backup and one-command rollback).</li>
           <li><strong>No enterprise support.</strong> Solo developer, no SLAs, no paid support tiers. Best-effort community support via GitHub issues.</li>
           <li><strong>No real-time collaboration.</strong> Not a Google Docs for AI — one user, one agent, one machine.</li>
           <li><strong>No video input analysis.</strong> Images and screenshots only. Video frames are extracted one-by-one via ffmpeg but the tool is not optimized for video.</li>
@@ -4170,7 +4366,6 @@ pip install -r requirements.txt</code></pre>
         <h2 id="limitations-future">Planned for future versions</h2>
         <ul class="bullets">
           <li>macOS/Linux partial support (agent loop only — no GUI automation)</li>
-          <li>Light mode for documentation</li>
           <li>Native iOS bridge via Shortcuts (experimental)</li>
           <li>Multi-user profiles (personal + work memory separation)</li>
           <li>Plugin marketplace for community tools</li>
@@ -4193,7 +4388,7 @@ pip install -r requirements.txt</code></pre>
         <div class="pager" data-pager></div>
       </section>
 
-      <section class="doc-page" data-page="changelog" data-title="Changelog" data-updated="2026-11-07">
+      <section class="doc-page" data-page="changelog" data-title="Changelog" data-updated="2026-12-07">
         <nav class="page-breadcrumb" aria-label="Breadcrumb">
           <div class="breadcrumb-trail">
             <span class="breadcrumb-group">Reference Guide</span>
@@ -4210,6 +4405,18 @@ pip install -r requirements.txt</code></pre>
         </nav>
         <h1 id="changelog">Changelog</h1>
         <p class="lead">Every notable change to JARVIS. Follows <a href="https://keepachangelog.com/en/1.0.0/" target="_blank" rel="noopener noreferrer">Keep a Changelog</a> conventions and <a href="https://semver.org/" target="_blank" rel="noopener noreferrer">Semantic Versioning</a>.</p>
+
+        <h2 id="changelog-v1-0-1">v1.0.1 — 2026-12-07</h2>
+        <p><strong>Privacy-first Proactive Engine overhaul, direct Gmail IMAP/SMTP, and documentation upgrades.</strong></p>
+
+        <h3>Added &amp; Changed</h3>
+        <ul class="bullets">
+          <li><strong>Privacy-first Proactive Engine:</strong> Two-tier Scout routing — full voice announcements for Calendar Reminders (<code>ANNOUNCE_FULL</code>) and 1-line sender-only teasers (<code>TEASE_AND_ASK</code>) for all incoming Gmail, WhatsApp, Telegram messages, OTPs, and bank alerts</li>
+          <li><strong>Pending Proactive Inbox Buffer &amp; Instant Reveal:</strong> RAM-only 10-item buffer (20-minute TTL) paired with tool-free sub-second FastBrain reveals, instant declines, delayed reveals, and direct Agentic reply handoffs</li>
+          <li><strong>Listener Reliability Overhaul:</strong> Native real-time Telethon <code>events.NewMessage</code> listener, structured Baileys JSON alerts with message-ID deduplication and ghost-event filtering, persistent <code>announced_reminders.json</code> state, and unread preservation on Gmail IMAP</li>
+          <li><strong>Direct Gmail IMAP/SMTP Authentication:</strong> Replaced OAuth token friction with locally Fernet-encrypted 16-character Google App Password credentials</li>
+          <li><strong>Documentation Portal:</strong> Shipped light/dark theme toggle (<code>Shift+T</code>), dedicated print stylesheet for PDF export, and the full Proactive Engine reference page</li>
+        </ul>
 
         <h2 id="changelog-v1-0">v1.0 — 2026-11-01</h2>
         <p><strong>Initial public release.</strong></p>
@@ -4246,8 +4453,6 @@ pip install -r requirements.txt</code></pre>
         <h2 id="changelog-roadmap">Roadmap (unreleased)</h2>
         <p>Planned features for v1.1 and beyond. No dates committed.</p>
         <ul class="bullets">
-          <li>Light mode for documentation portal</li>
-          <li>Print stylesheet for PDF export</li>
           <li>Progressive Web App (offline docs)</li>
           <li>Multi-user profiles</li>
           <li>macOS/Linux partial support (agent loop only)</li>
@@ -4295,10 +4500,15 @@ pip install -r requirements.txt</code></pre>
             <tbody>
               <tr><td><code>SYSTEM_PROMPT</code></td><td><code>core/brain/Processor/Prompts.py</code></td><td>FastBrain</td><td>At module import</td></tr>
               <tr><td><code>AGENT_SYSTEM_PROMPT</code></td><td><code>core/brain/Processor/Prompts.py</code></td><td>AgenticBrain</td><td>At module import</td></tr>
+              <tr><td><code>PROACTIVE_SCOUT_PROMPT</code></td><td><code>Proactive/prompts.py</code></td><td>Proactive Scout</td><td>At module import</td></tr>
               <tr><td><code>get_native_tools()</code></td><td><code>core/brain/Processor/Prompts.py</code></td><td>AgenticBrain tool registry</td><td>Per loop step</td></tr>
               <tr><td><code>get_all_tools()</code></td><td><code>core/brain/Processor/Prompts.py</code></td><td>Native + MCP tools merged</td><td>Per loop step</td></tr>
             </tbody>
           </table>
+        </div>
+        <div class="callout info">
+          <span class="material-symbols-outlined">notifications_active</span>
+          <div class="callout-body"><p><strong>Customizing proactive teaser phrasing.</strong> You can adjust the tone or language of spoken alerts inside <code>Proactive/prompts.py</code>, but keep the three decision labels (<code>IGNORE</code>, <code>ANNOUNCE_FULL</code>, <code>TEASE_AND_ASK</code>), the <code>keep_event_ids</code> array, and the hard privacy rule intact so private message bodies never leak over speakers.</p></div>
         </div>
         <div class="callout warning">
           <span class="material-symbols-outlined">warning</span>
@@ -4781,8 +4991,11 @@ TOOL_HANDLERS = {
 ├── SessionCookies/
 │   ├── token.enc                          # Fernet AES-encrypted Gmail IMAP/SMTP creds
 │   ├── gmail_history.json                 # IMAP UID &amp; UIDVALIDITY sync state
+│   ├── announced_reminders.json           # Persistent 24h Calendar reminder dedup state
 │   ├── calendar_token.enc                 # Fernet AES-encrypted Calendar token
 │   ├── telegram_bot_token.enc             # Fernet AES-encrypted Bot token
+│   ├── jarvis_telegram_session.session    # Telethon proactive MTProto session
+│   ├── auth_info_baileys/                 # WhatsApp Baileys session credentials
 │   └── secret.key                         # Local Fernet encryption key
 ├── cache/
 │   └── meta_cache.json                    # Link preview metadata
@@ -4798,6 +5011,11 @@ TOOL_HANDLERS = {
 ├── tts_word_sync.json                     # Word-sync IPC
 ├── tts_command.json                       # TTS control IPC
 └── mcp_servers.json                       # MCP config</code></pre>
+        </div>
+
+        <div class="callout info">
+          <span class="material-symbols-outlined">folder</span>
+          <div class="callout-body"><p><strong>Proactive attachments &amp; RAM inbox.</strong> Incoming email attachments and WhatsApp/Telegram media are saved under <code>Documents/Jarvis/MediaVault/</code> (<code>Email_Attachments</code>, <code>WhatsApp_Media</code>, <code>Telegram_Media</code>). The <strong>Pending Proactive Inbox Buffer</strong> (up to 10 items, 20-minute TTL) lives strictly in RAM inside <code>Memory.py</code> and is never written to disk.</p></div>
         </div>
 
         <h2 id="data-model-memory-graph">Memory graph schema</h2>
