@@ -150,6 +150,10 @@
       "destination": "/public/documentation/index.html"
     },
     {
+      "source": "/documentation/proactive",
+      "destination": "/public/documentation/index.html"
+    },
+    {
       "source": "/documentation/lifecycle-shutdown",
       "destination": "/public/documentation/index.html"
     },
