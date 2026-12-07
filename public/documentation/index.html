@@ -1303,7 +1303,7 @@ npm install
         </div>
         <div class="callout info">
           <span class="material-symbols-outlined">info</span>
-          <div class="callout-body"><p><strong>Encrypted tokens are machine-bound.</strong> Session tokens (<code>sessions/*.enc</code>) use Windows DPAPI and are <em>not</em> backed up — they won't work on a different machine anyway. You'll need to re-authenticate via <code>jarvis login --all</code> after a fresh install on another PC.</p></div>
+          <div class="callout-body"><p><strong>Session credentials are not backed up.</strong> Encrypted session files in <code>Data/SessionCookies/</code> (Gmail IMAP/SMTP App Password, Calendar token, Telegram/WhatsApp sessions) are intentionally excluded from backups for security. Re-authenticate via <code>jarvis login --all</code> after a fresh install.</p></div>
         </div>
 
         <h2 id="uninstall-sequence">What happens step by step<a href="#uninstall-sequence" class="anchor material-symbols-outlined">link</a></h2>
@@ -1853,7 +1853,7 @@ jarvis bot --deactivate  <span class="code-cmt"># revoke &amp; offline the bot</
         <div class="pager" data-pager></div>
       </section>
 
-      <section class="doc-page" data-page="cli" data-title="CLI Reference" data-updated="2026-11-13">
+      <section class="doc-page" data-page="cli" data-title="CLI Reference" data-updated="2026-12-07">
         <nav class="page-breadcrumb" aria-label="Breadcrumb">
           <div class="breadcrumb-trail">
             <span class="breadcrumb-group">Reference</span>
@@ -1881,11 +1881,15 @@ jarvis bot --deactivate  <span class="code-cmt"># revoke &amp; offline the bot</
             <tbody>
               <tr><td><code>jarvis login --whatsapp</code></td><td>WhatsApp Web QR authentication</td></tr>
               <tr><td><code>jarvis login --telegram</code></td><td>Telegram phone + OTP</td></tr>
-              <tr><td><code>jarvis login --mail</code></td><td>Gmail OAuth2</td></tr>
+              <tr><td><code>jarvis login --mail</code></td><td>Gmail interactive setup (IMAP/SMTP App Password)</td></tr>
               <tr><td><code>jarvis login --calendar</code></td><td>Google Calendar OAuth2</td></tr>
               <tr><td><code>jarvis login --all</code></td><td>Batch authenticate all integrations</td></tr>
             </tbody>
           </table>
+        </div>
+        <div class="callout info">
+          <span class="material-symbols-outlined">mail</span>
+          <div class="callout-body"><p><strong>Gmail App Password setup (~1 min, no OAuth limits).</strong> Enable 2-Step Verification on your Google Account, generate a 16-character App Password at <a href="https://myaccount.google.com/apppasswords" target="_blank" rel="noopener noreferrer">myaccount.google.com/apppasswords</a>, then run <code>jarvis login --mail</code>. JARVIS verifies live IMAP/SMTP access before encrypting your credentials locally to <code>Data/SessionCookies/token.enc</code>.</p></div>
         </div>
         <h2 id="cli-logout">Logout<a href="#cli-logout" class="anchor material-symbols-outlined">link</a></h2>
         <div class="table-wrap">
@@ -1894,9 +1898,9 @@ jarvis bot --deactivate  <span class="code-cmt"># revoke &amp; offline the bot</
             <tbody>
               <tr><td><code>jarvis logout --whatsapp</code></td><td>Destroy WhatsApp session</td></tr>
               <tr><td><code>jarvis logout --telegram</code></td><td>Destroy Telegram session</td></tr>
-              <tr><td><code>jarvis logout --mail</code></td><td>Revoke Gmail tokens</td></tr>
+              <tr><td><code>jarvis logout --mail</code></td><td>Remove local Gmail credentials &amp; sync state</td></tr>
               <tr><td><code>jarvis logout --calendar</code></td><td>Revoke Calendar tokens</td></tr>
-              <tr><td><code>jarvis logout --all</code></td><td>Revoke everything</td></tr>
+              <tr><td><code>jarvis logout --all</code></td><td>Remove &amp; revoke all local sessions</td></tr>
             </tbody>
           </table>
         </div>
@@ -2370,7 +2374,7 @@ style group_proactive fill:#818cf81a,stroke:#818cf866,stroke-width:1.5px,color:#
             <tbody>
               <tr><td>WhatsApp</td><td><code>whatsapp_action</code></td><td>Yes — real contact</td><td>✅</td></tr>
               <tr><td>Telegram</td><td><code>telegram_action</code></td><td>Yes — message/call</td><td>✅</td></tr>
-              <tr><td>Email</td><td><code>email_action</code></td><td>Yes — Gmail OAuth</td><td>✅</td></tr>
+              <tr><td>Email</td><td><code>email_action</code></td><td>Yes — Gmail SMTP</td><td>✅</td></tr>
               <tr><td>File delete</td><td><code>file_operations</code> (delete)</td><td>Yes — disk-level</td><td>✅</td></tr>
               <tr><td>Terminal</td><td><code>execute_terminal_command</code> (<code>rm -rf</code>)</td><td>Yes — blocked/asked</td><td>✅</td></tr>
               <tr><td>Calendar</td><td><code>calendar_action</code> (create/delete)</td><td>Yes — external event</td><td>✅</td></tr>
@@ -3731,6 +3735,22 @@ style group_proactive fill:#818cf81a,stroke:#818cf866,stroke-width:1.5px,color:#
 
           <details class="decision-node">
             <summary>
+              <span class="material-symbols-outlined">mail</span>
+              <span>Gmail / Email issues</span>
+              <span class="material-symbols-outlined">expand_more</span>
+            </summary>
+            <div class="decision-body">
+              <div class="decision-symptom"><strong>IMAP or SMTP authentication failed:</strong> Regular Google account password is rejected.</div>
+              <div class="decision-fix"><strong>Fix:</strong> Enable 2-Step Verification on Google Account, generate a 16-character App Password at <code>myaccount.google.com/apppasswords</code>, stop JARVIS, and run <code>jarvis login --mail</code>.</div>
+              <div class="decision-symptom"><strong>Legacy OAuth token detected:</strong> Upgraded from an older OAuth-based release.</div>
+              <div class="decision-fix"><strong>Fix:</strong> Run <code>jarvis logout --mail</code> followed by <code>jarvis login --mail</code> to switch to IMAP/SMTP App Password.</div>
+              <div class="decision-symptom"><strong>Proactive email alerts not firing:</strong> Incoming mail does not show up.</div>
+              <div class="decision-fix"><strong>Fix:</strong> Confirm IMAP access is enabled in Gmail settings and verify <code>Data/SessionCookies/token.enc</code> exists. Only new unread emails arriving after startup trigger proactive events.</div>
+            </div>
+          </details>
+
+          <details class="decision-node">
+            <summary>
               <span class="material-symbols-outlined">phone_android</span>
               <span>Android / Mobile Bridge issues</span>
               <span class="material-symbols-outlined">expand_more</span>
@@ -4720,7 +4740,7 @@ TOOL_HANDLERS = {
         <div class="pager" data-pager></div>
       </section>
 
-      <section class="doc-page" data-page="data-model" data-title="Data Model Reference" data-updated="2026-11-13">
+      <section class="doc-page" data-page="data-model" data-title="Data Model Reference" data-updated="2026-12-07">
         <nav class="page-breadcrumb" aria-label="Breadcrumb">
           <div class="breadcrumb-trail">
             <span class="breadcrumb-group">Guides</span>
@@ -4758,10 +4778,12 @@ TOOL_HANDLERS = {
 │   ├── folders.json                       # Indexed folders
 │   ├── filters.json                       # Exclusion rules
 │   └── settings.json                      # Indexer config
-├── sessions/
-│   ├── gmail_token.enc                    # AES-encrypted
-│   ├── calendar_token.enc
-│   └── telegram_bot_token.enc
+├── SessionCookies/
+│   ├── token.enc                          # Fernet AES-encrypted Gmail IMAP/SMTP creds
+│   ├── gmail_history.json                 # IMAP UID &amp; UIDVALIDITY sync state
+│   ├── calendar_token.enc                 # Fernet AES-encrypted Calendar token
+│   ├── telegram_bot_token.enc             # Fernet AES-encrypted Bot token
+│   └── secret.key                         # Local Fernet encryption key
 ├── cache/
 │   └── meta_cache.json                    # Link preview metadata
 ├── fonts/
@@ -4927,7 +4949,7 @@ TOOL_HANDLERS = {
             <thead><tr><th>Path</th><th>Priority</th><th>Notes</th></tr></thead>
             <tbody>
               <tr><td><code>jarvis_memory/</code></td><td>🔥 Critical</td><td>Memory graph, chat history, RAG index, retry queue</td></tr>
-              <tr><td><code>sessions/*.enc</code></td><td>🔥 Critical</td><td>OAuth tokens — re-auth possible but painful</td></tr>
+              <tr><td><code>SessionCookies/</code></td><td>🔥 Critical</td><td>Encrypted Gmail IMAP/SMTP creds, Calendar/Bot tokens &amp; <code>secret.key</code></td></tr>
               <tr><td><code>model/</code></td><td>⚠️ Recommended</td><td>Wake word models — re-downloadable but slow</td></tr>
               <tr><td><code>mcp_servers.json</code></td><td>⚠️ Recommended</td><td>MCP configs with API keys</td></tr>
               <tr><td><code>jarvis_indexer/</code></td><td>✅ Nice-to-have</td><td>Can be rebuilt from scratch</td></tr>
@@ -4943,7 +4965,7 @@ TOOL_HANDLERS = {
             <span class="code-block-lang"><span class="material-symbols-outlined">terminal</span>powershell</span>
             <button type="button" class="code-copy" data-copy-target>Copy</button>
           </div>
-<pre><code>Compress-Archive -Path Data\jarvis_memory, Data\sessions, Data\mcp_servers.json -DestinationPath jarvis-backup-$(Get-Date -Format yyyyMMdd).zip</code></pre>
+<pre><code>Compress-Archive -Path Data\jarvis_memory, Data\SessionCookies, Data\mcp_servers.json -DestinationPath jarvis-backup-$(Get-Date -Format yyyyMMdd).zip</code></pre>
         </div>
 
         <h3>Restore command</h3>
@@ -4957,7 +4979,7 @@ TOOL_HANDLERS = {
 
         <div class="callout warning">
           <span class="material-symbols-outlined">warning</span>
-          <div class="callout-body"><p><strong>Encrypted tokens are machine-bound.</strong> The <code>.enc</code> files use Windows DPAPI, which keys on your Windows user account. Restoring to a different machine or user will require re-authentication via <code>jarvis login --service</code>.</p></div>
+          <div class="callout-body"><p><strong>Keep <code>secret.key</code> private.</strong> All <code>.enc</code> files inside <code>Data/SessionCookies/</code> are Fernet AES-encrypted using <code>Data/SessionCookies/secret.key</code>. When migrating to a new machine, prefer re-authenticating fresh via <code>jarvis login --all</code> instead of copying session keys.</p></div>
         </div>
 
         <h2 id="data-model-migrate">Migrating between machines</h2>

@@ -4,7 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <title>Privacy Policy — JARVIS OS Agent</title>
-<meta name="description" content="Exact data boundaries for JARVIS OS Agent — local disk storage, AES/DPAPI token encryption, optional outbound APIs, ZMQ-enforced HITL consent gates, and zero telemetry." />
+<meta name="description" content="Exact data boundaries for JARVIS OS Agent — local disk storage, Fernet AES credential encryption, direct IMAP/SMTP email, optional outbound APIs, ZMQ-enforced HITL consent gates, and zero telemetry." />
 <meta name="author" content="Kaif Ansari" />
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
 <meta name="theme-color" content="#05050a" />
@@ -44,7 +44,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
 <script type="application/ld+json">
-{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://jarvis-os-agent.vercel.app/"},{"@type":"ListItem","position":2,"name":"Privacy Policy","item":"https://jarvis-os-agent.vercel.app/privacy"}]},{"@type":"WebPage","name":"Privacy Policy — JARVIS OS Agent","description":"Exact data boundaries for JARVIS OS Agent: local storage, AES/DPAPI token encryption, optional outbound APIs, ZMQ-enforced HITL consent gates, and zero telemetry.","url":"https://jarvis-os-agent.vercel.app/privacy","inLanguage":"en-US","isAccessibleForFree":true}]}
+{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://jarvis-os-agent.vercel.app/"},{"@type":"ListItem","position":2,"name":"Privacy Policy","item":"https://jarvis-os-agent.vercel.app/privacy"}]},{"@type":"WebPage","name":"Privacy Policy — JARVIS OS Agent","description":"Exact data boundaries for JARVIS OS Agent: local storage, Fernet AES credential encryption, direct IMAP/SMTP email, optional outbound APIs, ZMQ-enforced HITL consent gates, and zero telemetry.","url":"https://jarvis-os-agent.vercel.app/privacy","inLanguage":"en-US","isAccessibleForFree":true}]}
 </script>
 <style>
 :root {
@@ -423,7 +423,7 @@ h3 { font-size: clamp(1.02rem, 1.4vw, 1.16rem); letter-spacing: -0.02em; }
       <p>No vague legal fluff. Below is the exact breakdown of what stays on your Windows disk, what leaves only when you enable an external API, and what JARVIS never collects.</p>
       <div class="meta-row">
         <span class="meta-chip"><span class="dot"></span>Zero Telemetry</span>
-        <span class="meta-chip">Updated Nov 2026</span>
+        <span class="meta-chip">Updated Dec 2026</span>
         <span class="meta-chip">Auditable · GPLv3</span>
       </div>
     </div>
@@ -454,7 +454,7 @@ h3 { font-size: clamp(1.02rem, 1.4vw, 1.16rem); letter-spacing: -0.02em; }
         <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg><span>Prompt context to your configured cloud LLM (zero if using Ollama/LM Studio)</span></li>
         <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg><span>Spoken audio to Deepgram Nova-2 &amp; response text to Sarvam/Edge TTS</span></li>
         <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg><span>Web queries to Tavily and link-card metadata fetches via Microlink/OG</span></li>
-        <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg><span>Authenticated Gmail, Calendar, WhatsApp, Telegram, or MCP calls</span></li>
+        <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg><span>Authenticated Gmail (direct IMAP/SMTP), Calendar, WhatsApp, Telegram, or MCP calls</span></li>
       </ul>
     </article>
 
@@ -512,9 +512,9 @@ h3 { font-size: clamp(1.02rem, 1.4vw, 1.16rem); letter-spacing: -0.02em; }
             </thead>
             <tbody>
               <tr>
-                <td><code class="inline-code">Data/sessions/*.enc</code></td>
-                <td>Gmail OAuth, Calendar OAuth, Telegram bot tokens</td>
-                <td><span class="badge-enc">AES / Windows DPAPI</span></td>
+                <td><code class="inline-code">Data/SessionCookies/*.enc</code></td>
+                <td>Gmail IMAP/SMTP App Password, Calendar token, Telegram bot token (keyed by local <code class="inline-code">secret.key</code>)</td>
+                <td><span class="badge-enc">Fernet AES</span></td>
               </tr>
               <tr>
                 <td><code class="inline-code">Data/jarvis_memory/</code></td>
@@ -536,7 +536,7 @@ h3 { font-size: clamp(1.02rem, 1.4vw, 1.16rem); letter-spacing: -0.02em; }
         </div>
         <div class="callout">
           <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v4M12 16h.01"/></svg>
-          <div><strong>Machine-bound tokens &amp; disk encryption:</strong> <code class="inline-code">sessions/*.enc</code> tokens are tied to your Windows user profile via DPAPI and cannot be decrypted on another machine. For <code class="inline-code">.env</code> and local JSONL memory files, enable OS-level disk encryption (such as Windows BitLocker) if you work with sensitive records.</div>
+          <div><strong>Local credential encryption &amp; direct mail transport:</strong> <code class="inline-code">Data/SessionCookies/*.enc</code> files are encrypted locally with Fernet (AES) using <code class="inline-code">Data/SessionCookies/secret.key</code> and never leave your machine. Gmail connects directly from your PC to <code class="inline-code">imap.gmail.com</code> and <code class="inline-code">smtp.gmail.com</code> via your Google App Password with no middleman server. For <code class="inline-code">.env</code> and local JSONL memory files, enable OS-level disk encryption (such as Windows BitLocker) if you work with sensitive records.</div>
         </div>
       </section>
 
@@ -598,7 +598,7 @@ FALLBACK_MODEL=llama3.1</code></pre>
         <p>Because your data never sits on our servers, you hold full local authority over retention and removal:</p>
         <ul class="rights-list">
           <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span><strong>Clear contextual memory:</strong> Run <code class="inline-code">jarvis memory --clear</code> (keeps login sessions) or delete <code class="inline-code">Data/jarvis_memory/</code> directly.</span></li>
-          <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span><strong>Revoke any integration:</strong> Run <code class="inline-code">jarvis logout --all</code> (or per service) to destroy local OAuth and messenger sessions immediately.</span></li>
+          <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span><strong>Revoke any integration:</strong> Run <code class="inline-code">jarvis logout --all</code> (or per service, e.g. <code class="inline-code">jarvis logout --mail</code>) to delete local encrypted credentials, sync state, and messenger sessions immediately. For Gmail, you can also revoke the 16-character App Password anytime in your Google Account settings.</span></li>
           <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span><strong>Factory reset:</strong> Run <code class="inline-code">jarvis reset --hard</code> to wipe memory graphs, ChromaDB vectors, and sessions in one command.</span></li>
           <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span><strong>Full system uninstall:</strong> Run <code class="inline-code">jarvis uninstall</code> (or the PowerShell <a href="/documentation/uninstall">uninstaller</a>) to remove processes, Registry keys, PATH entries, and install folders with an optional Desktop backup prompt first.</span></li>
         </ul>
