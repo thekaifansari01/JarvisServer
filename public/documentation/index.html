@@ -130,7 +130,7 @@
       "applicationCategory": "DeveloperApplication",
       "applicationSubCategory": "AI Operating System",
       "operatingSystem": "Windows 10, Windows 11",
-      "softwareVersion": "1.0",
+      "softwareVersion": "2.0.0",
       "description": "Open-source autonomous AI operating system for Windows. Controls your PC, Android phone, files and lifelong memory with live mid-execution correction, dual-engine voice, and MCP-native tool integration.",
       "url": "https://jarvis-os-agent.vercel.app/",
       "downloadUrl": "https://github.com/thekaifansari01/Jarvis-OS-Agent",
@@ -143,8 +143,9 @@
         "MCP-native tool integration with 18,000+ servers",
         "Dual-engine wake word (Azure Custom Keyword + Vosk)",
         "Auth-protected Android bridge via structured Termux:API actions, resumable large transfers, and live phone notifications",
-        "Telegram bot for remote PC control",
+        "Telegram bot for remote PC control with /silent voice-mute mode",
         "Privacy-first Proactive Engine (Gmail, WhatsApp, Telegram, Calendar, and Phone SMS/Calls/Notifications)",
+        "3-mode Terminal UI (default, --verbose, --debug), live CLI log viewer, and Unified Portal SSE Live Logs",
         "Four premium UIs: Agent Panel, Typing Popup, STT Popup, Input Popup",
         "Runs on 4GB RAM",
         "Open source GPLv3"
@@ -163,7 +164,7 @@
         "url": "https://jarvis-os-agent.vercel.app/screenshots/ui/agent-panel-hero.png"
       },
       "datePublished": "2026-11-01",
-      "dateModified": "2026-12-08",
+      "dateModified": "2026-12-09",
       "breadcrumb": { "@id": "https://jarvis-os-agent.vercel.app/documentation#breadcrumb" },
       "inLanguage": "en-US",
       "isAccessibleForFree": true,
@@ -296,13 +297,13 @@
       "@type": "TechArticle",
       "@id": "https://jarvis-os-agent.vercel.app/documentation#telegram",
       "headline": "Telegram Remote Bot",
-      "description": "Trigger silent background PC commands from anywhere via Telegram bot. Full setup with BotFather token, chat ID security, and remote command examples.",
+      "description": "Control your PC remotely via Telegram bot with live step updates, /silent voice-mute mode, /status checks, and mid-run live feedback.",
       "articleSection": "Integrations",
       "position": 9,
       "isPartOf": { "@id": "https://jarvis-os-agent.vercel.app/documentation#webpage" },
       "author": { "@id": "https://jarvis-os-agent.vercel.app/#organization" },
       "datePublished": "2026-11-01",
-      "dateModified": "2026-11-07",
+      "dateModified": "2026-12-09",
       "inLanguage": "en-US",
       "proficiencyLevel": "Intermediate"
     },
@@ -310,13 +311,13 @@
       "@type": "TechArticle",
       "@id": "https://jarvis-os-agent.vercel.app/documentation#cli",
       "headline": "CLI Reference",
-      "description": "Complete JARVIS CLI reference: login, logout, memory, reset, bot, and MCP server management commands. Live hot-reload for MCP changes while JARVIS is running.",
+      "description": "Complete JARVIS CLI reference: startup verbosity modes (--verbose, --debug, no_wake), live log viewer (jarvis logs), login, logout, memory, reset, bot, update, and live hot-reload MCP commands.",
       "articleSection": "Reference",
       "position": 10,
       "isPartOf": { "@id": "https://jarvis-os-agent.vercel.app/documentation#webpage" },
       "author": { "@id": "https://jarvis-os-agent.vercel.app/#organization" },
       "datePublished": "2026-11-01",
-      "dateModified": "2026-11-07",
+      "dateModified": "2026-12-09",
       "inLanguage": "en-US",
       "proficiencyLevel": "Intermediate"
     },
@@ -709,7 +710,7 @@
       </button>
     </div>
     <div class="topbar-right">
-      <span class="topbar-version">v1.0</span>
+      <span class="topbar-version">v2.0</span>
       <button type="button" class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
         <span class="material-symbols-outlined">light_mode</span>
       </button>
@@ -1572,7 +1573,7 @@ FALLBACK_MODEL=llama3.1</code></pre>
           </table>
         </div>
         <h2 id="memory-dashboard">Unified Portal — Knowledge Indexer<a href="#memory-dashboard" class="anchor material-symbols-outlined">link</a></h2>
-        <p>JARVIS ships a single <strong>Unified Portal</strong> at one URL that serves all web UIs — Knowledge Indexer, Mobile Bridge, and more — as tabs. Open it after launching:</p>
+        <p>JARVIS ships a single <strong>Unified Portal</strong> at one URL that serves all web UIs — <strong>Knowledge Indexer</strong>, <strong>Mobile Bridge</strong>, and <strong>Live Logs</strong> (lazy SSE log streaming across all services) — as tabs. Open it after launching:</p>
         <div class="code-block">
           <div class="code-block-header">
             <span class="code-block-lang"><span class="material-symbols-outlined">language</span>browser</span>
@@ -1850,7 +1851,7 @@ New-NetFirewallRule -DisplayName <span class="code-str">"Jarvis Mobile Discovery
         <div class="pager" data-pager></div>
       </section>
 
-      <section class="doc-page" data-page="telegram" data-title="Telegram Bot">
+      <section class="doc-page" data-page="telegram" data-title="Telegram Bot" data-updated="2026-12-09">
         <nav class="page-breadcrumb" aria-label="Breadcrumb">
           <div class="breadcrumb-trail">
             <span class="breadcrumb-group">Integrations</span>
@@ -1895,7 +1896,17 @@ New-NetFirewallRule -DisplayName <span class="code-str">"Jarvis Mobile Discovery
           <li><em>"Take a screenshot and send it"</em></li>
           <li><em>"Lock the PC"</em></li>
         </ul>
-        <p>Commands run silently in the background — your active desktop session is untouched.</p>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead><tr><th>Telegram Command</th><th>Behavior</th></tr></thead>
+            <tbody>
+              <tr><td><code>&lt;any message&gt;</code></td><td>Runs the command on your PC, suppresses desktop popups, streams Agentic step updates to Telegram, and mirrors execution in the PC terminal</td></tr>
+              <tr><td><code>/silent &lt;command&gt;</code></td><td>Runs the command with both desktop popups and PC speaker TTS muted (tagged <code>[TELEGRAM · SILENT]</code> in terminal)</td></tr>
+              <tr><td><code>/status</code></td><td>Reports whether JARVIS is currently idle or busy executing a task</td></tr>
+              <tr><td><em>Message while busy</em></td><td>Automatically injected into the active AgenticBrain run as live mid-execution feedback</td></tr>
+            </tbody>
+          </table>
+        </div>
         <h2 id="telegram-status">Status &amp; control<a href="#telegram-status" class="anchor material-symbols-outlined">link</a></h2>
         <div class="code-block">
           <div class="code-block-header">
@@ -1913,7 +1924,7 @@ jarvis bot --deactivate  <span class="code-cmt"># revoke &amp; offline the bot</
         <div class="pager" data-pager></div>
       </section>
 
-      <section class="doc-page" data-page="cli" data-title="CLI Reference" data-updated="2026-12-07">
+      <section class="doc-page" data-page="cli" data-title="CLI Reference" data-updated="2026-12-09">
         <nav class="page-breadcrumb" aria-label="Breadcrumb">
           <div class="breadcrumb-trail">
             <span class="breadcrumb-group">Reference</span>
@@ -1932,7 +1943,35 @@ jarvis bot --deactivate  <span class="code-cmt"># revoke &amp; offline the bot</
         <p class="lead">All commands are available globally after running <code>SetupRegistry.py</code> once.</p>
         <div class="callout warning">
           <span class="material-symbols-outlined">warning</span>
-          <div class="callout-body"><p><strong>Stop JARVIS before running memory, login, or reset commands.</strong> Running them while JARVIS is active may corrupt state.</p></div>
+          <div class="callout-body"><p><strong>Stop JARVIS before running memory, login, or reset commands.</strong> Running them while JARVIS is active may corrupt state. <code>jarvis logs</code> and <code>jarvis mcp</code> are safe to run live while JARVIS is active.</p></div>
+        </div>
+        <h2 id="cli-modes">Startup modes<a href="#cli-modes" class="anchor material-symbols-outlined">link</a></h2>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead><tr><th>Command</th><th>Behavior</th></tr></thead>
+            <tbody>
+              <tr><td><code>jarvis</code></td><td>Default clean control-plane UI — boot checklist, commands, per-tool outcomes with durations and 1-line error reasons, HITL waits, proactive alerts, and automatic <code>ERROR</code>/<code>CRITICAL</code> log notices</td></tr>
+              <tr><td><code>jarvis --verbose</code> / <code>-v</code></td><td>Curated engineering telemetry — adds 1-line agent thought summaries, tool start markers, router/provider fallback details, warning bridge, and proactive filter logs</td></tr>
+              <tr><td><code>jarvis --debug</code></td><td>Streams raw <code>RichHandler</code> logger output directly to the console (auto-mutes the UI error bridge to prevent duplicate lines)</td></tr>
+              <tr><td><code>jarvis no_wake</code></td><td>Starts in text-only / hotkey mode (<code>Ctrl+Shift+J</code>) without initializing the wake word listener</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <h2 id="cli-logs">Live log viewer (works while JARVIS is ON)<a href="#cli-logs" class="anchor material-symbols-outlined">link</a></h2>
+        <p>Inspect color-coded logs from a second terminal without cluttering the main JARVIS console. Supports automatic rotation detection during live tailing:</p>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead><tr><th>Command</th><th>Action</th></tr></thead>
+            <tbody>
+              <tr><td><code>jarvis logs</code></td><td>Print the last 80 lines of <code>Data/logs/jarvis.log</code></td></tr>
+              <tr><td><code>jarvis logs --follow</code> / <code>-f</code></td><td>Stream new log lines in real time (<code>Ctrl+C</code> to stop)</td></tr>
+              <tr><td><code>jarvis logs --errors</code> / <code>-e</code></td><td>Filter strictly to <code>ERROR</code> and <code>CRITICAL</code> entries</td></tr>
+              <tr><td><code>jarvis logs --warnings</code> / <code>-w</code></td><td>Filter to <code>WARNING</code>, <code>ERROR</code>, and <code>CRITICAL</code> entries</td></tr>
+              <tr><td><code>jarvis logs --level &lt;lvl&gt;</code></td><td>Minimum level filter: <code>debug</code>, <code>info</code>, <code>warn</code>, <code>error</code>, or <code>critical</code></td></tr>
+              <tr><td><code>jarvis logs --source &lt;src&gt;</code></td><td>Switch log source: <code>jarvis</code>, <code>mobile</code>, <code>portal</code>, <code>baileys</code>, <code>panel</code>, <code>stt</code>, or <code>fault</code></td></tr>
+              <tr><td><code>jarvis logs --grep &lt;word&gt; -n 200</code></td><td>Case-insensitive keyword search with custom tail count (up to 5,000 lines)</td></tr>
+            </tbody>
+          </table>
         </div>
         <h2 id="cli-auth">Authentication<a href="#cli-auth" class="anchor material-symbols-outlined">link</a></h2>
         <div class="table-wrap">
@@ -2009,6 +2048,7 @@ jarvis bot --deactivate  <span class="code-cmt"># revoke &amp; offline the bot</
               <tr><td><code>jarvis update --check</code></td><td>Check update status without applying changes</td></tr>
               <tr><td><code>jarvis update --channel &lt;stable|edge|pinned&gt;</code></td><td>Switch update release channel</td></tr>
               <tr><td><code>jarvis update --rollback</code></td><td>Roll back to the previous working version and restore backup</td></tr>
+              <tr><td><code>jarvis update --force</code></td><td>Force re-sync codebase and Python/Node dependencies</td></tr>
               <tr><td><code>jarvis uninstall</code></td><td>Run the complete system uninstaller</td></tr>
             </tbody>
           </table>
@@ -2067,7 +2107,7 @@ jarvis bot --deactivate  <span class="code-cmt"># revoke &amp; offline the bot</
         <div class="pager" data-pager></div>
       </section>
 
-      <section class="doc-page" data-page="architecture" data-title="Architecture" data-updated="2026-11-13">
+      <section class="doc-page" data-page="architecture" data-title="Architecture" data-updated="2026-12-09">
         <nav class="page-breadcrumb" aria-label="Breadcrumb">
           <div class="breadcrumb-trail">
             <span class="breadcrumb-group">Reference</span>
@@ -2115,6 +2155,14 @@ jarvis bot --deactivate  <span class="code-cmt"># revoke &amp; offline the bot</
 
         <h2 id="arch-proactive">Proactive Scout &amp; FastBrain reveal<a href="#arch-proactive" class="anchor material-symbols-outlined">link</a></h2>
         <p>Incoming Gmail, WhatsApp, Telegram, and Google Calendar events never wake the heavy AgenticBrain just to announce a notification. Instead, structured events flow into a priority-aware queue evaluated by a lightweight <strong>Proactive Scout</strong>: Calendar Reminders are announced in full, while all incoming messages (including OTPs and bank alerts) emit a 1-line sender-only teaser and park their full payload in a RAM-only 20-minute Pending Inbox Buffer for sub-second tool-free FastBrain reveal. Full breakdown: <a href="#proactive">Proactive Engine</a>.</p>
+
+        <h2 id="arch-observability">Observability, Terminal UI &amp; Multi-Process Logging<a href="#arch-observability" class="anchor material-symbols-outlined">link</a></h2>
+        <p>JARVIS separates human-readable terminal telemetry from full raw log traces so the main console stays clean even across parallel tool batches and 8+ background services:</p>
+        <ul class="bullets">
+          <li><strong>3-Layer Console Modes:</strong> Default mode surfaces boot status (including Voice/Mic and Proactive listener count), per-tool parallel timings and 1-line error reasons, ZMQ HITL approval waits, proactive notices, and an automatic rate-limited <code>ERROR</code>/<code>CRITICAL</code> log bridge. Pass <code>--verbose</code> for curated agent thoughts and warnings, or <code>--debug</code> for raw <code>RichHandler</code> traces.</li>
+          <li><strong>Windows-Safe Multi-Process Log Isolation:</strong> All logs live under <code>Data/logs/</code>. The core process writes to <code>jarvis.log</code> via a lock-safe rotating handler (5 MB &times; 3 backups) tagged with <code>[module]</code>, while spawned subprocesses write to dedicated files (<code>mobile_bridge.log</code>, <code>portal.log</code>, <code>baileys.log</code>, <code>agent_panel.log</code>, <code>stt_popup.log</code>, <code>faulthandler.log</code>) instead of <code>DEVNULL</code> — eliminating silent crashes and Windows rollover file locks.</li>
+          <li><strong>Out-of-Band Live Tail:</strong> Inspect filtered streams anytime via <code>jarvis logs --follow</code> in a side terminal or the <strong>Live Logs</strong> tab in the Unified Portal (<code>http://127.0.0.1:8000</code>), which connects over SSE lazily only while the tab is open.</li>
+        </ul>
 
         <h2 id="arch-flow">System flow diagram<a href="#arch-flow" class="anchor material-symbols-outlined">link</a></h2>
         <p>The complete end-to-end wiring — command runtime, memory, voice interfaces, tools, and proactive services — rendered from source. Every node is clickable and jumps to its file on GitHub. Colors are action-coded: blue for runtime, amber for memory, mint for voice and interfaces, rose for tools and integrations, indigo for proactive.</p>
@@ -3602,7 +3650,7 @@ style group_proactive fill:#818cf81a,stroke:#818cf866,stroke-width:1.5px,color:#
         <div class="pager" data-pager></div>
       </section>
 
-      <section class="doc-page" data-page="lifecycle-shutdown" data-title="Lifecycle &amp; Shutdown">
+      <section class="doc-page" data-page="lifecycle-shutdown" data-title="Lifecycle &amp; Shutdown" data-updated="2026-12-09">
         <nav class="page-breadcrumb" aria-label="Breadcrumb">
           <div class="breadcrumb-trail">
             <span class="breadcrumb-group">System</span>
@@ -3662,7 +3710,7 @@ style group_proactive fill:#818cf81a,stroke:#818cf866,stroke-width:1.5px,color:#
           <div class="arch-flow-row"><span class="arch-flow-label">Phase 1</span><span class="arch-flow-node accent">Guard &amp; Flag</span><span class="arch-flow-arrow">→</span><span style="color: var(--text-dim); font-size: 0.88rem;">Acquire lock, set <code>_shutdown_started</code>, break main loop</span></div>
           <div class="arch-flow-row"><span class="arch-flow-label">Phase 2</span><span class="arch-flow-node accent">Graceful Signals</span><span class="arch-flow-arrow">→</span><span style="color: var(--text-dim); font-size: 0.88rem;">Restore console, set shutdown event, remove lock file, stop tray</span></div>
           <div class="arch-flow-row"><span class="arch-flow-label">Phase 3</span><span class="arch-flow-node purple">Save State</span><span class="arch-flow-arrow">→</span><span style="color: var(--text-dim); font-size: 0.88rem;">Persist LTM graph + Behavioral Pattern Engine</span></div>
-          <div class="arch-flow-row"><span class="arch-flow-label">Phase 4</span><span class="arch-flow-node purple">Stop Workers</span><span class="arch-flow-arrow">→</span><span style="color: var(--text-dim); font-size: 0.88rem;">Thread pool cancel, TTS cleanup, pygame quit, watchdog stop</span></div>
+          <tr><td><strong>Timeout &amp; Pruning</strong></td><td>Thread-safe child tracking with auto-pruning of exited handles; 2.5s child grace + parent force-kill fallback</td></tr>
           <div class="arch-flow-row"><span class="arch-flow-label">Phase 5</span><span class="arch-flow-node green">Parallel Teardown</span><span class="arch-flow-arrow">→</span><span style="color: var(--text-dim); font-size: 0.88rem;">8 services killed in parallel, 2.5s max each</span></div>
           <div class="arch-flow-row"><span class="arch-flow-label">Phase 6</span><span class="arch-flow-node green">Hard Exit</span><span class="arch-flow-arrow">→</span><span style="color: var(--text-dim); font-size: 0.88rem;">Process tree cleanup, <code>os._exit(0)</code></span></div>
         </div>
@@ -3839,7 +3887,7 @@ style group_proactive fill:#818cf81a,stroke:#818cf866,stroke-width:1.5px,color:#
         <div class="pager" data-pager></div>
       </section>
 
-      <section class="doc-page" data-page="troubleshooting" data-title="Troubleshooting">
+      <section class="doc-page" data-page="troubleshooting" data-title="Troubleshooting" data-updated="2026-12-09">
         <nav class="page-breadcrumb" aria-label="Breadcrumb">
           <div class="breadcrumb-trail">
             <span class="breadcrumb-group">Help</span>
@@ -3856,6 +3904,11 @@ style group_proactive fill:#818cf81a,stroke:#818cf866,stroke-width:1.5px,color:#
         </nav>
         <h1 id="troubleshooting">Troubleshooting</h1>
         <p class="lead">Common issues and their fixes. For anything not listed here, <a href="https://github.com/thekaifansari01/Jarvis-OS-Agent/issues" target="_blank" rel="noopener noreferrer">open an issue on GitHub</a>.</p>
+
+        <div class="callout info">
+          <span class="material-symbols-outlined">terminal</span>
+          <div class="callout-body"><p><strong>Start with live logs.</strong> Run <code>jarvis logs --follow --errors</code> in a second terminal (or open <code>http://127.0.0.1:8000</code> → <strong>Live Logs</strong>) to inspect <code>Data/logs/jarvis.log</code>, <code>mobile_bridge.log</code>, <code>portal.log</code>, <code>baileys.log</code>, <code>agent_panel.log</code>, <code>stt_popup.log</code>, and <code>faulthandler.log</code> in real time. For deeper run-time tracing, launch with <code>jarvis --verbose</code> or <code>jarvis --debug</code>.</p></div>
+        </div>
 
         <h2 id="trouble-tree">Diagnostic decision tree<a href="#trouble-tree" class="anchor material-symbols-outlined">link</a></h2>
         <p>Start with the symptom you're seeing. Each branch shows the most common cause and the fix.</p>
@@ -4419,7 +4472,7 @@ pip install -r requirements.txt</code></pre>
         <div class="pager" data-pager></div>
       </section>
 
-      <section class="doc-page" data-page="changelog" data-title="Changelog" data-updated="2026-12-08">
+      <section class="doc-page" data-page="changelog" data-title="Changelog" data-updated="2026-12-09">
         <nav class="page-breadcrumb" aria-label="Breadcrumb">
           <div class="breadcrumb-trail">
             <span class="breadcrumb-group">Reference Guide</span>
@@ -4436,6 +4489,17 @@ pip install -r requirements.txt</code></pre>
         </nav>
         <h1 id="changelog">Changelog</h1>
         <p class="lead">Every notable change to JARVIS. Follows <a href="https://keepachangelog.com/en/1.0.0/" target="_blank" rel="noopener noreferrer">Keep a Changelog</a> conventions and <a href="https://semver.org/" target="_blank" rel="noopener noreferrer">Semantic Versioning</a>.</p>
+
+        <h2 id="changelog-v2-0-0">v2.0.0 — 2026-12-09</h2>
+        <p><strong>3-mode Terminal UI, multi-process log isolation, live CLI &amp; Portal log viewers, and remote/silent execution fixes.</strong></p>
+
+        <h3>Added &amp; Changed</h3>
+        <ul class="bullets">
+          <li><strong>3-Mode Terminal UI &amp; Auto Error Bridge:</strong> Added default, <code>--verbose</code> / <code>-v</code>, and fixed <code>--debug</code> startup modes with a rate-limited logger-to-UI bridge, per-tool parallel durations + 1-line error reasons, ZMQ HITL approval wait/decision indicators, and Voice/Proactive boot status</li>
+          <li><strong>Unified Multi-Process Logging (<code>Data/logs/</code>):</strong> Moved core logs to rotating <code>Data/logs/jarvis.log</code> (5 MB &times; 3 backups) with <code>[module]</code> tags and routed subprocess output to isolated files (<code>portal.log</code>, <code>baileys.log</code>, <code>agent_panel.log</code>, <code>stt_popup.log</code>, <code>mobile_bridge.log</code>, <code>faulthandler.log</code>) instead of <code>DEVNULL</code></li>
+          <li><strong>Live CLI &amp; Unified Portal Log Viewers:</strong> Added <code>jarvis logs</code> (<code>--follow</code>, <code>--errors</code>, <code>--warnings</code>, <code>--level</code>, <code>--source</code>, <code>--grep</code>, <code>-n</code>) and a lazy SSE <strong>Live Logs</strong> tab inside the Unified Portal (<code>:8000</code>)</li>
+          <li><strong>Runtime &amp; Shutdown Fixes:</strong> Fixed Telegram <code>/silent</code> voice suppression and Agentic remote updates, wired <code>stop_proactive_agent()</code> into graceful shutdown, fixed Router Tier-2 fallback on non-200 HTTP responses, and hardened <code>SubprocessManager</code> with thread-safe handle pruning</li>
+        </ul>
 
         <h2 id="changelog-v1-0-2">v1.0.2 — 2026-12-08</h2>
         <p><strong>Android Mobile Bridge overhaul: token auth, 15 structured Termux:API actions, resumable multi-GB transfers, and live proactive phone alerts.</strong></p>
