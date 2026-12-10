@@ -325,7 +325,7 @@ h3 { font-size: clamp(1.12rem, 1.6vw, 1.32rem); letter-spacing: -0.022em; }
     <a href="/" class="brand">
       <span class="brand-mark"><span data-jarvis-logo data-jarvis-group="global" data-jarvis-init="idle" style="width:26px;height:26px;display:block;"></span></span>
       <span>JARVIS</span>
-      <span class="brand-ver">v1.0 · GPLv3</span>
+      <span class="brand-ver">v2.0 · GPLv3</span>
     </a>
 
     <div class="nav-links" id="navLinks">
@@ -456,8 +456,8 @@ h3 { font-size: clamp(1.12rem, 1.6vw, 1.32rem); letter-spacing: -0.022em; }
         <span class="p-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span>
       </div>
       <h3>Safety enforced in transport, not prompts</h3>
-      <p>Outgoing WhatsApp, Telegram, Email, and destructive file ops pause at the ZMQ PUSH/PULL boundary with locked recipients and a 90-second expiry — while inbound proactive alerts enforce sender-only teasers so private messages, OTPs, and bank alerts never leak aloud over speakers.</p>
-      <div class="p-foot">HITL Gates · Inbound Teaser Privacy · Fernet AES Token Storage</div>
+      <p>All 5 outgoing communication actions (Email, WhatsApp, Telegram, Phone SMS, and Phone Calls) pause at the ZMQ PUSH/PULL boundary with locked recipients and a 300-second expiry, terminal and Python runners auto-block lethal OS commands, and inbound proactive alerts enforce sender-only teasers so private messages, OTPs, and bank alerts never leak over speakers.</p>
+      <div class="p-foot">5 ZMQ HITL Gates · Terminal/Python Guards · Fernet AES Storage</div>
     </article>
 
     <article class="principle-card reveal" data-glow>
@@ -517,10 +517,18 @@ h3 { font-size: clamp(1.12rem, 1.6vw, 1.32rem); letter-spacing: -0.022em; }
     </div>
 
     <div class="log-row reveal">
-      <div class="log-date">2026</div>
+      <div class="log-date">Nov 2026</div>
       <div class="log-content">
         <h3>v1.0 Public Release (GPLv3)</h3>
         <p>Shipped four isolated PyQt5 desktop overlays, a privacy-first Proactive Engine across Gmail IMAP, WhatsApp, Telegram, and Calendar with a 20-minute RAM inbox buffer and sub-second FastBrain reveals, live hot-reload MCP integration for 18,000+ community servers, ZMQ-enforced HITL consent gates, the Android Termux bridge, Unified Portal on <code class="inline-code">:8000</code>, and automated PowerShell install, update, and uninstall pipelines.</p>
+      </div>
+    </div>
+
+    <div class="log-row reveal">
+      <div class="log-date">Dec 2026</div>
+      <div class="log-content">
+        <h3>v2.0.0 — Structured Android Bridge &amp; Multi-Process Observability</h3>
+        <p>Overhauled the Android bridge with token authentication (<code class="inline-code">X-Jarvis-Token</code>), 15 structured Termux:API actions, resumable multi-GB background transfers, UDP LAN auto-discovery, and live proactive phone notifications. Shipped 3-mode Terminal UI (default, <code class="inline-code">--verbose</code>, <code class="inline-code">--debug</code>), Windows-safe multi-process log isolation under <code class="inline-code">Data/logs/</code>, live <code class="inline-code">jarvis logs</code> CLI viewer, Unified Portal SSE Live Logs, and Hybrid Windows UIA + RapidOCR desktop grounding.</p>
       </div>
     </div>
   </div>
@@ -650,6 +658,7 @@ h3 { font-size: clamp(1.12rem, 1.6vw, 1.32rem); letter-spacing: -0.022em; }
       <h5>Documentation</h5>
       <ul>
         <li><a href="/documentation">Developer Guide</a></li>
+        <li><a href="/documentation/tools">Native Tools</a></li>
         <li><a href="/documentation/proactive">Proactive Engine</a></li>
         <li><a href="/documentation/mcp">MCP Servers</a></li>
         <li><a href="/documentation/lifecycle-shutdown">Lifecycle &amp; Shutdown</a></li>
@@ -885,7 +894,7 @@ h3 { font-size: clamp(1.12rem, 1.6vw, 1.32rem); letter-spacing: -0.022em; }
         input.focus();
       } else if (low.indexOf('email') !== -1 || low.indexOf('whatsapp') !== -1 || low.indexOf('telegram') !== -1) {
         modeEl.textContent = 'AGENT PANEL · HITL CONSENT GATE';
-        out.innerHTML = '◆ Router → AGENTIC · email_action queued<br/>ZMQ :5556 raised recipient-locked HITL card (90s TTL)<br/>Press Ctrl+Enter to send or Esc to abort — never auto-approved';
+        out.innerHTML = '◆ Router → AGENTIC · email_action queued<br/>ZMQ :5556 raised recipient-locked HITL card (300s TTL)<br/>Press Ctrl+Enter to send or Esc to abort — never auto-approved';
         syncPopupBrand('hitl');
       } else {
         modeEl.textContent = 'FASTBRAIN · STATELESS EXECUTION';

@@ -164,7 +164,7 @@
         "url": "https://jarvis-os-agent.vercel.app/screenshots/ui/agent-panel-hero.png"
       },
       "datePublished": "2026-11-01",
-      "dateModified": "2026-12-09",
+      "dateModified": "2026-12-10",
       "breadcrumb": { "@id": "https://jarvis-os-agent.vercel.app/documentation#breadcrumb" },
       "inLanguage": "en-US",
       "isAccessibleForFree": true,
@@ -325,13 +325,13 @@
       "@type": "TechArticle",
       "@id": "https://jarvis-os-agent.vercel.app/documentation#tools",
       "headline": "Native Tools Reference",
-      "description": "Complete catalog of JARVIS native tools: software engineering, communication, workspace, mobile, remote control, search, system automation, GUI automation, PC monitoring, multimodal, image generation, and MCP external tools.",
+      "description": "Complete catalog of all 18 native AgenticBrain tools and 3 FastBrain tools in JARVIS: ask_user clarification, 5-tier memory and vault RAG, 4-way parallel search and Tavily Pro deep research, file operations, stateful terminal and Python execution with safety guards, Gmail, WhatsApp, Telegram, Google Calendar, system and app control, Hybrid UIA and RapidOCR GUI automation, image generation, Android bridge, and MCP external tools.",
       "articleSection": "Reference",
       "position": 11,
       "isPartOf": { "@id": "https://jarvis-os-agent.vercel.app/documentation#webpage" },
       "author": { "@id": "https://jarvis-os-agent.vercel.app/#organization" },
       "datePublished": "2026-11-01",
-      "dateModified": "2026-11-07",
+      "dateModified": "2026-12-10",
       "inLanguage": "en-US",
       "proficiencyLevel": "Intermediate"
     },
@@ -669,8 +669,8 @@
         { "@type": "DefinedTerm", "name": "Proactive Scout", "description": "Lightweight background event evaluator that filters spam, announces Calendar Reminders directly, and emits privacy-safe sender-only teasers for incoming emails, WhatsApp, Telegram, OTPs, and bank alerts." },
         { "@type": "DefinedTerm", "name": "RAG", "description": "Retrieval-Augmented Generation. JARVIS hybrid RAG combines BM25 keyword search with vector similarity." },
         { "@type": "DefinedTerm", "name": "RRF", "description": "Reciprocal Rank Fusion. Score-merging algorithm that blends BM25 and vector results into a single ranked list." },
-        { "@type": "DefinedTerm", "name": "SOM", "description": "Set-of-Mark. Computer vision technique dividing the screen into labeled regions for reliable GUI automation." },
-        { "@type": "DefinedTerm", "name": "TTL", "description": "Time-To-Live. Auto-expire ephemeral state like screenshots, HITL confirmations, and session artifacts." },
+        { "@type": "DefinedTerm", "name": "SOM", "description": "Set-of-Mark. Hybrid Windows UI Automation (UIA) and RapidOCR grounding overlay that numbers interactive screen elements with expected_text verification for reliable GUI automation." },
+        { "@type": "DefinedTerm", "name": "TTL", "description": "Time-To-Live. Auto-expire ephemeral state such as screenshots (10 min), Pending Inbox Buffer items (20 min), and HITL confirmations (300 sec)." },
         { "@type": "DefinedTerm", "name": "VAD", "description": "Voice Activity Detection. Dual WebRTC gates distinguish real voice from background noise." },
         { "@type": "DefinedTerm", "name": "Vosk", "description": "Offline speech-recognition toolkit used as fallback wake-word engine." },
         { "@type": "DefinedTerm", "name": "ZMQ", "description": "ZeroMQ. High-performance messaging library used for Agent Panel IPC on ports 5555 through 5557." }
@@ -1377,7 +1377,7 @@ npm install
         <div class="pager" data-pager></div>
       </section>
 
-      <section class="doc-page" data-page="environment" data-title="Environment Configuration">
+      <section class="doc-page" data-page="environment" data-title="Environment Configuration" data-updated="2026-12-10">
         <nav class="page-breadcrumb" aria-label="Breadcrumb">
           <div class="breadcrumb-trail">
             <span class="breadcrumb-group">Configuration</span>
@@ -1428,7 +1428,9 @@ npm install
           <li><strong>Proactive Engine:</strong> <code>PROACTIVE_API_KEY</code>, <code>PROACTIVE_MODEL</code>, <code>PROACTIVE_ENDPOINT</code> (lightweight Scout model for spam filtering, reminder announcements, and privacy-first teasers)</li>
           <li><strong>Voice:</strong> <code>AZURE_SPEECH_KEY</code>, <code>AZURE_SPEECH_REGION</code>, <code>AZURE_KEYWORD_MODEL_PATH</code></li>
           <li><strong>Telegram:</strong> <code>TELEGRAM_API_ID</code>, <code>TELEGRAM_API_HASH</code>, <code>TELEGRAM_BOT_USERNAME</code></li>
-          <li><strong>Image generation:</strong> <code>IMAGE_GEN_API_KEY</code>, <code>IMAGE_GEN_ENDPOINT</code></li>
+          <li><strong>Image generation:</strong> <code>IMAGE_GEN_API_KEY</code>, <code>IMAGE_GEN_ENDPOINT</code>, <code>IMAGE_GEN_MODEL</code>, <code>AI_HORDE_IMAGE_MODEL</code> (AI Horde fallback and image editing)</li>
+          <li><strong>Deep Research:</strong> <code>GEMINI_API_KEY</code> (optional AI report filename generation; falls back to slug naming if absent), <code>DEEP_RESEARCH_TIMEOUT</code> (default <code>240</code> seconds)</li>
+          <li><strong>Mobile Bridge:</strong> <code>JARVIS_MOBILE_PORT</code> (default <code>8090</code>; UDP discovery automatically uses <code>port + 1</code>)</li>
           <li><strong>TTS:</strong> <code>TTS_API_KEY</code> (falls back to Edge TTS if absent)</li>
         </ul>
         <h2 id="env-local-llm">Using local LLMs<a href="#env-local-llm" class="anchor material-symbols-outlined">link</a></h2>
@@ -1753,7 +1755,7 @@ MCP: ready with <span class="code-var">46</span> tools from <span class="code-va
         <div class="pager" data-pager></div>
       </section>
 
-      <section class="doc-page" data-page="android" data-title="Android Bridge" data-updated="2026-12-08">
+      <section class="doc-page" data-page="android" data-title="Android Bridge" data-updated="2026-12-10">
         <nav class="page-breadcrumb" aria-label="Breadcrumb">
           <div class="breadcrumb-trail">
             <span class="breadcrumb-group">Integrations</span>
@@ -1815,15 +1817,16 @@ MCP: ready with <span class="code-var">46</span> tools from <span class="code-va
         <ul class="bullets">
           <li><strong>Auto async background mode (&gt;50 MB):</strong> Movies and large archives launch as background jobs and return a <code>job_id</code> immediately so AgenticBrain never blocks or hits loop timeout. JARVIS announces completion automatically when done.</li>
           <li><strong>HTTP <code>Range</code> resume:</strong> <code>pc_to_mobile</code> downloads write to a temporary <code>.part</code> file and resume via <code>206 Partial Content</code> if WiFi hiccups mid-transfer.</li>
-          <li><strong>Inactivity timeout &amp; space checks:</strong> Instead of failing after a fixed 90 seconds, transfers stay alive as long as chunks flow (stalling only after 60s of zero movement) and verify destination free disk space before starting.</li>
+          <li><strong>Inactivity timeout &amp; space checks:</strong> Instead of failing after a fixed 90 seconds, transfers stay alive as long as chunks flow (stalling only after 60s of zero movement) and verify destination free disk space with a 50 MB headroom buffer before starting.</li>
           <li><strong>Live progress &amp; Cancel:</strong> Exact byte-size headers drive accurate 0–100% Portal progress bars with a one-click <strong>Cancel</strong> button and <code>job_id</code> status/cancel checks from chat.</li>
+          <li><strong>Android Share Sheet hook:</strong> Pairing installs a <code>~/bin/termux-file-editor</code> hook so you can share any photo, PDF, or file directly from Android's native Share menu to Termux and upload straight to <code>Documents/Jarvis/JarvisShare/</code>.</li>
           <li><strong>Magic tokens:</strong> Use <code>__latest_photo__</code> or <code>__latest_screenshot__</code> (or the Portal's <strong>Photo</strong> / <strong>Latest Shot</strong> buttons) to pull recent media without guessing Android paths.</li>
         </ul>
         <h2 id="android-live">Live Notifications, OTP Auto-Copy &amp; Proactive Alerts<a href="#android-live" class="anchor material-symbols-outlined">link</a></h2>
         <p>The Termux client runs a lightweight 8-second notification diff watcher (filtering ongoing media players and progress bars to stay battery-friendly and avoid Android's phantom process killer):</p>
         <ul class="bullets">
-          <li><strong>Live Portal feed &amp; activity log:</strong> Incoming alerts appear in the Mobile Bridge tab with 1-click <strong>OTP copy</strong> and <strong>Dismiss</strong> buttons, alongside a live stream of every phone command JARVIS runs and capability badges (<code>API</code>, <code>Storage</code>, <code>SMS</code>, <code>Calls</code>, <code>Notif</code>).</li>
-          <li><strong>Context-aware OTP auto-clipboard:</strong> When an SMS or notification matches strict OTP context patterns, the code auto-copies to your PC clipboard. Toggle it on or off anytime from the Portal's <strong>Auto-Copy OTP</strong> switch.</li>
+          <li><strong>Live Portal feed &amp; quick actions:</strong> Incoming alerts appear in the Mobile Bridge tab with 1-click <strong>OTP copy</strong>, <strong>Dismiss</strong>, two-way PC ↔ phone clipboard sync (<code>clipboard_get</code> / <code>clipboard_set</code>), live command activity logs, and capability badges (<code>API</code>, <code>Storage</code>, <code>SMS</code>, <code>Calls</code>, <code>Notif</code>).</li>
+          <li><strong>Context-aware OTP auto-clipboard:</strong> When an SMS or notification matches strict OTP context patterns, the 4–8 digit code auto-copies to your PC clipboard while filtering out false positives such as currency amounts (<code>₹</code>, <code>Rs</code>, <code>$</code>) and 4-digit years (<code>19xx</code>/<code>20xx</code>). Toggle it anytime from the Portal's <strong>Auto-Copy OTP</strong> switch.</li>
           <li><strong>Zero duplicate alerts:</strong> WhatsApp, Gmail, and Telegram Android packages are ignored by default so they never double-fire alongside JARVIS's PC listeners.</li>
           <li><strong>Proactive Sentinel integration:</strong> Phone SMS, missed calls, bank/UPI alerts, and delivery notifications flow into the privacy-first <code>TEASE_AND_ASK</code> pipeline (never reading OTPs or amounts aloud), while low battery (&le;15%), full charge (100%), and background transfer completion fire crisp system alerts.</li>
         </ul>
@@ -1851,7 +1854,7 @@ New-NetFirewallRule -DisplayName <span class="code-str">"Jarvis Mobile Discovery
         <div class="pager" data-pager></div>
       </section>
 
-      <section class="doc-page" data-page="telegram" data-title="Telegram Bot" data-updated="2026-12-09">
+      <section class="doc-page" data-page="telegram" data-title="Telegram Bot" data-updated="2026-12-10">
         <nav class="page-breadcrumb" aria-label="Breadcrumb">
           <div class="breadcrumb-trail">
             <span class="breadcrumb-group">Integrations</span>
@@ -1868,6 +1871,10 @@ New-NetFirewallRule -DisplayName <span class="code-str">"Jarvis Mobile Discovery
         </nav>
         <h1 id="telegram">Telegram Bot</h1>
         <p class="lead">Trigger silent background PC commands from anywhere via Telegram. Perfect for when you're away from your desk.</p>
+        <div class="callout info">
+          <span class="material-symbols-outlined">info</span>
+          <div class="callout-body"><p><strong>Telegram Remote Bot vs. Telegram Messenger Tool:</strong> This page covers the <strong>Remote Bot</strong> (<code>jarvis bot --activate</code> with a BotFather token) used to control your PC remotely. To send messages or read personal Telegram chats via <code>telegram_action</code> and Proactive alerts, authenticate your personal account separately using <code>TELEGRAM_API_ID</code>, <code>TELEGRAM_API_HASH</code>, and <code>jarvis login --telegram</code>. See <a href="#tools-comms">Communication Tools</a>.</p></div>
+        </div>
         <div class="prereq-box">
           <span class="material-symbols-outlined">checklist</span>
           <div class="prereq-body">
@@ -2062,7 +2069,7 @@ jarvis bot --deactivate  <span class="code-cmt"># revoke &amp; offline the bot</
         <div class="pager" data-pager></div>
       </section>
 
-      <section class="doc-page" data-page="tools" data-title="Tools Reference">
+      <section class="doc-page" data-page="tools" data-title="Tools Reference" data-updated="2026-12-10">
         <nav class="page-breadcrumb" aria-label="Breadcrumb">
           <div class="breadcrumb-trail">
             <span class="breadcrumb-group">Reference</span>
@@ -2078,27 +2085,171 @@ jarvis bot --deactivate  <span class="code-cmt"># revoke &amp; offline the bot</
           </div>
         </nav>
         <h1 id="tools">Tools Reference</h1>
-        <p class="lead">The agent chooses from a library of native tools. Every tool is namespaced, permissioned, and observable in the console.</p>
-        <h2 id="tools-categories">Tool categories<a href="#tools-categories" class="anchor material-symbols-outlined">link</a></h2>
+        <div class="ui-hero-banner">
+          <div class="badge-row">
+            <span class="ui-hero-badge live"><span class="dot"></span>18 Native Tools</span>
+            <span class="ui-hero-badge"><span class="material-symbols-outlined">bolt</span>5-Way Parallel</span>
+            <span class="ui-hero-badge"><span class="material-symbols-outlined">verified_user</span>5 ZMQ HITL Gates</span>
+            <span class="ui-hero-badge"><span class="material-symbols-outlined">extension</span>MCP Hot-Reload</span>
+          </div>
+          <div class="ui-hero-title">Native Tools Catalog</div>
+          <p>AgenticBrain exposes 18 built-in tools defined in <code>Prompts.py</code> and dispatched in parallel (up to 5 workers per step) by <code>executor.py</code>, while FastBrain runs a focused 3-tool subset for sub-2-second commands. External MCP servers merge dynamically as <code>mcp__&lt;server&gt;__&lt;tool&gt;</code>.</p>
+        </div>
+        <div class="ui-feature-grid">
+          <div class="ui-feature-card"><div class="icon-wrap"><span class="material-symbols-outlined">call_split</span></div><h4>Dual-Brain Split</h4><p>FastBrain handles quick OS actions and snippet search; AgenticBrain executes multi-step engineering, comms, GUI, and mobile workflows.</p></div>
+          <div class="ui-feature-card"><div class="icon-wrap"><span class="material-symbols-outlined">speed</span></div><h4>Parallel Dispatch</h4><p>Independent tools in the same agent step run concurrently via <code>ThreadPoolExecutor(max_workers=5)</code> with per-tool timings in the console.</p></div>
+          <div class="ui-feature-card"><div class="icon-wrap"><span class="material-symbols-outlined">gpp_good</span></div><h4>Layered Safety</h4><p>5 outgoing comms actions pause behind ZMQ HITL cards (300s timeout), while terminal, Python, app closer, and GUI tools enforce native guards.</p></div>
+          <div class="ui-feature-card"><div class="icon-wrap"><span class="material-symbols-outlined">extension</span></div><h4>MCP Extensible</h4><p>Any server added via <code>jarvis mcp add</code> or <code>Data/mcp_servers.json</code> hot-reloads straight into <code>get_all_tools()</code> without restarts.</p></div>
+        </div>
+
+        <h2 id="tools-catalog">Complete Native Tool Index<a href="#tools-catalog" class="anchor material-symbols-outlined">link</a></h2>
+        <p>Every native tool registered for AgenticBrain, alongside FastBrain's lightweight runtime tools (<code>system_controller</code>, <code>quick_web_search</code>, and <code>escalate_to_agentic</code>):</p>
         <div class="table-wrap">
           <table class="data-table">
-            <thead><tr><th>Category</th><th>Examples</th></tr></thead>
+            <thead><tr><th>Tool</th><th>Brain</th><th>Prerequisites</th><th>Safety Layer</th></tr></thead>
             <tbody>
-              <tr><td><strong>Software Engineering</strong></td><td><code>repo_map</code>, <code>replace_block</code>, <code>run_python_code</code>, AST lint, <code>create_many</code></td></tr>
-              <tr><td><strong>Communication</strong></td><td>Gmail (send/read), WhatsApp, Telegram, Google Calendar</td></tr>
-              <tr><td><strong>Workspace</strong></td><td>File CRUD, recursive scanning, hybrid RAG</td></tr>
-              <tr><td><strong>Mobile</strong></td><td>15 structured Termux:API actions (contacts, SMS, calls, notifications, wallpaper, open, loud ring, audio record, location, dialogs) + resumable multi-GB <code>file_transfer_action</code></td></tr>
-              <tr><td><strong>Remote Control</strong></td><td>Telegram bot for silent background commands</td></tr>
-              <tr><td><strong>Search &amp; Research</strong></td><td>Web search, ArXiv, YouTube transcripts</td></tr>
-              <tr><td><strong>System Automation</strong></td><td>App launch/kill, volume, brightness, clipboard</td></tr>
-              <tr><td><strong>GUI Automation</strong></td><td>OpenCV edge-vision Set-of-Mark, mouse &amp; keyboard</td></tr>
-              <tr><td><strong>PC Monitoring</strong></td><td>CPU, RAM, disk, battery, network, USB</td></tr>
-              <tr><td><strong>Multimodal</strong></td><td>Screen analysis, object detection, OCR</td></tr>
-              <tr><td><strong>Image Generation</strong></td><td>Text-to-image, image-to-image editing</td></tr>
-              <tr><td><strong>MCP External</strong></td><td>18,000+ community servers</td></tr>
+              <tr><td><code>ask_user</code></td><td><span class="tool-pill brain">Agentic</span></td><td><span class="tool-pill free">Built-in</span></td><td><span class="tool-pill verify">Solo Modal</span></td></tr>
+              <tr><td><code>complete_task</code></td><td><span class="tool-pill brain">Agentic</span></td><td><span class="tool-pill free">Built-in</span></td><td><span class="tool-pill free">Final Reply</span></td></tr>
+              <tr><td><code>memory_actions</code></td><td><span class="tool-pill brain">Agentic</span></td><td><span class="tool-pill free">Local CPU</span></td><td><span class="tool-pill free">Read-Only</span></td></tr>
+              <tr><td><code>search_actions</code></td><td><span class="tool-pill brain">Agentic</span></td><td><span class="tool-pill key">TAVILY_API_KEY</span> <span class="tool-pill free">Partial Free</span></td><td><span class="tool-pill free">Read-Only</span></td></tr>
+              <tr><td><code>deep_research</code></td><td><span class="tool-pill brain">Agentic</span></td><td><span class="tool-pill key">TAVILY_API_KEY</span></td><td><span class="tool-pill free">Saves .md</span></td></tr>
+              <tr><td><code>file_operations</code></td><td><span class="tool-pill brain">Agentic</span></td><td><span class="tool-pill free">Built-in</span></td><td><span class="tool-pill guard">No Delete · Secret Filter</span></td></tr>
+              <tr><td><code>execute_terminal_command</code></td><td><span class="tool-pill brain">Agentic</span></td><td><span class="tool-pill free">Built-in</span></td><td><span class="tool-pill guard">Destroyer Blocker</span></td></tr>
+              <tr><td><code>run_python_code</code></td><td><span class="tool-pill brain">Agentic</span></td><td><span class="tool-pill free">Built-in</span></td><td><span class="tool-pill guard">Regex Safety · 120s Cap</span></td></tr>
+              <tr><td><code>email_action</code></td><td><span class="tool-pill brain">Agentic</span></td><td><span class="tool-pill auth">jarvis login --mail</span></td><td><span class="tool-pill hitl">HITL on send</span></td></tr>
+              <tr><td><code>whatsapp_action</code></td><td><span class="tool-pill brain">Agentic</span></td><td><span class="tool-pill auth">jarvis login --whatsapp</span></td><td><span class="tool-pill hitl">HITL on send</span></td></tr>
+              <tr><td><code>telegram_action</code></td><td><span class="tool-pill brain">Agentic</span></td><td><span class="tool-pill auth">jarvis login --telegram</span></td><td><span class="tool-pill hitl">HITL on send</span></td></tr>
+              <tr><td><code>calendar_action</code></td><td><span class="tool-pill brain">Agentic</span></td><td><span class="tool-pill auth">jarvis login --calendar</span></td><td><span class="tool-pill free">Direct API</span></td></tr>
+              <tr><td><code>system_controller</code></td><td><span class="tool-pill brain">Both</span></td><td><span class="tool-pill free">Built-in</span></td><td><span class="tool-pill guard">27 OS Process Shields</span></td></tr>
+              <tr><td><code>clipboard_action</code></td><td><span class="tool-pill brain">Agentic</span></td><td><span class="tool-pill free">Built-in</span></td><td><span class="tool-pill free">Local OS</span></td></tr>
+              <tr><td><code>gui_controller</code></td><td><span class="tool-pill brain">Agentic</span></td><td><span class="tool-pill free">Local UIA + OCR</span></td><td><span class="tool-pill verify">expected_text + FailSafe</span></td></tr>
+              <tr><td><code>image_command</code></td><td><span class="tool-pill brain">Agentic</span></td><td><span class="tool-pill key">IMAGE_GEN_API_KEY</span> <span class="tool-pill free">Horde Fallback</span></td><td><span class="tool-pill free">Local Save</span></td></tr>
+              <tr><td><code>mobile_action</code></td><td><span class="tool-pill brain">Agentic</span></td><td><span class="tool-pill auth">Termux Paired</span></td><td><span class="tool-pill hitl">HITL on SMS &amp; Call</span></td></tr>
+              <tr><td><code>file_transfer_action</code></td><td><span class="tool-pill brain">Agentic</span></td><td><span class="tool-pill auth">Termux Paired</span></td><td><span class="tool-pill guard">Space Check + Token Auth</span></td></tr>
             </tbody>
           </table>
         </div>
+        <div class="callout info">
+          <span class="material-symbols-outlined">bolt</span>
+          <div class="callout-body"><p><strong>FastBrain multi-intent tools:</strong> FastBrain can emit multiple tool calls in a single turn using <code>system_controller</code> (apps, URLs, YouTube, volume, brightness, lock, sleep, screenshot) and <code>quick_web_search</code> (2-result Tavily basic snippet capped at 1,000 chars). Any request outside those scopes automatically invokes <code>escalate_to_agentic</code> for full AgenticBrain handoff.</p></div>
+        </div>
+
+        <h2 id="tools-control">Agent Control &amp; Clarification<a href="#tools-control" class="anchor material-symbols-outlined">link</a></h2>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead><tr><th>Tool</th><th>Actions &amp; Behavior</th><th>Key Rules</th></tr></thead>
+            <tbody>
+              <tr><td><code>ask_user</code></td><td>Opens the cyan Input Popup in Clarification Mode with <code>question</code> and optional <code>placeholder</code>, returning the user's reply as verified ground truth</td><td>Must be invoked alone in a step; pauses loop timeout clock via <code>consume_confirmation_wait_time()</code>; mutes background STT; never repeats if the user dismisses the popup</td></tr>
+              <tr><td><code>complete_task</code></td><td>Terminates the AgenticBrain loop and delivers the final Markdown <code>response</code> to Typing Popup and TTS</td><td>Requires verified tool observations first; always begins with an emotion tag such as <code>[focused]</code> or <code>[cheerful]</code></td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2 id="tools-memory">Memory &amp; Knowledge Retrieval<a href="#tools-memory" class="anchor material-symbols-outlined">link</a></h2>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead><tr><th>Tool</th><th>Actions &amp; Behavior</th><th>Limits &amp; Details</th></tr></thead>
+            <tbody>
+              <tr><td><code>memory_actions</code></td><td><code>recent_logs</code> (keyword-filtered episodic history: 2 days raw + 13 days summarized) or <code>lifetime_recall</code> (array of <code>entity</code> + <code>relation</code> lookups against the NetworkX graph)</td><td>Runs 100% locally on CPU via <code>BAAI/bge-small-en-v1.5</code>; pass one key per call; querying <code>entity: "User"</code> requires an explicit uppercase <code>relation</code> (e.g. <code>LIVES_IN</code>, <code>COLLEGE</code>)</td></tr>
+              <tr><td><code>search_actions</code> (<code>vault</code>)</td><td>Queries the local hybrid RAG index (BM25 + ChromaDB fused with RRF) across <code>Documents</code> and any folders added in the Unified Portal</td><td>Returns file name, absolute path, size, chunk count, and <code>COMPLETE FILE</code> vs. <code>PARTIAL FILE</code> status so the agent avoids redundant reads</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2 id="tools-search">Search, Webpage Reader &amp; Deep Research<a href="#tools-search" class="anchor material-symbols-outlined">link</a></h2>
+        <p><code>search_actions</code> runs through <code>SearchHub.py</code>, which executes up to <strong>4 sources in parallel</strong> (<code>web</code>, <code>arxiv</code>, <code>youtube</code>, <code>read_webpage</code>) and preserves successful results even if one source fails:</p>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead><tr><th>Tool / Parameter</th><th>Backend &amp; Key</th><th>Output &amp; Constraints</th></tr></thead>
+            <tbody>
+              <tr><td><code>search_actions</code> → <code>web</code></td><td>Tavily Advanced Search (<code>TAVILY_API_KEY</code>)</td><td>Top 5 sources with up to 20,000 chars raw content per source (combined observation capped at 15,000 chars); FastBrain uses basic 2-snippet <code>quick_web_search</code> (max 1,000 chars)</td></tr>
+              <tr><td><code>search_actions</code> → <code>read_webpage</code></td><td>Tavily Extract API (<code>TAVILY_API_KEY</code>)</td><td>Extracts clean Markdown from JavaScript-heavy webpages; truncated at 15,000 chars to protect context window</td></tr>
+              <tr><td><code>search_actions</code> → <code>arxiv</code></td><td>ArXiv API (zero key)</td><td>Top 3 relevance-ranked papers with title, publish date, category, authors, abstract, paper link, and direct PDF link</td></tr>
+              <tr><td><code>search_actions</code> → <code>youtube</code></td><td>YouTube Transcript API (zero key)</td><td>Supports standard links, <code>youtu.be</code>, Shorts, embed, live, and raw 11-char IDs; prioritizes 12 languages with Hindi/Indian-first order (<code>hi</code>, <code>en</code>, <code>en-IN</code>, <code>ur</code>, <code>pa</code>, <code>mr</code>, <code>gu</code>, <code>bn</code>, <code>ta</code>, <code>te</code>) before falling back to auto-generated captions; fails if captions are disabled or age/region-restricted</td></tr>
+              <tr><td><code>deep_research</code></td><td>Tavily Pro Async Research (<code>TAVILY_API_KEY</code> + optional <code>GEMINI_API_KEY</code>)</td><td>Polls every 10s (default timeout <code>240s</code> via <code>DEEP_RESEARCH_TIMEOUT</code>), appends clickable references, auto-names via Gemini (or safe slug fallback), and saves Markdown reports to <code>Documents/Jarvis/DeepResearch/</code></td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2 id="tools-engineering">Software Engineering &amp; Execution<a href="#tools-engineering" class="anchor material-symbols-outlined">link</a></h2>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead><tr><th>Tool</th><th>Supported Actions</th><th>Safety Guards &amp; Limits</th></tr></thead>
+            <tbody>
+              <tr><td><code>file_operations</code></td><td><code>repo_map</code>, <code>view</code> (single or batch <code>file_paths</code> + line range + inline image inspection for <code>.png</code>/<code>.jpg</code>/<code>.jpeg</code>/<code>.webp</code>/<code>.gif</code>), <code>replace_block</code> (exact single-match diff), <code>create</code> (single or batch <code>files[]</code>)</td><td><strong>No delete action exposed</strong>; <code>repo_map</code> defaults to depth 6 / 200 files / 1 MB cap and auto-blocks <code>.env*</code> secret files plus build/venv folders; <code>view</code> truncates head+tail at 15,000 chars; batch <code>create</code> allows up to 10 files (10 MB/file cap); every <code>.py</code> create/edit runs automatic <code>py_compile</code> syntax verification</td></tr>
+              <tr><td><code>execute_terminal_command</code></td><td>Persistent stateful CMD/Bash session that preserves working directory (<code>cd</code>) across calls, plus direct <code>ssh</code> command execution</td><td>Default 30s timeout auto-extends to <strong>180s</strong> for heavy installs (<code>pip</code>, <code>npm</code>, <code>git clone</code>, <code>winget</code>); 50,000-char output truncation; built-in <code>_is_system_destroyer</code> auto-blocker rejects disk/partition tools (<code>format</code>, <code>diskpart</code>, <code>bcdedit</code>, <code>vssadmin</code>, <code>Clear-Disk</code>) and recursive wipes targeting drive roots, Windows system folders, or user home</td></tr>
+              <tr><td><code>run_python_code</code></td><td>Executes temporary UTF-8 Python scripts inheriting the active terminal working directory</td><td>Hard <strong>120s timeout</strong> with recursive process-tree kill; <code>is_python_code_safe()</code> blocks <code>winreg</code>, <code>ExitWindows</code>, lethal <code>rmtree</code>/delete targets, and destructive shell calls; detects server-side LLM output truncation and guides recovery</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2 id="tools-comms">Communication &amp; Calendar<a href="#tools-comms" class="anchor material-symbols-outlined">link</a></h2>
+        <p>Outgoing messages on Email, WhatsApp, and Telegram always pause at the Agent Panel ZMQ confirmation gate (locked recipient, inline body/subject edit, 300s timeout). Read and fetch actions execute directly:</p>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead><tr><th>Tool</th><th>Exposed Actions</th><th>Setup &amp; Practical Constraints</th></tr></thead>
+            <tbody>
+              <tr><td><code>email_action</code></td><td><code>send</code> (single attachment, optional <code>tools/Messanger/contact_book.json</code> lookup, <span class="tool-pill hitl">HITL</span>) and <code>fetch</code> (date range <code>YYYY-MM-DD</code>, Gmail <code>X-GM-RAW</code> queries, optional <code>mark_as_read</code>)</td><td>Requires <code>jarvis login --mail</code> (IMAP/SMTP App Password). Uses <code>BODY.PEEK[]</code> so fetched emails remain unread unless requested; saves full fetched JSON dumps to <code>Data/SessionCookies/FetchedEmails/</code> and downloads attachments to <code>Documents/Jarvis/MediaVault/Email_Attachments/</code>. <strong>Email deletion is intentionally not exposed to the agent</strong></td></tr>
+              <tr><td><code>whatsapp_action</code></td><td><code>send</code> (text, image, video, document, or <code>.ogg</code> PTT voice note, <span class="tool-pill hitl">HITL</span>) and <code>fetch</code> (date range <code>YYYY-MM-DD</code>)</td><td>Requires <code>jarvis login --whatsapp</code> and local Baileys server (<code>:3000</code>). Accepts <strong>numeric phone numbers only</strong> (no contact names), verifies registration via <code>onWhatsApp</code>, and auto-prepends country code <code>91</code> to bare 10-digit numbers. <code>fetch</code> reads from the local Baileys SQLite DB up to <strong>250 messages</strong> per query</td></tr>
+              <tr><td><code>telegram_action</code></td><td><code>send</code> (text and multi-file <code>file_paths[]</code>, <span class="tool-pill hitl">HITL</span>) and <code>fetch</code> (UTC date range <code>YYYY-MM-DD</code>)</td><td>Requires <code>TELEGRAM_API_ID</code>, <code>TELEGRAM_API_HASH</code>, and <code>jarvis login --telegram</code>. Accepts Telegram usernames or international phone numbers and pulls live history directly from Telegram servers via Telethon</td></tr>
+              <tr><td><code>calendar_action</code></td><td><code>create</code>, <code>check</code>, and <code>delete</code> (by <code>event_id</code> or <code>summary_query</code>)</td><td>Requires <code>jarvis login --calendar</code> (Google Calendar OAuth2); executes directly without ZMQ HITL card</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2 id="tools-system">System Control, Apps &amp; Clipboard<a href="#tools-system" class="anchor material-symbols-outlined">link</a></h2>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead><tr><th>Tool</th><th>Capabilities</th><th>Built-In Safeguards &amp; Fallbacks</th></tr></thead>
+            <tbody>
+              <tr><td><code>system_controller</code></td><td><code>apps_to_open</code>, <code>apps_to_close</code>, <code>urls_to_open</code>, <code>youtube_play</code>, volume (<code>set</code>/<code>increase</code>/<code>decrease</code>), brightness (<code>set</code>/<code>increase</code>/<code>decrease</code>), and <code>system_action</code> (<code>lock</code>, <code>sleep</code>; plus <code>screenshot</code> via FastBrain)</td><td><strong>Smart Open (<code>open_any.py</code>):</strong> Resolves local files/folders, UNC paths, <code>%ENV%</code> paths, <code>file://</code> URIs, Windows URIs (<code>ms-settings:</code>, <code>mailto:</code>, <code>tel:</code>), localhost/IPs, 14 built-in web shortcuts, Windows built-ins, and fuzzy <code>AppOpener</code> matches; falls back to <code>https://www.&lt;brand&gt;.com</code> for unmatched 1–2 word names.<br><strong>Safe Close (<code>close_any.py</code>):</strong> Protects <strong>27 critical Windows processes</strong> plus JARVIS and all managed child services; closes File Explorer windows via <code>WM_CLOSE</code> without killing <code>explorer.exe</code>; preserves unsaved editor prompts (VS Code, Notepad, Word, Excel, PowerPoint); supports 50+ app aliases, UWP windows, and closing specific opened file windows.<br><strong>Volume fallback:</strong> Uses <code>pycaw</code> first, falling back to native Windows <code>WM_APPCOMMAND</code> messages if audio COM fails</td></tr>
+              <tr><td><code>clipboard_action</code></td><td><code>read</code> and <code>write</code> on the local Windows clipboard via <code>pyperclip</code></td><td>Zero setup. Separate from Mobile Bridge's cross-device phone clipboard sync (<code>clipboard_get</code> / <code>clipboard_set</code>)</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2 id="tools-gui">Visual GUI Automation<a href="#tools-gui" class="anchor material-symbols-outlined">link</a></h2>
+        <p><code>gui_controller</code> powers desktop visual interaction using a <strong>Hybrid Windows UI Automation (UIA) + RapidOCR (ONNX Runtime)</strong> Set-of-Mark pipeline — fully local with no OpenCV dependency:</p>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead><tr><th>Stage / Action</th><th>What It Does</th><th>Safety &amp; Accuracy Mechanisms</th></tr></thead>
+            <tbody>
+              <tr><td><code>observe</code></td><td>Captures a DPI-aware screenshot, walks the active foreground window + taskbar UIA tree alongside RapidOCR text detection, and merges up to <strong>200 numbered elements</strong> (blue boxes for UIA, red boxes for OCR, yellow ID badges)</td><td>MD5 screen-hash caching reuses elements when the screen is unchanged; returns both the annotated PNG inline and a coordinate/role listing</td></tr>
+              <tr><td><code>click_by_id</code>, <code>double_click_by_id</code>, <code>right_click_by_id</code></td><td>Clicks a numbered element from the latest <code>observe</code> list</td><td>Mandatory <code>expected_text</code> verification rejects mismatched IDs before clicking and returns fuzzy close-match hints; before/after screen-diff check warns the agent if the UI did not change</td></tr>
+              <tr><td><code>type</code>, <code>press_key</code>, <code>hotkey</code>, <code>scroll_up</code>, <code>scroll_down</code>, <code>drag_and_drop</code>, raw <code>click</code>/<code>hover</code></td><td>Full keyboard and mouse control with optional <code>clear_first</code>, <code>press_enter</code>, and <code>wait_after_action</code></td><td>Non-ASCII (Hindi/Unicode) and multiline strings automatically fall back to clipboard paste (<code>Ctrl+V</code>); PyAutoGUI corner FailSafe immediately aborts automation if the mouse hits a screen corner</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2 id="tools-creative-mobile">Image Generation &amp; Android Bridge<a href="#tools-creative-mobile" class="anchor material-symbols-outlined">link</a></h2>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead><tr><th>Tool</th><th>Actions &amp; Pipeline</th><th>Outputs, Fallbacks &amp; Limits</th></tr></thead>
+            <tbody>
+              <tr><td><code>image_command</code></td><td><code>generate</code> (text-to-image) and <code>edit</code> (image-to-image on an existing local file via <code>target_file</code>)</td><td><code>generate</code> runs a FastBrain prompt enhancer (turns raw or Hinglish requests into 60–100 word cinematic English prompts), calls your primary OpenAI-compatible image endpoint (1024×1024 PNG), and auto-falls back to free <strong>AI Horde</strong> with negative prompts and spoken wait-time updates. <code>edit</code> runs exclusively through AI Horde <code>img2img</code>. Images save to <code>Documents/Jarvis/GeneratedImages/</code> and open automatically on screen</td></tr>
+              <tr><td><code>mobile_action</code></td><td>15 structured Termux:API actions (<code>search_contacts</code>, <code>read_sms</code>, <code>send_sms</code>, <code>call_logs</code>, <code>make_call</code>, <code>get_notifications</code>, <code>dismiss_notification</code>, <code>set_wallpaper</code>, <code>open_on_phone</code>, <code>find_phone</code>, <code>location</code>, <code>device_status</code>, <code>record_audio</code>, <code>dialog_prompt</code>, <code>raw_command</code>)</td><td><code>send_sms</code> and <code>make_call</code> always trigger Agent Panel <span class="tool-pill hitl">HITL</span> cards; <code>raw_command</code> explicitly blocks bypassing SMS/call HITL. Full setup and action reference: <a href="#android">Android Bridge</a></td></tr>
+              <tr><td><code>file_transfer_action</code></td><td>Batch <code>pc_to_mobile</code> / <code>mobile_to_pc</code> transfers over local WiFi plus live <code>job_id</code> progress check and <code>cancel</code></td><td>Files over <strong>50 MB</strong> auto-run asynchronously in the background with HTTP <code>Range</code> resume, 50 MB destination free-space verification, and <code>__latest_photo__</code> / <code>__latest_screenshot__</code> shortcuts. Saves to <code>/sdcard/JarvisShare/</code> (phone) or <code>Documents/Jarvis/JarvisShare/</code> (PC)</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2 id="tools-mcp">External MCP Tools<a href="#tools-mcp" class="anchor material-symbols-outlined">link</a></h2>
+        <p>Any server configured via <code>jarvis mcp add</code> or <code>Data/mcp_servers.json</code> is merged dynamically into AgenticBrain by <code>get_all_tools()</code> and dispatched in parallel alongside native tools as <code>mcp__&lt;server&gt;__&lt;tool&gt;</code>. Changes hot-reload within ~2 seconds without restarting JARVIS. Full setup: <a href="#mcp">MCP Integration</a>.</p>
+
+        <h2 id="tools-examples">Example Commands<a href="#tools-examples" class="anchor material-symbols-outlined">link</a></h2>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead><tr><th>What You Say or Type</th><th>Brain &amp; Tools Triggered</th></tr></thead>
+            <tbody>
+              <tr><td><em>"Chrome kholo aur aaj ka weather batao"</em></td><td>FastBrain multi-intent → <code>system_controller</code> + <code>quick_web_search</code></td></tr>
+              <tr><td><em>"Is repo ka structure dekh kar login bug fix karo aur pytest chalao"</em></td><td>AgenticBrain → <code>file_operations</code> (<code>repo_map</code>, <code>view</code>, <code>replace_block</code>) + <code>execute_terminal_command</code></td></tr>
+              <tr><td><em>"Aaj ki unread emails fetch karo aur client ko status mail bhejo"</em></td><td>AgenticBrain → <code>email_action</code> (<code>fetch</code>) + <code>email_action</code> (<code>send</code> via ZMQ HITL card)</td></tr>
+              <tr><td><em>"Cyberpunk wallpaper banao aur phone ke lockscreen par laga do"</em></td><td>AgenticBrain → <code>image_command</code> + <code>file_transfer_action</code> + <code>mobile_action</code> (<code>set_wallpaper</code>)</td></tr>
+              <tr><td><em>"Is YouTube link ko summarize karo aur notes mein save kar do"</em></td><td>AgenticBrain → <code>search_actions</code> (<code>youtube</code>) + <code>file_operations</code> (<code>create</code>)</td></tr>
+            </tbody>
+          </table>
+        </div>
+
         <div class="feedback-bar" data-feedback="tools">
           <span class="feedback-label">Was this page helpful?</span>
           <button type="button" class="feedback-btn" data-value="yes"><span class="material-symbols-outlined">thumb_up</span><span>Yes</span></button>
@@ -2302,7 +2453,7 @@ style group_proactive fill:#818cf81a,stroke:#818cf866,stroke-width:1.5px,color:#
         <div class="pager" data-pager></div>
       </section>
 
-      <section class="doc-page" data-page="agent-panel" data-title="Agent Panel">
+      <section class="doc-page" data-page="agent-panel" data-title="Agent Panel" data-updated="2026-12-10">
         <nav class="page-breadcrumb" aria-label="Breadcrumb">
           <div class="breadcrumb-trail">
             <span class="breadcrumb-group">Interface</span>
@@ -2478,21 +2629,21 @@ style group_proactive fill:#818cf81a,stroke:#818cf866,stroke-width:1.5px,color:#
         <p>This is the trust anchor. When the agent needs to send an irreversible action — WhatsApp message, Telegram, Email, or destructive file operation — the panel raises a premium confirmation card that <strong>cannot be bypassed</strong>.</p>
         <div class="callout danger">
           <span class="material-symbols-outlined">gpp_maybe</span>
-          <div class="callout-body"><p><strong>Never bypassed.</strong> Even if the user says "just do it" in the voice prompt, <code>email_action</code>, <code>whatsapp_action</code>, and <code>telegram_action</code> <strong>always</strong> raise the confirmation card. The agent cannot auto-approve its own outgoing messages. This is enforced at the ZMQ boundary, not in the prompt.</p></div>
+          <div class="callout-body"><p><strong>Never bypassed.</strong> Even if the user says "just do it" in the voice prompt, outgoing <code>email_action</code>, <code>whatsapp_action</code>, <code>telegram_action</code>, and <code>mobile_action</code> (<code>send_sms</code>, <code>make_call</code>) <strong>always</strong> raise the confirmation card. The agent cannot auto-approve its own outgoing messages or calls. This is enforced in <code>executor.py</code> at the ZMQ boundary, not in the prompt.</p></div>
         </div>
         <h3 id="agent-panel-hitl-when">Actions that trigger the gate</h3>
         <div class="table-wrap">
           <table class="data-table">
-            <thead><tr><th>Platform</th><th>Tool</th><th>Irreversible?</th><th>Requires Confirm</th></tr></thead>
+            <thead><tr><th>Platform / Scope</th><th>Tool &amp; Action</th><th>Enforcement Mechanism</th><th>ZMQ HITL Card</th></tr></thead>
             <tbody>
-              <tr><td>WhatsApp</td><td><code>whatsapp_action</code></td><td>Yes — real contact</td><td>✅</td></tr>
-              <tr><td>Telegram</td><td><code>telegram_action</code></td><td>Yes — message/call</td><td>✅</td></tr>
-              <tr><td>Email</td><td><code>email_action</code></td><td>Yes — Gmail SMTP</td><td>✅</td></tr>
-              <tr><td>Phone SMS / Call</td><td><code>mobile_action</code> (<code>send_sms</code>, <code>make_call</code>)</td><td>Yes — carrier SMS / call</td><td>✅</td></tr>
-              <tr><td>File delete</td><td><code>file_operations</code> (delete)</td><td>Yes — disk-level</td><td>✅</td></tr>
-              <tr><td>Terminal</td><td><code>execute_terminal_command</code> (<code>rm -rf</code>)</td><td>Yes — blocked/asked</td><td>✅</td></tr>
-              <tr><td>Calendar</td><td><code>calendar_action</code> (create/delete)</td><td>Yes — external event</td><td>✅</td></tr>
-              <tr><td>Image gen</td><td><code>image_command</code></td><td>Depends on provider</td><td>⚠️ Varies</td></tr>
+              <tr><td>WhatsApp</td><td><code>whatsapp_action</code> (<code>send</code>)</td><td>Locked recipient + inline body edit</td><td>✅ Always</td></tr>
+              <tr><td>Telegram</td><td><code>telegram_action</code> (<code>send</code>)</td><td>Locked recipient + inline body edit</td><td>✅ Always</td></tr>
+              <tr><td>Email</td><td><code>email_action</code> (<code>send</code>)</td><td>Locked recipient + inline subject &amp; body edit</td><td>✅ Always</td></tr>
+              <tr><td>Phone SMS</td><td><code>mobile_action</code> (<code>send_sms</code>)</td><td>Locked number + inline SMS body edit</td><td>✅ Always</td></tr>
+              <tr><td>Phone Call</td><td><code>mobile_action</code> (<code>make_call</code>)</td><td>Locked number confirmation before dialing</td><td>✅ Always</td></tr>
+              <tr><td>Terminal &amp; Python</td><td><code>execute_terminal_command</code>, <code>run_python_code</code></td><td>Hard auto-blocker for lethal OS/disk commands (no ZMQ card)</td><td>🛡️ Auto-blocked</td></tr>
+              <tr><td>Files</td><td><code>file_operations</code></td><td><code>repo_map</code>, <code>view</code>, <code>replace_block</code>, <code>create</code> only (delete not exposed)</td><td>— N/A</td></tr>
+              <tr><td>Calendar &amp; Image Gen</td><td><code>calendar_action</code>, <code>image_command</code></td><td>Direct API execution</td><td>— Direct</td></tr>
             </tbody>
           </table>
         </div>
@@ -2562,7 +2713,7 @@ style group_proactive fill:#818cf81a,stroke:#818cf866,stroke-width:1.5px,color:#
         </ul>
         <div class="callout danger">
           <span class="material-symbols-outlined">timer</span>
-          <div class="callout-body"><p><strong>90-second expiry.</strong> Each confirmation has a 90-second timeout enforced by the agent (not the panel). If you don't decide in time, the agent autonomously aborts and logs <code>HITL TIMEOUT</code>. Approve fast or re-run the command.</p></div>
+          <div class="callout-body"><p><strong>300-second (5-minute) expiry.</strong> Each confirmation has a 300-second timeout enforced by <code>executor.py</code> (not the panel), and time spent waiting for your decision is excluded from the agent loop timeout. If you don't decide in time, the agent autonomously cancels the send and reports a timeout.</p></div>
         </div>
         <h2 id="agent-panel-controls">Controls &amp; Shortcuts<a href="#agent-panel-controls" class="anchor material-symbols-outlined">link</a></h2>
         <h3>Dragging</h3>
@@ -3710,7 +3861,7 @@ style group_proactive fill:#818cf81a,stroke:#818cf866,stroke-width:1.5px,color:#
           <div class="arch-flow-row"><span class="arch-flow-label">Phase 1</span><span class="arch-flow-node accent">Guard &amp; Flag</span><span class="arch-flow-arrow">→</span><span style="color: var(--text-dim); font-size: 0.88rem;">Acquire lock, set <code>_shutdown_started</code>, break main loop</span></div>
           <div class="arch-flow-row"><span class="arch-flow-label">Phase 2</span><span class="arch-flow-node accent">Graceful Signals</span><span class="arch-flow-arrow">→</span><span style="color: var(--text-dim); font-size: 0.88rem;">Restore console, set shutdown event, remove lock file, stop tray</span></div>
           <div class="arch-flow-row"><span class="arch-flow-label">Phase 3</span><span class="arch-flow-node purple">Save State</span><span class="arch-flow-arrow">→</span><span style="color: var(--text-dim); font-size: 0.88rem;">Persist LTM graph + Behavioral Pattern Engine</span></div>
-          <tr><td><strong>Timeout &amp; Pruning</strong></td><td>Thread-safe child tracking with auto-pruning of exited handles; 2.5s child grace + parent force-kill fallback</td></tr>
+          <div class="arch-flow-row"><span class="arch-flow-label">Phase 4</span><span class="arch-flow-node purple">Stop Workers</span><span class="arch-flow-arrow">→</span><span style="color: var(--text-dim); font-size: 0.88rem;">Cancel thread pool, stop Proactive Agent &amp; TTS audio</span></div>
           <div class="arch-flow-row"><span class="arch-flow-label">Phase 5</span><span class="arch-flow-node green">Parallel Teardown</span><span class="arch-flow-arrow">→</span><span style="color: var(--text-dim); font-size: 0.88rem;">8 services killed in parallel, 2.5s max each</span></div>
           <div class="arch-flow-row"><span class="arch-flow-label">Phase 6</span><span class="arch-flow-node green">Hard Exit</span><span class="arch-flow-arrow">→</span><span style="color: var(--text-dim); font-size: 0.88rem;">Process tree cleanup, <code>os._exit(0)</code></span></div>
         </div>
@@ -3754,7 +3905,7 @@ style group_proactive fill:#818cf81a,stroke:#818cf866,stroke-width:1.5px,color:#
               <tr><td><strong>Windows flags</strong></td><td><code>CREATE_NEW_PROCESS_GROUP</code> — Ctrl+Break propagates to children</td></tr>
               <tr><td><strong>Unix flags</strong></td><td><code>start_new_session=True</code> — separate session, no TTY hogging</td></tr>
               <tr><td><strong>Tree kill</strong></td><td><code>psutil.Process(pid).children(recursive=True)</code> — orphans impossible</td></tr>
-              <tr><td><strong>Timeout</strong></td><td>3s graceful terminate, then 2s force kill</td></tr>
+              <tr><td><strong>Timeout &amp; Pruning</strong></td><td>Thread-safe child tracking with auto-pruning of exited handles; 2.5s child grace + parent force-kill fallback</td></tr>
               <tr><td><strong>atexit registration</strong></td><td>Even uncaught exceptions trigger cleanup</td></tr>
               <tr><td><strong>Idempotent</strong></td><td>Called twice? Second is a no-op</td></tr>
             </tbody>
@@ -4188,7 +4339,7 @@ pip install -r requirements.txt</code></pre>
         <div class="pager" data-pager></div>
       </section>
 
-      <section class="doc-page" data-page="glossary" data-title="Glossary" data-updated="2026-11-07">
+      <section class="doc-page" data-page="glossary" data-title="Glossary" data-updated="2026-12-10">
         <nav class="page-breadcrumb" aria-label="Breadcrumb">
           <div class="breadcrumb-trail">
             <span class="breadcrumb-group">Reference Guide</span>
@@ -4212,7 +4363,7 @@ pip install -r requirements.txt</code></pre>
             <thead><tr><th>Term</th><th>Definition</th></tr></thead>
             <tbody>
               <tr><td><strong>AgenticBrain</strong></td><td>The stateful, multi-step reasoning brain. Handles complex engineering, communications, memory retrieval, and vision — up to 50 tool-using steps per run. Contrasts with FastBrain.</td></tr>
-              <tr><td><strong>AST</strong></td><td>Abstract Syntax Tree. JARVIS parses generated code as an AST before writing it, catching syntax errors without running the code.</td></tr>
+              <tr><td><strong>AST / Syntax Check</strong></td><td>Abstract Syntax Tree and Python bytecode compilation. JARVIS validates every generated or edited <code>.py</code> file via <code>py_compile</code> immediately after writing to catch syntax errors before execution.</td></tr>
               <tr><td><strong>AsyncExitStack</strong></td><td>Python's async context manager stack. JARVIS uses it to isolate MCP client task lifecycles and prevent cross-task cancellation bugs.</td></tr>
               <tr><td><strong>Azure Custom Keyword</strong></td><td>A wake-word model trained on Azure Speech Studio. Runs fully on-device after one-time training, achieving 97%+ accuracy. Fallback is Vosk.</td></tr>
             </tbody>
@@ -4257,7 +4408,7 @@ pip install -r requirements.txt</code></pre>
           <table class="data-table">
             <thead><tr><th>Term</th><th>Definition</th></tr></thead>
             <tbody>
-              <tr><td><strong>HITL</strong></td><td>Human-In-The-Loop. A safety mechanism where JARVIS pauses before irreversible actions (sending email, WhatsApp, deleting files) and asks for explicit confirmation via the Agent Panel. Enforced at the ZMQ layer, not just in the prompt.</td></tr>
+              <tr><td><strong>HITL</strong></td><td>Human-In-The-Loop. A safety mechanism where JARVIS pauses before irreversible outgoing communications (Email, WhatsApp, Telegram, Phone SMS, and Phone Calls) and asks for explicit confirmation via the Agent Panel with a 300-second timeout. Enforced at the ZMQ layer, not just in the prompt.</td></tr>
             </tbody>
           </table>
         </div>
@@ -4330,7 +4481,7 @@ pip install -r requirements.txt</code></pre>
             <thead><tr><th>Term</th><th>Definition</th></tr></thead>
             <tbody>
               <tr><td><strong>Sarvam</strong></td><td>An Indian TTS provider used for low-latency English + Hinglish text-to-speech. Falls back to Edge TTS if the API key is missing.</td></tr>
-              <tr><td><strong>Set-of-Mark (SOM)</strong></td><td>A computer-vision technique where the screen is divided into labeled regions with IDs. JARVIS uses SOM overlays with OpenCV edge detection for reliable GUI automation.</td></tr>
+              <tr><td><strong>Set-of-Mark (SOM)</strong></td><td>A GUI grounding technique where interactive screen elements are overlaid with numbered ID badges. JARVIS builds SOM overlays using Hybrid Windows UI Automation (UIA) and RapidOCR (ONNX Runtime) with mandatory <code>expected_text</code> verification.</td></tr>
             </tbody>
           </table>
         </div>
@@ -4340,7 +4491,7 @@ pip install -r requirements.txt</code></pre>
           <table class="data-table">
             <thead><tr><th>Term</th><th>Definition</th></tr></thead>
             <tbody>
-              <tr><td><strong>TTL</strong></td><td>Time-To-Live. JARVIS uses TTLs to auto-expire ephemeral state like screenshots (10 min), HITL confirmations (90 sec), and session artifacts.</td></tr>
+              <tr><td><strong>TTL</strong></td><td>Time-To-Live. JARVIS uses TTLs to auto-expire ephemeral state such as screenshots (10 min), Pending Inbox Buffer items (20 min), HITL confirmations (300 sec), and session artifacts.</td></tr>
             </tbody>
           </table>
         </div>
@@ -4374,7 +4525,7 @@ pip install -r requirements.txt</code></pre>
         <div class="pager" data-pager></div>
       </section>
 
-      <section class="doc-page" data-page="limitations" data-title="Known Limitations" data-updated="2026-11-07">
+      <section class="doc-page" data-page="limitations" data-title="Known Limitations" data-updated="2026-12-10">
         <nav class="page-breadcrumb" aria-label="Breadcrumb">
           <div class="breadcrumb-trail">
             <span class="breadcrumb-group">Reference Guide</span>
@@ -4437,8 +4588,8 @@ pip install -r requirements.txt</code></pre>
         <div class="callout danger">
           <span class="material-symbols-outlined">security</span>
           <div class="callout-body">
-            <p><strong>JARVIS runs with your Windows user permissions.</strong> It is not a sandbox. A sufficiently clever prompt-injection attack could theoretically cause it to run unintended local commands. <strong>The HITL confirmation gate protects outgoing comms and destructive file ops — not terminal commands.</strong></p>
-            <p>Recommendation: review <code>execute_terminal_command</code> behavior before enabling on a machine with sensitive credentials.</p>
+            <p><strong>JARVIS runs with your Windows user permissions.</strong> It is not a container sandbox. ZMQ HITL confirmation cards strictly gate all 5 outgoing communication actions (Email, WhatsApp, Telegram, Phone SMS, Phone Calls), <code>file_operations</code> does not expose file deletion, and <code>execute_terminal_command</code> + <code>run_python_code</code> enforce built-in destructive-command and unsafe-Python auto-blockers — but non-lethal local terminal commands execute directly without a confirmation card.</p>
+            <p>Recommendation: review <code>execute_terminal_command</code> and <code>run_python_code</code> safety rules in <code>tools/Terminal/terminalTool.py</code> before enabling on a machine with sensitive credentials.</p>
           </div>
         </div>
         <ul class="bullets">
@@ -4557,7 +4708,7 @@ pip install -r requirements.txt</code></pre>
         </ul>
 
         <h2 id="changelog-roadmap">Roadmap (unreleased)</h2>
-        <p>Planned features for v1.1 and beyond. No dates committed.</p>
+        <p>Planned features for v2.1 and beyond. No dates committed.</p>
         <ul class="bullets">
           <li>Progressive Web App (offline docs)</li>
           <li>Multi-user profiles</li>

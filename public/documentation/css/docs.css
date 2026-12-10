@@ -3080,3 +3080,110 @@ details.faq .faq-body {
     border: none !important;
   }
 }
+
+.tool-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.68rem;
+  font-weight: 500;
+  line-height: 1.45;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--text-dim);
+  vertical-align: middle;
+}
+
+.tool-pill + .tool-pill {
+  margin-left: 4px;
+}
+
+.tool-pill.hitl {
+  color: #f87171;
+  background: rgba(239, 68, 68, 0.1);
+  border-color: rgba(239, 68, 68, 0.32);
+}
+
+.tool-pill.guard {
+  color: #fbbf24;
+  background: rgba(245, 158, 11, 0.1);
+  border-color: rgba(245, 158, 11, 0.32);
+}
+
+.tool-pill.verify {
+  color: #38bdf8;
+  background: rgba(0, 212, 255, 0.1);
+  border-color: rgba(0, 212, 255, 0.32);
+}
+
+.tool-pill.auth {
+  color: #c084fc;
+  background: rgba(168, 85, 247, 0.1);
+  border-color: rgba(168, 85, 247, 0.32);
+}
+
+.tool-pill.key {
+  color: #fb923c;
+  background: rgba(249, 115, 22, 0.1);
+  border-color: rgba(249, 115, 22, 0.32);
+}
+
+.tool-pill.free {
+  color: #34d399;
+  background: rgba(16, 185, 129, 0.1);
+  border-color: rgba(16, 185, 129, 0.3);
+}
+
+.tool-pill.brain {
+  color: var(--accent);
+  background: rgba(0, 212, 255, 0.08);
+  border-color: rgba(0, 212, 255, 0.28);
+}
+
+[data-jarvis-theme="light"] .tool-pill.hitl {
+  color: #b91c1c;
+  background: rgba(220, 38, 38, 0.08);
+  border-color: rgba(220, 38, 38, 0.28);
+}
+
+[data-jarvis-theme="light"] .tool-pill.guard {
+  color: #b45309;
+  background: rgba(217, 119, 6, 0.08);
+  border-color: rgba(217, 119, 6, 0.28);
+}
+
+[data-jarvis-theme="light"] .tool-pill.verify {
+  color: #0369a1;
+  background: rgba(0, 136, 179, 0.08);
+  border-color: rgba(0, 136, 179, 0.28);
+}
+
+[data-jarvis-theme="light"] .tool-pill.auth {
+  color: #6d28d9;
+  background: rgba(124, 58, 237, 0.08);
+  border-color: rgba(124, 58, 237, 0.28);
+}
+
+[data-jarvis-theme="light"] .tool-pill.key {
+  color: #c2410c;
+  background: rgba(234, 88, 12, 0.08);
+  border-color: rgba(234, 88, 12, 0.28);
+}
+
+[data-jarvis-theme="light"] .tool-pill.free {
+  color: #047857;
+  background: rgba(5, 150, 105, 0.08);
+  border-color: rgba(5, 150, 105, 0.28);
+}
+
+@media print {
+  .tool-pill {
+    background: #f3f4f6 !important;
+    border: 1px solid #999 !important;
+    color: #000 !important;
+  }
+}

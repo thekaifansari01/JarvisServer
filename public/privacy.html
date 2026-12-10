@@ -347,7 +347,7 @@ h3 { font-size: clamp(1.02rem, 1.4vw, 1.16rem); letter-spacing: -0.02em; }
     <a href="/" class="brand">
       <span class="brand-mark"><span data-jarvis-logo data-jarvis-group="global" data-jarvis-init="idle" style="width:26px;height:26px;display:block;"></span></span>
       <span>JARVIS</span>
-      <span class="brand-ver">v1.0 · GPLv3</span>
+      <span class="brand-ver">v2.0 · GPLv3</span>
     </a>
 
     <div class="nav-links" id="navLinks">
@@ -420,7 +420,7 @@ h3 { font-size: clamp(1.02rem, 1.4vw, 1.16rem); letter-spacing: -0.02em; }
         <li><svg class="icon ok" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span>NetworkX memory graph, behavioral patterns, and rolling chat logs</span></li>
         <li><svg class="icon ok" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span>ChromaDB RAG vectors &amp; <code class="inline-code">BAAI/bge-small-en-v1.5</code> CPU embeddings</span></li>
         <li><svg class="icon ok" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span>Azure Custom Keyword &amp; Vosk wake-word detection models</span></li>
-        <li><svg class="icon ok" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span>Android Termux WebSocket bridge (bound strictly to LAN <code class="inline-code">:8090</code>)</span></li>
+        <li><svg class="icon ok" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span>Token-authenticated Android Termux WebSocket bridge (LAN <code class="inline-code">:8090</code> + UDP discovery <code class="inline-code">:8091</code>)</span></li>
         <li><svg class="icon ok" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span>20-minute RAM-only Pending Proactive Inbox Buffer (never written to disk)</span></li>
       </ul>
     </article>
@@ -507,6 +507,21 @@ h3 { font-size: clamp(1.02rem, 1.4vw, 1.16rem); letter-spacing: -0.02em; }
                 <td><span class="badge-plain">Local plaintext</span></td>
               </tr>
               <tr>
+                <td><code class="inline-code">Data/SessionCookies/FetchedEmails/</code></td>
+                <td>JSON dumps saved when AgenticBrain executes <code class="inline-code">email_action</code> (<code class="inline-code">fetch</code>)</td>
+                <td><span class="badge-plain">Local plaintext</span></td>
+              </tr>
+              <tr>
+                <td><code class="inline-code">Data/SessionCookies/mobile_bridge_token.json</code></td>
+                <td>Auto-generated 32-byte LAN pairing token (<code class="inline-code">X-Jarvis-Token</code>) and bridge settings</td>
+                <td><span class="badge-plain">Local plaintext</span></td>
+              </tr>
+              <tr>
+                <td><code class="inline-code">Data/logs/</code></td>
+                <td>Rotating core logs (<code class="inline-code">jarvis.log</code>) and isolated per-service subprocess logs</td>
+                <td><span class="badge-plain">Local plaintext</span></td>
+              </tr>
+              <tr>
                 <td><code class="inline-code">Data/cache/meta_cache.json</code></td>
                 <td>Cached OpenGraph link-preview metadata</td>
                 <td><span class="badge-plain">Local plaintext</span></td>
@@ -547,10 +562,10 @@ FALLBACK_MODEL=llama3.1</code></pre>
           <h2>HITL consent gates &amp; OS permission boundaries</h2>
           <button type="button" class="anchor-btn" data-hash="hitl"><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>#hitl</button>
         </div>
-        <p>Integrations for Gmail, WhatsApp, Telegram, and Google Calendar are strictly opt-in — background listeners do not boot unless you authenticate them via <code class="inline-code">jarvis login</code>. Every outgoing message, email, calendar mutation, or file deletion is intercepted at the <strong>ZMQ PUSH/PULL boundary</strong> (<code class="inline-code">:5556 / :5557</code>) with a locked recipient field and a 90-second automatic timeout.</p>
+        <p>Integrations for Gmail, WhatsApp, Telegram, and Google Calendar are strictly opt-in — background listeners do not boot unless you authenticate them via <code class="inline-code">jarvis login</code>. All 5 irreversible outgoing communication actions (Email, WhatsApp, Telegram, Android Phone SMS, and Android Phone Calls) are intercepted at the <strong>ZMQ PUSH/PULL boundary</strong> (<code class="inline-code">:5556 / :5557</code>) with a locked recipient field and a 300-second automatic timeout.</p>
         <div class="callout warn">
           <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><path d="M12 9v4M12 17h.01"/></svg>
-          <div><strong>Not a sandbox:</strong> JARVIS runs with your Windows user privileges. While HITL gates protect outgoing communications and destructive file ops (and <code class="inline-code">shlex</code> tokenization blocks system-path wipes), terminal commands are not container-isolated. Review <a href="/documentation/limitations#limitations-security">Known Security Boundaries</a> before deploying on sensitive workstations.</div>
+          <div><strong>Not a sandbox:</strong> JARVIS runs with your Windows user privileges. ZMQ HITL gates protect all 5 outgoing communication actions, <code class="inline-code">file_operations</code> does not expose file deletion, and <code class="inline-code">execute_terminal_command</code> + <code class="inline-code">run_python_code</code> enforce built-in destructive-command and unsafe-Python auto-blockers — but non-lethal local terminal commands are not container-isolated. Review <a href="/documentation/limitations#limitations-security">Known Security Boundaries</a> before deploying on sensitive workstations.</div>
         </div>
       </section>
 
@@ -649,6 +664,7 @@ FALLBACK_MODEL=llama3.1</code></pre>
       <h5>Documentation</h5>
       <ul>
         <li><a href="/documentation">Developer Guide</a></li>
+        <li><a href="/documentation/tools">Native Tools</a></li>
         <li><a href="/documentation/proactive">Proactive Engine</a></li>
         <li><a href="/documentation/mcp">MCP Servers</a></li>
         <li><a href="/documentation/lifecycle-shutdown">Lifecycle &amp; Shutdown</a></li>
@@ -963,7 +979,7 @@ FALLBACK_MODEL=llama3.1</code></pre>
         input.focus();
       } else if (low.indexOf('email') !== -1 || low.indexOf('whatsapp') !== -1 || low.indexOf('telegram') !== -1) {
         modeEl.textContent = 'AGENT PANEL · HITL CONSENT GATE';
-        out.innerHTML = '◆ Router → AGENTIC · email_action queued<br/>ZMQ :5556 raised recipient-locked HITL card (90s TTL)<br/>Press Ctrl+Enter to send or Esc to abort — never auto-approved';
+        out.innerHTML = '◆ Router → AGENTIC · email_action queued<br/>ZMQ :5556 raised recipient-locked HITL card (300s TTL)<br/>Press Ctrl+Enter to send or Esc to abort — never auto-approved';
         syncPopupBrand('hitl');
       } else {
         modeEl.textContent = 'FASTBRAIN · STATELESS EXECUTION';
