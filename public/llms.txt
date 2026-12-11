@@ -1,0 +1,54 @@
+# JARVIS OS Agent (v2.0)
+
+> Open-source autonomous AI operating system for Windows (GPLv3). Four isolated PyQt5 desktop overlays, dual-brain semantic routing, live mid-execution correction, ask_user clarification, ZMQ-enforced HITL gates, privacy-first Proactive Engine, 5-tier local memory with hybrid RAG, Android Termux bridge, and 18,000+ hot-reload MCP tools.
+
+- Website: https://jarvis-os-agent.vercel.app/
+- Full Docs (single file): https://jarvis-os-agent.vercel.app/llms-full.txt
+- Repository: https://github.com/thekaifansari01/Jarvis-OS-Agent
+
+## Getting Started
+- [Introduction](https://jarvis-os-agent.vercel.app/documentation/introduction.md): Overview of JARVIS OS Agent v2.0 — an open-source autonomous AI operating system for Windows with live mid-execution correction, 5-tier memory, privacy-first Proactive Engine, Android bridge, and 18,000+ MCP tools.
+- [Quick Start](https://jarvis-os-agent.vercel.app/documentation/quick-start.md): Get JARVIS running in under five minutes with a one-block install on Windows with Python 3.10+ and Node.js 18+.
+- [Installation](https://jarvis-os-agent.vercel.app/documentation/installation.md): Step by step installation walkthrough: clone, virtual environment, Python packages, WhatsApp bridge, global CLI registration, and optional MCP setup.
+
+## Configuration
+- [Environment Configuration](https://jarvis-os-agent.vercel.app/documentation/environment.md): Complete reference for JARVIS .env configuration: required variables, optional variables, local LLM usage, and supported OpenAI-compatible providers including Groq, OpenRouter, Gemini, Ollama, LM Studio, and vLLM.
+- [Voice Setup](https://jarvis-os-agent.vercel.app/documentation/voice.md): Complete voice setup for JARVIS: Azure Custom Keyword wake word with DSP conditioning and 5-gate acoustic verifier, Vosk KWS fallback, Deepgram Nova-2 STT with LTM vocabulary cache, and Sarvam TTS.
+- [Memory & RAG](https://jarvis-os-agent.vercel.app/documentation/memory.md): JARVIS five-tier memory architecture: episodic rolling history, weighted semantic property graph LTM, hybrid BM25 plus vector RAG with RRF fusion, ephemeral TTL state, and behavioral pattern engine.
+
+## Integrations
+- [MCP Integration](https://jarvis-os-agent.vercel.app/documentation/mcp.md): Model Context Protocol integration with 18,000+ community servers. Add MCP tools via jarvis mcp CLI or Data/mcp_servers.json with live hot-reload, auto-namespacing as mcp__server__tool, and native Windows npx resolution.
+- [Android Bridge](https://jarvis-os-agent.vercel.app/documentation/android.md): Control Android from Windows over token-authenticated local WiFi using Termux:API and WebSockets. Features 15 structured actions, HITL-guarded SMS and calls, resumable multi-GB background transfers, UDP LAN auto-discovery, live notification mirroring, and OTP auto-clipboard.
+- [Telegram Bot](https://jarvis-os-agent.vercel.app/documentation/telegram.md): Control your PC remotely via Telegram bot with live step updates, /silent voice-mute mode, /status checks, and mid-run live feedback.
+
+## Reference
+- [CLI Reference](https://jarvis-os-agent.vercel.app/documentation/cli.md): Complete JARVIS CLI reference: startup verbosity modes (--verbose, --debug, no_wake), live log viewer (jarvis logs), login, logout, memory, reset, bot, update, and live hot-reload MCP commands.
+- [Tools Reference](https://jarvis-os-agent.vercel.app/documentation/tools.md): Complete catalog of all 18 native AgenticBrain tools and 3 FastBrain tools in JARVIS: ask_user clarification, 5-tier memory and vault RAG, 4-way parallel search and Tavily Pro deep research, file operations, stateful terminal and Python execution with safety guards, Gmail, WhatsApp, Telegram, Google Calendar, system and app control, Hybrid UIA and RapidOCR GUI automation, image generation, Android bridge, and MCP external tools.
+- [Architecture](https://jarvis-os-agent.vercel.app/documentation/architecture.md): JARVIS dual-brain architecture: FastBrain and AgenticBrain, 3-tier semantic router fallback chain, provider failover, and ServiceWatchdog auto-recovery.
+
+## Interface
+- [Agent Panel](https://jarvis-os-agent.vercel.app/documentation/agent-panel.md): JARVIS Agent Panel: premium always-on-top overlay with live thought stream, HITL consent gates, 16 action-coded orb modes, ZMQ bridge over ports 5555 to 5557, and performance details.
+- [Typing Popup](https://jarvis-os-agent.vercel.app/documentation/typing-popup.md): JARVIS Typing Popup: file-IPC response surface with token streaming, TTS word sync, async image and link previews, markdown streaming stabilizer, and LRU image cache.
+- [STT Popup](https://jarvis-os-agent.vercel.app/documentation/stt-popup.md): JARVIS STT Popup: click-through voice input surface with 3-state animated waveform, 7-word truncation, Devanagari auto-detection with Nirmala UI font swap, and UDP datagram channel.
+- [Input Popup](https://jarvis-os-agent.vercel.app/documentation/input-popup.md): JARVIS Input Popup: Ctrl+Shift+J keyboard command surface with pulse-on-type animation, auto-height growth, Base64-safe subprocess IPC, and paste sanitization.
+- [UI Comparison](https://jarvis-os-agent.vercel.app/documentation/ui-comparison.md): Side-by-side comparison of all four JARVIS UI components: Agent Panel, Typing Popup, STT Popup, Input Popup. IPC mechanisms, positioning, persistence, and interaction models.
+
+## System
+- [Proactive Engine](https://jarvis-os-agent.vercel.app/documentation/proactive.md): JARVIS privacy-first Proactive Engine: real-time Gmail IMAP, WhatsApp Baileys, Telegram Telethon, Google Calendar, and Android Mobile Bridge listeners with two-tier voice alerts, system alerts, 20-minute Pending Inbox Buffer, and instant tool-free FastBrain reveal.
+- [Lifecycle & Shutdown](https://jarvis-os-agent.vercel.app/documentation/lifecycle-shutdown.md): JARVIS 14-step graceful shutdown: idempotent guard, 7 signal handlers, 6-phase choreography, parallel teardown in 2.6 seconds, SubprocessManager tree kill, lock file, and ServiceWatchdog.
+
+## Help
+- [Troubleshooting](https://jarvis-os-agent.vercel.app/documentation/troubleshooting.md): JARVIS troubleshooting guide with interactive diagnostic decision tree covering startup issues, voice problems, Agent Panel, MCP servers, WhatsApp, Telegram, and performance tuning.
+- [Frequently Asked Questions](https://jarvis-os-agent.vercel.app/documentation/faq.md): Common JARVIS questions answered: cost, hardware requirements, data safety, LLM support, MCP integration, and comparison with ChatGPT and Claude.
+- [Update & Rollback](https://jarvis-os-agent.vercel.app/documentation/update.md): How to update JARVIS OS Agent using the jarvis update CLI, the PowerShell update.ps1 one-liner, and channel switching. Includes rollback and what state is preserved during upgrades.
+- [Uninstall](https://jarvis-os-agent.vercel.app/documentation/uninstall.md): Complete removal of JARVIS OS Agent on Windows using jarvis uninstall or uninstall.ps1 with automatic Desktop backup for .env, memory graph, and MCP configuration.
+
+## Guides
+- [Custom Prompt Guide](https://jarvis-os-agent.vercel.app/documentation/custom-prompt.md): How to customize JARVIS personality, tone, language, and behavioral rules by editing SYSTEM_PROMPT and AGENT_SYSTEM_PROMPT in core/brain/Processor/Prompts.py. Includes what not to change.
+- [Bring Your Own Tool](https://jarvis-os-agent.vercel.app/documentation/byo-tool.md): Two ways to extend JARVIS: MCP servers via Data/mcp_servers.json or jarvis mcp CLI with hot-reload, or native tools by editing get_native_tools() in Prompts.py and handlers in executor.py.
+- [Data Model Reference](https://jarvis-os-agent.vercel.app/documentation/data-model.md): Complete JARVIS data storage reference: jarvis_memory, lifetime graph schema, behavioral patterns JSONL, RAG chunk metadata, rolling history, backup and restore commands, and migration between machines.
+
+## Reference Guide
+- [Glossary](https://jarvis-os-agent.vercel.app/documentation/glossary.md): Every acronym, protocol, and internal term used in JARVIS documentation defined in plain language: AgenticBrain, BM25, DPAPI, FastBrain, HITL, LTM, MCP, RAG, RRF, SOM, TTL, VAD, Vosk, ZMQ, and more.
+- [Known Limitations](https://jarvis-os-agent.vercel.app/documentation/limitations.md): Honest disclosure of JARVIS limitations: Windows-only platform support, low-end hardware tradeoffs, what it does not do, security and privacy boundaries, planned features, and what will never happen.
+- [Changelog](https://jarvis-os-agent.vercel.app/documentation/changelog.md): JARVIS OS Agent release history following Keep a Changelog and Semantic Versioning — covering v2.0.0 structured Android bridge, multi-process logging, Hybrid UIA + RapidOCR grounding, and v1.0.0 public release.

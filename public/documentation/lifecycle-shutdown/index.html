@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Lifecycle &amp; Shutdown — JARVIS OS Agent Docs</title>
+<meta name="description" content="JARVIS 14-step graceful shutdown: idempotent guard, 7 signal handlers, 6-phase choreography, parallel teardown in 2.6 seconds, SubprocessManager tree kill, lock file, and ServiceWatchdog." />
+<meta name="keywords" content="JARVIS OS Agent, Lifecycle &amp; Shutdown, Windows AI agent, documentation" />
+<meta name="author" content="Kaif Ansari" />
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+<meta name="googlebot" content="index, follow" />
+<meta name="theme-color" content="#05050a" />
+<meta name="color-scheme" content="dark light" />
+<script>
+(function(){
+  try {
+    var t = localStorage.getItem('jarvis-theme');
+    if (!t) t = (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) ? 'light' : 'dark';
+    document.documentElement.dataset.jarvisTheme = t;
+    if (t === 'light') {
+      var m = document.querySelector('meta[name="theme-color"]');
+      if (m) m.setAttribute('content', '#fafaf8');
+    }
+  } catch (e) {
+    document.documentElement.dataset.jarvisTheme = 'dark';
+  }
+})();
+</script>
+<meta name="format-detection" content="telephone=no" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="apple-mobile-web-app-title" content="JARVIS Docs" />
+<link rel="canonical" href="https://jarvis-os-agent.vercel.app/documentation/lifecycle-shutdown" />
+<link rel="alternate" type="text/markdown" href="/documentation/lifecycle-shutdown.md" title="Markdown version" />
+<link rel="sitemap" type="application/xml" title="Sitemap" href="https://jarvis-os-agent.vercel.app/sitemap.xml" />
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="JARVIS OS Agent" />
+<meta property="og:locale" content="en_US" />
+<meta property="og:title" content="Lifecycle &amp; Shutdown — JARVIS OS Agent Docs" />
+<meta property="og:description" content="JARVIS 14-step graceful shutdown: idempotent guard, 7 signal handlers, 6-phase choreography, parallel teardown in 2.6 seconds, SubprocessManager tree kill, lock file, and ServiceWatchdog." />
+<meta property="og:url" content="https://jarvis-os-agent.vercel.app/documentation/lifecycle-shutdown" />
+<meta property="og:image" content="https://jarvis-os-agent.vercel.app/screenshots/ui/agent-panel-hero.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:site" content="@thekaifansari01" />
+<meta name="twitter:creator" content="@thekaifansari01" />
+<meta name="twitter:title" content="Lifecycle &amp; Shutdown — JARVIS OS Agent Docs" />
+<meta name="twitter:description" content="JARVIS 14-step graceful shutdown: idempotent guard, 7 signal handlers, 6-phase choreography, parallel teardown in 2.6 seconds, SubprocessManager tree kill, lock file, and ServiceWatchdog." />
+<meta name="twitter:image" content="https://jarvis-os-agent.vercel.app/screenshots/ui/agent-panel-hero.png" />
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg' role='img' aria-label='JARVIS Infinity-J'%3E%3Cdefs%3E%3ClinearGradient id='jg1' x1='16' y1='16' x2='496' y2='496' gradientUnits='userSpaceOnUse'%3E%3Cstop offset='0%25' stop-color='%2300f0ff'/%3E%3Cstop offset='52%25' stop-color='%230066ff'/%3E%3Cstop offset='100%25' stop-color='%23a855f7'/%3E%3C/linearGradient%3E%3ClinearGradient id='jg2' x1='496' y1='16' x2='16' y2='496' gradientUnits='userSpaceOnUse'%3E%3Cstop offset='0%25' stop-color='%23a855f7'/%3E%3Cstop offset='52%25' stop-color='%230066ff'/%3E%3Cstop offset='100%25' stop-color='%2300f0ff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M168 24 L348 14 Q298 44 252 60 L204 92 L168 24 Z' fill='url(%23jg1)' fill-rule='evenodd' stroke='rgba(6%2C8%2C18%2C0.55)' stroke-width='1.15' stroke-linejoin='round'/%3E%3Cpath d='M348 14 C338 72 338 176 340 272 L298 232 L298 136 L260 186 L260 92 L302 58 C314 38 330 24 348 14 Z' fill='url(%23jg2)' fill-rule='evenodd' stroke='rgba(6%2C8%2C18%2C0.55)' stroke-width='1.15' stroke-linejoin='round'/%3E%3Cpath d='M172 110 C84 94 12 152 12 232 C12 310 70 350 132 346 C76 330 38 286 38 230 C38 164 98 118 172 110 Z' fill='url(%23jg1)' fill-rule='evenodd' stroke='rgba(6%2C8%2C18%2C0.55)' stroke-width='1.15' stroke-linejoin='round'/%3E%3Cpath d='M128 326 C74 322 46 280 46 230 C46 156 98 112 156 114 C194 115 224 138 258 172 L352 266 C392 306 434 300 456 266 C446 314 402 344 352 328 C316 316 288 288 216 214 C188 186 168 164 146 160 C104 154 78 188 78 230 C78 274 100 308 128 326 Z' fill='url(%23jg2)' fill-rule='evenodd' stroke='rgba(6%2C8%2C18%2C0.55)' stroke-width='1.15' stroke-linejoin='round'/%3E%3Cpath d='M346 114 C420 94 500 150 500 228 C500 302 448 354 386 348 C442 336 476 292 476 228 C476 164 412 122 346 138 L346 168 C402 152 450 184 450 236 C450 290 416 326 370 332 C410 318 432 284 432 236 C432 192 396 170 346 184 Z' fill='url(%23jg1)' fill-rule='evenodd' stroke='rgba(6%2C8%2C18%2C0.55)' stroke-width='1.15' stroke-linejoin='round'/%3E%3Cpath d='M228 234 L256 262 L176 346 C176 392 204 414 234 408 C256 404 260 378 260 342 L260 276 L300 314 L336 342 C332 422 282 478 216 478 C154 478 110 426 108 352 Z' fill='url(%23jg2)' fill-rule='evenodd' stroke='rgba(6%2C8%2C18%2C0.55)' stroke-width='1.15' stroke-linejoin='round'/%3E%3C/svg%3E" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="/documentation/css/docs.css" />
+
+<script type="application/ld+json">
+{"@context":"[https://schema.org](https://schema.org)","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://jarvis-os-agent.vercel.app/"},{"@type":"ListItem","position":2,"name":"Documentation","item":"https://jarvis-os-agent.vercel.app/documentation"},{"@type":"ListItem","position":3,"name":"Lifecycle & Shutdown","item":"https://jarvis-os-agent.vercel.app/documentation/lifecycle-shutdown"}]},{"@type":"TechArticle","headline":"Lifecycle & Shutdown","description":"JARVIS 14-step graceful shutdown: idempotent guard, 7 signal handlers, 6-phase choreography, parallel teardown in 2.6 seconds, SubprocessManager tree kill, lock file, and ServiceWatchdog.","articleSection":"System","url":"https://jarvis-os-agent.vercel.app/documentation/lifecycle-shutdown","datePublished":"2026-11-01","dateModified":"2026-12-09","proficiencyLevel":"Advanced","inLanguage":"en-US","isAccessibleForFree":true,"author":{"@type":"Person","name":"Kaif Ansari","url":"https://github.com/thekaifansari01"}}]}
+</script>
+</head>
+<body data-page="lifecycle-shutdown" data-brand-state="interrupt" data-prev-url="/documentation/proactive" data-next-url="/documentation/troubleshooting" data-raw-md="/documentation/lifecycle-shutdown.md">
+
+<a href="#doc-main" class="skip-link">Skip to content</a>
+<div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="topbar-left">
+      <button type="button" class="sidebar-toggle" id="sidebarToggle" aria-label="Toggle navigation" aria-expanded="false">
+        <svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+      <a href="/" class="brand">
+        <span class="brand-mark">
+          <span data-jarvis-logo data-jarvis-group="global" data-jarvis-init="interrupt" style="width:28px;height:28px;display:block;"></span>
+        </span>
+        JARVIS
+      </a>
+      <span class="brand-sep">/</span>
+      <a href="/documentation" class="brand-section">Docs</a>
+    </div>
+    <div class="topbar-center">
+      <button type="button" class="search-trigger" id="searchTrigger" aria-label="Search documentation">
+        <svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg>
+        <span>Search documentation...</span>
+        <span class="search-trigger-kbd"><kbd>Ctrl</kbd><kbd>K</kbd></span>
+      </button>
+    </div>
+    <div class="topbar-right">
+      <a href="/documentation/changelog" class="topbar-version">v2.0</a>
+      <a href="/llms.txt" class="topbar-link topbar-llm" title="AI-friendly documentation index">
+        <svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M8 16v-4l2 2 2-2v4M15 14h2"/></svg>
+        <span>llms.txt</span>
+      </a>
+      <button type="button" class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+        <span class="theme-icon-sun"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg></span>
+        <span class="theme-icon-moon"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></span>
+      </button>
+      <a href="https://github.com/thekaifansari01/Jarvis-OS-Agent" class="topbar-link" target="_blank" rel="noopener noreferrer">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56v-2c-3.2.69-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.23-1.28-5.23-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18.92-.26 1.91-.39 2.89-.39.98 0 1.97.13 2.89.39 2.21-1.49 3.18-1.18 3.18-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.69 5.39-5.25 5.68.41.35.78 1.05.78 2.11v3.13c0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
+        <span>GitHub</span>
+      </a>
+    </div>
+  </div>
+</header>
+
+<div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+<aside class="sidebar" id="sidebar" aria-label="Documentation navigation">
+  <div class="sidebar-group" data-group="getting-started">
+    <button type="button" class="sidebar-group-label" aria-expanded="true">
+      <span>Getting Started</span>
+      <svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+    </button>
+    <ul class="sidebar-list">
+      <li><a href="/documentation" data-page="introduction"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Introduction</a></li>
+      <li><a href="/documentation/quick-start" data-page="quick-start"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z"/></svg>Quick Start</a></li>
+      <li><a href="/documentation/installation" data-page="installation"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>Installation</a></li>
+    </ul>
+  </div>
+  <div class="sidebar-group" data-group="configuration">
+    <button type="button" class="sidebar-group-label" aria-expanded="true">
+      <span>Configuration</span>
+      <svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+    </button>
+    <ul class="sidebar-list">
+      <li><a href="/documentation/environment" data-page="environment"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>Environment</a></li>
+      <li><a href="/documentation/voice" data-page="voice"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="2" width="6" height="11" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 17v5M8 22h8"/></svg>Voice Setup</a></li>
+      <li><a href="/documentation/memory" data-page="memory"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/></svg>Memory &amp; RAG</a></li>
+    </ul>
+  </div>
+  <div class="sidebar-group" data-group="integrations">
+    <button type="button" class="sidebar-group-label" aria-expanded="true">
+      <span>Integrations</span>
+      <svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+    </button>
+    <ul class="sidebar-list">
+      <li><a href="/documentation/mcp" data-page="mcp"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 11h-1V7a2 2 0 0 0-2-2h-4V4a2 2 0 1 0-4 0v1H4a2 2 0 0 0-2 2v3.8h1.5a2.2 2.2 0 1 1 0 4.4H2V19a2 2 0 0 0 2 2h3.8v-1.5a2.2 2.2 0 1 1 4.4 0V21H16a2 2 0 0 0 2-2v-4h1a2 2 0 1 0 0-4z"/></svg>MCP Servers</a></li>
+      <li><a href="/documentation/android" data-page="android"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M11 18h2"/></svg>Android Bridge</a></li>
+      <li><a href="/documentation/telegram" data-page="telegram"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg>Telegram Bot</a></li>
+    </ul>
+  </div>
+  <div class="sidebar-group" data-group="reference">
+    <button type="button" class="sidebar-group-label" aria-expanded="true">
+      <span>Reference</span>
+      <svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+    </button>
+    <ul class="sidebar-list">
+      <li><a href="/documentation/cli" data-page="cli"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17l6-6-6-6M12 19h8"/></svg>CLI Commands</a></li>
+      <li><a href="/documentation/tools" data-page="tools"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>Tools</a></li>
+      <li><a href="/documentation/architecture" data-page="architecture"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="6" height="6" rx="1"/><rect x="15" y="3" width="6" height="6" rx="1"/><rect x="15" y="15" width="6" height="6" rx="1"/><path d="M9 6h6M12 6v12h3"/></svg>Architecture</a></li>
+    </ul>
+  </div>
+  <div class="sidebar-group" data-group="interface">
+    <button type="button" class="sidebar-group-label" aria-expanded="true">
+      <span>Interface</span>
+      <svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+    </button>
+    <ul class="sidebar-list">
+      <li><a href="/documentation/agent-panel" data-page="agent-panel"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 9h18M9 14h6"/></svg>Agent Panel</a></li>
+      <li><a href="/documentation/typing-popup" data-page="typing-popup"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H9l-5 3V6z"/></svg>Typing Popup</a></li>
+      <li><a href="/documentation/stt-popup" data-page="stt-popup"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M8 7v10M16 7v10M4 10v4M20 10v4"/></svg>STT Popup</a></li>
+      <li><a href="/documentation/input-popup" data-page="input-popup"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M8 14h8"/></svg>Input Popup</a></li>
+      <li><a href="/documentation/ui-comparison" data-page="ui-comparison"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="8" height="16" rx="1.5"/><rect x="13" y="4" width="8" height="16" rx="1.5"/></svg>UI Comparison</a></li>
+    </ul>
+  </div>
+  <div class="sidebar-group" data-group="system">
+    <button type="button" class="sidebar-group-label" aria-expanded="true">
+      <span>System</span>
+      <svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+    </button>
+    <ul class="sidebar-list">
+      <li><a href="/documentation/proactive" data-page="proactive"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9M13.73 21a2 2 0 0 1-3.46 0"/></svg>Proactive Engine</a></li>
+      <li><a href="/documentation/lifecycle-shutdown" data-page="lifecycle-shutdown" class="active" aria-current="page"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v10M18.36 6.64a9 9 0 1 1-12.73 0"/></svg>Lifecycle &amp; Shutdown</a></li>
+    </ul>
+  </div>
+  <div class="sidebar-group" data-group="help">
+    <button type="button" class="sidebar-group-label" aria-expanded="true">
+      <span>Help</span>
+      <svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+    </button>
+    <ul class="sidebar-list">
+      <li><a href="/documentation/troubleshooting" data-page="troubleshooting"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6V5a4 4 0 0 1 8 0v1M5 10h14M6 14h12M8 10v5a4 4 0 0 0 8 0v-5M3 13h2M19 13h2M4 8l2 2M20 8l-2 2M4 18l2-2M20 18l-2-2"/></svg>Troubleshooting</a></li>
+      <li><a href="/documentation/faq" data-page="faq"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3M12 17h.01"/></svg>FAQ</a></li>
+      <li><a href="/documentation/update" data-page="update"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M8 11l4 4 4-4M4 19h16"/></svg>Update</a></li>
+      <li><a href="/documentation/uninstall" data-page="uninstall"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14M10 11v6M14 11v6"/></svg>Uninstall</a></li>
+    </ul>
+  </div>
+  <div class="sidebar-group" data-group="guides">
+    <button type="button" class="sidebar-group-label" aria-expanded="true">
+      <span>Guides</span>
+      <svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+    </button>
+    <ul class="sidebar-list">
+      <li><a href="/documentation/custom-prompt" data-page="custom-prompt"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/></svg>Custom Prompt</a></li>
+      <li><a href="/documentation/byo-tool" data-page="byo-tool"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>Bring Your Own Tool</a></li>
+      <li><a href="/documentation/data-model" data-page="data-model"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v6c0 1.66 3.58 3 8 3s8-1.34 8-3V5M4 11v6c0 1.66 3.58 3 8 3s8-1.34 8-3v-6"/></svg>Data Model</a></li>
+    </ul>
+  </div>
+  <div class="sidebar-group" data-group="reference-extra">
+    <button type="button" class="sidebar-group-label" aria-expanded="true">
+      <span>Reference Guide</span>
+      <svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+    </button>
+    <ul class="sidebar-list">
+      <li><a href="/documentation/glossary" data-page="glossary"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 4h7a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H2V4zM22 4h-7a3 3 0 0 0-3 3v13a2 2 0 0 1 2-2h8V4z"/></svg>Glossary</a></li>
+      <li><a href="/documentation/limitations" data-page="limitations"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0zM12 9v4M12 17h.01"/></svg>Known Limitations</a></li>
+      <li><a href="/documentation/changelog" data-page="changelog"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5M12 7v5l3 2"/></svg>Changelog</a></li>
+    </ul>
+  </div>
+  <div class="sidebar-footer">
+    <a href="/"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Back to Home</a>
+    <a href="https://github.com/thekaifansari01/Jarvis-OS-Agent" target="_blank" rel="noopener noreferrer"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 18l6-6-6-6M8 6l-6 6 6 6"/></svg>Source Code</a>
+    <a href="https://github.com/thekaifansari01/Jarvis-OS-Agent/issues" target="_blank" rel="noopener noreferrer"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6V5a4 4 0 0 1 8 0v1M5 10h14M6 14h12M8 10v5a4 4 0 0 0 8 0v-5M3 13h2M19 13h2M4 8l2 2M20 8l-2 2M4 18l2-2M20 18l-2-2"/></svg>Report Issue</a>
+  </div>
+</aside>
+
+<div class="layout">
+  <div aria-hidden="true"></div>
+
+  <main class="content-wrap" id="doc-main">
+    <article class="article">
+      <section class="doc-page active" data-page="lifecycle-shutdown" data-title="Lifecycle &amp; Shutdown">
+        <nav class="page-breadcrumb" aria-label="Breadcrumb">
+          <div class="breadcrumb-trail">
+            <a href="/documentation" class="breadcrumb-home">Docs</a>
+            <span class="breadcrumb-sep">›</span>
+            <span class="breadcrumb-group">System</span>
+            <span class="breadcrumb-sep">›</span>
+            <strong class="breadcrumb-current">Lifecycle &amp; Shutdown</strong>
+          </div>
+          <div class="breadcrumb-actions">
+            <span class="page-updated">Updated Dec 9, 2026</span>
+            <span class="page-read">~8 min read</span>
+            <a href="/documentation/lifecycle-shutdown.md" class="raw-md-btn" target="_blank" rel="noopener" title="View raw Markdown">
+              <svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M8 16v-4l2 2 2-2v4M15 14h2"/></svg>
+              <span class="copy-page-label">Raw .md</span>
+            </a>
+            <button type="button" class="copy-page-btn" id="copyPageBtn" data-raw-md="/documentation/lifecycle-shutdown.md" title="Copy page as Markdown" aria-label="Copy page as Markdown">
+              <span class="copy-page-icon"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></span>
+              <span class="copy-page-label">Copy as Markdown</span>
+            </button>
+          </div>
+        </nav>
+
+<h1 id="lifecycle-shutdown">Lifecycle & Shutdown</h1>
+<div class="ui-hero-banner">
+          <div class="badge-row">
+            <span class="ui-hero-badge live"><span class="dot"></span>Graceful</span>
+            <span class="ui-hero-badge"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>Signal-Safe</span>
+            <span class="ui-hero-badge"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M6 12h3l2-4 2 8 2-4h3"/></svg>Watchdog</span>
+            <span class="ui-hero-badge"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5"/></svg>Auto-Recovery</span>
+          </div>
+          <div class="ui-hero-title">Lifecycle &amp; Shutdown</div>
+          <p>JARVIS ships 8 background services (including the Unified Portal), 3 Qt overlays, a Node.js bridge, and dozens of subprocesses. Every one of them needs to die cleanly — but the memory graph, behavioral patterns, and session state must survive. The lifecycle system is a 14-step graceful shutdown choreography guarded by an idempotent flag, 7 signal handlers, and a parallel service-teardown that completes in ~2.6 seconds.</p>
+        </div>
+<div class="ui-feature-grid">
+          <div class="ui-feature-card"><div class="icon-wrap"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></div><h4>Idempotent Guard</h4><p>Double Ctrl+C is safe — the second press returns instantly.</p></div>
+          <div class="ui-feature-card"><div class="icon-wrap"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9M13.73 21a2 2 0 0 1-3.46 0"/></svg></div><h4>7 Exit Paths</h4><p>Ctrl+C, Ctrl+Break, window close, logoff, shutdown — all covered.</p></div>
+          <div class="ui-feature-card"><div class="icon-wrap"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2zM17 21v-8H7v8M7 3v5h8"/></svg></div><h4>State Preserved</h4><p>LTM graph and behavioral engine save before any process is killed.</p></div>
+          <div class="ui-feature-card"><div class="icon-wrap"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 14l4-4M3.34 19a10 10 0 1 1 17.32 0"/></svg></div><h4>2.6s Total</h4><p>8 services tear down in parallel, not sequentially.</p></div>
+        </div>
+<h2 id="lifecycle-triggers">When Shutdown Triggers<a href="#lifecycle-triggers" class="anchor" aria-label="Copy link to When Shutdown Triggers"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
+<p>JARVIS registers handlers for every standard exit path — plus a few Windows-specific ones that signals alone can't catch:</p>
+<div class="table-wrap"><table class="data-table"><thead><tr><th>#</th><th>Trigger</th><th>OS Event / Signal</th><th>Handler</th></tr></thead><tbody><tr><td>1</td><td><strong>Ctrl + C</strong></td><td><code>SIGINT</code></td><td><code>signal_handler()</code></td></tr><tr><td>2</td><td><strong>Ctrl + Break</strong></td><td><code>SIGBREAK</code></td><td><code>signal_handler()</code></td></tr><tr><td>3</td><td><strong>External taskkill</strong></td><td><code>SIGTERM</code></td><td><code>signal_handler()</code></td></tr><tr><td>4</td><td><strong>Window X button</strong></td><td><code>CTRL_CLOSE_EVENT (2)</code></td><td><code>_win_ctrl_handler()</code></td></tr><tr><td>5</td><td><strong>Windows logoff</strong></td><td><code>CTRL_LOGOFF_EVENT (5)</code></td><td><code>_win_ctrl_handler()</code></td></tr><tr><td>6</td><td><strong>System shutdown</strong></td><td><code>CTRL_SHUTDOWN_EVENT (6)</code></td><td><code>_win_ctrl_handler()</code></td></tr><tr><td>7</td><td><strong>Tray → Exit</strong></td><td>GUI click</td><td><code>shutdown_jarvis()</code></td></tr><tr><td>8</td><td><strong>Python process exit</strong></td><td><code>atexit</code></td><td>Lambda → <code>shutdown_jarvis()</code></td></tr><tr><td>9</td><td><strong>Main loop end</strong></td><td>—</td><td><code>finally</code> block</td></tr></tbody></table></div>
+<div class="callout warning"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0zM12 9v4M12 17h.01"/></svg><div class="callout-body"><p><strong>Signals alone don't catch the X button.</strong> On Windows, clicking the window close button sends <code>CTRL_CLOSE_EVENT</code> — not <code>SIGTERM</code>. Without the <code>ctypes.windll.kernel32.SetConsoleCtrlHandler</code> registration, JARVIS would hang as a zombie process whenever you closed the console window.</p></div></div>
+<h2 id="lifecycle-sequence">The 14-Step Shutdown Sequence<a href="#lifecycle-sequence" class="anchor" aria-label="Copy link to The 14-Step Shutdown Sequence"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
+<p>Every shutdown follows the same 6-phase choreography. Each phase is guarded — if it fails, the next still runs.</p>
+<div class="arch-flow">
+          <div class="arch-flow-row"><span class="arch-flow-label">Phase 1</span><span class="arch-flow-node accent">Guard &amp; Flag</span><span class="arch-flow-arrow">→</span><span style="color: var(--text-dim); font-size: 0.88rem;">Acquire lock, set <code>_shutdown_started</code>, break main loop</span></div>
+          <div class="arch-flow-row"><span class="arch-flow-label">Phase 2</span><span class="arch-flow-node accent">Graceful Signals</span><span class="arch-flow-arrow">→</span><span style="color: var(--text-dim); font-size: 0.88rem;">Restore console, set shutdown event, remove lock file, stop tray</span></div>
+          <div class="arch-flow-row"><span class="arch-flow-label">Phase 3</span><span class="arch-flow-node purple">Save State</span><span class="arch-flow-arrow">→</span><span style="color: var(--text-dim); font-size: 0.88rem;">Persist LTM graph + Behavioral Pattern Engine</span></div>
+          <div class="arch-flow-row"><span class="arch-flow-label">Phase 4</span><span class="arch-flow-node purple">Stop Workers</span><span class="arch-flow-arrow">→</span><span style="color: var(--text-dim); font-size: 0.88rem;">Cancel thread pool, stop Proactive Agent &amp; TTS audio</span></div>
+          <div class="arch-flow-row"><span class="arch-flow-label">Phase 5</span><span class="arch-flow-node green">Parallel Teardown</span><span class="arch-flow-arrow">→</span><span style="color: var(--text-dim); font-size: 0.88rem;">8 services killed in parallel, 2.5s max each</span></div>
+          <div class="arch-flow-row"><span class="arch-flow-label">Phase 6</span><span class="arch-flow-node green">Hard Exit</span><span class="arch-flow-arrow">→</span><span style="color: var(--text-dim); font-size: 0.88rem;">Process tree cleanup, <code>os._exit(0)</code></span></div>
+        </div>
+<div class="callout success"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z"/></svg><div class="callout-body"><p><strong>Parallel teardown = 8× speedup.</strong> 8 services × 2.5s timeout = 20s if sequential. But <code>stop_all_services()</code> spawns 8 threads — total wall-clock is ~2.5s regardless of count. Shutdown stays under 3 seconds on any hardware.</p></div></div>
+<div class="callout info"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 16v-4M12 8h.01"/></svg><div class="callout-body"><p><strong>Why <code>os._exit()</code> not <code>sys.exit()</code>?</strong> <code>sys.exit()</code> runs more Python cleanup — atexit handlers, finally blocks, garbage collection. But JARVIS has already done all cleanup manually. <code>os._exit()</code> skips everything — guaranteeing no stray handler accidentally respawns a thread or writes to a corrupted state during teardown.</p></div></div>
+<div class="storyboard">
+          <div class="frame"><div class="frame-time">0 ms</div><div class="frame-desc">Signal received — guard acquires lock</div></div>
+          <span class="arrow">→</span>
+          <div class="frame"><div class="frame-time">10 ms</div><div class="frame-desc">Console restored, lock file removed</div></div>
+          <span class="arrow">→</span>
+          <div class="frame"><div class="frame-time">300 ms</div><div class="frame-desc">LTM graph + behavioral engine saved</div></div>
+          <span class="arrow">→</span>
+          <div class="frame"><div class="frame-time">800 ms</div><div class="frame-desc">Thread pool cancelled, TTS stopped</div></div>
+          <span class="arrow">→</span>
+          <div class="frame"><div class="frame-time">2.5 s</div><div class="frame-desc">All 8 services terminated in parallel</div></div>
+          <span class="arrow">→</span>
+          <div class="frame"><div class="frame-time">2.6 s</div><div class="frame-desc"><code>os._exit(0)</code> — clean exit</div></div>
+        </div>
+<div class="callout warning"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0zM12 9v4M12 17h.01"/></svg><div class="callout-body"><p><strong>Second Ctrl+C is safe.</strong> The <code>_shutdown_started</code> flag returns instantly from <code>shutdown_jarvis()</code>. Users instinctively mash Ctrl+C when shutdown is slow — no double-kill, no exception, no half-state.</p></div></div>
+<h2 id="lifecycle-subprocess">Subprocess Manager — Process Tree Control<a href="#lifecycle-subprocess" class="anchor" aria-label="Copy link to Subprocess Manager — Process Tree Control"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
+<p>Every spawned process is tracked by a singleton <code>SubprocessManager</code> registered with <code>atexit</code>:</p>
+<div class="arch-flow">
+          <div class="arch-flow-row"><span class="arch-flow-label">Manager</span><span class="arch-flow-node purple">SubprocessManager</span><span style="color: var(--text-muted); font-size: 0.75rem;">singleton · atexit-registered</span></div>
+          <div class="arch-flow-row"><span class="arch-flow-label">Children</span><span class="arch-flow-node">AgentPanel</span><span class="arch-flow-node">SttPopup</span><span class="arch-flow-node">Baileys</span><span class="arch-flow-node">MobileBridge</span><span class="arch-flow-node">MCP</span></div>
+          <div class="arch-flow-row"><span class="arch-flow-label">Kill</span><span class="arch-flow-node green">psutil recursive tree</span><span style="color: var(--text-muted); font-size: 0.75rem;">3s graceful → 2s force</span></div>
+        </div>
+<div class="table-wrap"><table class="data-table"><thead><tr><th>Feature</th><th>Behavior</th></tr></thead><tbody><tr><td><strong>Singleton pattern</strong></td><td>One manager, one process registry</td></tr><tr><td><strong>Windows flags</strong></td><td><code>CREATE_NEW_PROCESS_GROUP</code> — Ctrl+Break propagates to children</td></tr><tr><td><strong>Unix flags</strong></td><td><code>start_new_session=True</code> — separate session, no TTY hogging</td></tr><tr><td><strong>Tree kill</strong></td><td><code>psutil.Process(pid).children(recursive=True)</code> — orphans impossible</td></tr><tr><td><strong>Timeout & Pruning</strong></td><td>Thread-safe child tracking with auto-pruning of exited handles; 2.5s child grace + parent force-kill fallback</td></tr><tr><td><strong>atexit registration</strong></td><td>Even uncaught exceptions trigger cleanup</td></tr><tr><td><strong>Idempotent</strong></td><td>Called twice? Second is a no-op</td></tr></tbody></table></div>
+<div class="callout info"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 16v-4M12 8h.01"/></svg><div class="callout-body"><p><strong><code>CREATE_NEW_PROCESS_GROUP</code> matters.</strong> Without it, Ctrl+C in the console would propagate to ALL child processes at once — Qt overlays would crash mid-render, Node.js would abandon partial writes. With it, the manager sequences shutdown — graceful, one service at a time.</p></div></div>
+<h2 id="lifecycle-lock">The Lock File — One Instance Only<a href="#lifecycle-lock" class="anchor" aria-label="Copy link to The Lock File — One Instance Only"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
+<p>JARVIS refuses to start if another instance is already running. A lock file with the current PID prevents duplicate launches:</p>
+<div class="arch-flow">
+          <div class="arch-flow-row"><span class="arch-flow-label">Startup</span><span class="arch-flow-node accent">create_lock_file()</span><span class="arch-flow-arrow">→</span><span style="color: var(--text-dim); font-size: 0.88rem;">Writes current PID</span></div>
+          <div class="arch-flow-row"><span class="arch-flow-label">Second launch</span><span class="arch-flow-node">is_jarvis_running()</span><span class="arch-flow-arrow">→</span><span style="color: var(--text-dim); font-size: 0.88rem;">Checks if PID is alive</span></div>
+          <div class="arch-flow-row"><span class="arch-flow-label">On shutdown</span><span class="arch-flow-node green">remove_lock_file()</span><span class="arch-flow-arrow">→</span><span style="color: var(--text-dim); font-size: 0.88rem;">Frees JARVIS for next launch</span></div>
+        </div>
+<div class="callout warning"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0zM12 9v4M12 17h.01"/></svg><div class="callout-body"><p><strong>Stale lock file.</strong> If JARVIS crashes hard (<code>taskkill /F /IM python.exe</code>), the atexit handler may not run — the lock file lingers. Next startup shows "Already running" even though nothing is. <strong>Fix:</strong> delete the lock file manually, or check Task Manager for the rogue <code>python.exe</code> and kill it.</p></div></div>
+<h2 id="lifecycle-watchdog">Service Watchdog — Auto-Recovery<a href="#lifecycle-watchdog" class="anchor" aria-label="Copy link to Service Watchdog — Auto-Recovery"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
+<p>The watchdog thread checks every service on a 5-second interval. If one crashes, it restarts — but only if credentials exist and the service is <em>supposed</em> to be running.</p>
+<div class="arch-flow">
+          <div class="arch-flow-row"><span class="arch-flow-label">Check</span><span class="arch-flow-node accent">Every 5s</span><span class="arch-flow-arrow">→</span><span style="color: var(--text-dim); font-size: 0.88rem;">Is service running?</span></div>
+          <div class="arch-flow-row"><span class="arch-flow-label">If down</span><span class="arch-flow-node">Has creds?</span><span class="arch-flow-arrow">→</span><span style="color: var(--text-dim); font-size: 0.88rem;">No → skip (log once/min)</span></div>
+          <div class="arch-flow-row"><span class="arch-flow-label">If ready</span><span class="arch-flow-node purple">Restart</span><span class="arch-flow-arrow">→</span><span style="color: var(--text-dim); font-size: 0.88rem;">After 3 strikes → 120s backoff</span></div>
+        </div>
+<div class="table-wrap"><table class="data-table"><thead><tr><th>Service</th><th>Port</th><th>Ready Check</th><th>Creds Required</th></tr></thead><tbody><tr><td><strong>Baileys (WhatsApp)</strong></td><td><code>:3000</code></td><td>—</td><td><code>auth_info_baileys/creds.json</code></td></tr><tr><td><strong>STT Popup</strong></td><td>UDP <code>:5556</code></td><td>—</td><td>Microphone available</td></tr><tr><td><strong>Mobile Bridge</strong></td><td><code>:8090</code></td><td>—</td><td>Always true</td></tr><tr><td><strong>Indexer Dashboard</strong></td><td><code>:8080</code></td><td><code>is_rag_engine_init_started</code></td><td>Always true</td></tr><tr><td><strong>Unified Portal</strong></td><td><code>:8000</code></td><td><code>is_rag_engine_init_started</code> AND bridge running</td><td>Both backends reachable</td></tr><tr><td><strong>Telegram Remote</strong></td><td>—</td><td><code>is_telegram_remote_init_started</code></td><td><code>telegram_bot_token.enc</code></td></tr><tr><td><strong>MCP Manager</strong></td><td>—</td><td><code>is_mcp_ready</code></td><td><code>is_mcp_enabled</code></td></tr></tbody></table></div>
+<div class="callout success"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9 12l2 2 4-4"/></svg><div class="callout-body"><p><strong>Smart skip.</strong> If WhatsApp login isn't done (no <code>creds.json</code>), the watchdog doesn't restart Baileys — it skips entirely. Logs once per minute. This is production-grade: don't retry things that aren't meant to run.</p></div></div>
+<div class="callout warning"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0zM12 9v4M12 17h.01"/></svg><div class="callout-body"><p><strong>3 strikes + 120s backoff.</strong> If a service fails 3 times consecutively (e.g., port conflict), the watchdog backs off for 120 seconds. Prevents infinite restart loops from melting the CPU.</p></div></div>
+<h2 id="lifecycle-tray">System Tray Integration<a href="#lifecycle-tray" class="anchor" aria-label="Copy link to System Tray Integration"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
+<p>When you minimize the console, it hides to the system tray — not the taskbar. A daemon thread checks the window state every 250ms.</p>
+<div class="table-wrap"><table class="data-table"><thead><tr><th>Action</th><th>Effect</th></tr></thead><tbody><tr><td><strong>Left-click tray icon</strong></td><td>Restore console, lock window size</td></tr><tr><td><strong>Right-click → Open Jarvis</strong></td><td>Restore + foreground</td></tr><tr><td><strong>Right-click → Exit Jarvis</strong></td><td>Graceful shutdown</td></tr><tr><td><strong>Minimize console</strong></td><td>Auto-hide to tray (250ms poll)</td></tr><tr><td><strong>Close window</strong></td><td>Full shutdown (via CTRL_CLOSE)</td></tr></tbody></table></div>
+<div class="callout info"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 16v-4M12 8h.01"/></svg><div class="callout-body"><p><strong>Optional dependency.</strong> <code>pystray</code> and <code>PIL</code> are not installed by default. Without them JARVIS still runs — you just can't minimize to tray. Install: <code>pip install pystray pillow</code>.</p></div></div>
+<h2 id="lifecycle-console">Console Locking (Windows Polish)<a href="#lifecycle-console" class="anchor" aria-label="Copy link to Console Locking (Windows Polish)"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
+<p>On Windows, JARVIS locks the console window to a specific size and style — 96 × 28 grid, 860 × 540 pixels, resize buttons removed. This is polish, not restriction.</p>
+<div class="table-wrap"><table class="data-table"><thead><tr><th>Console Type</th><th>Behavior</th></tr></thead><tbody><tr><td><strong>Windows Terminal</strong> (<code>WT_SESSION</code> set)</td><td>Skips buffer resize (handled by WT itself), applies via ANSI escape</td></tr><tr><td><strong>Legacy conhost</strong></td><td>Full <code>SetConsoleScreenBufferSize</code> + <code>SetConsoleWindowInfo</code></td></tr><tr><td><strong>Non-Windows</strong></td><td>Falls back to ANSI escape <code>\033[8;{rows};{cols}t</code></td></tr></tbody></table></div>
+<div class="callout warning"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0zM12 9v4M12 17h.01"/></svg><div class="callout-body"><p><strong>QuickEdit disabled.</strong> QuickEdit is the Windows feature where clicking in the console selects text and <em>pauses the process</em>. On a busy output stream, a mis-click freezes the whole thing. JARVIS disables QuickEdit at startup — no accidental freezes.</p></div></div>
+<h2 id="lifecycle-saved">What Gets Saved vs Killed<a href="#lifecycle-saved" class="anchor" aria-label="Copy link to What Gets Saved vs Killed"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
+<div class="table-wrap"><table class="data-table"><thead><tr><th>✅ Saved (before exit)</th><th>❌ Killed (during exit)</th></tr></thead><tbody><tr><td>LTM semantic graph</td><td>Agent Panel subprocess</td></tr><tr><td>Behavioral Pattern Engine state</td><td>STT Popup subprocess</td></tr><tr><td>Session cookies (untouched)</td><td>Baileys WhatsApp server</td></tr><tr><td>Conversation history (incremental)</td><td>Mobile Bridge server</td></tr><tr><td>RAG vector index (on disk)</td><td>RAG Indexer Dashboard</td></tr><tr><td>Config in <code>.env</code> (untouched)</td><td>Telegram polling thread</td></tr><tr><td>Dashboard folder rules</td><td>MCP manager + MCP subprocesses</td></tr><tr><td>MCP server configs</td><td>Input Popup (if open)</td></tr><tr><td>Telegram token (encrypted)</td><td>Thread pool in-flight tasks</td></tr><tr><td>Auth tokens (untouched)</td><td>Pygame audio device</td></tr></tbody></table></div>
+<div class="callout success"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9 12l2 2 4-4"/></svg><div class="callout-body"><p><strong>Nothing lost.</strong> Memory graph, behavioral patterns, conversation history — all saved <em>before</em> any kill signal is sent. Even Windows logoff (CTRL_LOGOFF) runs steps 9–10 before step 15. State survives everything short of a power cut.</p></div></div>
+<h2 id="lifecycle-handler">Command Handler Guards<a href="#lifecycle-handler" class="anchor" aria-label="Copy link to Command Handler Guards"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
+<p>Commands behave deterministically during shutdown — no half-executed side effects:</p>
+<ul class="bullets"><li><strong>Pre-check:</strong> <code>if is_shutting_down(): return</code> — drops incoming commands immediately</li><li><strong>Mid-check:</strong> After <code>process_command()</code>, another check — if shutdown started mid-processing, actions aren't executed</li><li><strong>Interrupt check:</strong> <code>if interrupt.is_interrupted(): return</code> — voice interrupt support</li><li><strong>Empty guard:</strong> Empty strings and <code>None</code> dropped before processing</li></ul>
+<div class="callout info"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 16v-4M12 8h.01"/></svg><div class="callout-body"><p><strong>Dual shutdown check.</strong> The handler checks <code>is_shutting_down()</code> <em>twice</em> — before and after <code>process_command()</code>. A 5-second AgenticBrain task that started before shutdown <strong>won't execute its side effects</strong> if shutdown triggers mid-run. Critical: you don't want an email going out after Ctrl+C.</p></div></div>
+<h2 id="lifecycle-trouble">Troubleshooting Shutdown<a href="#lifecycle-trouble" class="anchor" aria-label="Copy link to Troubleshooting Shutdown"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
+<details class="faq"><summary>Ctrl+C doesn't exit — JARVIS stays running<svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary><div class="faq-body">One of the background services is hung (likely MCP or WhatsApp). Wait 3s for parallel teardown, then press Ctrl+C again — the idempotent guard makes it safe. If still stuck, open another terminal and run <code>taskkill /F /PID &lt;pid&gt;</code>.</div></details>
+<details class="faq"><summary>JARVIS won't start — says "Already running"<svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary><div class="faq-body">Lock file is stale from a previous crash. Delete the lock file in the repo root. Then check Task Manager → <code>python.exe</code> → kill any orphan JARVIS process.</div></details>
+<details class="faq"><summary>Shutdown takes more than 30 seconds<svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary><div class="faq-body">One service is stuck waiting. Each service has a 2.5s timeout — total wall-clock should be ~2.6s. If exceeding, check startup logs to identify which service is hanging. Common culprit: WhatsApp Baileys waiting for network close during teardown.</div></details>
+<details class="faq"><summary>Zombie processes after crash<svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary><div class="faq-body"><code>os._exit()</code> didn't run — likely a hard <code>kill -9</code> or <code>taskkill /F</code>. Orphaned children get reparented to <code>System</code> PID 4. Fix: in PowerShell, <code>Get-Process python | Stop-Process -Force</code>.</div></details>
+<details class="faq"><summary>System tray icon doesn't appear<svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary><div class="faq-body"><code>pystray</code> or <code>PIL</code> is missing. Install: <code>pip install pystray pillow</code>. Alternatively the tray library silently failed on non-Windows — tray is Windows-only.</div></details>
+<details class="faq"><summary>Second JARVIS instance won't start<svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary><div class="faq-body">Same as "Already running" above. Check Task Manager for orphan <code>python.exe</code>. If PID is gone but lock file is there, delete the lock manually.</div></details>
+
+        <div class="feedback-bar" data-feedback="lifecycle-shutdown">
+          <div class="feedback-main">
+            <span class="feedback-label">Was this page helpful?</span>
+            <div class="feedback-btns">
+              <button type="button" class="feedback-btn" data-value="yes"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3H14zM7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3"/></svg><span>Yes</span></button>
+              <button type="button" class="feedback-btn" data-value="no"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 15v4a3 3 0 0 0 3 3l4-9V2H5.72a2 2 0 0 0-2 1.7l-1.38 9a2 2 0 0 0 2 2.3H10zM17 2h3a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2h-3"/></svg><span>No</span></button>
+            </div>
+          </div>
+          <div class="feedback-reasons" hidden>
+            <span class="feedback-reason-label">What could be improved?</span>
+            <div class="feedback-reason-pills">
+              <button type="button" class="feedback-reason-btn" data-reason="outdated">Outdated info</button>
+              <button type="button" class="feedback-reason-btn" data-reason="missing-example">Missing example</button>
+              <button type="button" class="feedback-reason-btn" data-reason="broken-command">Broken command</button>
+              <button type="button" class="feedback-reason-btn" data-reason="unclear">Unclear steps</button>
+            </div>
+          </div>
+        </div>
+
+        <nav class="pager" aria-label="Page navigation">
+          <a href="/documentation/proactive" class="pager-link"><span class="pager-label">Previous</span><span class="pager-title"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Proactive Engine</span></a>
+          <a href="/documentation/troubleshooting" class="pager-link next"><span class="pager-label">Next</span><span class="pager-title">Troubleshooting<svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+        </nav>
+      </section>
+    </article>
+  </main>
+
+  <aside class="toc" aria-label="On this page">
+    <div class="toc-label">On this page</div>
+    <ul id="tocList">
+      <li><a href="#lifecycle-triggers" data-id="lifecycle-triggers">When Shutdown Triggers</a></li>
+      <li><a href="#lifecycle-sequence" data-id="lifecycle-sequence">The 14-Step Shutdown Sequence</a></li>
+      <li><a href="#lifecycle-subprocess" data-id="lifecycle-subprocess">Subprocess Manager — Process Tree Control</a></li>
+      <li><a href="#lifecycle-lock" data-id="lifecycle-lock">The Lock File — One Instance Only</a></li>
+      <li><a href="#lifecycle-watchdog" data-id="lifecycle-watchdog">Service Watchdog — Auto-Recovery</a></li>
+      <li><a href="#lifecycle-tray" data-id="lifecycle-tray">System Tray Integration</a></li>
+      <li><a href="#lifecycle-console" data-id="lifecycle-console">Console Locking (Windows Polish)</a></li>
+      <li><a href="#lifecycle-saved" data-id="lifecycle-saved">What Gets Saved vs Killed</a></li>
+      <li><a href="#lifecycle-handler" data-id="lifecycle-handler">Command Handler Guards</a></li>
+      <li><a href="#lifecycle-trouble" data-id="lifecycle-trouble">Troubleshooting Shutdown</a></li>
+    </ul>
+    <div class="toc-footer">
+      <a href="https://github.com/thekaifansari01/Jarvis-OS-Agent/blob/main/docs-src/pages/lifecycle-shutdown.md" target="_blank" rel="noopener noreferrer"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>Edit this page</a>
+      <a href="https://github.com/thekaifansari01/Jarvis-OS-Agent/issues/new?title=Docs%20(lifecycle-shutdown)%3A%20" target="_blank" rel="noopener noreferrer"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6V5a4 4 0 0 1 8 0v1M5 10h14M6 14h12M8 10v5a4 4 0 0 0 8 0v-5M3 13h2M19 13h2M4 8l2 2M20 8l-2 2M4 18l2-2M20 18l-2-2"/></svg>Report an issue</a>
+      <a href="#top" id="tocBackTop"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>Back to top</a>
+    </div>
+  </aside>
+</div>
+
+<div class="search-modal" id="searchModal" role="dialog" aria-modal="true" aria-label="Search documentation">
+  <div class="search-panel">
+    <div class="search-input-wrap">
+      <svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg>
+      <input type="text" class="search-input" id="searchInput" placeholder="Search commands, tools, config, errors..." autocomplete="off" spellcheck="false" aria-label="Search documentation" />
+      <span class="search-esc">ESC</span>
+    </div>
+    <div class="search-filters" id="searchFilters" role="tablist" aria-label="Filter search by section">
+      <button type="button" class="search-filter-btn active" data-cat="all">All</button>
+      <button type="button" class="search-filter-btn" data-cat="getting-started">Setup</button>
+      <button type="button" class="search-filter-btn" data-cat="configuration">Config</button>
+      <button type="button" class="search-filter-btn" data-cat="integrations">Integrations</button>
+      <button type="button" class="search-filter-btn" data-cat="reference">Reference</button>
+      <button type="button" class="search-filter-btn" data-cat="interface">Interface</button>
+      <button type="button" class="search-filter-btn" data-cat="system">System</button>
+      <button type="button" class="search-filter-btn" data-cat="help">Help</button>
+    </div>
+    <div class="search-results" id="searchResults"></div>
+    <div class="search-footer">
+      <span class="search-footer-item"><kbd>↑</kbd><kbd>↓</kbd> Navigate</span>
+      <span class="search-footer-item"><kbd>↵</kbd> Open</span>
+      <span class="search-footer-item"><kbd>ESC</kbd> Close</span>
+      <span class="search-footer-item"><kbd>[</kbd><kbd>]</kbd> Prev / Next page</span>
+    </div>
+  </div>
+</div>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Image preview">
+  <button type="button" class="lightbox-close" aria-label="Close preview"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  <img class="lightbox-img" src="" alt="" />
+</div>
+
+<button type="button" class="toc-fab" id="tocFab" aria-label="On this page"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h12M4 12h12M4 18h12M20 6h.01M20 12h.01M20 18h.01"/></svg></button>
+<div class="toc-sheet" id="tocSheet" role="dialog" aria-modal="true" aria-label="Table of contents">
+  <div class="toc-sheet-header">
+    <span>On this page</span>
+    <button type="button" class="toc-sheet-close" aria-label="Close table of contents"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  </div>
+  <div class="toc-sheet-list" id="tocSheetList">
+    <a href="#lifecycle-triggers" data-id="lifecycle-triggers">When Shutdown Triggers</a>
+    <a href="#lifecycle-sequence" data-id="lifecycle-sequence">The 14-Step Shutdown Sequence</a>
+    <a href="#lifecycle-subprocess" data-id="lifecycle-subprocess">Subprocess Manager — Process Tree Control</a>
+    <a href="#lifecycle-lock" data-id="lifecycle-lock">The Lock File — One Instance Only</a>
+    <a href="#lifecycle-watchdog" data-id="lifecycle-watchdog">Service Watchdog — Auto-Recovery</a>
+    <a href="#lifecycle-tray" data-id="lifecycle-tray">System Tray Integration</a>
+    <a href="#lifecycle-console" data-id="lifecycle-console">Console Locking (Windows Polish)</a>
+    <a href="#lifecycle-saved" data-id="lifecycle-saved">What Gets Saved vs Killed</a>
+    <a href="#lifecycle-handler" data-id="lifecycle-handler">Command Handler Guards</a>
+    <a href="#lifecycle-trouble" data-id="lifecycle-trouble">Troubleshooting Shutdown</a>
+  </div>
+</div>
+
+<button type="button" class="back-to-top" id="backTop" aria-label="Back to top"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>
+
+<div class="toast" id="toast" role="status" aria-live="polite">
+  <svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9 12l2 2 4-4"/></svg>
+  <span class="toast-text">Copied</span>
+</div>
+
+<script src="/js/jarvis-brand.js" defer></script>
+<script src="/documentation/js/docs.js" defer></script>
+</body>
+</html>

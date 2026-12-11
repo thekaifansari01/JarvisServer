@@ -1,245 +1,81 @@
 {
-  "builds": [
-    {
-      "src": "google6831778c190e4906.html",
-      "use": "@vercel/static"
-    },
-    {
-      "src": "public/index.html",
-      "use": "@vercel/static"
-    },
-    {
-      "src": "public/documentation/**",
-      "use": "@vercel/static"
-    },
-    {
-      "src": "public/faq.html",
-      "use": "@vercel/static"
-    },
-    {
-      "src": "public/about.html",
-      "use": "@vercel/static"
-    },
-    {
-      "src": "public/privacy.html",
-      "use": "@vercel/static"
-    },
-    {
-      "src": "public/screenshots/**",
-      "use": "@vercel/static"
-    },
-    {
-      "src": "public/js/**",
-      "use": "@vercel/static"
-    },
-    {
-      "src": "public/robots.txt",
-      "use": "@vercel/static"
-    },
-    {
-      "src": "public/sitemap.xml",
-      "use": "@vercel/static"
-    },
-    {
-      "src": "api/feedback.js",
-      "use": "@vercel/node"
-    },
-    {
-      "src": "api/oauth/start.py",
-      "use": "@vercel/python"
-    },
-    {
-      "src": "api/oauth/callback.py",
-      "use": "@vercel/python"
-    },
-    {
-      "src": "api/oauth/exchange.py",
-      "use": "@vercel/python"
-    }
-  ],
+  "buildCommand": "npm run build",
+  "outputDirectory": "public",
+  "cleanUrls": true,
+  "trailingSlash": false,
   "redirects": [
     {
       "source": "/documentation.html",
       "destination": "/documentation",
       "permanent": true
-    }
-  ],
-  "rewrites": [
-    {
-      "source": "/google6831778c190e4906.html",
-      "destination": "/google6831778c190e4906.html"
-    },
-    {
-      "source": "/",
-      "destination": "/public/index.html"
-    },
-    {
-      "source": "/documentation",
-      "destination": "/public/documentation/index.html"
     },
     {
       "source": "/documentation/introduction",
-      "destination": "/public/documentation/index.html"
+      "destination": "/documentation",
+      "permanent": true
+    }
+  ],
+  "headers": [
+    {
+      "source": "/documentation/(.*)\\.md",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "text/markdown; charset=utf-8"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=3600, s-maxage=86400"
+        }
+      ]
     },
     {
-      "source": "/documentation/quick-start",
-      "destination": "/public/documentation/index.html"
+      "source": "/llms.txt",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "text/plain; charset=utf-8"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=3600, s-maxage=86400"
+        }
+      ]
     },
     {
-      "source": "/documentation/installation",
-      "destination": "/public/documentation/index.html"
+      "source": "/llms-full.txt",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "text/plain; charset=utf-8"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=3600, s-maxage=86400"
+        }
+      ]
     },
     {
-      "source": "/documentation/uninstall",
-      "destination": "/public/documentation/index.html"
+      "source": "/documentation/search-index.json",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=3600, s-maxage=86400"
+        }
+      ]
     },
     {
-      "source": "/documentation/environment",
-      "destination": "/public/documentation/index.html"
-    },
-    {
-      "source": "/documentation/voice",
-      "destination": "/public/documentation/index.html"
-    },
-    {
-      "source": "/documentation/memory",
-      "destination": "/public/documentation/index.html"
-    },
-    {
-      "source": "/documentation/mcp",
-      "destination": "/public/documentation/index.html"
-    },
-    {
-      "source": "/documentation/android",
-      "destination": "/public/documentation/index.html"
-    },
-    {
-      "source": "/documentation/telegram",
-      "destination": "/public/documentation/index.html"
-    },
-    {
-      "source": "/documentation/cli",
-      "destination": "/public/documentation/index.html"
-    },
-    {
-      "source": "/documentation/tools",
-      "destination": "/public/documentation/index.html"
-    },
-    {
-      "source": "/documentation/architecture",
-      "destination": "/public/documentation/index.html"
-    },
-    {
-      "source": "/documentation/agent-panel",
-      "destination": "/public/documentation/index.html"
-    },
-    {
-      "source": "/documentation/typing-popup",
-      "destination": "/public/documentation/index.html"
-    },
-    {
-      "source": "/documentation/stt-popup",
-      "destination": "/public/documentation/index.html"
-    },
-    {
-      "source": "/documentation/input-popup",
-      "destination": "/public/documentation/index.html"
-    },
-    {
-      "source": "/documentation/ui-comparison",
-      "destination": "/public/documentation/index.html"
-    },
-    {
-      "source": "/documentation/proactive",
-      "destination": "/public/documentation/index.html"
-    },
-    {
-      "source": "/documentation/lifecycle-shutdown",
-      "destination": "/public/documentation/index.html"
-    },
-    {
-      "source": "/documentation/troubleshooting",
-      "destination": "/public/documentation/index.html"
-    },
-    {
-      "source": "/documentation/faq",
-      "destination": "/public/documentation/index.html"
-    },
-    {
-      "source": "/documentation/update",
-      "destination": "/public/documentation/index.html"
-    },
-    {
-      "source": "/documentation/glossary",
-      "destination": "/public/documentation/index.html"
-    },
-    {
-      "source": "/documentation/limitations",
-      "destination": "/public/documentation/index.html"
-    },
-    {
-      "source": "/documentation/changelog",
-      "destination": "/public/documentation/index.html"
-    },
-    {
-      "source": "/documentation/custom-prompt",
-      "destination": "/public/documentation/index.html"
-    },
-    {
-      "source": "/documentation/byo-tool",
-      "destination": "/public/documentation/index.html"
-    },
-    {
-      "source": "/documentation/data-model",
-      "destination": "/public/documentation/index.html"
-    },
-    {
-      "source": "/documentation/:path*",
-      "destination": "/public/documentation/:path*"
-    },
-    {
-      "source": "/faq",
-      "destination": "/public/faq.html"
-    },
-    {
-      "source": "/about",
-      "destination": "/public/about.html"
-    },
-    {
-      "source": "/privacy",
-      "destination": "/public/privacy.html"
-    },
-    {
-      "source": "/screenshots/:path*",
-      "destination": "/public/screenshots/:path*"
-    },
-    {
-      "source": "/js/:path*",
-      "destination": "/public/js/:path*"
-    },
-    {
-      "source": "/robots.txt",
-      "destination": "/public/robots.txt"
-    },
-    {
-      "source": "/sitemap.xml",
-      "destination": "/public/sitemap.xml"
-    },
-    {
-      "source": "/api/feedback",
-      "destination": "/api/feedback.js"
-    },
-    {
-      "source": "/api/oauth/start",
-      "destination": "/api/oauth/start.py"
-    },
-    {
-      "source": "/api/oauth/callback",
-      "destination": "/api/oauth/callback.py"
-    },
-    {
-      "source": "/api/oauth/exchange",
-      "destination": "/api/oauth/exchange.py"
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        }
+      ]
     }
   ]
 }

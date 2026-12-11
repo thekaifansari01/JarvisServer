@@ -1,0 +1,108 @@
+{
+  "site": {
+    "name": "JARVIS OS Agent",
+    "shortName": "JARVIS",
+    "version": "v2.0",
+    "softwareVersion": "2.0.0",
+    "baseUrl": "https://jarvis-os-agent.vercel.app",
+    "repoUrl": "https://github.com/thekaifansari01/Jarvis-OS-Agent",
+    "editBaseUrl": "https://github.com/thekaifansari01/Jarvis-OS-Agent/blob/main/docs-src/pages",
+    "issuesUrl": "https://github.com/thekaifansari01/Jarvis-OS-Agent/issues",
+    "author": "Kaif Ansari",
+    "authorUrl": "https://github.com/thekaifansari01",
+    "twitter": "@thekaifansari01",
+    "ogImage": "https://jarvis-os-agent.vercel.app/screenshots/ui/agent-panel-hero.png",
+    "defaultUpdated": "2026-12-11"
+  },
+  "staticRoutes": [
+    { "path": "/", "lastmod": "2026-12-11", "changefreq": "weekly", "priority": "1.0" },
+    { "path": "/faq", "lastmod": "2026-12-11", "changefreq": "monthly", "priority": "0.8" },
+    { "path": "/about", "lastmod": "2026-12-11", "changefreq": "monthly", "priority": "0.7" },
+    { "path": "/privacy", "lastmod": "2026-12-11", "changefreq": "monthly", "priority": "0.5" }
+  ],
+  "groups": [
+    {
+      "id": "getting-started",
+      "label": "Getting Started",
+      "pages": [
+        { "slug": "introduction", "navTitle": "Introduction", "icon": "home", "brandState": "idle", "priority": "0.9", "changefreq": "weekly" },
+        { "slug": "quick-start", "navTitle": "Quick Start", "icon": "bolt", "brandState": "fast", "priority": "0.8", "changefreq": "weekly" },
+        { "slug": "installation", "navTitle": "Installation", "icon": "download", "brandState": "fast", "priority": "0.8", "changefreq": "weekly" }
+      ]
+    },
+    {
+      "id": "configuration",
+      "label": "Configuration",
+      "pages": [
+        { "slug": "environment", "navTitle": "Environment", "icon": "settings", "brandState": "thinking", "priority": "0.7", "changefreq": "monthly" },
+        { "slug": "voice", "navTitle": "Voice Setup", "icon": "mic", "brandState": "listening", "priority": "0.7", "changefreq": "monthly" },
+        { "slug": "memory", "navTitle": "Memory & RAG", "icon": "memory", "brandState": "thinking", "priority": "0.8", "changefreq": "monthly" }
+      ]
+    },
+    {
+      "id": "integrations",
+      "label": "Integrations",
+      "pages": [
+        { "slug": "mcp", "navTitle": "MCP Servers", "icon": "extension", "brandState": "thinking", "priority": "0.8", "changefreq": "monthly" },
+        { "slug": "android", "navTitle": "Android Bridge", "icon": "phone_android", "brandState": "fast", "priority": "0.7", "changefreq": "monthly" },
+        { "slug": "telegram", "navTitle": "Telegram Bot", "icon": "send", "brandState": "listening", "priority": "0.7", "changefreq": "monthly" }
+      ]
+    },
+    {
+      "id": "reference",
+      "label": "Reference",
+      "pages": [
+        { "slug": "cli", "navTitle": "CLI Commands", "icon": "terminal", "brandState": "fast", "priority": "0.7", "changefreq": "monthly" },
+        { "slug": "tools", "navTitle": "Tools", "icon": "handyman", "brandState": "fast", "priority": "0.8", "changefreq": "monthly" },
+        { "slug": "architecture", "navTitle": "Architecture", "icon": "account_tree", "brandState": "thinking", "priority": "0.8", "changefreq": "monthly" }
+      ]
+    },
+    {
+      "id": "interface",
+      "label": "Interface",
+      "pages": [
+        { "slug": "agent-panel", "navTitle": "Agent Panel", "icon": "dashboard", "brandState": "hitl", "priority": "0.7", "changefreq": "monthly" },
+        { "slug": "typing-popup", "navTitle": "Typing Popup", "icon": "chat_bubble", "brandState": "fast", "priority": "0.7", "changefreq": "monthly" },
+        { "slug": "stt-popup", "navTitle": "STT Popup", "icon": "graphic_eq", "brandState": "listening", "priority": "0.7", "changefreq": "monthly" },
+        { "slug": "input-popup", "navTitle": "Input Popup", "icon": "keyboard", "brandState": "listening", "priority": "0.7", "changefreq": "monthly" },
+        { "slug": "ui-comparison", "navTitle": "UI Comparison", "icon": "compare", "brandState": "idle", "priority": "0.6", "changefreq": "monthly" }
+      ]
+    },
+    {
+      "id": "system",
+      "label": "System",
+      "pages": [
+        { "slug": "proactive", "navTitle": "Proactive Engine", "icon": "notifications_active", "brandState": "listening", "priority": "0.8", "changefreq": "weekly" },
+        { "slug": "lifecycle-shutdown", "navTitle": "Lifecycle & Shutdown", "icon": "power_settings_new", "brandState": "interrupt", "priority": "0.7", "changefreq": "monthly" }
+      ]
+    },
+    {
+      "id": "help",
+      "label": "Help",
+      "pages": [
+        { "slug": "troubleshooting", "navTitle": "Troubleshooting", "icon": "bug_report", "brandState": "interrupt", "priority": "0.7", "changefreq": "monthly" },
+        { "slug": "faq", "navTitle": "FAQ", "icon": "help", "brandState": "idle", "priority": "0.7", "changefreq": "monthly" },
+        { "slug": "update", "navTitle": "Update", "icon": "system_update", "brandState": "interrupt", "priority": "0.7", "changefreq": "weekly" },
+        { "slug": "uninstall", "navTitle": "Uninstall", "icon": "delete_sweep", "brandState": "hitl", "priority": "0.6", "changefreq": "monthly" }
+      ]
+    },
+    {
+      "id": "guides",
+      "label": "Guides",
+      "pages": [
+        { "slug": "custom-prompt", "navTitle": "Custom Prompt", "icon": "tune", "brandState": "thinking", "priority": "0.6", "changefreq": "monthly" },
+        { "slug": "byo-tool", "navTitle": "Bring Your Own Tool", "icon": "handyman", "brandState": "thinking", "priority": "0.7", "changefreq": "monthly" },
+        { "slug": "data-model", "navTitle": "Data Model", "icon": "storage", "brandState": "thinking", "priority": "0.7", "changefreq": "monthly" }
+      ]
+    },
+    {
+      "id": "reference-extra",
+      "label": "Reference Guide",
+      "pages": [
+        { "slug": "glossary", "navTitle": "Glossary", "icon": "menu_book", "brandState": "idle", "priority": "0.6", "changefreq": "monthly" },
+        { "slug": "limitations", "navTitle": "Known Limitations", "icon": "report", "brandState": "hitl", "priority": "0.7", "changefreq": "monthly" },
+        { "slug": "changelog", "navTitle": "Changelog", "icon": "history", "brandState": "verified", "priority": "0.7", "changefreq": "weekly" }
+      ]
+    }
+  ]
+}

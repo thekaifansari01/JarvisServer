@@ -1,0 +1,14 @@
+{
+  "name": "jarvis-os-agent-web",
+  "version": "2.0.0",
+  "private": true,
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "scripts": {
+    "build": "node scripts/build-docs.mjs && node scripts/verify-docs.mjs",
+    "build:docs": "node scripts/build-docs.mjs",
+    "verify:docs": "node scripts/verify-docs.mjs",
+    "build:all": "node scripts/build-docs.mjs && node scripts/verify-docs.mjs"
+  }
+}

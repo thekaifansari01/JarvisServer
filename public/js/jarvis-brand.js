@@ -89,9 +89,29 @@
   var samplerPath = null;
   var stateCache = {};
   var instances = [];
+  var instanceByEl = typeof WeakMap !== 'undefined' ? new WeakMap() : null;
+  var visibilityObserver = null;
   var uidSeed = 0;
   var rafId = null;
   var lastFrameTime = performance.now();
+
+  function ensureObserver() {
+    if (visibilityObserver || typeof IntersectionObserver === 'undefined') return;
+    visibilityObserver = new IntersectionObserver(function (entries) {
+      var anyVisible = false;
+      for (var i = 0; i < entries.length; i++) {
+        var entry = entries[i];
+        var inst = instanceByEl ? instanceByEl.get(entry.target) : null;
+        if (inst) {
+          inst.visible = entry.isIntersecting;
+          if (inst.visible) anyVisible = true;
+        }
+      }
+      if (anyVisible && !document.hidden && !reduced && !rafId) {
+        startLoop();
+      }
+    }, { rootMargin: '80px' });
+  }
 
   function ensureSampler() {
     if (samplerPath) return;
@@ -400,9 +420,10 @@
       '</svg>';
 
     var svg = el.querySelector('svg');
-    instances.push({
+    var inst = {
       el: el,
       group: group,
+      visible: true,
       layers: Array.prototype.slice.call(svg.querySelectorAll('.jl')),
       s1: svg.querySelector('.s1'),
       s2: svg.querySelector('.s2'),
@@ -423,13 +444,17 @@
       currentColors: init.colors.slice(),
       enteredAt: performance.now(),
       phase: 0
-    });
+    };
+    instances.push(inst);
+    if (instanceByEl) instanceByEl.set(el, inst);
+    ensureObserver();
+    if (visibilityObserver) visibilityObserver.observe(el);
   }
 
   function morphInstance(inst, targetKey, ms) {
     if (!STATES[targetKey] || inst.state === targetKey) return;
 
-    if (reduced) {
+    if (reduced || !inst.visible) {
       inst.state = targetKey;
       inst.morphing = false;
       inst.renderedLayers = getStateData(targetKey);
@@ -476,6 +501,7 @@
     inst.morphStart = performance.now();
     inst.morphDur = typeof ms === 'number' ? ms : 580;
     inst.morphing = true;
+    startLoop();
   }
 
   function stepInstance(inst, now, dt) {
@@ -563,8 +589,15 @@
     }
     var dt = Math.min(0.05, Math.max(0.001, (now - lastFrameTime) * 0.001));
     lastFrameTime = now;
+    var activeCount = 0;
     for (var k = 0; k < instances.length; k++) {
+      if (!instances[k].visible) continue;
+      activeCount++;
       stepInstance(instances[k], now, dt);
+    }
+    if (activeCount === 0) {
+      rafId = null;
+      return;
     }
     rafId = requestAnimationFrame(loop);
   }
@@ -600,8 +633,7 @@
 
   document.addEventListener('visibilitychange', function () {
     if (!document.hidden && !reduced && instances.length && !rafId) {
-      lastFrameTime = performance.now();
-      rafId = requestAnimationFrame(loop);
+      startLoop();
     }
   });
 

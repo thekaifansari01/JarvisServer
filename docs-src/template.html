@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>{{TITLE}}</title>
+<meta name="description" content="{{DESCRIPTION}}" />
+<meta name="keywords" content="{{KEYWORDS}}" />
+<meta name="author" content="Kaif Ansari" />
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+<meta name="googlebot" content="index, follow" />
+<meta name="theme-color" content="#05050a" />
+<meta name="color-scheme" content="dark light" />
+<script>
+(function(){
+  try {
+    var t = localStorage.getItem('jarvis-theme');
+    if (!t) t = (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) ? 'light' : 'dark';
+    document.documentElement.dataset.jarvisTheme = t;
+    if (t === 'light') {
+      var m = document.querySelector('meta[name="theme-color"]');
+      if (m) m.setAttribute('content', '#fafaf8');
+    }
+  } catch (e) {
+    document.documentElement.dataset.jarvisTheme = 'dark';
+  }
+})();
+</script>
+<meta name="format-detection" content="telephone=no" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="apple-mobile-web-app-title" content="JARVIS Docs" />
+<link rel="canonical" href="{{CANONICAL}}" />
+<link rel="alternate" type="text/markdown" href="{{RAW_MD_URL}}" title="Markdown version" />
+<link rel="sitemap" type="application/xml" title="Sitemap" href="https://jarvis-os-agent.vercel.app/sitemap.xml" />
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="JARVIS OS Agent" />
+<meta property="og:locale" content="en_US" />
+<meta property="og:title" content="{{TITLE}}" />
+<meta property="og:description" content="{{DESCRIPTION}}" />
+<meta property="og:url" content="{{CANONICAL}}" />
+<meta property="og:image" content="{{OG_IMAGE}}" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:site" content="@thekaifansari01" />
+<meta name="twitter:creator" content="@thekaifansari01" />
+<meta name="twitter:title" content="{{TITLE}}" />
+<meta name="twitter:description" content="{{DESCRIPTION}}" />
+<meta name="twitter:image" content="{{OG_IMAGE}}" />
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg' role='img' aria-label='JARVIS Infinity-J'%3E%3Cdefs%3E%3ClinearGradient id='jg1' x1='16' y1='16' x2='496' y2='496' gradientUnits='userSpaceOnUse'%3E%3Cstop offset='0%25' stop-color='%2300f0ff'/%3E%3Cstop offset='52%25' stop-color='%230066ff'/%3E%3Cstop offset='100%25' stop-color='%23a855f7'/%3E%3C/linearGradient%3E%3ClinearGradient id='jg2' x1='496' y1='16' x2='16' y2='496' gradientUnits='userSpaceOnUse'%3E%3Cstop offset='0%25' stop-color='%23a855f7'/%3E%3Cstop offset='52%25' stop-color='%230066ff'/%3E%3Cstop offset='100%25' stop-color='%2300f0ff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M168 24 L348 14 Q298 44 252 60 L204 92 L168 24 Z' fill='url(%23jg1)' fill-rule='evenodd' stroke='rgba(6%2C8%2C18%2C0.55)' stroke-width='1.15' stroke-linejoin='round'/%3E%3Cpath d='M348 14 C338 72 338 176 340 272 L298 232 L298 136 L260 186 L260 92 L302 58 C314 38 330 24 348 14 Z' fill='url(%23jg2)' fill-rule='evenodd' stroke='rgba(6%2C8%2C18%2C0.55)' stroke-width='1.15' stroke-linejoin='round'/%3E%3Cpath d='M172 110 C84 94 12 152 12 232 C12 310 70 350 132 346 C76 330 38 286 38 230 C38 164 98 118 172 110 Z' fill='url(%23jg1)' fill-rule='evenodd' stroke='rgba(6%2C8%2C18%2C0.55)' stroke-width='1.15' stroke-linejoin='round'/%3E%3Cpath d='M128 326 C74 322 46 280 46 230 C46 156 98 112 156 114 C194 115 224 138 258 172 L352 266 C392 306 434 300 456 266 C446 314 402 344 352 328 C316 316 288 288 216 214 C188 186 168 164 146 160 C104 154 78 188 78 230 C78 274 100 308 128 326 Z' fill='url(%23jg2)' fill-rule='evenodd' stroke='rgba(6%2C8%2C18%2C0.55)' stroke-width='1.15' stroke-linejoin='round'/%3E%3Cpath d='M346 114 C420 94 500 150 500 228 C500 302 448 354 386 348 C442 336 476 292 476 228 C476 164 412 122 346 138 L346 168 C402 152 450 184 450 236 C450 290 416 326 370 332 C410 318 432 284 432 236 C432 192 396 170 346 184 Z' fill='url(%23jg1)' fill-rule='evenodd' stroke='rgba(6%2C8%2C18%2C0.55)' stroke-width='1.15' stroke-linejoin='round'/%3E%3Cpath d='M228 234 L256 262 L176 346 C176 392 204 414 234 408 C256 404 260 378 260 342 L260 276 L300 314 L336 342 C332 422 282 478 216 478 C154 478 110 426 108 352 Z' fill='url(%23jg2)' fill-rule='evenodd' stroke='rgba(6%2C8%2C18%2C0.55)' stroke-width='1.15' stroke-linejoin='round'/%3E%3C/svg%3E" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="/documentation/css/docs.css" />
+{{EXTRA_HEAD}}
+<script type="application/ld+json">
+{{JSON_LD}}
+</script>
+</head>
+<body data-page="{{PAGE_ID}}" data-brand-state="{{BRAND_STATE}}" data-prev-url="{{PREV_URL}}" data-next-url="{{NEXT_URL}}" data-raw-md="{{RAW_MD_URL}}">
+
+<a href="#doc-main" class="skip-link">Skip to content</a>
+<div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="topbar-left">
+      <button type="button" class="sidebar-toggle" id="sidebarToggle" aria-label="Toggle navigation" aria-expanded="false">
+        {{icon:menu}}
+      </button>
+      <a href="/" class="brand">
+        <span class="brand-mark">
+          <span data-jarvis-logo data-jarvis-group="global" data-jarvis-init="{{BRAND_STATE}}" style="width:28px;height:28px;display:block;"></span>
+        </span>
+        JARVIS
+      </a>
+      <span class="brand-sep">/</span>
+      <a href="/documentation" class="brand-section">Docs</a>
+    </div>
+    <div class="topbar-center">
+      <button type="button" class="search-trigger" id="searchTrigger" aria-label="Search documentation">
+        {{icon:search}}
+        <span>Search documentation...</span>
+        <span class="search-trigger-kbd"><kbd>Ctrl</kbd><kbd>K</kbd></span>
+      </button>
+    </div>
+    <div class="topbar-right">
+      <a href="/documentation/changelog" class="topbar-version">{{VERSION}}</a>
+      <a href="/llms.txt" class="topbar-link topbar-llm" title="AI-friendly documentation index">
+        {{icon:raw_md}}
+        <span>llms.txt</span>
+      </a>
+      <button type="button" class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+        <span class="theme-icon-sun">{{icon:light_mode}}</span>
+        <span class="theme-icon-moon">{{icon:dark_mode}}</span>
+      </button>
+      <a href="{{REPO_URL}}" class="topbar-link" target="_blank" rel="noopener noreferrer">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56v-2c-3.2.69-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.23-1.28-5.23-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18.92-.26 1.91-.39 2.89-.39.98 0 1.97.13 2.89.39 2.21-1.49 3.18-1.18 3.18-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.69 5.39-5.25 5.68.41.35.78 1.05.78 2.11v3.13c0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
+        <span>GitHub</span>
+      </a>
+    </div>
+  </div>
+</header>
+
+<div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+<aside class="sidebar" id="sidebar" aria-label="Documentation navigation">
+{{SIDEBAR_HTML}}
+  <div class="sidebar-footer">
+    <a href="/">{{icon:arrow_back}}Back to Home</a>
+    <a href="{{REPO_URL}}" target="_blank" rel="noopener noreferrer">{{icon:code}}Source Code</a>
+    <a href="{{REPO_URL}}/issues" target="_blank" rel="noopener noreferrer">{{icon:bug_report}}Report Issue</a>
+  </div>
+</aside>
+
+<div class="layout">
+  <div aria-hidden="true"></div>
+
+  <main class="content-wrap" id="doc-main">
+    <article class="article">
+      <section class="doc-page active" data-page="{{PAGE_ID}}" data-title="{{PAGE_TITLE}}">
+        <nav class="page-breadcrumb" aria-label="Breadcrumb">
+          <div class="breadcrumb-trail">
+            <a href="/documentation" class="breadcrumb-home">Docs</a>
+            <span class="breadcrumb-sep">›</span>
+            <span class="breadcrumb-group">{{GROUP_LABEL}}</span>
+            <span class="breadcrumb-sep">›</span>
+            <strong class="breadcrumb-current">{{PAGE_TITLE}}</strong>
+          </div>
+          <div class="breadcrumb-actions">
+            <span class="page-updated">Updated {{UPDATED_FORMATTED}}</span>
+            <span class="page-read">{{READ_TIME}}</span>
+            <a href="{{RAW_MD_URL}}" class="raw-md-btn" target="_blank" rel="noopener" title="View raw Markdown">
+              {{icon:raw_md}}
+              <span class="copy-page-label">Raw .md</span>
+            </a>
+            <button type="button" class="copy-page-btn" id="copyPageBtn" data-raw-md="{{RAW_MD_URL}}" title="Copy page as Markdown" aria-label="Copy page as Markdown">
+              <span class="copy-page-icon">{{icon:content_copy}}</span>
+              <span class="copy-page-label">Copy as Markdown</span>
+            </button>
+          </div>
+        </nav>
+
+{{CONTENT_HTML}}
+
+        <div class="feedback-bar" data-feedback="{{PAGE_ID}}">
+          <div class="feedback-main">
+            <span class="feedback-label">Was this page helpful?</span>
+            <div class="feedback-btns">
+              <button type="button" class="feedback-btn" data-value="yes">{{icon:thumb_up}}<span>Yes</span></button>
+              <button type="button" class="feedback-btn" data-value="no">{{icon:thumb_down}}<span>No</span></button>
+            </div>
+          </div>
+          <div class="feedback-reasons" hidden>
+            <span class="feedback-reason-label">What could be improved?</span>
+            <div class="feedback-reason-pills">
+              <button type="button" class="feedback-reason-btn" data-reason="outdated">Outdated info</button>
+              <button type="button" class="feedback-reason-btn" data-reason="missing-example">Missing example</button>
+              <button type="button" class="feedback-reason-btn" data-reason="broken-command">Broken command</button>
+              <button type="button" class="feedback-reason-btn" data-reason="unclear">Unclear steps</button>
+            </div>
+          </div>
+        </div>
+
+        <nav class="pager" aria-label="Page navigation">
+{{PAGER_HTML}}
+        </nav>
+      </section>
+    </article>
+  </main>
+
+  <aside class="toc" aria-label="On this page">
+    <div class="toc-label">On this page</div>
+    <ul id="tocList">
+{{TOC_HTML}}
+    </ul>
+    <div class="toc-footer">
+      <a href="{{EDIT_URL}}" target="_blank" rel="noopener noreferrer">{{icon:edit}}Edit this page</a>
+      <a href="{{ISSUE_URL}}" target="_blank" rel="noopener noreferrer">{{icon:bug_report}}Report an issue</a>
+      <a href="#top" id="tocBackTop">{{icon:arrow_upward}}Back to top</a>
+    </div>
+  </aside>
+</div>
+
+<div class="search-modal" id="searchModal" role="dialog" aria-modal="true" aria-label="Search documentation">
+  <div class="search-panel">
+    <div class="search-input-wrap">
+      {{icon:search}}
+      <input type="text" class="search-input" id="searchInput" placeholder="Search commands, tools, config, errors..." autocomplete="off" spellcheck="false" aria-label="Search documentation" />
+      <span class="search-esc">ESC</span>
+    </div>
+    <div class="search-filters" id="searchFilters" role="tablist" aria-label="Filter search by section">
+      <button type="button" class="search-filter-btn active" data-cat="all">All</button>
+      <button type="button" class="search-filter-btn" data-cat="getting-started">Setup</button>
+      <button type="button" class="search-filter-btn" data-cat="configuration">Config</button>
+      <button type="button" class="search-filter-btn" data-cat="integrations">Integrations</button>
+      <button type="button" class="search-filter-btn" data-cat="reference">Reference</button>
+      <button type="button" class="search-filter-btn" data-cat="interface">Interface</button>
+      <button type="button" class="search-filter-btn" data-cat="system">System</button>
+      <button type="button" class="search-filter-btn" data-cat="help">Help</button>
+    </div>
+    <div class="search-results" id="searchResults"></div>
+    <div class="search-footer">
+      <span class="search-footer-item"><kbd>↑</kbd><kbd>↓</kbd> Navigate</span>
+      <span class="search-footer-item"><kbd>↵</kbd> Open</span>
+      <span class="search-footer-item"><kbd>ESC</kbd> Close</span>
+      <span class="search-footer-item"><kbd>[</kbd><kbd>]</kbd> Prev / Next page</span>
+    </div>
+  </div>
+</div>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Image preview">
+  <button type="button" class="lightbox-close" aria-label="Close preview">{{icon:close}}</button>
+  <img class="lightbox-img" src="" alt="" />
+</div>
+
+<button type="button" class="toc-fab" id="tocFab" aria-label="On this page">{{icon:toc}}</button>
+<div class="toc-sheet" id="tocSheet" role="dialog" aria-modal="true" aria-label="Table of contents">
+  <div class="toc-sheet-header">
+    <span>On this page</span>
+    <button type="button" class="toc-sheet-close" aria-label="Close table of contents">{{icon:close}}</button>
+  </div>
+  <div class="toc-sheet-list" id="tocSheetList">
+{{TOC_SHEET_HTML}}
+  </div>
+</div>
+
+<button type="button" class="back-to-top" id="backTop" aria-label="Back to top">{{icon:arrow_upward}}</button>
+
+<div class="toast" id="toast" role="status" aria-live="polite">
+  {{icon:check_circle}}
+  <span class="toast-text">Copied</span>
+</div>
+
+<script src="/js/jarvis-brand.js" defer></script>
+<script src="/documentation/js/docs.js" defer></script>
+</body>
+</html>
