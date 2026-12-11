@@ -143,6 +143,12 @@ function run() {
     if (!expectsMermaid && hasMermaidScript) {
       fail(`${page.url}: mermaid.min.js leaked onto page without mermaid: true`);
     }
+    if (expectsMermaid) {
+      const mSrc = html.match(/<pre\s+class="mermaid-src">([\s\S]*?)<\/pre>/i);
+      if (!mSrc || !/^(flowchart|graph|sequenceDiagram|stateDiagram|classDiagram)\b/m.test(mSrc[1].trim())) {
+        fail(`${page.url}: invalid or empty .mermaid-src block`);
+      }
+    }
 
     if (/material-symbols-outlined/i.test(html)) {
       fail(`${page.url}: leftover Material Symbols class found in generated HTML`);
@@ -240,6 +246,23 @@ function run() {
   const pubGVerify = path.join(PUBLIC_DIR, 'google6831778c190e4906.html');
   if (fs.existsSync(rootGVerify) && !fs.existsSync(pubGVerify)) {
     fail('Root google6831778c190e4906.html was not copied to public/');
+  }
+
+  if (!fs.existsSync(path.join(ROOT, 'api', 'feedback.js'))) {
+    fail('Missing api/feedback.js endpoint');
+  }
+
+  const landingPath = path.join(PUBLIC_DIR, 'index.html');
+  if (fs.existsSync(landingPath)) {
+    const landingHtml = fs.readFileSync(landingPath, 'utf8');
+    const lSrcRe = /\bsrc="(\/[^"]+)"/gi;
+    let lsm;
+    while ((lsm = lSrcRe.exec(landingHtml)) !== null) {
+      const assetPath = lsm[1].split('?')[0];
+      if (!fs.existsSync(path.join(PUBLIC_DIR, assetPath.slice(1)))) {
+        fail(`/: missing local asset "${assetPath}"`);
+      }
+    }
   }
 
   if (warnings.length) {

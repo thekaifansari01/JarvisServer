@@ -14,6 +14,8 @@
   var searchResultsList = [];
   var searchFocus = -1;
   var releaseTocFocus = null;
+  var mermaidSeq = 0;
+  var mermaidChain = Promise.resolve();
 
   function escapeHtml(str) {
     return String(str).replace(/[&<>"']/g, function (c) {
@@ -127,18 +129,18 @@
     var meta = document.querySelector('meta[name="theme-color"]');
     if (!btn) return;
 
-    function apply(theme) {
+    function apply(theme, rerenderDiagrams) {
       root.dataset.jarvisTheme = theme;
       if (meta) meta.setAttribute('content', theme === 'light' ? '#fafaf8' : '#05050a');
       try { localStorage.setItem('jarvis-theme', theme); } catch (e) {}
-      renderAllMermaid();
+      if (rerenderDiagrams) renderAllMermaid();
     }
 
-    apply(root.dataset.jarvisTheme || 'dark');
+    apply(root.dataset.jarvisTheme || 'dark', false);
 
     btn.addEventListener('click', function () {
       var next = root.dataset.jarvisTheme === 'light' ? 'dark' : 'light';
-      apply(next);
+      apply(next, true);
     });
   }
 
@@ -847,68 +849,89 @@
     });
   }
 
+  function renderMermaidWrapper(wrapper, isLight) {
+    var srcEl = wrapper.querySelector('.mermaid-src');
+    var target = wrapper.querySelector('.mermaid-diagram');
+    var fallback = wrapper.querySelector('.mermaid-fallback');
+    if (!srcEl || !target) return Promise.resolve();
+    var source = srcEl.textContent.trim();
+    if (!source) return Promise.resolve();
+
+    if (typeof window.mermaid === 'undefined' || !window.mermaid) {
+      if (fallback) fallback.style.display = 'block';
+      target.classList.add('is-fallback');
+      return Promise.resolve();
+    }
+
+    var id = 'mermaid-svg-' + (++mermaidSeq);
+    try {
+      window.mermaid.initialize({
+        startOnLoad: false,
+        theme: 'base',
+        securityLevel: 'loose',
+        fontFamily: 'JetBrains Mono, monospace',
+        flowchart: { useMaxWidth: true, htmlLabels: true, curve: 'basis' },
+        themeVariables: isLight ? {
+          background: 'transparent',
+          primaryColor: '#ffffff',
+          primaryTextColor: '#0f172a',
+          primaryBorderColor: '#0088b3',
+          lineColor: '#94a3b8',
+          fontSize: '14px'
+        } : {
+          background: 'transparent',
+          primaryColor: '#0e101a',
+          primaryTextColor: '#f5f6fa',
+          primaryBorderColor: '#00d4ff',
+          lineColor: '#64748b',
+          fontSize: '14px'
+        }
+      });
+
+      var res = window.mermaid.render(id, source);
+      return Promise.resolve(res).then(function (r) {
+        var svgMarkup = typeof r === 'string' ? r : (r && r.svg ? r.svg : '');
+        if (!svgMarkup) throw new Error('Empty Mermaid SVG');
+        target.innerHTML = svgMarkup;
+        target.classList.remove('is-fallback');
+        if (fallback) fallback.style.display = 'none';
+        if (r && typeof r.bindFunctions === 'function') {
+          try { r.bindFunctions(target); } catch (e) {}
+        }
+      }).catch(function (err) {
+        console.error('Mermaid render failed:', err);
+        if (fallback) fallback.style.display = 'block';
+        target.classList.add('is-fallback');
+      });
+    } catch (err) {
+      console.error('Mermaid init failed:', err);
+      if (fallback) fallback.style.display = 'block';
+      target.classList.add('is-fallback');
+      return Promise.resolve();
+    }
+  }
+
   function renderAllMermaid() {
-    var wrappers = document.querySelectorAll('.mermaid-wrapper');
+    var wrappers = Array.prototype.slice.call(document.querySelectorAll('.mermaid-wrapper'));
     if (!wrappers.length) return;
     var isLight = document.documentElement.dataset.jarvisTheme === 'light';
-
-    wrappers.forEach(function (wrapper, idx) {
-      var srcEl = wrapper.querySelector('.mermaid-src');
-      var target = wrapper.querySelector('.mermaid-diagram');
-      var fallback = wrapper.querySelector('.mermaid-fallback');
-      if (!srcEl || !target) return;
-      var source = srcEl.textContent.trim();
-
-      if (typeof window.mermaid === 'undefined' || !window.mermaid) {
-        if (fallback) fallback.style.display = 'block';
-        target.classList.add('is-fallback');
-        return;
-      }
-
-      try {
-        window.mermaid.initialize({
-          startOnLoad: false,
-          theme: 'base',
-          securityLevel: 'loose',
-          fontFamily: 'JetBrains Mono, monospace',
-          flowchart: { useMaxWidth: true, htmlLabels: true, curve: 'basis' },
-          themeVariables: isLight ? {
-            background: 'transparent',
-            primaryColor: '#ffffff',
-            primaryTextColor: '#0f172a',
-            primaryBorderColor: '#0088b3',
-            lineColor: '#94a3b8',
-            fontSize: '14px'
-          } : {
-            background: 'transparent',
-            primaryColor: '#0e101a',
-            primaryTextColor: '#f5f6fa',
-            primaryBorderColor: '#00d4ff',
-            lineColor: '#64748b',
-            fontSize: '14px'
-          }
-        });
-
-        var id = 'mermaid-svg-' + idx + '-' + Date.now();
-        var res = window.mermaid.render(id, source);
-        if (res && typeof res.then === 'function') {
-          res.then(function (r) {
-            target.innerHTML = r.svg;
-            target.classList.remove('is-fallback');
-            if (fallback) fallback.style.display = 'none';
-            if (typeof r.bindFunctions === 'function') {
-              try { r.bindFunctions(target); } catch (e) {}
-            }
-          }).catch(function () {
-            if (fallback) fallback.style.display = 'block';
-            target.classList.add('is-fallback');
-          });
-        }
-      } catch (e) {
-        if (fallback) fallback.style.display = 'block';
-        target.classList.add('is-fallback');
-      }
+    mermaidChain = mermaidChain.then(function () {
+      return wrappers.reduce(function (p, wrapper) {
+        return p.then(function () { return renderMermaidWrapper(wrapper, isLight); });
+      }, Promise.resolve());
     });
+  }
+
+  function waitForMermaidAndRender(attemptsLeft) {
+    if (typeof window.mermaid !== 'undefined' && window.mermaid) {
+      renderAllMermaid();
+      return;
+    }
+    if (attemptsLeft > 0) {
+      setTimeout(function () { waitForMermaidAndRender(attemptsLeft - 1); }, 150);
+    } else {
+      renderAllMermaid();
+    }
   }
 
   function initMermaidControls() {
@@ -953,11 +976,7 @@
       }
     });
 
-    if (typeof window.mermaid !== 'undefined') {
-      renderAllMermaid();
-    } else {
-      window.addEventListener('load', renderAllMermaid, { once: true });
-    }
+    waitForMermaidAndRender(30);
   }
 
   function fuzzyDistance(a, b) {
