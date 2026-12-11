@@ -354,15 +354,29 @@
     });
   }
 
+  function updateCodeScrollFade(block) {
+    var pre = block.querySelector('.code-tab-panel.active pre') || block.querySelector('pre');
+    if (!pre) {
+      block.classList.remove('can-scroll-x');
+      return;
+    }
+    var remaining = pre.scrollWidth - pre.scrollLeft - pre.clientWidth;
+    block.classList.toggle('can-scroll-x', remaining > 2);
+  }
+
   function refreshScrollXIndicators() {
-    document.querySelectorAll('.code-block').forEach(function (block) {
-      var pre = block.querySelector('pre');
-      if (!pre) return;
-      block.classList.toggle('can-scroll-x', pre.scrollWidth > pre.clientWidth + 1);
-    });
+    document.querySelectorAll('.code-block, .code-tabs').forEach(updateCodeScrollFade);
   }
 
   function initCodeBlocksAndTabs() {
+    document.querySelectorAll('.code-block, .code-tabs').forEach(function (block) {
+      block.querySelectorAll('pre').forEach(function (pre) {
+        if (pre.dataset.scrollBound === '1') return;
+        pre.dataset.scrollBound = '1';
+        pre.addEventListener('scroll', function () { updateCodeScrollFade(block); }, { passive: true });
+      });
+    });
+
     document.querySelectorAll('.code-tabs').forEach(function (wrapper) {
       var tabs = wrapper.querySelectorAll('.code-tab');
       var panels = wrapper.querySelectorAll('.code-tab-panel');
@@ -374,7 +388,7 @@
             t.setAttribute('aria-selected', active ? 'true' : 'false');
           });
           panels.forEach(function (p, j) { p.classList.toggle('active', j === i); });
-          refreshScrollXIndicators();
+          updateCodeScrollFade(wrapper);
         });
       });
     });
@@ -1146,13 +1160,24 @@
         searchResultsList = scored;
         searchFocus = scored.length ? 0 : -1;
 
+        var searchIcons = {
+          page: '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M8 13h8M8 17h6"/>',
+          heading: '<path d="M4 6h16M12 6v14M8 20h8"/>',
+          code: '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M10 9l-3 3 3 3M14 9l3 3-3 3"/>',
+          table: '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 4v16"/>',
+          paragraph: '<path d="M4 9h16M4 15h10"/>',
+          empty: '<circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35M8.5 8.5l5 5M13.5 8.5l-5 5"/>'
+        };
+
         if (!scored.length) {
-          results.innerHTML = '<div class="search-empty">No results for "' + escapeHtml(rawQuery) + '"</div>';
+          results.innerHTML = '<div class="search-empty"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true">' + searchIcons.empty + '</svg>No results for "' + escapeHtml(rawQuery) + '"</div>';
           return;
         }
 
         results.innerHTML = scored.map(function (item, i) {
+          var iconPath = searchIcons[item.type] || searchIcons.page;
           return '<a href="' + escapeHtml(item.url) + '" class="search-result' + (i === 0 ? ' focused' : '') + '" data-idx="' + i + '">' +
+            '<svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true">' + iconPath + '</svg>' +
             '<div class="search-result-body">' +
             '<div class="search-result-title">' + highlightTokens(item.title, tokens) + '</div>' +
             (item.snippet ? '<div class="search-result-snippet">' + highlightTokens(item.snippet, tokens) + '</div>' : '') +
