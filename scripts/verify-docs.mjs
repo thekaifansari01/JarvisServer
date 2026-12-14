@@ -12,6 +12,13 @@ const DOCS_DIR = path.join(PUBLIC_DIR, 'documentation');
 
 const nav = JSON.parse(fs.readFileSync(path.join(SRC_DIR, 'nav.json'), 'utf8'));
 
+const STATIC_PAGES = [
+  { url: '/', file: path.join(PUBLIC_DIR, 'index.html') },
+  { url: '/faq', file: path.join(PUBLIC_DIR, 'faq.html') },
+  { url: '/about', file: path.join(PUBLIC_DIR, 'about.html') },
+  { url: '/privacy', file: path.join(PUBLIC_DIR, 'privacy.html') }
+];
+
 const ALL_PAGES = [];
 for (const group of nav.groups) {
   for (const page of group.pages) {
@@ -26,6 +33,9 @@ for (const group of nav.groups) {
     });
   }
 }
+
+const MARKDOWN_URL_RE = /\[https?:\/\/[^\]]+\]\(https?:\/\/[^)]+\)/i;
+const MERMAID_CDN_RE = /^https:\/\/cdn\.jsdelivr\.net\/npm\/mermaid@10\/dist\/mermaid\.min\.js$/i;
 
 const errors = [];
 const warnings = [];
@@ -48,20 +58,57 @@ function extractIds(html) {
   return set;
 }
 
-function loadStaticPageIds() {
-  const map = new Map();
-  const staticFiles = [
-    { url: '/', file: path.join(PUBLIC_DIR, 'index.html') },
-    { url: '/faq', file: path.join(PUBLIC_DIR, 'faq.html') },
-    { url: '/about', file: path.join(PUBLIC_DIR, 'about.html') },
-    { url: '/privacy', file: path.join(PUBLIC_DIR, 'privacy.html') }
-  ];
-  for (const s of staticFiles) {
-    if (fs.existsSync(s.file)) {
-      map.set(s.url, extractIds(fs.readFileSync(s.file, 'utf8')));
+function validateJsonLdBlocks(url, html) {
+  const ldMatches = [...html.matchAll(/<script\s+type="application\/ld\+json">([\s\S]*?)<\/script>/gi)];
+  if (!ldMatches.length) {
+    fail(`${url}: missing JSON-LD structured data`);
+    return;
+  }
+  for (const m of ldMatches) {
+    const raw = m[1];
+    if (MARKDOWN_URL_RE.test(raw)) {
+      fail(`${url}: JSON-LD contains malformed Markdown URL`);
+    }
+    try {
+      const parsed = JSON.parse(raw);
+      if (parsed['@context'] !== 'https://schema.org') {
+        fail(`${url}: invalid JSON-LD @context "${parsed['@context']}"`);
+      }
+    } catch (err) {
+      fail(`${url}: invalid JSON-LD (${err.message})`);
     }
   }
-  return map;
+}
+
+function validatePageSeo(url, html, seenTitles, seenCanonicals) {
+  const titleMatch = html.match(/<title>([^<]+)<\/title>/i);
+  if (!titleMatch || !titleMatch[1].trim()) {
+    fail(`${url}: missing or empty <title>`);
+  } else {
+    const t = titleMatch[1].trim();
+    if (seenTitles.has(t)) {
+      fail(`${url}: duplicate <title> "${t}" also used by ${seenTitles.get(t)}`);
+    }
+    seenTitles.set(t, url);
+  }
+
+  const descMatch = html.match(/<meta\s+name="description"\s+content="([^"]*)"/i);
+  if (!descMatch || descMatch[1].trim().length < 20) {
+    fail(`${url}: missing or too short meta description`);
+  }
+
+  const expectedCanonical = `${nav.site.baseUrl}${url}`;
+  const canonMatch = html.match(/<link\s+rel="canonical"\s+href="([^"]+)"/i);
+  if (!canonMatch || canonMatch[1] !== expectedCanonical) {
+    fail(`${url}: canonical mismatch (expected ${expectedCanonical}, got ${canonMatch ? canonMatch[1] : 'none'})`);
+  } else {
+    if (seenCanonicals.has(canonMatch[1])) {
+      fail(`${url}: duplicate canonical ${canonMatch[1]}`);
+    }
+    seenCanonicals.set(canonMatch[1], url);
+  }
+
+  validateJsonLdBlocks(url, html);
 }
 
 function hasFrontmatterMermaid(mdSrcPath) {
@@ -73,9 +120,28 @@ function hasFrontmatterMermaid(mdSrcPath) {
 
 function run() {
   const htmlByUrl = new Map();
-  const idsByUrl = loadStaticPageIds();
+  const idsByUrl = new Map();
   const seenTitles = new Map();
   const seenCanonicals = new Map();
+
+  for (const s of STATIC_PAGES) {
+    if (!fs.existsSync(s.file)) {
+      fail(`Missing static HTML: ${path.relative(ROOT, s.file)}`);
+      continue;
+    }
+    const html = fs.readFileSync(s.file, 'utf8');
+    idsByUrl.set(s.url, extractIds(html));
+    validatePageSeo(s.url, html, seenTitles, seenCanonicals);
+
+    const lSrcRe = /\bsrc="(\/[^"]+)"/gi;
+    let lsm;
+    while ((lsm = lSrcRe.exec(html)) !== null) {
+      const assetPath = lsm[1].split('?')[0];
+      if (!fs.existsSync(path.join(PUBLIC_DIR, assetPath.slice(1)))) {
+        fail(`${s.url}: missing local asset "${assetPath}"`);
+      }
+    }
+  }
 
   for (const page of ALL_PAGES) {
     if (!fs.existsSync(page.htmlPath)) {
@@ -95,50 +161,16 @@ function run() {
       fail(`${page.url}: unreplaced template tokens found (${[...new Set(leftoverTokens)].join(', ')})`);
     }
 
-    const titleMatch = html.match(/<title>([^<]+)<\/title>/i);
-    if (!titleMatch || !titleMatch[1].trim()) {
-      fail(`${page.url}: missing or empty <title>`);
-    } else {
-      const t = titleMatch[1].trim();
-      if (seenTitles.has(t)) {
-        fail(`${page.url}: duplicate <title> "${t}" also used by ${seenTitles.get(t)}`);
-      }
-      seenTitles.set(t, page.url);
-    }
-
-    const descMatch = html.match(/<meta\s+name="description"\s+content="([^"]*)"/i);
-    if (!descMatch || descMatch[1].trim().length < 20) {
-      fail(`${page.url}: missing or too short meta description`);
-    }
-
-    const expectedCanonical = `${nav.site.baseUrl}${page.url}`;
-    const canonMatch = html.match(/<link\s+rel="canonical"\s+href="([^"]+)"/i);
-    if (!canonMatch || canonMatch[1] !== expectedCanonical) {
-      fail(`${page.url}: canonical mismatch (expected ${expectedCanonical}, got ${canonMatch ? canonMatch[1] : 'none'})`);
-    } else {
-      if (seenCanonicals.has(canonMatch[1])) {
-        fail(`${page.url}: duplicate canonical ${canonMatch[1]}`);
-      }
-      seenCanonicals.set(canonMatch[1], page.url);
-    }
-
-    const ldMatches = [...html.matchAll(/<script\s+type="application\/ld\+json">([\s\S]*?)<\/script>/gi)];
-    if (!ldMatches.length) {
-      fail(`${page.url}: missing JSON-LD structured data`);
-    } else {
-      for (const m of ldMatches) {
-        try {
-          JSON.parse(m[1]);
-        } catch (err) {
-          fail(`${page.url}: invalid JSON-LD (${err.message})`);
-        }
-      }
-    }
+    validatePageSeo(page.url, html, seenTitles, seenCanonicals);
 
     const expectsMermaid = hasFrontmatterMermaid(page.mdSrcPath);
-    const hasMermaidScript = /mermaid\.min\.js/i.test(html);
+    const mermaidScriptMatch = html.match(/<script\s+[^>]*src="([^"]*mermaid[^"]*)"[^>]*>/i);
+    const hasMermaidScript = Boolean(mermaidScriptMatch);
     if (expectsMermaid && !hasMermaidScript) {
       fail(`${page.url}: frontmatter has mermaid: true but mermaid.min.js script is missing`);
+    }
+    if (hasMermaidScript && !MERMAID_CDN_RE.test(mermaidScriptMatch[1])) {
+      fail(`${page.url}: invalid Mermaid script src "${mermaidScriptMatch[1]}"`);
     }
     if (!expectsMermaid && hasMermaidScript) {
       fail(`${page.url}: mermaid.min.js leaked onto page without mermaid: true`);
@@ -234,6 +266,12 @@ function run() {
   const sitemapPath = path.join(PUBLIC_DIR, 'sitemap.xml');
   if (fs.existsSync(sitemapPath)) {
     const smXml = fs.readFileSync(sitemapPath, 'utf8');
+    for (const r of nav.staticRoutes) {
+      const loc = `<loc>${nav.site.baseUrl}${r.path}</loc>`;
+      if (!smXml.includes(loc)) {
+        fail(`sitemap.xml missing static route ${r.path}`);
+      }
+    }
     for (const page of ALL_PAGES) {
       const loc = `<loc>${nav.site.baseUrl}${page.url}</loc>`;
       if (!smXml.includes(loc)) {
@@ -252,19 +290,6 @@ function run() {
     fail('Missing api/feedback.js endpoint');
   }
 
-  const landingPath = path.join(PUBLIC_DIR, 'index.html');
-  if (fs.existsSync(landingPath)) {
-    const landingHtml = fs.readFileSync(landingPath, 'utf8');
-    const lSrcRe = /\bsrc="(\/[^"]+)"/gi;
-    let lsm;
-    while ((lsm = lSrcRe.exec(landingHtml)) !== null) {
-      const assetPath = lsm[1].split('?')[0];
-      if (!fs.existsSync(path.join(PUBLIC_DIR, assetPath.slice(1)))) {
-        fail(`/: missing local asset "${assetPath}"`);
-      }
-    }
-  }
-
   if (warnings.length) {
     console.warn(`Warnings (${warnings.length}):\n- ${warnings.join('\n- ')}`);
   }
@@ -274,7 +299,7 @@ function run() {
     process.exit(1);
   }
 
-  console.log(`Verified ${ALL_PAGES.length} doc pages, all internal links, anchors, screenshots, JSON-LD, search-index.json, llms.txt, and sitemap.xml — 0 errors.`);
+  console.log(`Verified ${STATIC_PAGES.length} static pages, ${ALL_PAGES.length} doc pages, all internal links, anchors, screenshots, JSON-LD, search-index.json, llms.txt, and sitemap.xml — 0 errors.`);
 }
 
 run();

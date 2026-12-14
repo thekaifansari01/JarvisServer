@@ -144,7 +144,7 @@ function highlightCode(code, lang) {
 
   if (l === 'env' || l === '.env') {
     return esc.replace(
-      /(^#.*$)\vert{}(^([A-Z][A-Z0-9_]*)=)(.*)$/gm,
+      /(^#.*$)|(^([A-Z][A-Z0-9_]*)=)(.*)$/gm,
       (m, cmt, lhs, key, rhs) => {
         if (cmt) return `<span class="code-cmt">${cmt}</span>`;
         if (lhs) return `<span class="code-kw">${key}</span>=<span class="code-str">${rhs}</span>`;
@@ -681,8 +681,8 @@ function buildJsonLd(page, meta, compiledHtml, updatedIso) {
         softwareVersion: nav.site.softwareVersion,
         url: `${nav.site.baseUrl}/`,
         downloadUrl: nav.site.repoUrl,
-        license: '[https://www.gnu.org/licenses/gpl-3.0.html](https://www.gnu.org/licenses/gpl-3.0.html)',
-        offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD', availability: '[https://schema.org/InStock](https://schema.org/InStock)' }
+        license: 'https://www.gnu.org/licenses/gpl-3.0.html',
+        offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD', availability: 'https://schema.org/InStock' }
       }
     );
   }
@@ -724,7 +724,7 @@ function buildJsonLd(page, meta, compiledHtml, updatedIso) {
     }
   }
 
-  return JSON.stringify({ '@context': '[https://schema.org](https://schema.org)', '@graph': graph });
+  return JSON.stringify({ '@context': 'https://schema.org', '@graph': graph });
 }
 
 function buildSitemap(pageResults) {
@@ -837,7 +837,7 @@ function build() {
     const prevUrl = idx > 0 ? ALL_PAGES[idx - 1].url : '';
     const nextUrl = idx < ALL_PAGES.length - 1 ? ALL_PAGES[idx + 1].url : '';
     const extraHead = meta.mermaid
-      ? '<script src="[https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js](https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js)" defer></script>'
+      ? '<script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js" defer></script>'
       : '';
     const editUrl = `${nav.site.editBaseUrl}/${page.slug}.md`;
     const issueUrl = `${nav.site.issuesUrl}/new?title=${encodeURIComponent(`Docs (${page.slug}): `)}`;
