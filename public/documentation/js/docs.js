@@ -16,11 +16,17 @@
   var releaseTocFocus = null;
   var mermaidSeq = 0;
   var mermaidChain = Promise.resolve();
+  var RECENT_SEARCH_KEY = 'jarvis-docs-recent-searches';
 
   function escapeHtml(str) {
     return String(str).replace(/[&<>"']/g, function (c) {
       return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
     });
+  }
+
+  function normalizePathname(p) {
+    var clean = String(p || '/').replace(/\/+$/, '');
+    return clean || '/';
   }
 
   function debounce(fn, ms) {
@@ -31,6 +37,53 @@
       clearTimeout(t);
       t = setTimeout(function () { fn.apply(ctx, args); }, ms);
     };
+  }
+
+  function pulseElement(el) {
+    if (!el || reduced) return;
+    el.classList.remove('code-pulse');
+    void el.offsetWidth;
+    el.classList.add('code-pulse');
+    clearTimeout(el._pulseTimer);
+    el._pulseTimer = setTimeout(function () {
+      el.classList.remove('code-pulse');
+    }, 900);
+  }
+
+  function highlightEnvHtml(raw) {
+    var esc = escapeHtml(raw);
+    return esc.replace(/(^#.*$)|(^([A-Z][A-Z0-9_]*)=)(.*)$/gm, function (m, cmt, lhs, key, rhs) {
+      if (cmt) return '<span class="code-cmt">' + cmt + '</span>';
+      if (lhs) return '<span class="code-kw">' + key + '</span>=<span class="code-str">' + rhs + '</span>';
+      return m;
+    });
+  }
+
+  function highlightJsonHtml(raw) {
+    var esc = escapeHtml(raw);
+    return esc.replace(
+      /(&quot;(?:\\.|[^&]|&(?!quot;))*?&quot;\s*:)|(&quot;(?:\\.|[^&]|&(?!quot;))*?&quot;)|\b(true|false|null)\b|\b(-?\d+(?:\.\d+)?)\b/g,
+      function (m, key, str, bool, num) {
+        if (key) return '<span class="code-kw">' + key + '</span>';
+        if (str) return '<span class="code-str">' + str + '</span>';
+        if (bool) return '<span class="code-fn">' + bool + '</span>';
+        if (num) return '<span class="code-var">' + num + '</span>';
+        return m;
+      }
+    );
+  }
+
+  function highlightCliHtml(raw) {
+    var esc = escapeHtml(raw);
+    return esc.replace(
+      /(#[^\n]*)|(&quot;[^&]*?&quot;|&#39;[^&]*?&#39;)|\b(jarvis|mcp|add|npx|uvx|node|python)\b/g,
+      function (m, cmt, str, kw) {
+        if (cmt) return '<span class="code-cmt">' + cmt + '</span>';
+        if (str) return '<span class="code-str">' + str + '</span>';
+        if (kw) return '<span class="code-kw">' + kw + '</span>';
+        return m;
+      }
+    );
   }
 
   function showToast(msg) {
@@ -121,6 +174,9 @@
     var navH = parseInt(getComputedStyle(document.documentElement).getPropertyValue('--nav-h'), 10) || 60;
     var top = target.getBoundingClientRect().top + window.scrollY - navH - 22;
     window.scrollTo({ top: Math.max(0, top), behavior: scrollBehavior });
+    if (target.classList.contains('code-block') || target.classList.contains('code-tabs')) {
+      pulseElement(target);
+    }
   }
 
   function initTheme() {
@@ -203,21 +259,69 @@
     var progress = document.getElementById('scrollProgress');
     var backTop = document.getElementById('backTop');
     var tocBackTop = document.getElementById('tocBackTop');
+    var tocEl = document.querySelector('.toc');
+    var tocLinks = Array.prototype.slice.call(document.querySelectorAll('#tocList a[data-id]'));
+    var sheetLinks = Array.prototype.slice.call(document.querySelectorAll('#tocSheetList a[data-id]'));
+    var headings = tocLinks.map(function (a) { return document.getElementById(a.dataset.id); }).filter(Boolean);
+    var activeTocId = '';
     var raf = null;
+
+    function setActiveToc(id) {
+      if (!id || id === activeTocId) return;
+      activeTocId = id;
+      var matched = null;
+      tocLinks.forEach(function (a) {
+        var isHit = a.dataset.id === id;
+        a.classList.toggle('active', isHit);
+        if (isHit) matched = a;
+      });
+      sheetLinks.forEach(function (a) {
+        a.classList.toggle('active', a.dataset.id === id);
+      });
+      if (matched && tocEl && tocEl.offsetParent !== null) {
+        var r = matched.getBoundingClientRect();
+        var tr = tocEl.getBoundingClientRect();
+        if (r.top < tr.top + 32 || r.bottom > tr.bottom - 32) {
+          matched.scrollIntoView({ block: 'nearest' });
+        }
+      }
+    }
+
+    function updateTocSpy() {
+      if (!headings.length) return;
+      var navH = parseInt(getComputedStyle(document.documentElement).getPropertyValue('--nav-h'), 10) || 60;
+      var threshold = navH + 64;
+      var atBottom = (window.innerHeight + window.scrollY) >= (document.documentElement.scrollHeight - 10);
+      if (atBottom) {
+        setActiveToc(headings[headings.length - 1].id);
+        return;
+      }
+      var current = headings[0].id;
+      for (var i = 0; i < headings.length; i++) {
+        if (headings[i].getBoundingClientRect().top <= threshold) {
+          current = headings[i].id;
+        } else {
+          break;
+        }
+      }
+      setActiveToc(current);
+    }
 
     function onScroll() {
       var y = window.scrollY;
       if (progress) {
         var total = document.documentElement.scrollHeight - window.innerHeight;
-        progress.style.width = (total > 0 ? (y / total) * 100 : 0) + '%';
+        progress.style.width = (total > 0 ? Math.min(100, Math.max(0, (y / total) * 100)) : 0) + '%';
       }
       if (backTop) backTop.classList.toggle('visible', y > 400);
+      updateTocSpy();
       raf = null;
     }
 
     window.addEventListener('scroll', function () {
       if (!raf) raf = requestAnimationFrame(onScroll);
     }, { passive: true });
+    window.addEventListener('resize', debounce(updateTocSpy, 120));
     onScroll();
 
     if (backTop) {
@@ -230,22 +334,6 @@
         e.preventDefault();
         window.scrollTo({ top: 0, behavior: scrollBehavior });
       });
-    }
-
-    var tocLinks = Array.prototype.slice.call(document.querySelectorAll('#tocList a[data-id]'));
-    var sheetLinks = Array.prototype.slice.call(document.querySelectorAll('#tocSheetList a[data-id]'));
-    var headings = tocLinks.map(function (a) { return document.getElementById(a.dataset.id); }).filter(Boolean);
-
-    if (headings.length && typeof IntersectionObserver !== 'undefined') {
-      var io = new IntersectionObserver(function (entries) {
-        entries.forEach(function (entry) {
-          if (!entry.isIntersecting) return;
-          var id = entry.target.id;
-          tocLinks.forEach(function (a) { a.classList.toggle('active', a.dataset.id === id); });
-          sheetLinks.forEach(function (a) { a.classList.toggle('active', a.dataset.id === id); });
-        });
-      }, { rootMargin: '-25% 0px -68% 0px' });
-      headings.forEach(function (h) { io.observe(h); });
     }
 
     var fab = document.getElementById('tocFab');
@@ -403,6 +491,7 @@
         copyToClipboard(pre.textContent).then(function () {
           btn.classList.add('copied');
           btn.textContent = 'Copied';
+          pulseElement(box);
           showToast('Copied to clipboard');
           clearTimeout(btn._t);
           btn._t = setTimeout(function () {
@@ -423,6 +512,7 @@
     var root = document.querySelector('[data-widget="env-builder"]');
     if (!root) return;
     var codeEl = root.querySelector('[data-env-code]');
+    var outputBox = root.querySelector('.widget-output');
     var metaEl = root.querySelector('[data-env-meta]');
     var copyBtn = root.querySelector('[data-env-copy]');
     var dlBtn = root.querySelector('[data-env-download]');
@@ -438,7 +528,8 @@
         fastModel: 'llama-3.3-70b-versatile',
         fallbackKey: 'sk-or-v1-your_fallback_key',
         fallbackUrl: 'https://openrouter.ai/api/v1',
-        fallbackModel: 'meta-llama/llama-3.3-70b-instruct'
+        fallbackModel: 'meta-llama/llama-3.3-70b-instruct',
+        visionReady: false
       },
       openrouter: {
         label: 'Cloud (OpenRouter)',
@@ -448,7 +539,8 @@
         fastModel: 'openai/gpt-4o-mini',
         fallbackKey: 'gsk_your_groq_fallback_key',
         fallbackUrl: 'https://api.groq.com/openai/v1',
-        fallbackModel: 'llama-3.3-70b-versatile'
+        fallbackModel: 'llama-3.3-70b-versatile',
+        visionReady: true
       },
       gemini: {
         label: 'Cloud (Gemini)',
@@ -458,7 +550,8 @@
         fastModel: 'gemini-2.5-flash',
         fallbackKey: 'gsk_your_groq_fallback_key',
         fallbackUrl: 'https://api.groq.com/openai/v1',
-        fallbackModel: 'llama-3.3-70b-versatile'
+        fallbackModel: 'llama-3.3-70b-versatile',
+        visionReady: true
       },
       ollama: {
         label: '100% Local (Ollama)',
@@ -468,7 +561,8 @@
         fastModel: 'llama3.1',
         fallbackKey: 'ollama',
         fallbackUrl: 'http://localhost:11434/v1',
-        fallbackModel: 'llama3.1'
+        fallbackModel: 'llama3.1',
+        visionReady: false
       },
       lmstudio: {
         label: '100% Local (LM Studio)',
@@ -478,7 +572,8 @@
         fastModel: 'local-model',
         fallbackKey: 'lm-studio',
         fallbackUrl: 'http://localhost:1234/v1',
-        fallbackModel: 'local-model'
+        fallbackModel: 'local-model',
+        visionReady: false
       }
     };
 
@@ -528,9 +623,13 @@
         'AGENT_MAX_STEPS=200',
         '',
         'GUI_VISION_MODE=auto',
-        'LIVE_VISION_ENABLED=true',
+        'LIVE_VISION_ENABLED=' + (p.visionReady ? 'true' : 'false'),
         'LIVE_VISION_TTL_SECONDS=90'
       ];
+
+      if (!p.visionReady) {
+        lines.push('# Set a vision-capable FAST_BRAIN_MODEL and LIVE_VISION_ENABLED=true for Live Vision');
+      }
 
       if (mods.voice) {
         lines.push(
@@ -567,11 +666,14 @@
       if (mods.image) {
         lines.push('', 'IMAGE_GEN_API_KEY=your_image_api_key', 'IMAGE_GEN_ENDPOINT=https://api.openai.com/v1', 'IMAGE_GEN_MODEL=dall-e-3');
       }
+      if (mods.azure) {
+        lines.push('', '# Offline Azure Wake Word: save trained model at Data/model/azure/jarvis.table (no .env key needed)');
+      }
 
       var text = lines.join('\n');
-      var metaNote = mods.azure ? ' · Offline jarvis.table (no key needed)' : '';
-      if (codeEl) codeEl.textContent = text;
-      if (metaEl) metaEl.textContent = p.label + ' · ' + modCount + ' optional module' + (modCount === 1 ? '' : 's') + metaNote;
+      var visTag = p.visionReady ? ' · Live Vision ready' : ' · Text FastBrain';
+      if (codeEl) codeEl.innerHTML = highlightEnvHtml(text);
+      if (metaEl) metaEl.textContent = p.label + ' · ' + modCount + ' module' + (modCount === 1 ? '' : 's') + visTag;
       return text;
     }
 
@@ -592,6 +694,7 @@
         copyToClipboard(text).then(function () {
           copyBtn.classList.add('copied');
           if (span) span.textContent = 'Copied!';
+          pulseElement(outputBox);
           showToast('.env configuration copied');
           clearTimeout(copyBtn._t);
           copyBtn._t = setTimeout(function () {
@@ -624,16 +727,36 @@
     var root = document.querySelector('[data-widget="mcp-builder"]');
     if (!root) return;
     var codeEl = root.querySelector('[data-mcp-code]');
+    var outputBox = root.querySelector('.widget-output');
     var fileEl = root.querySelector('[data-mcp-filename]');
     var metaEl = root.querySelector('[data-mcp-meta]');
     var copyBtn = root.querySelector('[data-mcp-copy]');
     var modeBtns = root.querySelectorAll('[data-mcp-mode]');
+    var chipsWrap = root.querySelector('.widget-chips');
+
+    var extraChips = [
+      { key: 'playwright', label: 'Playwright (Edge)' },
+      { key: 'remote_docs', label: 'Remote SSE URL' }
+    ];
+    if (chipsWrap) {
+      extraChips.forEach(function (item) {
+        if (!chipsWrap.querySelector('[data-mcp-srv="' + item.key + '"]')) {
+          var b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'widget-chip';
+          b.dataset.mcpSrv = item.key;
+          b.textContent = item.label;
+          chipsWrap.appendChild(b);
+        }
+      });
+    }
+
     var srvBtns = root.querySelectorAll('[data-mcp-srv]');
 
     var catalog = {
       github: {
         cfg: { command: 'npx', args: ['-y', '@modelcontextprotocol/server-github'], env: { GITHUB_PERSONAL_ACCESS_TOKEN: 'ghp_your_token_here' }, call_timeout: 60 },
-        cli: 'jarvis mcp add github npx @modelcontextprotocol/server-github -e GITHUB_PERSONAL_ACCESS_TOKEN=ghp_your_token_here'
+        cli: 'jarvis mcp add github npx @modelcontextprotocol/server-github -e GITHUB_PERSONAL_ACCESS_TOKEN=ghp_your_token_here --call-timeout 60'
       },
       sqlite: {
         cfg: { command: 'npx', args: ['-y', '@modelcontextprotocol/server-sqlite', 'C:/data/mydb.sqlite'] },
@@ -649,7 +772,7 @@
       },
       notion: {
         cfg: { command: 'npx', args: ['-y', '@notionhq/notion-mcp-server'], env: { OPENAPI_MCP_HEADERS: '{"Authorization":"Bearer ntn_your_token","Notion-Version":"2022-06-28"}' } },
-        cli: 'jarvis mcp add notion npx @notionhq/notion-mcp-server -e OPENAPI_MCP_HEADERS="{\\"Authorization\\":\\"Bearer ntn_your_token\\"}"'
+        cli: 'jarvis mcp add notion npx @notionhq/notion-mcp-server -e OPENAPI_MCP_HEADERS="{\\"Authorization\\":\\"Bearer ntn_your_token\\",\\"Notion-Version\\":\\"2022-06-28\\"}"'
       },
       docker: {
         cfg: { command: 'npx', args: ['-y', '@modelcontextprotocol/server-docker'] },
@@ -662,6 +785,14 @@
       everything: {
         cfg: { command: 'npx', args: ['-y', '@modelcontextprotocol/server-everything'] },
         cli: 'jarvis mcp add everything npx @modelcontextprotocol/server-everything'
+      },
+      playwright: {
+        cfg: { command: 'npx', args: ['-y', '@playwright/mcp@latest', '--browser', 'msedge'], max_timeout: 300 },
+        cli: 'jarvis mcp add playwright --max-timeout 300 -- npx @playwright/mcp@latest --browser msedge'
+      },
+      remote_docs: {
+        cfg: { url: 'https://example.com/mcp/sse', headers: { Authorization: 'Bearer your_token_here' }, call_timeout: 60 },
+        cli: 'jarvis mcp add remote_docs https://example.com/mcp/sse -H Authorization="Bearer your_token_here" --call-timeout 60'
       }
     };
 
@@ -681,14 +812,15 @@
         });
         output = JSON.stringify(obj, null, 2);
         if (fileEl) fileEl.textContent = 'Data/mcp_servers.json';
+        if (codeEl) codeEl.innerHTML = highlightJsonHtml(output);
       } else {
         output = selected.length
           ? selected.map(function (key) { return catalog[key].cli; }).join('\n')
-          : 'Select at least one MCP server above';
+          : '# Select at least one MCP server above';
         if (fileEl) fileEl.textContent = 'PowerShell · Live Hot-Reload Commands';
+        if (codeEl) codeEl.innerHTML = highlightCliHtml(output);
       }
 
-      if (codeEl) codeEl.textContent = output;
       if (metaEl) metaEl.textContent = selected.length + ' server' + (selected.length === 1 ? '' : 's') + ' selected';
       return output;
     }
@@ -715,6 +847,7 @@
         copyToClipboard(text).then(function () {
           copyBtn.classList.add('copied');
           if (span) span.textContent = 'Copied!';
+          pulseElement(outputBox);
           showToast(mode === 'json' ? 'mcp_servers.json copied' : 'CLI commands copied');
           clearTimeout(copyBtn._t);
           copyBtn._t = setTimeout(function () {
@@ -742,9 +875,27 @@
     var rows = Array.prototype.slice.call(tbody.querySelectorAll('tr'));
     var total = rows.length;
     var input = root.querySelector('[data-tool-search]');
+    var searchWrap = root.querySelector('.tool-search-wrap');
     var countEl = root.querySelector('[data-tool-count]');
     var chips = root.querySelectorAll('[data-tool-filter]');
     var activeFilter = 'all';
+
+    var clearBtn = null;
+    if (searchWrap && input) {
+      clearBtn = document.createElement('button');
+      clearBtn.type = 'button';
+      clearBtn.className = 'tool-search-clear';
+      clearBtn.setAttribute('aria-label', 'Clear tool search');
+      clearBtn.innerHTML = '<svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+      clearBtn.hidden = true;
+      searchWrap.appendChild(clearBtn);
+      clearBtn.addEventListener('click', function () {
+        input.value = '';
+        clearBtn.hidden = true;
+        applyFilter();
+        input.focus();
+      });
+    }
 
     var emptyRow = document.createElement('tr');
     emptyRow.className = 'tool-empty-row';
@@ -754,12 +905,14 @@
 
     function applyFilter() {
       var q = (input ? input.value : '').trim().toLowerCase();
+      if (clearBtn) clearBtn.hidden = !q;
       var visible = 0;
 
       rows.forEach(function (tr) {
         var text = tr.textContent.toLowerCase();
+        var brainCell = tr.cells && tr.cells[1] ? tr.cells[1].textContent.trim().toLowerCase() : '';
         var catOk = true;
-        if (activeFilter === 'both') catOk = text.indexOf('both') !== -1;
+        if (activeFilter === 'both') catOk = brainCell.indexOf('both') !== -1;
         else if (activeFilter === 'hitl') catOk = Boolean(tr.querySelector('.tool-pill.hitl'));
         else if (activeFilter === 'guard') catOk = Boolean(tr.querySelector('.tool-pill.guard'));
         else if (activeFilter === 'free') catOk = Boolean(tr.querySelector('.tool-pill.free'));
@@ -784,7 +937,16 @@
       });
     });
 
-    if (input) input.addEventListener('input', debounce(applyFilter, 60));
+    if (input) {
+      input.addEventListener('input', debounce(applyFilter, 60));
+      input.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && input.value) {
+          e.preventDefault();
+          input.value = '';
+          applyFilter();
+        }
+      });
+    }
     applyFilter();
   }
 
@@ -792,13 +954,34 @@
     var bar = document.querySelector('.feedback-bar');
     if (!bar) return;
     var pageId = bar.dataset.feedback || currentPage;
+    var storageKey = 'jarvis-docs-feedback:' + pageId;
     var btns = bar.querySelectorAll('.feedback-btn');
     var reasonsWrap = bar.querySelector('.feedback-reasons');
     var reasonBtns = bar.querySelectorAll('.feedback-reason-btn');
 
+    try {
+      var savedRaw = localStorage.getItem(storageKey);
+      if (savedRaw) {
+        var saved = JSON.parse(savedRaw);
+        if (saved && (saved.value === 'yes' || saved.value === 'no')) {
+          btns.forEach(function (b) {
+            b.classList.toggle('selected', b.dataset.value === saved.value);
+          });
+          if (saved.value === 'no') {
+            if (reasonsWrap) reasonsWrap.hidden = false;
+            if (saved.reason) {
+              reasonBtns.forEach(function (rBtn) {
+                rBtn.classList.toggle('selected', rBtn.dataset.reason === saved.reason);
+              });
+            }
+          }
+        }
+      }
+    } catch (e) {}
+
     function sendFeedback(value, reason) {
       try {
-        localStorage.setItem('jarvis-docs-feedback:' + pageId, JSON.stringify({ value: value, reason: reason || null, ts: Date.now() }));
+        localStorage.setItem(storageKey, JSON.stringify({ value: value, reason: reason || null, ts: Date.now() }));
       } catch (e) {}
       fetch('/api/feedback', {
         method: 'POST',
@@ -814,6 +997,7 @@
         var val = btn.dataset.value;
         if (val === 'yes') {
           if (reasonsWrap) reasonsWrap.hidden = true;
+          reasonBtns.forEach(function (b) { b.classList.remove('selected'); });
           sendFeedback('yes', null);
           if (window.setJarvisState) {
             window.setJarvisState('verified', 480);
@@ -855,6 +1039,106 @@
     var img = modal.querySelector('.lightbox-img');
     var closeBtn = modal.querySelector('.lightbox-close');
     var releaseFocus = null;
+    var scale = 1;
+    var panX = 0;
+    var panY = 0;
+    var dragging = false;
+    var startX = 0;
+    var startY = 0;
+    var dragMoved = false;
+
+    var toolbar = modal.querySelector('.lightbox-toolbar');
+    if (!toolbar) {
+      toolbar = document.createElement('div');
+      toolbar.className = 'lightbox-toolbar';
+      toolbar.innerHTML =
+        '<button type="button" class="lightbox-zoom-btn" data-lb-zoom="out" aria-label="Zoom out">-</button>' +
+        '<span class="lightbox-zoom-val" data-lb-val>100%</span>' +
+        '<button type="button" class="lightbox-zoom-btn" data-lb-zoom="in" aria-label="Zoom in">+</button>' +
+        '<button type="button" class="lightbox-zoom-btn" data-lb-zoom="reset" aria-label="Reset zoom">Reset</button>';
+      modal.appendChild(toolbar);
+    }
+    var valEl = toolbar.querySelector('[data-lb-val]');
+
+    function applyTransform() {
+      if (!img) return;
+      if (scale <= 1) {
+        panX = 0;
+        panY = 0;
+      }
+      img.style.transform = 'translate3d(' + panX + 'px, ' + panY + 'px, 0) scale(' + scale + ')';
+      img.classList.toggle('is-zoomed', scale > 1);
+      if (valEl) valEl.textContent = Math.round(scale * 100) + '%';
+    }
+
+    function setZoom(next) {
+      scale = Math.max(0.5, Math.min(3.5, Math.round(next * 100) / 100));
+      applyTransform();
+    }
+
+    function resetZoom() {
+      scale = 1;
+      panX = 0;
+      panY = 0;
+      applyTransform();
+    }
+
+    toolbar.addEventListener('click', function (e) {
+      e.stopPropagation();
+      var btn = e.target.closest('[data-lb-zoom]');
+      if (!btn) return;
+      var act = btn.dataset.lbZoom;
+      if (act === 'in') setZoom(scale + 0.25);
+      else if (act === 'out') setZoom(scale - 0.25);
+      else resetZoom();
+    });
+
+    if (img) {
+      img.addEventListener('click', function (e) {
+        e.stopPropagation();
+      });
+      img.addEventListener('dblclick', function (e) {
+        e.stopPropagation();
+        setZoom(scale > 1.05 ? 1 : 2);
+      });
+      img.addEventListener('pointerdown', function (e) {
+        if (scale <= 1) return;
+        e.preventDefault();
+        dragging = true;
+        dragMoved = false;
+        startX = e.clientX - panX;
+        startY = e.clientY - panY;
+        img.classList.add('is-dragging');
+        if (img.setPointerCapture) img.setPointerCapture(e.pointerId);
+      });
+      img.addEventListener('pointermove', function (e) {
+        if (!dragging) return;
+        dragMoved = true;
+        panX = e.clientX - startX;
+        panY = e.clientY - startY;
+        applyTransform();
+      });
+      var endDrag = function () {
+        if (!dragging) return;
+        dragging = false;
+        img.classList.remove('is-dragging');
+      };
+      img.addEventListener('pointerup', endDrag);
+      img.addEventListener('pointercancel', endDrag);
+    }
+
+    modal.addEventListener('wheel', function (e) {
+      if (!modal.classList.contains('open')) return;
+      e.preventDefault();
+      setZoom(scale + (e.deltaY < 0 ? 0.2 : -0.2));
+    }, { passive: false });
+
+    function onModalKey(e) {
+      if (!modal.classList.contains('open')) return;
+      if (e.key === '+' || e.key === '=') { e.preventDefault(); setZoom(scale + 0.25); }
+      else if (e.key === '-') { e.preventDefault(); setZoom(scale - 0.25); }
+      else if (e.key === '0') { e.preventDefault(); resetZoom(); }
+    }
 
     function openLb(src, alt, isBlob) {
       if (!img) return;
@@ -862,17 +1146,21 @@
         try { URL.revokeObjectURL(img.dataset.blobUrl); } catch (e) {}
         delete img.dataset.blobUrl;
       }
+      resetZoom();
       img.src = src;
       img.alt = alt || '';
       if (isBlob) img.dataset.blobUrl = src;
       modal.classList.add('open');
       document.body.style.overflow = 'hidden';
+      document.addEventListener('keydown', onModalKey);
       releaseFocus = trapFocus(modal, closeLb);
     }
 
     function closeLb() {
       modal.classList.remove('open');
       document.body.style.overflow = '';
+      document.removeEventListener('keydown', onModalKey);
+      resetZoom();
       if (img) {
         if (img.dataset.blobUrl) {
           try { URL.revokeObjectURL(img.dataset.blobUrl); } catch (e) {}
@@ -900,7 +1188,8 @@
 
     if (closeBtn) closeBtn.addEventListener('click', closeLb);
     modal.addEventListener('click', function (e) {
-      if (e.target === modal) closeLb();
+      if (e.target === modal && !dragMoved) closeLb();
+      dragMoved = false;
     });
   }
 
@@ -1003,6 +1292,7 @@
       if (copyBtn) {
         copyBtn.addEventListener('click', function () {
           copyToClipboard(source).then(function () {
+            pulseElement(wrapper);
             showToast('Mermaid source copied');
           }).catch(function () {});
         });
@@ -1024,7 +1314,7 @@
           var modal = document.getElementById('lightbox');
           if (modal) {
             modal.dispatchEvent(new CustomEvent('mermaid-fullscreen', {
-              detail: { src: url, alt: 'System Flow Diagram' }
+              detail: { src: url, alt: 'System Flow Diagram (scroll or +/- to zoom)' }
             }));
           }
         });
@@ -1094,6 +1384,32 @@
     return groupId === selectedCat;
   }
 
+  function getRecentSearches() {
+    try {
+      var raw = localStorage.getItem(RECENT_SEARCH_KEY);
+      var parsed = raw ? JSON.parse(raw) : [];
+      return Array.isArray(parsed) ? parsed.slice(0, 5) : [];
+    } catch (e) {
+      return [];
+    }
+  }
+
+  function saveRecentSearch(q) {
+    var clean = String(q || '').trim();
+    if (clean.length < 2) return;
+    try {
+      var list = getRecentSearches().filter(function (x) {
+        return x.toLowerCase() !== clean.toLowerCase();
+      });
+      list.unshift(clean);
+      localStorage.setItem(RECENT_SEARCH_KEY, JSON.stringify(list.slice(0, 5)));
+    } catch (e) {}
+  }
+
+  function clearRecentSearches() {
+    try { localStorage.removeItem(RECENT_SEARCH_KEY); } catch (e) {}
+  }
+
   function loadSearchIndex() {
     if (searchData) return Promise.resolve(searchData);
     if (searchLoading) return searchLoading;
@@ -1119,6 +1435,36 @@
     if (!modal || !trigger || !input || !results) return;
 
     var releaseFocus = null;
+    var v3QuickJumps = [
+      { title: 'Screen Canvas Studio', snippet: '60fps click-through diagrams, live widgets, diff cards, SVG 1.2 Tiny, and window binding', url: '/documentation/screen-canvas', pageTitle: 'v3.0 Highlight', type: 'page' },
+      { title: 'Nova-3 STT + 48kHz Flux TTS', snippet: 'Single DEEPGRAM_API_KEY voice stack, Silero ONNX VAD, HinglishNormalizer, Edge-TTS fallback', url: '/documentation/voice', pageTitle: 'v3.0 Highlight', type: 'page' },
+      { title: 'Unified Mem0-Style Memory', snippet: 'Atomic memories.jsonl store, 2-stage Extract + Reconcile, and local CPU hybrid RAG', url: '/documentation/memory', pageTitle: 'v3.0 Highlight', type: 'page' },
+      { title: 'jarvis doctor & CLI Commands', snippet: 'Local diagnostics table, --tray boot, Windows startup CLI, hotkeys, and live log viewer', url: '/documentation/cli', pageTitle: 'v3.0 Highlight', type: 'page' }
+    ];
+
+    function navigateToResult(url) {
+      if (!url) return;
+      if (input.value.trim()) saveRecentSearch(input.value.trim());
+      try {
+        var parsed = new URL(url, window.location.origin);
+        var samePage = parsed.origin === window.location.origin &&
+          normalizePathname(parsed.pathname) === normalizePathname(window.location.pathname);
+        if (samePage && parsed.hash) {
+          var anchorId = parsed.hash.slice(1);
+          closeSearch();
+          try { history.pushState(null, '', '#' + anchorId); } catch (err) {}
+          scrollToAnchor(anchorId);
+          return;
+        }
+        if (samePage && !parsed.hash) {
+          closeSearch();
+          window.scrollTo({ top: 0, behavior: scrollBehavior });
+          return;
+        }
+      } catch (e) {}
+      closeSearch();
+      window.location.href = url;
+    }
 
     function runSearch(rawQuery) {
       var q = rawQuery.trim().toLowerCase();
@@ -1126,10 +1472,25 @@
 
       loadSearchIndex().then(function (pages) {
         var scored = [];
+        var recentHtml = '';
 
         if (!tokens.length) {
+          var recents = getRecentSearches();
+          if (recents.length) {
+            recentHtml =
+              '<div class="search-section-head"><span>Recent Searches</span><button type="button" class="search-clear-recent" data-clear-recent>Clear</button></div>' +
+              '<div class="search-recent-row">' +
+              recents.map(function (term) {
+                return '<button type="button" class="search-recent-pill" data-recent-term="' + escapeHtml(term) + '">' + escapeHtml(term) + '</button>';
+              }).join('') +
+              '</div>';
+          }
+          if (searchCategory === 'all') {
+            v3QuickJumps.forEach(function (item) { scored.push(item); });
+          }
           pages.forEach(function (p) {
             if (!matchesCategory(p.group, searchCategory)) return;
+            if (searchCategory === 'all' && v3QuickJumps.some(function (qItem) { return qItem.url === p.url; })) return;
             scored.push({
               title: p.title,
               snippet: p.description,
@@ -1211,11 +1572,16 @@
         };
 
         if (!scored.length) {
-          results.innerHTML = '<div class="search-empty"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true">' + searchIcons.empty + '</svg>No results for "' + escapeHtml(rawQuery) + '"</div>';
+          results.innerHTML = recentHtml + '<div class="search-empty"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true">' + searchIcons.empty + '</svg>No results for "' + escapeHtml(rawQuery) + '"</div>';
+          bindRecentHandlers();
           return;
         }
 
-        results.innerHTML = scored.map(function (item, i) {
+        var listHead = !tokens.length && searchCategory === 'all'
+          ? '<div class="search-section-head"><span>Quick Jumps &amp; Pages</span></div>'
+          : '';
+
+        results.innerHTML = recentHtml + listHead + scored.map(function (item, i) {
           var iconPath = searchIcons[item.type] || searchIcons.page;
           return '<a href="' + escapeHtml(item.url) + '" class="search-result' + (i === 0 ? ' focused' : '') + '" data-idx="' + i + '">' +
             '<svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true">' + iconPath + '</svg>' +
@@ -1227,8 +1593,30 @@
             '</a>';
         }).join('');
 
+        bindRecentHandlers();
+
         results.querySelectorAll('.search-result').forEach(function (el) {
-          el.addEventListener('click', function () { closeSearch(); });
+          el.addEventListener('click', function (e) {
+            e.preventDefault();
+            navigateToResult(el.getAttribute('href'));
+          });
+        });
+      });
+    }
+
+    function bindRecentHandlers() {
+      var clearBtn = results.querySelector('[data-clear-recent]');
+      if (clearBtn) {
+        clearBtn.addEventListener('click', function () {
+          clearRecentSearches();
+          runSearch(input.value);
+        });
+      }
+      results.querySelectorAll('[data-recent-term]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          input.value = btn.dataset.recentTerm || '';
+          runSearch(input.value);
+          input.focus();
         });
       });
     }
@@ -1284,8 +1672,7 @@
         e.preventDefault();
         var active = searchResultsList[searchFocus];
         if (active && active.url) {
-          closeSearch();
-          window.location.href = active.url;
+          navigateToResult(active.url);
         }
       } else if (e.key === 'Escape') {
         e.preventDefault();
@@ -1298,6 +1685,12 @@
         e.preventDefault();
         if (modal.classList.contains('open')) closeSearch();
         else openSearch();
+        return;
+      }
+      if (e.key === '/' && !e.ctrlKey && !e.metaKey && !e.altKey) {
+        if (e.target && e.target.matches && e.target.matches('input, textarea, [contenteditable]')) return;
+        e.preventDefault();
+        if (!modal.classList.contains('open')) openSearch();
       }
     });
 
