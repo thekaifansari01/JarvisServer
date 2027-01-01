@@ -1,101 +1,119 @@
 ---
 title: "CLI Reference"
-description: "Complete JARVIS CLI reference: startup verbosity modes (--verbose, --debug, no_wake), live log viewer (jarvis logs), login, logout, memory, reset, bot, update, and live hot-reload MCP commands."
-updated: "2026-12-09"
+description: "Complete JARVIS OS Agent v3.0 CLI reference: startup modes (--tray, --verbose, --debug, no_wake), global hotkeys, jarvis doctor diagnostics, Windows auto-start, live log viewer, hot-reload MCP timeout flags, auth, memory, and updater commands."
+updated: "2027-01-01"
 published: "2026-11-01"
 proficiency: "Intermediate"
 ---
 # CLI Reference {#cli}
 
-All commands are available globally after running `SetupRegistry.py` once.
+All commands are available globally via the native `Data\bin\jarvis.exe` launcher after running `install.ps1` or `SetupRegistry.py`.
 
 :::warning icon=warning
-**Stop JARVIS before running memory, login, or reset commands.** Running them while JARVIS is active may corrupt state. `jarvis logs` and `jarvis mcp` are safe to run live while JARVIS is active.
+**Stop JARVIS before running `login`, `logout`, `memory --clear`, `reset --hard`, or `bot --activate` / `--deactivate`.** Safe to run live while JARVIS is active: `jarvis logs`, `jarvis mcp`, `jarvis doctor`, `jarvis startup`, and `jarvis bot --status`.
 :::
 
 ## Startup modes {#cli-modes}
 
 | Command | Behavior |
 | --- | --- |
-| `jarvis` | Default clean control-plane UI — boot checklist, commands, per-tool outcomes with durations and 1-line error reasons, HITL waits, proactive alerts, and automatic `ERROR`/`CRITICAL` log notices |
-| `jarvis --verbose` / `-v` | Curated engineering telemetry — adds 1-line agent thought summaries, tool start markers, router/provider fallback details, warning bridge, and proactive filter logs |
-| `jarvis --debug` | Streams raw `RichHandler` logger output directly to the console (auto-mutes the UI error bridge to prevent duplicate lines) |
-| `jarvis no_wake` | Starts in text-only / hotkey mode (`Ctrl+Shift+J`) without initializing the wake word listener |
+| `jarvis` | Starts JARVIS with the 24-bit TrueColor boot matrix and clean control-plane UI (re-running wakes the existing instance instead of duplicating) |
+| `jarvis --tray` | Starts silently minimized to the Windows system tray |
+| `jarvis --verbose` / `-v` | Curated telemetry — adds agent thoughts, timings, retries, and warnings |
+| `jarvis --debug` | Full raw logger output in console |
+| `jarvis no_wake` | Text-only / hotkey mode (`Ctrl+Shift+J`) without starting the wake-word listener |
+| `jarvis --help` | Prints complete CLI usage help |
 
-## Live log viewer (works while JARVIS is ON) {#cli-logs}
+## Global hotkeys (while JARVIS is running) {#cli-hotkeys}
 
-Inspect color-coded logs from a second terminal without cluttering the main JARVIS console. Supports automatic rotation detection during live tailing:
+| Shortcut | Action |
+| --- | --- |
+| `Ctrl+Shift+J` | Opens the warm floating text input popup (`<30ms` launch; works in `no_wake` and no-mic modes) |
+| `Ctrl+Shift+Space` | Instant voice listen without saying the wake word (requires microphone) |
+| `Esc` / Mouse Move | Immediately aborts active GUI automation |
+
+## Diagnostics & Windows auto-start {#cli-diagnostics}
 
 | Command | Action |
 | --- | --- |
-| `jarvis logs` | Print the last 80 lines of `Data/logs/jarvis.log` |
-| `jarvis logs --follow` / `-f` | Stream new log lines in real time (`Ctrl+C` to stop) |
-| `jarvis logs --errors` / `-e` | Filter strictly to `ERROR` and `CRITICAL` entries |
-| `jarvis logs --warnings` / `-w` | Filter to `WARNING`, `ERROR`, and `CRITICAL` entries |
+| `jarvis doctor` | Runs a full Rich diagnostic table covering Python 3.11 64-bit, active PID, native `jarvis.exe` freshness, Start Menu shortcut, auto-start state, `.env` keys & endpoint mismatches, mic/speaker, Azure/Vosk wake & Silero/WebRTC VAD models, ports (`8000`, `8090`, `5556`, `5557`), Node/Baileys, MCP JSON validity, logged-in sessions, and `faulthandler.log` |
+| `jarvis startup --on` | Enables silent `--tray` auto-start via `HKCU\Software\Microsoft\Windows\CurrentVersion\Run\Jarvis` |
+| `jarvis startup --off` | Disables Windows login auto-start |
+| `jarvis startup --status` | Shows current auto-start status and registered launcher command |
+
+## Live log viewer (works while JARVIS is ON) {#cli-logs}
+
+Inspect color-coded rotating logs from a second terminal with automatic rotation detection:
+
+| Command | Action |
+| --- | --- |
+| `jarvis logs` | Prints the last 80 lines of `Data/logs/jarvis.log` |
+| `jarvis logs --follow` / `-f` | Streams new log lines in real time (`Ctrl+C` to stop) |
+| `jarvis logs --errors` / `-e` | Shows only `ERROR` and `CRITICAL` entries |
+| `jarvis logs --warnings` / `-w` | Shows `WARNING`, `ERROR`, and `CRITICAL` entries |
 | `jarvis logs --level <lvl>` | Minimum level filter: `debug`, `info`, `warn`, `error`, or `critical` |
-| `jarvis logs --source <src>` | Switch log source: `jarvis`, `mobile`, `portal`, `baileys`, `panel`, `stt`, or `fault` |
-| `jarvis logs --grep <word> -n 200` | Case-insensitive keyword search with custom tail count (up to 5,000 lines) |
+| `jarvis logs --source <src>` | Log source: `jarvis`, `mobile`, `portal`, `baileys`, `panel`, `stt`, or `fault` |
+| `jarvis logs --grep <word> -n 200` | Case-insensitive keyword search with tail count (up to `5000` lines) |
+
+## MCP server management (live hot-reload) {#cli-mcp}
+
+| Command | Action |
+| --- | --- |
+| `jarvis mcp list` | Lists all configured MCP servers, transport type (`STDIO` / `URL`), and status |
+| `jarvis mcp add <name> <cmd/url> [args...] [-e K=V]` | Adds or updates a server (hot-reloads live). Extra flags: `-H`/`--header K=V`, `--cwd <dir>`, `--timeout <sec>`, `--call-timeout <sec>`, `--max-timeout <sec>` |
+| `jarvis mcp remove <name>` | Removes an MCP server and unloads its tools |
+| `jarvis mcp enable <name>` | Enables a disabled MCP server |
+| `jarvis mcp disable <name>` | Temporarily disables an MCP server without deleting config |
+| `jarvis mcp test <name> [--timeout SECONDS]` | Tests connection (activity-aware startup timeout up to 300s for `npx`/`uvx` downloads) and lists discovered tools |
 
 ## Authentication {#cli-auth}
 
 | Command | Action |
 | --- | --- |
 | `jarvis login --whatsapp` | WhatsApp Web QR authentication |
-| `jarvis login --telegram` | Telegram phone + OTP |
+| `jarvis login --telegram` | Telegram phone + OTP (+ 2FA if enabled) |
 | `jarvis login --mail` | Gmail interactive setup (IMAP/SMTP App Password) |
 | `jarvis login --calendar` | Google Calendar OAuth2 |
-| `jarvis login --all` | Batch authenticate all integrations |
+| `jarvis login --all` | Batch authenticate all services |
 
 :::info icon=mail
-**Gmail App Password setup (~1 min, no OAuth limits).** Enable 2-Step Verification on your Google Account, generate a 16-character App Password at [myaccount.google.com/apppasswords](https://myaccount.google.com/apppasswords), then run `jarvis login --mail`. JARVIS verifies live IMAP/SMTP access before encrypting your credentials locally to `Data/SessionCookies/token.enc`.
+**Gmail App Password setup (~1 min).** Enable 2-Step Verification on your Google Account, create a 16-character App Password at [myaccount.google.com/apppasswords](https://myaccount.google.com/apppasswords), then run `jarvis login --mail`. Credentials are encrypted locally into `Data/SessionCookies/token.enc`.
 :::
 
 ## Logout {#cli-logout}
 
 | Command | Action |
 | --- | --- |
-| `jarvis logout --whatsapp` | Destroy WhatsApp session |
-| `jarvis logout --telegram` | Destroy Telegram session |
-| `jarvis logout --mail` | Remove local Gmail credentials & sync state |
-| `jarvis logout --calendar` | Revoke Calendar tokens |
-| `jarvis logout --all` | Remove & revoke all local sessions |
-
-## MCP server management (live hot-reload) {#cli-mcp}
-
-| Command | Action |
-| --- | --- |
-| `jarvis mcp list` | List all configured MCP servers and their status |
-| `jarvis mcp add <name> <cmd/url> [args...] [-e K=V]` | Add or update an MCP server (hot-reloads live if JARVIS is ON) |
-| `jarvis mcp remove <name>` | Remove an MCP server and unload its tools immediately |
-| `jarvis mcp enable <name>` | Enable a disabled MCP server live |
-| `jarvis mcp disable <name>` | Temporarily disable an MCP server without deleting config |
-| `jarvis mcp test <name>` | Test connection to a server and list discovered tools |
+| `jarvis logout --whatsapp` | Removes WhatsApp session and local Baileys chat DB |
+| `jarvis logout --telegram` | Revokes and deletes Telethon session |
+| `jarvis logout --mail` | Removes local Gmail credentials and sync state |
+| `jarvis logout --calendar` | Revokes and deletes Google Calendar token |
+| `jarvis logout --all` | Removes and revokes all local sessions |
 
 ## Remote bot {#cli-bot}
 
 | Command | Action |
 | --- | --- |
-| `jarvis bot --activate` | Configure & activate Telegram bot (JARVIS must be OFF) |
-| `jarvis bot --deactivate` | Revoke & offline the bot (JARVIS must be OFF) |
-| `jarvis bot --status` | Show live bot status |
+| `jarvis bot --activate` | Verifies BotFather token + mandatory Chat ID and stores encrypted token (JARVIS must be OFF) |
+| `jarvis bot --deactivate` | Deletes webhook and removes encrypted bot token (JARVIS must be OFF) |
+| `jarvis bot --status` | Shows active bot name, username, and allowed Chat ID |
 
 ## Memory & reset {#cli-memory}
 
 | Command | Action |
 | --- | --- |
-| `jarvis memory --clear` | Purge contextual memory (keeps sessions) |
-| `jarvis reset --hard` | Factory reset — wipes memory, vectors, sessions |
-| `jarvis --help` | Global help |
+| `jarvis memory --clear` | Clears `Data/jarvis_memory/` while keeping active sessions |
+| `jarvis reset --hard` | Factory reset — wipes memory, all sessions, and Telegram bot token |
 
 ## Update & maintenance {#cli-update}
 
 | Command | Action |
 | --- | --- |
-| `jarvis update` | Check for updates and upgrade to the latest release |
-| `jarvis update --check` | Check update status without applying changes |
-| `jarvis update --channel <stable\|edge\|pinned>` | Switch update release channel |
-| `jarvis update --rollback` | Roll back to the previous working version and restore backup |
-| `jarvis update --force` | Force re-sync codebase and Python/Node dependencies |
-| `jarvis uninstall` | Run the complete system uninstaller |
+| `jarvis update` | Backs up user data, checks for updates, applies release, refreshes native launcher if stale |
+| `jarvis update --check` | Checks update status without modifying files |
+| `jarvis update --channel <stable\|edge\|pinned>` | Switches release channel |
+| `jarvis update --rollback` | Restores previous working commit and backup |
+| `jarvis update --force` | Forces codebase and Python/Node dependency re-sync |
+| `jarvis uninstall` | Launches the complete system uninstaller (cleans shims, registry, `Run\Jarvis`, and `Jarvis.lnk`) |
 
-Full walkthrough: [Update & Rollback](/documentation/update). None of these commands corrupt state — the updater performs a Desktop backup of `.env`, memory graph, and MCP config before touching any file.
+Common shorthand aliases are also recognized in help hints (`--doctor` / `diag` / `health`, `--startup` / `autostart`, `tail`, `--logs`, `--rollback`, `--update`, `--uninstall`, `purge`). Full guide: [Update & Rollback](/documentation/update).

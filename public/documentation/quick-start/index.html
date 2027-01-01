@@ -4,7 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <title>Quick Start — JARVIS OS Agent Docs</title>
-<meta name="description" content="Get JARVIS running in under five minutes with a one-block install on Windows with Python 3.10+ and Node.js 18+." />
+<meta name="description" content="Get JARVIS OS Agent v3.0 running on Windows in minutes with the 1-click PowerShell installer, native jarvis.exe launcher, interactive API setup, and instant voice/text hotkeys." />
 <meta name="keywords" content="JARVIS OS Agent, Quick Start, Windows AI agent, documentation" />
 <meta name="author" content="Kaif Ansari" />
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
@@ -38,7 +38,7 @@
 <meta property="og:site_name" content="JARVIS OS Agent" />
 <meta property="og:locale" content="en_US" />
 <meta property="og:title" content="Quick Start — JARVIS OS Agent Docs" />
-<meta property="og:description" content="Get JARVIS running in under five minutes with a one-block install on Windows with Python 3.10+ and Node.js 18+." />
+<meta property="og:description" content="Get JARVIS OS Agent v3.0 running on Windows in minutes with the 1-click PowerShell installer, native jarvis.exe launcher, interactive API setup, and instant voice/text hotkeys." />
 <meta property="og:url" content="https://jarvis-os-agent.vercel.app/documentation/quick-start" />
 <meta property="og:image" content="https://jarvis-os-agent.vercel.app/screenshots/ui/agent-panel-hero.png" />
 <meta property="og:image:width" content="1200" />
@@ -47,7 +47,7 @@
 <meta name="twitter:site" content="@thekaifansari01" />
 <meta name="twitter:creator" content="@thekaifansari01" />
 <meta name="twitter:title" content="Quick Start — JARVIS OS Agent Docs" />
-<meta name="twitter:description" content="Get JARVIS running in under five minutes with a one-block install on Windows with Python 3.10+ and Node.js 18+." />
+<meta name="twitter:description" content="Get JARVIS OS Agent v3.0 running on Windows in minutes with the 1-click PowerShell installer, native jarvis.exe launcher, interactive API setup, and instant voice/text hotkeys." />
 <meta name="twitter:image" content="https://jarvis-os-agent.vercel.app/screenshots/ui/agent-panel-hero.png" />
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg' role='img' aria-label='JARVIS Infinity-J'%3E%3Cdefs%3E%3ClinearGradient id='jg1' x1='16' y1='16' x2='496' y2='496' gradientUnits='userSpaceOnUse'%3E%3Cstop offset='0%25' stop-color='%2300f0ff'/%3E%3Cstop offset='52%25' stop-color='%230066ff'/%3E%3Cstop offset='100%25' stop-color='%23a855f7'/%3E%3C/linearGradient%3E%3ClinearGradient id='jg2' x1='496' y1='16' x2='16' y2='496' gradientUnits='userSpaceOnUse'%3E%3Cstop offset='0%25' stop-color='%23a855f7'/%3E%3Cstop offset='52%25' stop-color='%230066ff'/%3E%3Cstop offset='100%25' stop-color='%2300f0ff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M168 24 L348 14 Q298 44 252 60 L204 92 L168 24 Z' fill='url(%23jg1)' fill-rule='evenodd' stroke='rgba(6%2C8%2C18%2C0.55)' stroke-width='1.15' stroke-linejoin='round'/%3E%3Cpath d='M348 14 C338 72 338 176 340 272 L298 232 L298 136 L260 186 L260 92 L302 58 C314 38 330 24 348 14 Z' fill='url(%23jg2)' fill-rule='evenodd' stroke='rgba(6%2C8%2C18%2C0.55)' stroke-width='1.15' stroke-linejoin='round'/%3E%3Cpath d='M172 110 C84 94 12 152 12 232 C12 310 70 350 132 346 C76 330 38 286 38 230 C38 164 98 118 172 110 Z' fill='url(%23jg1)' fill-rule='evenodd' stroke='rgba(6%2C8%2C18%2C0.55)' stroke-width='1.15' stroke-linejoin='round'/%3E%3Cpath d='M128 326 C74 322 46 280 46 230 C46 156 98 112 156 114 C194 115 224 138 258 172 L352 266 C392 306 434 300 456 266 C446 314 402 344 352 328 C316 316 288 288 216 214 C188 186 168 164 146 160 C104 154 78 188 78 230 C78 274 100 308 128 326 Z' fill='url(%23jg2)' fill-rule='evenodd' stroke='rgba(6%2C8%2C18%2C0.55)' stroke-width='1.15' stroke-linejoin='round'/%3E%3Cpath d='M346 114 C420 94 500 150 500 228 C500 302 448 354 386 348 C442 336 476 292 476 228 C476 164 412 122 346 138 L346 168 C402 152 450 184 450 236 C450 290 416 326 370 332 C410 318 432 284 432 236 C432 192 396 170 346 184 Z' fill='url(%23jg1)' fill-rule='evenodd' stroke='rgba(6%2C8%2C18%2C0.55)' stroke-width='1.15' stroke-linejoin='round'/%3E%3Cpath d='M228 234 L256 262 L176 346 C176 392 204 414 234 408 C256 404 260 378 260 342 L260 276 L300 314 L336 342 C332 422 282 478 216 478 C154 478 110 426 108 352 Z' fill='url(%23jg2)' fill-rule='evenodd' stroke='rgba(6%2C8%2C18%2C0.55)' stroke-width='1.15' stroke-linejoin='round'/%3E%3C/svg%3E" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -56,7 +56,7 @@
 <link rel="stylesheet" href="/documentation/css/docs.css" />
 
 <script type="application/ld+json">
-{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://jarvis-os-agent.vercel.app/"},{"@type":"ListItem","position":2,"name":"Documentation","item":"https://jarvis-os-agent.vercel.app/documentation"},{"@type":"ListItem","position":3,"name":"Quick Start","item":"https://jarvis-os-agent.vercel.app/documentation/quick-start"}]},{"@type":"TechArticle","headline":"Quick Start","description":"Get JARVIS running in under five minutes with a one-block install on Windows with Python 3.10+ and Node.js 18+.","articleSection":"Getting Started","url":"https://jarvis-os-agent.vercel.app/documentation/quick-start","datePublished":"2026-11-01","dateModified":"2026-12-11","proficiencyLevel":"Beginner","inLanguage":"en-US","isAccessibleForFree":true,"author":{"@type":"Person","name":"Kaif Ansari","url":"https://github.com/thekaifansari01"}}]}
+{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://jarvis-os-agent.vercel.app/"},{"@type":"ListItem","position":2,"name":"Documentation","item":"https://jarvis-os-agent.vercel.app/documentation"},{"@type":"ListItem","position":3,"name":"Quick Start","item":"https://jarvis-os-agent.vercel.app/documentation/quick-start"}]},{"@type":"TechArticle","headline":"Quick Start","description":"Get JARVIS OS Agent v3.0 running on Windows in minutes with the 1-click PowerShell installer, native jarvis.exe launcher, interactive API setup, and instant voice/text hotkeys.","articleSection":"Getting Started","url":"https://jarvis-os-agent.vercel.app/documentation/quick-start","datePublished":"2026-11-01","dateModified":"2027-01-01","proficiencyLevel":"Beginner","inLanguage":"en-US","isAccessibleForFree":true,"author":{"@type":"Person","name":"Kaif Ansari","url":"https://github.com/thekaifansari01"}}]}
 </script>
 </head>
 <body data-page="quick-start" data-brand-state="fast" data-prev-url="/documentation" data-next-url="/documentation/installation" data-raw-md="/documentation/quick-start.md">
@@ -87,7 +87,7 @@
       </button>
     </div>
     <div class="topbar-right">
-      <a href="/documentation/changelog" class="topbar-version">v2.0</a>
+      <a href="/documentation/changelog" class="topbar-version">v3.0</a>
       <a href="/llms.txt" class="topbar-link topbar-llm" rel="nofollow" title="AI-friendly documentation index">
         <svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M8 16v-4l2 2 2-2v4M15 14h2"/></svg>
         <span>llms.txt</span>
@@ -161,6 +161,7 @@
       <li><a href="/documentation/typing-popup" data-page="typing-popup"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H9l-5 3V6z"/></svg>Typing Popup</a></li>
       <li><a href="/documentation/stt-popup" data-page="stt-popup"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M8 7v10M16 7v10M4 10v4M20 10v4"/></svg>STT Popup</a></li>
       <li><a href="/documentation/input-popup" data-page="input-popup"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M8 14h8"/></svg>Input Popup</a></li>
+      <li><a href="/documentation/screen-canvas" data-page="screen-canvas"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="8.5" cy="10" r="1"/><circle cx="12" cy="8" r="1"/><circle cx="15.5" cy="10" r="1"/><circle cx="9.5" cy="14.5" r="1"/></svg>Screen Canvas</a></li>
       <li><a href="/documentation/ui-comparison" data-page="ui-comparison"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="8" height="16" rx="1.5"/><rect x="13" y="4" width="8" height="16" rx="1.5"/></svg>UI Comparison</a></li>
     </ul>
   </div>
@@ -230,8 +231,8 @@
             <strong class="breadcrumb-current">Quick Start</strong>
           </div>
           <div class="breadcrumb-actions">
-            <span class="page-updated">Updated Dec 11, 2026</span>
-            <span class="page-read">~2 min read</span>
+            <span class="page-updated">Updated Jan 1, 2027</span>
+            <span class="page-read">~3 min read</span>
             <a href="/documentation/quick-start.md" class="raw-md-btn" target="_blank" rel="noopener nofollow" title="View raw Markdown">
               <svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M8 16v-4l2 2 2-2v4M15 14h2"/></svg>
               <span class="copy-page-label">Raw .md</span>
@@ -244,22 +245,23 @@
         </nav>
 
 <h1 id="quick-start">Quick Start</h1>
-<p class="lead">Get JARVIS running in under five minutes with the 1-click auto-installer. It handles Git, Python 3.11, Node.js, the virtual environment, the WhatsApp bridge, and the global CLI — all automatically, including installing missing prerequisites via winget.</p>
+<p class="lead">Get JARVIS running quickly with the 1-click automated installer. It verifies or installs Git, Visual C++ Redistributable (x64), 64-bit Python 3.11, and portable user-scope Node.js, sets up <code>.venv</code> and the WhatsApp bridge, prompts for your API keys, compiles the native <code>jarvis.exe</code> launcher, and adds a Start Menu shortcut.</p>
 <div class="prereq-box">
-          <svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M3 6l1.5 1.5L7 5M3 12l1.5 1.5L7 11M3 18l1.5 1.5L7 17"/></svg>
-          <div class="prereq-body">
-            <div class="prereq-label">Before you start</div>
-            <ul class="prereq-list">
-              <li><strong>Windows 10 or 11</strong></li>
-              <li><strong>PowerShell</strong> (any version, no admin required)</li>
-              <li><strong>~2 GB free disk</strong></li>
-              <li><strong>Internet connection</strong></li>
-              <li><strong>One LLM API key</strong> (Groq, OpenRouter, or OpenAI)</li>
-            </ul>
-          </div>
-        </div>
+  <svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M3 6l1.5 1.5L7 5M3 12l1.5 1.5L7 11M3 18l1.5 1.5L7 17"/></svg>
+  <div class="prereq-body">
+    <div class="prereq-label">Before you start</div>
+    <ul class="prereq-list">
+      <li><strong>Windows 10 or 11 (x64)</strong></li>
+      <li><strong>PowerShell</strong> (no admin required; UAC may prompt only if VC++ x64 is missing)</li>
+      <li><strong>~2 GB free disk</strong> for dependencies and local embedding/VAD models</li>
+      <li><strong>Internet connection</strong> for initial download</li>
+      <li><strong>At least one OpenAI-compatible LLM API key</strong> (Groq, OpenRouter, Gemini, OpenAI, or local Ollama)</li>
+      <li><strong>Optional:</strong> One <code>DEEPGRAM_API_KEY</code> for both Nova-3 STT and 48kHz Flux TTS</li>
+    </ul>
+  </div>
+</div>
 <h2 id="quick-install">1-Click Install (Recommended)<a href="#quick-install" class="anchor" aria-label="Copy link to 1-Click Install (Recommended)"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
-<p>Run this single command from PowerShell. The installer auto-installs any missing prerequisites, clones the repo to <code>%USERPROFILE%\Jarvis-OS-Agent</code>, sets up the Python and Node environments, registers the global <code>jarvis</code> CLI, and interactively prompts for your API keys.</p>
+<p>Run this single command from PowerShell. The installer clones the repository to <code>%USERPROFILE%\Jarvis-OS-Agent</code>, creates an isolated Python 3.11 environment, configures <code>.env</code> interactively, compiles <code>Data\bin\jarvis.exe</code>, and registers the global <code>jarvis</code> command.</p>
 <div class="code-tabs install-trust-tabs" data-widget="install-tabs">
   <div class="code-tabs-header" role="tablist" aria-label="Installation methods">
     <button type="button" class="code-tab active" role="tab" aria-selected="true">1-Click PowerShell</button>
@@ -273,30 +275,45 @@
   <div class="code-tab-panel">
 <pre><code>Invoke-WebRequest -Uri 'https://github.com/thekaifansari01/Jarvis-OS-Agent/releases/latest/download/install.ps1' -OutFile 'install.ps1'
 Invoke-WebRequest -Uri 'https://github.com/thekaifansari01/Jarvis-OS-Agent/releases/latest/download/checksums.txt' -OutFile 'checksums.txt'
-Get-FileHash .install.ps1 -Algorithm SHA256
-Get-Content .checksums.txt
-notepad .install.ps1
-powershell -ExecutionPolicy Bypass -File .install.ps1</code></pre>
+Get-FileHash .\install.ps1 -Algorithm SHA256
+Get-Content .\checksums.txt
+notepad .\install.ps1
+powershell -ExecutionPolicy Bypass -File .\install.ps1</code></pre>
   </div>
   <div class="code-tab-panel">
 <pre><code>git clone https://github.com/thekaifansari01/Jarvis-OS-Agent.git
 cd Jarvis-OS-Agent
 python -m venv .venv
-..venvScriptsActivate.ps1
+.\.venv\Scripts\Activate.ps1
 pip install --upgrade pip
 pip install -r requirements.txt
-pip install mcp
+Copy-Item .env.example .env
 python SetupRegistry.py</code></pre>
   </div>
 </div>
-<div class="callout info"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 16v-4M12 8h.01"/></svg><div class="callout-body"><p><strong>First run takes 5–10 minutes.</strong> The installer downloads ~40 Python packages plus a local embedding model (~130 MB). Subsequent runs are near-instant. Windows may show a UAC prompt for the Visual C++ Redistributable — accept it.</p></div></div>
+<div class="callout info"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 16v-4M12 8h.01"/></svg><div class="callout-body"><p><strong>First run takes 5–10 minutes.</strong> The installer downloads CPU-optimized PyTorch 2.8.0, Python dependencies (including <code>mcp</code>), Node packages for the WhatsApp bridge, and local model assets on first use. Re-running the installer is safe and keeps your existing <code>.env</code>, memory, and MCP config intact.</p></div></div>
 <h2 id="quick-configure">Launch JARVIS<a href="#quick-configure" class="anchor" aria-label="Copy link to Launch JARVIS"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
-<p>The installer prompts for API keys at the end of setup. Once it finishes, open a <strong>new</strong> terminal (the current one won't have the updated PATH) and run:</p>
-<div class="code-block"><div class="code-block-header"><span class="code-block-lang"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17l6-6-6-6M12 19h8"/></svg>terminal</span><button type="button" class="code-copy" data-copy-target>Copy</button></div><pre><code>jarvis</code></pre></div>
-<p>You should see the ASCII banner and a status line confirming voice input is enabled. Say <em>"Jarvis"</em> or hit <code>Ctrl+Shift+J</code> to summon it.</p>
-<div class="callout success"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9 12l2 2 4-4"/></svg><div class="callout-body"><p><strong>Done.</strong> The next sections cover each subsystem in detail. If you hit an error, jump to <a href="/documentation/troubleshooting">Troubleshooting</a>.</p></div></div>
-<div class="callout info"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M8 11l4 4 4-4M4 19h16"/></svg><div class="callout-body"><p><strong>Keeping JARVIS current.</strong> Run <code>jarvis update</code> — or paste the <a href="/documentation/update">update.ps1 one-liner</a> — to fetch the latest release. Your <code>.env</code>, memory graph, and MCP config are automatically backed up before any change. Full guide: <a href="/documentation/update">Update & Rollback</a>.</p></div></div>
-<div class="callout info"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 16v-4M12 8h.01"/></svg><div class="callout-body"><p><strong>Prefer manual setup?</strong> See the <a href="/documentation/installation">Installation</a> page for step-by-step instructions if you need a custom install path, are offline, or the 1-click installer failed.</p></div></div>
+<p>During step 6 of the installer, you can reuse your Fast Brain key across Semantic Router, LTM Extraction, and Proactive Agent, and optionally add one <code>DEEPGRAM_API_KEY</code> for voice (STT + Flux TTS; falls back to Edge-TTS if skipped). You will also be asked whether to enable silent system-tray auto-start on Windows login.</p>
+<p>Once finished, open a <strong>new</strong> terminal (so the updated PATH loads) and run:</p>
+<div class="code-block"><div class="code-block-header"><span class="code-block-lang"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17l6-6-6-6M12 19h8"/></svg>terminal</span><button type="button" class="code-copy" data-copy-target>Copy</button></div><pre><code><span class="code-kw">jarvis</span>
+You can also launch Jarvis directly from the Windows Start Menu. Once the TrueColor boot matrix finishes loading:
+
+Say <span class="code-str">&quot;Jarvis&quot;</span> to activate hands-free wake-word listening
+Press Ctrl+Shift+Space for instant voice listen without saying the wake word
+Press Ctrl+Shift+J anywhere in Windows to open the warm text input popup
+Press Esc or move your mouse to immediately abort active GUI automation
+Run <span class="code-kw">jarvis</span> --tray to launch silently in the system tray, or <span class="code-kw">jarvis</span> doctor to run a full local health check
+:::success icon=check_circle
+Ready to go. Check Environment for fine-tuning models and Voice Setup for Nova-3 STT, Flux TTS, and offline Azure wake word setup. If anything fails, run <span class="code-kw">jarvis</span> doctor and visit Troubleshooting.
+:::
+
+:::info icon=system_update
+Keeping JARVIS current. Run <span class="code-kw">jarvis</span> update — or paste the update.ps1 one-liner — to check for and install releases. Your .env, memory store, indexer data, MCP config, and session cookies are backed up automatically before applying changes.
+:::
+
+:::info icon=info
+Need manual control? See the Installation guide for custom paths, Node.js WhatsApp bridge setup, and offline or troubleshooting steps.
+:::</code></pre></div>
 
         <div class="feedback-bar" data-feedback="quick-start">
           <div class="feedback-main">

@@ -435,7 +435,7 @@
         primaryKey: 'gsk_your_groq_api_key',
         baseUrl: 'https://api.groq.com/openai/v1',
         model: 'llama-3.3-70b-versatile',
-        fastModel: 'llama-3.1-8b-instant',
+        fastModel: 'llama-3.3-70b-versatile',
         fallbackKey: 'sk-or-v1-your_fallback_key',
         fallbackUrl: 'https://openrouter.ai/api/v1',
         fallbackModel: 'meta-llama/llama-3.3-70b-instruct'
@@ -494,26 +494,69 @@
       });
 
       var lines = [
+        'USER_NAME=',
+        '',
+        'FAST_BRAIN_API_KEY=' + p.primaryKey,
+        'FAST_BRAIN_MODEL=' + p.fastModel,
+        'FAST_BRAIN_ENDPOINT=' + p.baseUrl,
+        'FAST_BRAIN_THINKING_ENABLED=false',
+        'FAST_BRAIN_MAX_TOKENS=3072',
+        'FAST_GUI_ENABLED=true',
+        'FAST_GUI_MAX_STEPS=6',
+        'FAST_GUI_VISION_MODE=auto',
+        'FAST_LOCAL_REFLEX_ENABLED=true',
+        'FAST_PREWARM_ENABLED=true',
+        'JARVIS_UI_SFX=true',
+        '',
+        'ROUTER_API_KEY=' + p.primaryKey,
+        'ROUTER_MODEL=' + p.fastModel,
+        'ROUTER_ENDPOINT=' + p.baseUrl,
+        '',
+        'LTM_EXTRACTION_API_KEY=' + p.primaryKey,
+        'LTM_EXTRACTION_MODEL=' + p.fastModel,
+        'LTM_EXTRACTION_ENDPOINT=' + p.baseUrl,
+        '',
         'PRIMARY_API_KEY=' + p.primaryKey,
         'PRIMARY_BASE_URL=' + p.baseUrl,
         'PRIMARY_MODEL=' + p.model,
+        'PRIMARY_THINKING_ENABLED=true',
         '',
         'FALLBACK_API_KEY=' + p.fallbackKey,
         'FALLBACK_BASE_URL=' + p.fallbackUrl,
         'FALLBACK_MODEL=' + p.fallbackModel,
+        'FALLBACK_THINKING_ENABLED=true',
+        'AGENT_MAX_STEPS=200',
         '',
-        'FAST_BRAIN_API_KEY=' + p.primaryKey,
-        'FAST_BRAIN_BASE_URL=' + p.baseUrl,
-        'FAST_BRAIN_MODEL=' + p.fastModel,
-        'ROUTER_API_KEY=' + p.primaryKey,
-        'LTM_EXTRACTION_API_KEY=' + p.primaryKey
+        'GUI_VISION_MODE=auto',
+        'LIVE_VISION_ENABLED=true',
+        'LIVE_VISION_TTL_SECONDS=90'
       ];
 
-      if (mods.tavily) {
-        lines.push('', 'TAVILY_API_KEY=tvly-your_tavily_key', 'DEEP_RESEARCH_TIMEOUT=240');
-      }
       if (mods.voice) {
-        lines.push('', 'DEEPGRAM_API_KEY=your_deepgram_key', 'TTS_API_KEY=your_sarvam_tts_key');
+        lines.push(
+          '',
+          'DEEPGRAM_API_KEY=your_deepgram_key',
+          'DEEPGRAM_MODEL=nova-3',
+          'DEEPGRAM_LANGUAGE=multi',
+          'DEEPGRAM_LANGUAGE_HINTS=en,hi',
+          'DEEPGRAM_KEYTERMS_ENABLED=true',
+          'STT_NORMALIZE_DEVANAGARI=true',
+          'STT_MIN_CONFIDENCE=0.50',
+          'STT_MIN_VOICED_S=0.14',
+          'DEEPGRAM_TTS_MODEL=flux-vikram-hi',
+          'DEEPGRAM_TTS_SAMPLE_RATE=48000',
+          'DEEPGRAM_TTS_SPEED=1.0',
+          'DEEPGRAM_TTS_EXPRESSIVITY=0',
+          'DEEPGRAM_TTS_NORMALIZE_VOLUME=true',
+          'DEEPGRAM_TTS_CONTEXT_ENABLED=true',
+          'DEEPGRAM_TTS_DYNAMIC_SPEED_ENABLED=false',
+          'DEEPGRAM_TTS_STREAMING_ENABLED=true',
+          'DEEPGRAM_TTS_PREWARM_ENABLED=true',
+          'EDGE_TTS_VOICE=hi-IN-MadhurNeural'
+        );
+      }
+      if (mods.tavily) {
+        lines.push('', 'TAVILY_API_KEY=tvly-your_tavily_key', 'DEEP_RESEARCH_TIMEOUT=420');
       }
       if (mods.proactive) {
         lines.push('', 'PROACTIVE_API_KEY=' + p.primaryKey, 'PROACTIVE_ENDPOINT=' + p.baseUrl, 'PROACTIVE_MODEL=' + p.fastModel);
@@ -522,15 +565,13 @@
         lines.push('', 'TELEGRAM_API_ID=12345678', 'TELEGRAM_API_HASH=your_telegram_api_hash', 'TELEGRAM_BOT_USERNAME=your_jarvis_bot');
       }
       if (mods.image) {
-        lines.push('', 'IMAGE_GEN_API_KEY=your_image_api_key', 'IMAGE_GEN_ENDPOINT=https://api.openai.com/v1/images/generations', 'IMAGE_GEN_MODEL=dall-e-3');
-      }
-      if (mods.azure) {
-        lines.push('', 'AZURE_SPEECH_KEY=your_azure_speech_key', 'AZURE_SPEECH_REGION=eastus', 'AZURE_KEYWORD_MODEL_PATH=Data/model/azure/jarvis.table');
+        lines.push('', 'IMAGE_GEN_API_KEY=your_image_api_key', 'IMAGE_GEN_ENDPOINT=https://api.openai.com/v1', 'IMAGE_GEN_MODEL=dall-e-3');
       }
 
       var text = lines.join('\n');
+      var metaNote = mods.azure ? ' · Offline jarvis.table (no key needed)' : '';
       if (codeEl) codeEl.textContent = text;
-      if (metaEl) metaEl.textContent = p.label + ' · ' + modCount + ' optional module' + (modCount === 1 ? '' : 's');
+      if (metaEl) metaEl.textContent = p.label + ' · ' + modCount + ' optional module' + (modCount === 1 ? '' : 's') + metaNote;
       return text;
     }
 

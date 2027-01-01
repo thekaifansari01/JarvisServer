@@ -4,7 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <title>Frequently Asked Questions — JARVIS OS Agent Docs</title>
-<meta name="description" content="Common JARVIS questions answered: cost, hardware requirements, data safety, LLM support, MCP integration, and comparison with ChatGPT and Claude." />
+<meta name="description" content="Common JARVIS OS Agent v3.0 questions answered: cost, hardware, voice &amp; Deepgram key, Edge-TTS fallback, unified Mem0-style memory, Live Vision, Screen Canvas, LLM support, MCP hot-reload, tray behavior, proactive privacy, and uninstalling." />
 <meta name="keywords" content="JARVIS OS Agent, Frequently Asked Questions, Windows AI agent, documentation" />
 <meta name="author" content="Kaif Ansari" />
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
@@ -38,7 +38,7 @@
 <meta property="og:site_name" content="JARVIS OS Agent" />
 <meta property="og:locale" content="en_US" />
 <meta property="og:title" content="Frequently Asked Questions — JARVIS OS Agent Docs" />
-<meta property="og:description" content="Common JARVIS questions answered: cost, hardware requirements, data safety, LLM support, MCP integration, and comparison with ChatGPT and Claude." />
+<meta property="og:description" content="Common JARVIS OS Agent v3.0 questions answered: cost, hardware, voice &amp; Deepgram key, Edge-TTS fallback, unified Mem0-style memory, Live Vision, Screen Canvas, LLM support, MCP hot-reload, tray behavior, proactive privacy, and uninstalling." />
 <meta property="og:url" content="https://jarvis-os-agent.vercel.app/documentation/faq" />
 <meta property="og:image" content="https://jarvis-os-agent.vercel.app/screenshots/ui/agent-panel-hero.png" />
 <meta property="og:image:width" content="1200" />
@@ -47,7 +47,7 @@
 <meta name="twitter:site" content="@thekaifansari01" />
 <meta name="twitter:creator" content="@thekaifansari01" />
 <meta name="twitter:title" content="Frequently Asked Questions — JARVIS OS Agent Docs" />
-<meta name="twitter:description" content="Common JARVIS questions answered: cost, hardware requirements, data safety, LLM support, MCP integration, and comparison with ChatGPT and Claude." />
+<meta name="twitter:description" content="Common JARVIS OS Agent v3.0 questions answered: cost, hardware, voice &amp; Deepgram key, Edge-TTS fallback, unified Mem0-style memory, Live Vision, Screen Canvas, LLM support, MCP hot-reload, tray behavior, proactive privacy, and uninstalling." />
 <meta name="twitter:image" content="https://jarvis-os-agent.vercel.app/screenshots/ui/agent-panel-hero.png" />
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg' role='img' aria-label='JARVIS Infinity-J'%3E%3Cdefs%3E%3ClinearGradient id='jg1' x1='16' y1='16' x2='496' y2='496' gradientUnits='userSpaceOnUse'%3E%3Cstop offset='0%25' stop-color='%2300f0ff'/%3E%3Cstop offset='52%25' stop-color='%230066ff'/%3E%3Cstop offset='100%25' stop-color='%23a855f7'/%3E%3C/linearGradient%3E%3ClinearGradient id='jg2' x1='496' y1='16' x2='16' y2='496' gradientUnits='userSpaceOnUse'%3E%3Cstop offset='0%25' stop-color='%23a855f7'/%3E%3Cstop offset='52%25' stop-color='%230066ff'/%3E%3Cstop offset='100%25' stop-color='%2300f0ff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M168 24 L348 14 Q298 44 252 60 L204 92 L168 24 Z' fill='url(%23jg1)' fill-rule='evenodd' stroke='rgba(6%2C8%2C18%2C0.55)' stroke-width='1.15' stroke-linejoin='round'/%3E%3Cpath d='M348 14 C338 72 338 176 340 272 L298 232 L298 136 L260 186 L260 92 L302 58 C314 38 330 24 348 14 Z' fill='url(%23jg2)' fill-rule='evenodd' stroke='rgba(6%2C8%2C18%2C0.55)' stroke-width='1.15' stroke-linejoin='round'/%3E%3Cpath d='M172 110 C84 94 12 152 12 232 C12 310 70 350 132 346 C76 330 38 286 38 230 C38 164 98 118 172 110 Z' fill='url(%23jg1)' fill-rule='evenodd' stroke='rgba(6%2C8%2C18%2C0.55)' stroke-width='1.15' stroke-linejoin='round'/%3E%3Cpath d='M128 326 C74 322 46 280 46 230 C46 156 98 112 156 114 C194 115 224 138 258 172 L352 266 C392 306 434 300 456 266 C446 314 402 344 352 328 C316 316 288 288 216 214 C188 186 168 164 146 160 C104 154 78 188 78 230 C78 274 100 308 128 326 Z' fill='url(%23jg2)' fill-rule='evenodd' stroke='rgba(6%2C8%2C18%2C0.55)' stroke-width='1.15' stroke-linejoin='round'/%3E%3Cpath d='M346 114 C420 94 500 150 500 228 C500 302 448 354 386 348 C442 336 476 292 476 228 C476 164 412 122 346 138 L346 168 C402 152 450 184 450 236 C450 290 416 326 370 332 C410 318 432 284 432 236 C432 192 396 170 346 184 Z' fill='url(%23jg1)' fill-rule='evenodd' stroke='rgba(6%2C8%2C18%2C0.55)' stroke-width='1.15' stroke-linejoin='round'/%3E%3Cpath d='M228 234 L256 262 L176 346 C176 392 204 414 234 408 C256 404 260 378 260 342 L260 276 L300 314 L336 342 C332 422 282 478 216 478 C154 478 110 426 108 352 Z' fill='url(%23jg2)' fill-rule='evenodd' stroke='rgba(6%2C8%2C18%2C0.55)' stroke-width='1.15' stroke-linejoin='round'/%3E%3C/svg%3E" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -56,7 +56,7 @@
 <link rel="stylesheet" href="/documentation/css/docs.css" />
 
 <script type="application/ld+json">
-{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://jarvis-os-agent.vercel.app/"},{"@type":"ListItem","position":2,"name":"Documentation","item":"https://jarvis-os-agent.vercel.app/documentation"},{"@type":"ListItem","position":3,"name":"Frequently Asked Questions","item":"https://jarvis-os-agent.vercel.app/documentation/faq"}]},{"@type":"TechArticle","headline":"Frequently Asked Questions","description":"Common JARVIS questions answered: cost, hardware requirements, data safety, LLM support, MCP integration, and comparison with ChatGPT and Claude.","articleSection":"Help","url":"https://jarvis-os-agent.vercel.app/documentation/faq","datePublished":"2026-11-01","dateModified":"2026-11-07","proficiencyLevel":"Beginner","inLanguage":"en-US","isAccessibleForFree":true,"author":{"@type":"Person","name":"Kaif Ansari","url":"https://github.com/thekaifansari01"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is it really free?","acceptedAnswer":{"@type":"Answer","text":"Yes. GPLv3. You can run it entirely on local LLMs with zero API cost, or mix free-tier cloud providers. No subscription, no feature gate, no telemetry."}},{"@type":"Question","name":"Does it work on Mac or Linux?","acceptedAnswer":{"@type":"Answer","text":"Currently Windows-only. GUI automation, PC monitoring, and the Termux bridge assume Windows paths and APIs. Cross-platform support is on the roadmap."}},{"@type":"Question","name":"Is my data safe?","acceptedAnswer":{"@type":"Answer","text":"Credentials are AES-encrypted locally. Conversation history and memory graphs stay on disk. Only LLM API calls leave your machine — and you can switch to local models entirely with zero cloud calls."}},{"@type":"Question","name":"What hardware do I need?","acceptedAnswer":{"@type":"Answer","text":"JARVIS was developed on an Intel i5-3210M with 4 GB RAM. If your machine can run Windows 11 and a browser, it can run JARVIS. More RAM = snappier local embeddings and faster boot."}},{"@type":"Question","name":"Does RAG / memory need API keys?","acceptedAnswer":{"@type":"Answer","text":"No. Both the LTM semantic graph and RAG index use the local BAAI/bge-small-en-v1.5 model (33M params, ~130 MB). Embeddings run on CPU with zero cloud calls, quotas, or cost."}},{"@type":"Question","name":"Which LLMs does it support?","acceptedAnswer":{"@type":"Answer","text":"Any OpenAI-compatible endpoint. Groq, Regolo, OpenRouter, Gemini's OpenAI endpoint, Ollama, LM Studio, vLLM, or any OpenAI-schema API. Configure two providers — PRIMARY_* and FALLBACK_* — and JARVIS auto-routes on failure."}},{"@type":"Question","name":"Can I add capabilities without editing code?","acceptedAnswer":{"@type":"Answer","text":"Yes — via MCP. Run jarvis mcp add or edit Data/mcp_servers.json , and MCPWatcher hot-reloads the server's tools into the Agentic Brain within ~2 seconds as mcp__<server>__<tool> with zero restarts."}},{"@type":"Question","name":"Do proactive alerts read my private messages or OTPs aloud?","acceptedAnswer":{"@type":"Answer","text":"Never. Calendar Reminders and device system alerts (low/full battery, transfer completion) announce directly, while every incoming Email, WhatsApp, Telegram message, Phone SMS, missed call, phone notification, OTP, or bank alert emits only a 1-line sender-and-channel teaser ( TEASE_AND_ASK ). Full content stays in a RAM-only 20-minute Pending Inbox Buffer and is revealed by FastBrain only when you confirm. See Proactive Engine ."}},{"@type":"Question","name":"How is this different from ChatGPT or Claude?","acceptedAnswer":{"@type":"Answer","text":"Those are chat interfaces. JARVIS is an agent — it takes actions on your actual system, remembers you across months, corrects itself mid-task, and reaches out proactively. It doesn't just answer; it does."}},{"@type":"Question","name":"How do I uninstall JARVIS?","acceptedAnswer":{"@type":"Answer","text":"Single PowerShell command (one-liner). It stops all background services, cleans the registry and PATH, removes the global CLI, and deletes the install folder. It also prompts to back up your .env , memory graph, and MCP config to Desktop first. See the Uninstall page for the exact command and step-by-step walkthrough."}}]}]}
+{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://jarvis-os-agent.vercel.app/"},{"@type":"ListItem","position":2,"name":"Documentation","item":"https://jarvis-os-agent.vercel.app/documentation"},{"@type":"ListItem","position":3,"name":"Frequently Asked Questions","item":"https://jarvis-os-agent.vercel.app/documentation/faq"}]},{"@type":"TechArticle","headline":"Frequently Asked Questions","description":"Common JARVIS OS Agent v3.0 questions answered: cost, hardware, voice & Deepgram key, Edge-TTS fallback, unified Mem0-style memory, Live Vision, Screen Canvas, LLM support, MCP hot-reload, tray behavior, proactive privacy, and uninstalling.","articleSection":"Help","url":"https://jarvis-os-agent.vercel.app/documentation/faq","datePublished":"2026-11-01","dateModified":"2027-01-01","proficiencyLevel":"Beginner","inLanguage":"en-US","isAccessibleForFree":true,"author":{"@type":"Person","name":"Kaif Ansari","url":"https://github.com/thekaifansari01"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is it really free?","acceptedAnswer":{"@type":"Answer","text":"Yes — JARVIS is open-source under GPLv3 with no subscription, feature gates, or telemetry. You can run it with free-tier OpenAI-compatible APIs or fully local LLMs (Ollama, LM Studio, vLLM)."}},{"@type":"Question","name":"Does it work on Mac or Linux?","acceptedAnswer":{"@type":"Answer","text":"Currently Windows 10/11 (x64) only. The native launcher, close-to-tray hook, Win32 Mutex wake, sleep/wake recovery, UI Automation GUI engine, and capture-excluded overlays depend on Windows APIs."}},{"@type":"Question","name":"Is my data safe?","acceptedAnswer":{"@type":"Answer","text":"Credentials are Fernet AES-encrypted inside Data/SessionCookies/ using your local secret.key . Memories ( memories.jsonl ), chat history, and local RAG indexes stay on your disk. Outgoing Email, WhatsApp, Telegram, SMS, and phone calls are enforced behind ZMQ HITL approval cards. Only configured cloud LLM/voice API calls leave your PC — or point all six LLM groups to a local server to stay offline."}},{"@type":"Question","name":"What hardware do I need?","acceptedAnswer":{"@type":"Answer","text":"No dedicated GPU is required. CPU-optimized PyTorch, local embeddings ( BAAI/bge-small-en-v1.5 ), Silero ONNX VAD, and RapidOCR run on CPU. More RAM gives snappier boot times and multitasking; baseline development hardware is an Intel i5-3210M with 4 GB RAM."}},{"@type":"Question","name":"Do I need separate API keys for STT and TTS?","acceptedAnswer":{"@type":"Answer","text":"No. In v3.0, one DEEPGRAM_API_KEY powers both Deepgram Nova-3 streaming STT (multilingual Hinglish) and Deepgram Flux 48kHz streaming TTS . If you skip Deepgram, STT is disabled and TTS automatically falls back to zero-key Edge-TTS ( hi-IN-MadhurNeural ). Wake word detection stays offline on-device (Azure .table or Vosk fallback)."}},{"@type":"Question","name":"Does memory or RAG require an embedding API key?","acceptedAnswer":{"@type":"Answer","text":"No. Both the unified Mem0-style atomic memory store ( memories.jsonl ) and the local hybrid RAG vault use BAAI/bge-small-en-v1.5 (384-dim) running locally on CPU with zero embedding API cost."}},{"@type":"Question","name":"Which LLMs does JARVIS support?","acceptedAnswer":{"@type":"Answer","text":"Any OpenAI-compatible endpoint — Groq, OpenRouter, Regolo, Gemini's OpenAI-compatible route, OpenAI, Ollama, LM Studio, or vLLM. Configure PRIMARY_* and FALLBACK_* for automatic failover, including HTTP 402 billing cooldown handling. For Live Vision Co-Pilot , set a vision-capable FAST_BRAIN_MODEL (Live Vision uses it directly without overriding)."}},{"@type":"Question","name":"What is Screen Canvas?","acceptedAnswer":{"@type":"Answer","text":"Screen Canvas is a new 60fps PyQt5 click-through overlay introduced in v3.0 that lets JARVIS draw auto-layout diagrams, live ticking timers, checklists, rolling scoreboards, code/diff cards, transparent PNG charts, SVG 1.2 Tiny graphics, and window-bound UI tutorial highlights right over active apps. See Screen Canvas ."}},{"@type":"Question","name":"Why does clicking the console X button keep JARVIS running?","acceptedAnswer":{"@type":"Answer","text":"v3.0 intercepts the close button to hide JARVIS silently into the Windows system tray so voice hotkeys and proactive alerts remain active. Right-click the tray icon and choose Exit Jarvis (or press Ctrl+C inside the console) to shut down cleanly."}},{"@type":"Question","name":"Can I add tools without editing source code?","acceptedAnswer":{"@type":"Answer","text":"Yes — via MCP. Run jarvis mcp add or edit Data/mcp_servers.json . Changes hot-reload live within ~2 seconds as mcp__<server>__<tool> with zero restarts. See MCP Integration ."}},{"@type":"Question","name":"Do proactive alerts read my private messages or OTPs aloud?","acceptedAnswer":{"@type":"Answer","text":"No. Calendar Reminders and device system alerts announce directly, while genuine Emails, WhatsApp, Telegram messages, Phone SMS, missed calls, OTPs, and bank alerts emit only a 1-line sender-and-channel teaser ( TEASE_AND_ASK ). Full payloads stay in a RAM-only 20-minute Pending Inbox Buffer until you ask FastBrain to reveal them. See Proactive Engine ."}},{"@type":"Question","name":"How do I run diagnostics or uninstall cleanly?","acceptedAnswer":{"@type":"Answer","text":"Run jarvis doctor anytime for a full local health report. To remove JARVIS completely, run jarvis uninstall (or the uninstall.ps1 one-liner) — it stops all processes, offers a Desktop backup of .env , memories, indexer config, MCP config, and sessions, then cleans shims, registry keys, Run\\Jarvis , Jarvis.lnk , PATH, and %LOCALAPPDATA%\\Jarvis . See Uninstall ."}}]}]}
 </script>
 </head>
 <body data-page="faq" data-brand-state="idle" data-prev-url="/documentation/troubleshooting" data-next-url="/documentation/update" data-raw-md="/documentation/faq.md">
@@ -87,7 +87,7 @@
       </button>
     </div>
     <div class="topbar-right">
-      <a href="/documentation/changelog" class="topbar-version">v2.0</a>
+      <a href="/documentation/changelog" class="topbar-version">v3.0</a>
       <a href="/llms.txt" class="topbar-link topbar-llm" rel="nofollow" title="AI-friendly documentation index">
         <svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M8 16v-4l2 2 2-2v4M15 14h2"/></svg>
         <span>llms.txt</span>
@@ -161,6 +161,7 @@
       <li><a href="/documentation/typing-popup" data-page="typing-popup"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H9l-5 3V6z"/></svg>Typing Popup</a></li>
       <li><a href="/documentation/stt-popup" data-page="stt-popup"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M8 7v10M16 7v10M4 10v4M20 10v4"/></svg>STT Popup</a></li>
       <li><a href="/documentation/input-popup" data-page="input-popup"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M8 14h8"/></svg>Input Popup</a></li>
+      <li><a href="/documentation/screen-canvas" data-page="screen-canvas"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="8.5" cy="10" r="1"/><circle cx="12" cy="8" r="1"/><circle cx="15.5" cy="10" r="1"/><circle cx="9.5" cy="14.5" r="1"/></svg>Screen Canvas</a></li>
       <li><a href="/documentation/ui-comparison" data-page="ui-comparison"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="8" height="16" rx="1.5"/><rect x="13" y="4" width="8" height="16" rx="1.5"/></svg>UI Comparison</a></li>
     </ul>
   </div>
@@ -230,8 +231,8 @@
             <strong class="breadcrumb-current">Frequently Asked Questions</strong>
           </div>
           <div class="breadcrumb-actions">
-            <span class="page-updated">Updated Nov 7, 2026</span>
-            <span class="page-read">~2 min read</span>
+            <span class="page-updated">Updated Jan 1, 2027</span>
+            <span class="page-read">~3 min read</span>
             <a href="/documentation/faq.md" class="raw-md-btn" target="_blank" rel="noopener nofollow" title="View raw Markdown">
               <svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M8 16v-4l2 2 2-2v4M15 14h2"/></svg>
               <span class="copy-page-label">Raw .md</span>
@@ -244,47 +245,55 @@
         </nav>
 
 <h1 id="faq">Frequently Asked Questions</h1>
-<p class="lead">Short answers to the most common questions.</p>
+<p class="lead">Short answers to the most common questions about JARVIS OS Agent v3.0.</p>
 <details class="faq">
-          <summary>Is it really free?<svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary>
-          <div class="faq-body">Yes. GPLv3. You can run it entirely on local LLMs with zero API cost, or mix free-tier cloud providers. No subscription, no feature gate, no telemetry.</div>
-        </details>
+  <summary>Is it really free?<svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary>
+  <div class="faq-body">Yes — JARVIS is open-source under GPLv3 with no subscription, feature gates, or telemetry. You can run it with free-tier OpenAI-compatible APIs or fully local LLMs (Ollama, LM Studio, vLLM).</div>
+</details>
 <details class="faq">
-          <summary>Does it work on Mac or Linux?<svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary>
-          <div class="faq-body">Currently Windows-only. GUI automation, PC monitoring, and the Termux bridge assume Windows paths and APIs. Cross-platform support is on the roadmap.</div>
-        </details>
+  <summary>Does it work on Mac or Linux?<svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary>
+  <div class="faq-body">Currently Windows 10/11 (x64) only. The native launcher, close-to-tray hook, Win32 Mutex wake, sleep/wake recovery, UI Automation GUI engine, and capture-excluded overlays depend on Windows APIs.</div>
+</details>
 <details class="faq">
-          <summary>Is my data safe?<svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary>
-          <div class="faq-body">Credentials are AES-encrypted locally. Conversation history and memory graphs stay on disk. Only LLM API calls leave your machine — and you can switch to local models entirely with zero cloud calls.</div>
-        </details>
+  <summary>Is my data safe?<svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary>
+  <div class="faq-body">Credentials are Fernet AES-encrypted inside <code>Data/SessionCookies/</code> using your local <code>secret.key</code>. Memories (<code>memories.jsonl</code>), chat history, and local RAG indexes stay on your disk. Outgoing Email, WhatsApp, Telegram, SMS, and phone calls are enforced behind ZMQ HITL approval cards. Only configured cloud LLM/voice API calls leave your PC — or point all six LLM groups to a local server to stay offline.</div>
+</details>
 <details class="faq">
-          <summary>What hardware do I need?<svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary>
-          <div class="faq-body">JARVIS was developed on an Intel i5-3210M with 4 GB RAM. If your machine can run Windows 11 and a browser, it can run JARVIS. More RAM = snappier local embeddings and faster boot.</div>
-        </details>
+  <summary>What hardware do I need?<svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary>
+  <div class="faq-body">No dedicated GPU is required. CPU-optimized PyTorch, local embeddings (<code>BAAI/bge-small-en-v1.5</code>), Silero ONNX VAD, and RapidOCR run on CPU. More RAM gives snappier boot times and multitasking; baseline development hardware is an Intel i5-3210M with 4 GB RAM.</div>
+</details>
 <details class="faq">
-          <summary>Does RAG / memory need API keys?<svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary>
-          <div class="faq-body">No. Both the LTM semantic graph and RAG index use the local <code>BAAI/bge-small-en-v1.5</code> model (33M params, ~130 MB). Embeddings run on CPU with zero cloud calls, quotas, or cost.</div>
-        </details>
+  <summary>Do I need separate API keys for STT and TTS?<svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary>
+  <div class="faq-body">No. In v3.0, one <code>DEEPGRAM_API_KEY</code> powers both <strong>Deepgram Nova-3 streaming STT</strong> (multilingual Hinglish) and <strong>Deepgram Flux 48kHz streaming TTS</strong>. If you skip Deepgram, STT is disabled and TTS automatically falls back to zero-key <strong>Edge-TTS</strong> (<code>hi-IN-MadhurNeural</code>). Wake word detection stays offline on-device (Azure <code>.table</code> or Vosk fallback).</div>
+</details>
 <details class="faq">
-          <summary>Which LLMs does it support?<svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary>
-          <div class="faq-body">Any OpenAI-compatible endpoint. Groq, Regolo, OpenRouter, Gemini's OpenAI endpoint, Ollama, LM Studio, vLLM, or any OpenAI-schema API. Configure two providers — <code>PRIMARY_*</code> and <code>FALLBACK_*</code> — and JARVIS auto-routes on failure.</div>
-        </details>
+  <summary>Does memory or RAG require an embedding API key?<svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary>
+  <div class="faq-body">No. Both the unified Mem0-style atomic memory store (<code>memories.jsonl</code>) and the local hybrid RAG vault use <code>BAAI/bge-small-en-v1.5</code> (384-dim) running locally on CPU with zero embedding API cost.</div>
+</details>
 <details class="faq">
-          <summary>Can I add capabilities without editing code?<svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary>
-          <div class="faq-body">Yes — via MCP. Run <code>jarvis mcp add</code> or edit <code>Data/mcp_servers.json</code>, and <code>MCPWatcher</code> hot-reloads the server's tools into the Agentic Brain within ~2 seconds as <code>mcp__&lt;server&gt;__&lt;tool&gt;</code> with zero restarts.</div>
-        </details>
+  <summary>Which LLMs does JARVIS support?<svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary>
+  <div class="faq-body">Any OpenAI-compatible endpoint — Groq, OpenRouter, Regolo, Gemini's OpenAI-compatible route, OpenAI, Ollama, LM Studio, or vLLM. Configure <code>PRIMARY_*</code> and <code>FALLBACK_*</code> for automatic failover, including HTTP <code>402</code> billing cooldown handling. For <strong>Live Vision Co-Pilot</strong>, set a vision-capable <code>FAST_BRAIN_MODEL</code> (Live Vision uses it directly without overriding).</div>
+</details>
 <details class="faq">
-          <summary>Do proactive alerts read my private messages or OTPs aloud?<svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary>
-          <div class="faq-body">Never. Calendar Reminders and device system alerts (low/full battery, transfer completion) announce directly, while every incoming Email, WhatsApp, Telegram message, Phone SMS, missed call, phone notification, OTP, or bank alert emits only a 1-line sender-and-channel teaser (<code>TEASE_AND_ASK</code>). Full content stays in a RAM-only 20-minute Pending Inbox Buffer and is revealed by FastBrain only when you confirm. See <a href="/documentation/proactive">Proactive Engine</a>.</div>
-        </details>
+  <summary>What is Screen Canvas?<svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary>
+  <div class="faq-body">Screen Canvas is a new 60fps PyQt5 click-through overlay introduced in v3.0 that lets JARVIS draw auto-layout diagrams, live ticking timers, checklists, rolling scoreboards, code/diff cards, transparent PNG charts, SVG 1.2 Tiny graphics, and window-bound UI tutorial highlights right over active apps. See <a href="/documentation/screen-canvas">Screen Canvas</a>.</div>
+</details>
 <details class="faq">
-          <summary>How is this different from ChatGPT or Claude?<svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary>
-          <div class="faq-body">Those are chat interfaces. JARVIS is an <em>agent</em> — it takes actions on your actual system, remembers you across months, corrects itself mid-task, and reaches out proactively. It doesn't just answer; it does.</div>
-        </details>
+  <summary>Why does clicking the console X button keep JARVIS running?<svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary>
+  <div class="faq-body">v3.0 intercepts the close button to hide JARVIS silently into the Windows system tray so voice hotkeys and proactive alerts remain active. Right-click the tray icon and choose <strong>Exit Jarvis</strong> (or press <code>Ctrl+C</code> inside the console) to shut down cleanly.</div>
+</details>
 <details class="faq">
-          <summary>How do I uninstall JARVIS?<svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary>
-          <div class="faq-body">Single PowerShell command (one-liner). It stops all background services, cleans the registry and PATH, removes the global CLI, and deletes the install folder. It also prompts to back up your <code>.env</code>, memory graph, and MCP config to Desktop first. See the <a href="/documentation/uninstall">Uninstall</a> page for the exact command and step-by-step walkthrough.</div>
-        </details>
+  <summary>Can I add tools without editing source code?<svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary>
+  <div class="faq-body">Yes — via MCP. Run <code>jarvis mcp add</code> or edit <code>Data/mcp_servers.json</code>. Changes hot-reload live within ~2 seconds as <code>mcp__&lt;server&gt;__&lt;tool&gt;</code> with zero restarts. See <a href="/documentation/mcp">MCP Integration</a>.</div>
+</details>
+<details class="faq">
+  <summary>Do proactive alerts read my private messages or OTPs aloud?<svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary>
+  <div class="faq-body">No. Calendar Reminders and device system alerts announce directly, while genuine Emails, WhatsApp, Telegram messages, Phone SMS, missed calls, OTPs, and bank alerts emit only a 1-line sender-and-channel teaser (<code>TEASE_AND_ASK</code>). Full payloads stay in a RAM-only 20-minute Pending Inbox Buffer until you ask FastBrain to reveal them. See <a href="/documentation/proactive">Proactive Engine</a>.</div>
+</details>
+<details class="faq">
+  <summary>How do I run diagnostics or uninstall cleanly?<svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary>
+  <div class="faq-body">Run <code>jarvis doctor</code> anytime for a full local health report. To remove JARVIS completely, run <code>jarvis uninstall</code> (or the <code>uninstall.ps1</code> one-liner) — it stops all processes, offers a Desktop backup of <code>.env</code>, memories, indexer config, MCP config, and sessions, then cleans shims, registry keys, <code>Run\Jarvis</code>, <code>Jarvis.lnk</code>, PATH, and <code>%LOCALAPPDATA%\Jarvis</code>. See <a href="/documentation/uninstall">Uninstall</a>.</div>
+</details>
 
         <div class="feedback-bar" data-feedback="faq">
           <div class="feedback-main">

@@ -4,7 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <title>Architecture — JARVIS OS Agent Docs</title>
-<meta name="description" content="JARVIS dual-brain architecture: FastBrain and AgenticBrain, 3-tier semantic router fallback chain, provider failover, and ServiceWatchdog auto-recovery." />
+<meta name="description" content="JARVIS OS Agent v3.0 architecture: 0ms local reflexes, intent-separated semantic router, dual-brain FastBrain and 200-step AgenticBrain with Live Vision Co-Pilot, unified Mem0-style memory, Screen Canvas, sleep/wake recovery, and multi-process observability." />
 <meta name="keywords" content="JARVIS OS Agent, Architecture, Windows AI agent, documentation" />
 <meta name="author" content="Kaif Ansari" />
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
@@ -38,7 +38,7 @@
 <meta property="og:site_name" content="JARVIS OS Agent" />
 <meta property="og:locale" content="en_US" />
 <meta property="og:title" content="Architecture — JARVIS OS Agent Docs" />
-<meta property="og:description" content="JARVIS dual-brain architecture: FastBrain and AgenticBrain, 3-tier semantic router fallback chain, provider failover, and ServiceWatchdog auto-recovery." />
+<meta property="og:description" content="JARVIS OS Agent v3.0 architecture: 0ms local reflexes, intent-separated semantic router, dual-brain FastBrain and 200-step AgenticBrain with Live Vision Co-Pilot, unified Mem0-style memory, Screen Canvas, sleep/wake recovery, and multi-process observability." />
 <meta property="og:url" content="https://jarvis-os-agent.vercel.app/documentation/architecture" />
 <meta property="og:image" content="https://jarvis-os-agent.vercel.app/screenshots/ui/agent-panel-hero.png" />
 <meta property="og:image:width" content="1200" />
@@ -47,7 +47,7 @@
 <meta name="twitter:site" content="@thekaifansari01" />
 <meta name="twitter:creator" content="@thekaifansari01" />
 <meta name="twitter:title" content="Architecture — JARVIS OS Agent Docs" />
-<meta name="twitter:description" content="JARVIS dual-brain architecture: FastBrain and AgenticBrain, 3-tier semantic router fallback chain, provider failover, and ServiceWatchdog auto-recovery." />
+<meta name="twitter:description" content="JARVIS OS Agent v3.0 architecture: 0ms local reflexes, intent-separated semantic router, dual-brain FastBrain and 200-step AgenticBrain with Live Vision Co-Pilot, unified Mem0-style memory, Screen Canvas, sleep/wake recovery, and multi-process observability." />
 <meta name="twitter:image" content="https://jarvis-os-agent.vercel.app/screenshots/ui/agent-panel-hero.png" />
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg' role='img' aria-label='JARVIS Infinity-J'%3E%3Cdefs%3E%3ClinearGradient id='jg1' x1='16' y1='16' x2='496' y2='496' gradientUnits='userSpaceOnUse'%3E%3Cstop offset='0%25' stop-color='%2300f0ff'/%3E%3Cstop offset='52%25' stop-color='%230066ff'/%3E%3Cstop offset='100%25' stop-color='%23a855f7'/%3E%3C/linearGradient%3E%3ClinearGradient id='jg2' x1='496' y1='16' x2='16' y2='496' gradientUnits='userSpaceOnUse'%3E%3Cstop offset='0%25' stop-color='%23a855f7'/%3E%3Cstop offset='52%25' stop-color='%230066ff'/%3E%3Cstop offset='100%25' stop-color='%2300f0ff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M168 24 L348 14 Q298 44 252 60 L204 92 L168 24 Z' fill='url(%23jg1)' fill-rule='evenodd' stroke='rgba(6%2C8%2C18%2C0.55)' stroke-width='1.15' stroke-linejoin='round'/%3E%3Cpath d='M348 14 C338 72 338 176 340 272 L298 232 L298 136 L260 186 L260 92 L302 58 C314 38 330 24 348 14 Z' fill='url(%23jg2)' fill-rule='evenodd' stroke='rgba(6%2C8%2C18%2C0.55)' stroke-width='1.15' stroke-linejoin='round'/%3E%3Cpath d='M172 110 C84 94 12 152 12 232 C12 310 70 350 132 346 C76 330 38 286 38 230 C38 164 98 118 172 110 Z' fill='url(%23jg1)' fill-rule='evenodd' stroke='rgba(6%2C8%2C18%2C0.55)' stroke-width='1.15' stroke-linejoin='round'/%3E%3Cpath d='M128 326 C74 322 46 280 46 230 C46 156 98 112 156 114 C194 115 224 138 258 172 L352 266 C392 306 434 300 456 266 C446 314 402 344 352 328 C316 316 288 288 216 214 C188 186 168 164 146 160 C104 154 78 188 78 230 C78 274 100 308 128 326 Z' fill='url(%23jg2)' fill-rule='evenodd' stroke='rgba(6%2C8%2C18%2C0.55)' stroke-width='1.15' stroke-linejoin='round'/%3E%3Cpath d='M346 114 C420 94 500 150 500 228 C500 302 448 354 386 348 C442 336 476 292 476 228 C476 164 412 122 346 138 L346 168 C402 152 450 184 450 236 C450 290 416 326 370 332 C410 318 432 284 432 236 C432 192 396 170 346 184 Z' fill='url(%23jg1)' fill-rule='evenodd' stroke='rgba(6%2C8%2C18%2C0.55)' stroke-width='1.15' stroke-linejoin='round'/%3E%3Cpath d='M228 234 L256 262 L176 346 C176 392 204 414 234 408 C256 404 260 378 260 342 L260 276 L300 314 L336 342 C332 422 282 478 216 478 C154 478 110 426 108 352 Z' fill='url(%23jg2)' fill-rule='evenodd' stroke='rgba(6%2C8%2C18%2C0.55)' stroke-width='1.15' stroke-linejoin='round'/%3E%3C/svg%3E" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -56,7 +56,7 @@
 <link rel="stylesheet" href="/documentation/css/docs.css" />
 <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js" defer></script>
 <script type="application/ld+json">
-{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://jarvis-os-agent.vercel.app/"},{"@type":"ListItem","position":2,"name":"Documentation","item":"https://jarvis-os-agent.vercel.app/documentation"},{"@type":"ListItem","position":3,"name":"Architecture","item":"https://jarvis-os-agent.vercel.app/documentation/architecture"}]},{"@type":"TechArticle","headline":"Architecture","description":"JARVIS dual-brain architecture: FastBrain and AgenticBrain, 3-tier semantic router fallback chain, provider failover, and ServiceWatchdog auto-recovery.","articleSection":"Reference","url":"https://jarvis-os-agent.vercel.app/documentation/architecture","datePublished":"2026-11-01","dateModified":"2026-12-09","proficiencyLevel":"Advanced","inLanguage":"en-US","isAccessibleForFree":true,"author":{"@type":"Person","name":"Kaif Ansari","url":"https://github.com/thekaifansari01"}}]}
+{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://jarvis-os-agent.vercel.app/"},{"@type":"ListItem","position":2,"name":"Documentation","item":"https://jarvis-os-agent.vercel.app/documentation"},{"@type":"ListItem","position":3,"name":"Architecture","item":"https://jarvis-os-agent.vercel.app/documentation/architecture"}]},{"@type":"TechArticle","headline":"Architecture","description":"JARVIS OS Agent v3.0 architecture: 0ms local reflexes, intent-separated semantic router, dual-brain FastBrain and 200-step AgenticBrain with Live Vision Co-Pilot, unified Mem0-style memory, Screen Canvas, sleep/wake recovery, and multi-process observability.","articleSection":"Reference","url":"https://jarvis-os-agent.vercel.app/documentation/architecture","datePublished":"2026-11-01","dateModified":"2027-01-01","proficiencyLevel":"Advanced","inLanguage":"en-US","isAccessibleForFree":true,"author":{"@type":"Person","name":"Kaif Ansari","url":"https://github.com/thekaifansari01"}}]}
 </script>
 </head>
 <body data-page="architecture" data-brand-state="thinking" data-prev-url="/documentation/tools" data-next-url="/documentation/agent-panel" data-raw-md="/documentation/architecture.md">
@@ -87,7 +87,7 @@
       </button>
     </div>
     <div class="topbar-right">
-      <a href="/documentation/changelog" class="topbar-version">v2.0</a>
+      <a href="/documentation/changelog" class="topbar-version">v3.0</a>
       <a href="/llms.txt" class="topbar-link topbar-llm" rel="nofollow" title="AI-friendly documentation index">
         <svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M8 16v-4l2 2 2-2v4M15 14h2"/></svg>
         <span>llms.txt</span>
@@ -161,6 +161,7 @@
       <li><a href="/documentation/typing-popup" data-page="typing-popup"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H9l-5 3V6z"/></svg>Typing Popup</a></li>
       <li><a href="/documentation/stt-popup" data-page="stt-popup"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M8 7v10M16 7v10M4 10v4M20 10v4"/></svg>STT Popup</a></li>
       <li><a href="/documentation/input-popup" data-page="input-popup"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M8 14h8"/></svg>Input Popup</a></li>
+      <li><a href="/documentation/screen-canvas" data-page="screen-canvas"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="8.5" cy="10" r="1"/><circle cx="12" cy="8" r="1"/><circle cx="15.5" cy="10" r="1"/><circle cx="9.5" cy="14.5" r="1"/></svg>Screen Canvas</a></li>
       <li><a href="/documentation/ui-comparison" data-page="ui-comparison"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="8" height="16" rx="1.5"/><rect x="13" y="4" width="8" height="16" rx="1.5"/></svg>UI Comparison</a></li>
     </ul>
   </div>
@@ -230,8 +231,8 @@
             <strong class="breadcrumb-current">Architecture</strong>
           </div>
           <div class="breadcrumb-actions">
-            <span class="page-updated">Updated Dec 9, 2026</span>
-            <span class="page-read">~6 min read</span>
+            <span class="page-updated">Updated Jan 1, 2027</span>
+            <span class="page-read">~8 min read</span>
             <a href="/documentation/architecture.md" class="raw-md-btn" target="_blank" rel="noopener nofollow" title="View raw Markdown">
               <svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M8 16v-4l2 2 2-2v4M15 14h2"/></svg>
               <span class="copy-page-label">Raw .md</span>
@@ -244,54 +245,60 @@
         </nav>
 
 <h1 id="architecture">Architecture</h1>
-<p class="lead">JARVIS is resilient by design. Every layer has a fallback; every provider has a failover; every tool has a watchdog.</p>
-<h2 id="arch-dual">Dual-brain routing<a href="#arch-dual" class="anchor" aria-label="Copy link to Dual-brain routing"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
-<p>A semantic router picks the right brain for each command:</p>
-<div class="table-wrap"><table class="data-table"><thead><tr><th>Brain</th><th>When</th><th>Latency</th></tr></thead><tbody><tr><td><strong>FastBrain</strong></td><td>Short commands, OS toggles, casual chat</td><td><2s</td></tr><tr><td><strong>AgenticBrain</strong></td><td>Complex engineering, comms, memory, vision</td><td>Multi-step</td></tr></tbody></table></div>
-<h2 id="arch-fallback">3-tier fallback chain<a href="#arch-fallback" class="anchor" aria-label="Copy link to 3-tier fallback chain"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
-<ol class="steps"><li><strong>Tier 1 — Semantic Router</strong> Cloud-based; classifies intent via a fast LLM.</li><li><strong>Tier 2 — FastBrain</strong> If the router API times out, FastBrain handles routing.</li><li><strong>Tier 3 — Local rule-based</strong> If both fail, keyword + heuristic rules take over.</li></ol>
-<h2 id="arch-providers">Provider failover<a href="#arch-providers" class="anchor" aria-label="Copy link to Provider failover"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
-<p>Every LLM call tries <code>PrimaryProvider</code> first. On failure (timeout, rate limit, 5xx), it retries <code>FallbackProvider</code> — a completely separate OpenAI-compatible endpoint. Configure both in <code>.env</code>.</p>
-<h2 id="arch-watchdog">ServiceWatchdog<a href="#arch-watchdog" class="anchor" aria-label="Copy link to ServiceWatchdog"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
-<p>Monitors and auto-restarts:</p>
-<ul class="bullets"><li>STT Popup, Baileys WhatsApp server</li><li>Mobile Bridge (<code>:8090</code>), Telegram bot</li><li>Indexer Dashboard (<code>:8080</code>), MCP Manager</li><li><strong>Unified Portal</strong> (<code>:8000</code>) — gated on both backends being healthy</li></ul>
-<p>Crashes trigger a cooldown backoff. Unauthenticated services are skipped, not restarted endlessly. The Unified Portal will not restart if either backend is down.</p>
+<p class="lead">JARVIS v3.0 is built as a resilient, multi-process desktop agent. Every command passes through the lowest-latency layer that can handle it safely, every cloud provider has a cooldown and failover path, and every background service is supervised with automatic recovery.</p>
+<h2 id="arch-reflex">Zero-hop local reflexes<a href="#arch-reflex" class="anchor" aria-label="Copy link to Zero-hop local reflexes"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
+<p>When <code>FAST_LOCAL_REFLEX_ENABLED=true</code>, deterministic OS commands bypass the LLM entirely inside <code>Processor.py</code> (<code>_try_local_reflex</code>):</p>
+<ul class="bullets"><li>Volume (<code>set</code>, <code>increase</code>, <code>decrease</code>, <code>mute</code>, <code>unmute</code>) and brightness controls</li><li>Screenshots, <code>lock</code>, and <code>sleep</code> actions</li><li>Opening and closing apps (with unsaved-changes awareness via <code>close_any_app_detailed</code>)</li><li>Clearing the Screen Canvas overlay and toggling Live Vision Co-Pilot</li><li>Direct non-vision GUI reflexes for instant desktop shortcuts</li></ul>
+<h2 id="arch-dual">Dual-brain routing & Fast Chain<a href="#arch-dual" class="anchor" aria-label="Copy link to Dual-brain routing &amp; Fast Chain"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
+<p>Commands not resolved by a local reflex enter the intent-separated router (<code>GenericSemanticRouter</code>) and route to the right brain:</p>
+<div class="table-wrap"><table class="data-table"><thead><tr><th>Layer</th><th>When it runs</th><th>Key behavior</th></tr></thead><tbody><tr><td><strong>Local Reflexes</strong></td><td>Simple OS toggles, app open/close, canvas clear</td><td>Zero LLM round-trip</td></tr><tr><td><strong>FastBrain</strong></td><td>Quick chat, snippet search, Fast GUI, simple <code>screen_draw</code>, proactive reveals, Live Vision Q&A</td><td><code>FAST_BRAIN_MAX_TOKENS=3072</code>, prewarmed UI snapshot, Stage 2 <code>FastHudPill</code>, up to 6 Fast GUI steps</td></tr><tr><td><strong>AgenticBrain</strong></td><td>Multi-step engineering, comms, deep GUI, full <code>screen_canvas</code>, memory lookup, MCP, Android</td><td>Up to <code>AGENT_MAX_STEPS=200</code>, <code>16384</code> max tokens/turn, scratchpad compaction, live mid-run feedback</td></tr></tbody></table></div>
+<p>If you issue another command while <strong>FastBrain</strong> is busy, <code>CommandHandler.py</code> queues it in a FIFO <strong>Fast Chain</strong> (up to 8 commands), runs them sequentially, and merges the final reply. If <strong>AgenticBrain</strong> is active, new input routes directly into <strong>live mid-execution feedback</strong> instead.</p>
+<h2 id="arch-fallback">3-tier routing fallback chain<a href="#arch-fallback" class="anchor" aria-label="Copy link to 3-tier routing fallback chain"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
+<ol class="steps"><li><strong>Tier 1 — Confident local classifier & cloud router:</strong> Obvious routes resolve locally (<code>_classify_local_route_confident</code>). Ambiguous commands call <code>ROUTER_ENDPOINT</code> / <code>ROUTER_MODEL</code> to return structured JSON containing <code>route</code>, <code>english_query</code>, active prompt <code>domains</code>, and <code>intent_type</code> (<code>action</code>, <code>query</code>, <code>statement</code>, or <code>mixed</code>). Separating <code>intent_type</code> from routing prevents pure queries from polluting long-term memory.</li><li><strong>Tier 2 — FastBrain router failover:</strong> If Tier 1 fails, times out, or enters cooldown, routing falls back automatically to <code>FAST_BRAIN_ENDPOINT</code> / <code>FAST_BRAIN_MODEL</code>.</li><li><strong>Tier 3 — Local heuristic fallback:</strong> If both cloud endpoints fail, <code>get_local_fallback_route</code> chooses <code>FAST</code> or <code>AGENTIC</code> using local rules.</li></ol>
+<h2 id="arch-agentic">AgenticBrain reliability & Live Vision<a href="#arch-agentic" class="anchor" aria-label="Copy link to AgenticBrain reliability &amp; Live Vision"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
+<ul class="bullets"><li><strong>Dual-provider failover:</strong> Every Agentic call tries <code>PRIMARY_*</code> first and fails over to <code>FALLBACK_*</code> on billing/trial expiry (<code>402</code> cooldown), quota errors, permanent failures, or repeated transient errors. Both use the unified OpenAI-compatible engine.</li><li><strong>Compaction & spill-to-disk:</strong> Oversized tool outputs spill cleanly to disk (<code>_spill_text_to_file</code>), old screenshots collapse (<code>_collapse_old_visual_messages</code>), and stale tool turns compact automatically so long 200-step runs stay inside context limits.</li><li><strong>Execution guards:</strong> Wall-clock stream timeout (<code>min(120s, remaining_budget)</code>), duplicate-call checks, low-yield observation thrash guard (<code>_is_low_yield_observation</code>), secret masking (<code>mask_secrets_in_text</code>), and dynamic modular domain prompt injection (<code>core/brain/prompts/__init__.py</code>).</li><li><strong>Live Screen Vision Co-Pilot:</strong> Controlled by <code>LIVE_VISION_ENABLED</code> and <code>LIVE_VISION_TTL_SECONDS=90</code>, backed by <code>VisionFrameBuffer</code> in <code>GuiTools.py</code>. Live Vision locks strictly to your configured <code>FAST_BRAIN_MODEL</code> with no hardcoded provider override.</li></ul>
+<h2 id="arch-watchdog">ServiceWatchdog, single-instance wake & sleep recovery<a href="#arch-watchdog" class="anchor" aria-label="Copy link to ServiceWatchdog, single-instance wake &amp; sleep recovery"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
+<p><code>ServiceWatchdog</code> monitors and auto-restarts background services with cooldown backoff, skipping unauthenticated integrations instead of looping:</p>
+<ul class="bullets"><li>STT Popup, Baileys WhatsApp server (<code>:3000</code>), Mobile Bridge (<code>:8090</code>), Telegram remote bot</li><li>Indexer Dashboard (<code>:8080</code>), MCP Manager (plus sleep recovery and live config hot-reload)</li><li><strong>Unified Portal</strong> (<code>:8000</code>) — only restarts when backend dependencies are healthy</li></ul>
+<p>On Windows, <code>main.py</code> and the native <code>Data\bin\jarvis.exe</code> launcher add three OS-level reliability layers:</p>
+<ul class="bullets"><li><strong>Single-instance Mutex + instant wake:</strong> Re-launching <code>jarvis</code> signals <code>Local\JarvisOSAgent_Wake_*</code> to restore the existing window immediately instead of spawning duplicate processes.</li><li><strong>Warm <code>InputPopup</code> daemon:</strong> Pre-started at boot (<code>--daemon</code>) so <code>Ctrl+Shift+J</code> opens in <code>&lt;30ms</code>.</li><li><strong>Sleep/wake recovery:</strong> A hidden <code>JarvisPowerMonitor</code> message window handles <code>WM_POWERBROADCAST</code> (<code>PBT_APMRESUMEAUTOMATIC</code> / <code>PBT_APMRESUMESUSPEND</code>) to refresh STT, TTS audio output, MCP connections, Baileys, and Telegram remote after resume.</li></ul>
 <h2 id="arch-proactive">Proactive Scout & FastBrain reveal<a href="#arch-proactive" class="anchor" aria-label="Copy link to Proactive Scout &amp; FastBrain reveal"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
-<p>Incoming Gmail, WhatsApp, Telegram, and Google Calendar events never wake the heavy AgenticBrain just to announce a notification. Instead, structured events flow into a priority-aware queue evaluated by a lightweight <strong>Proactive Scout</strong>: Calendar Reminders are announced in full, while all incoming messages (including OTPs and bank alerts) emit a 1-line sender-only teaser and park their full payload in a RAM-only 20-minute Pending Inbox Buffer for sub-second tool-free FastBrain reveal. Full breakdown: <a href="/documentation/proactive">Proactive Engine</a>.</p>
+<p>Incoming Gmail, WhatsApp, Telegram, Google Calendar, and Android events flow through a priority queue into a lightweight <strong>Proactive Scout</strong>. Calendar reminders announce in full, while private messages, OTPs, and bank alerts emit a 1-line sender-only teaser and store their payload in a RAM-only Pending Inbox Buffer (20-minute TTL) for fast, tool-free FastBrain reveal on confirmation. Full breakdown: <a href="/documentation/proactive">Proactive Engine</a>.</p>
 <h2 id="arch-observability">Observability, Terminal UI & Multi-Process Logging<a href="#arch-observability" class="anchor" aria-label="Copy link to Observability, Terminal UI &amp; Multi-Process Logging"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
-<p>JARVIS separates human-readable terminal telemetry from full raw log traces so the main console stays clean even across parallel tool batches and 8+ background services:</p>
-<ul class="bullets"><li><strong>3-Layer Console Modes:</strong> Default mode surfaces boot status (including Voice/Mic and Proactive listener count), per-tool parallel timings and 1-line error reasons, ZMQ HITL approval waits, proactive notices, and an automatic rate-limited <code>ERROR</code>/<code>CRITICAL</code> log bridge. Pass <code>--verbose</code> for curated agent thoughts and warnings, or <code>--debug</code> for raw <code>RichHandler</code> traces.</li><li><strong>Windows-Safe Multi-Process Log Isolation:</strong> All logs live under <code>Data/logs/</code>. The core process writes to <code>jarvis.log</code> via a lock-safe rotating handler (5 MB × 3 backups) tagged with <code>[module]</code>, while spawned subprocesses write to dedicated files (<code>mobile_bridge.log</code>, <code>portal.log</code>, <code>baileys.log</code>, <code>agent_panel.log</code>, <code>stt_popup.log</code>, <code>faulthandler.log</code>) instead of <code>DEVNULL</code> — eliminating silent crashes and Windows rollover file locks.</li><li><strong>Out-of-Band Live Tail:</strong> Inspect filtered streams anytime via <code>jarvis logs --follow</code> in a side terminal or the <strong>Live Logs</strong> tab in the Unified Portal (<code>http://127.0.0.1:8000</code>), which connects over SSE lazily only while the tab is open.</li></ul>
+<ul class="bullets"><li><strong>TrueColor Terminal UI (<code>terminalUi.py</code>):</strong> Default mode renders the 24-bit TrueColor header, live boot matrix, per-tool timings, HITL waits, and a rate-limited <code>ERROR</code>/<code>CRITICAL</code> notice bridge. Switch modes anytime with <code>--verbose</code> (<code>-v</code>) or <code>--debug</code>.</li><li><strong>Isolated Multi-Process Logs (<code>Data/logs/</code>):</strong> Core logs rotate in <code>jarvis.log</code>, while spawned subprocesses write separately to <code>mobile_bridge.log</code>, <code>portal.log</code>, <code>baileys.log</code>, <code>agent_panel.log</code>, <code>stt_popup.log</code>, and <code>faulthandler.log</code> (native crash dumps).</li><li><strong>Live Inspection:</strong> Run <code>jarvis logs --follow</code> in a side terminal or open the lazy SSE <strong>Live Logs</strong> tab inside the Unified Portal (<code>http://127.0.0.1:8000</code>).</li></ul>
 <h2 id="arch-flow">System flow diagram<a href="#arch-flow" class="anchor" aria-label="Copy link to System flow diagram"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
-<p>The complete end-to-end wiring — command runtime, memory, voice interfaces, tools, and proactive services — rendered from source. Every node is clickable and jumps to its file on GitHub. Colors are action-coded: blue for runtime, amber for memory, mint for voice and interfaces, rose for tools and integrations, indigo for proactive.</p>
+<p>End-to-end runtime wiring rendered directly from source. Click any node to open its file or directory on GitHub.</p>
 <div class="mermaid-wrapper"><div class="mermaid-toolbar"><span class="mermaid-label"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="6" height="6" rx="1"/><rect x="15" y="3" width="6" height="6" rx="1"/><rect x="15" y="15" width="6" height="6" rx="1"/><path d="M9 6h6M12 6v12h3"/></svg>System Flow Diagram</span><button type="button" class="mermaid-btn" data-mermaid-copy><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>Copy source</button><button type="button" class="mermaid-btn" data-mermaid-fullscreen><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3M21 8V5a2 2 0 0 0-2-2h-3M3 16v3a2 2 0 0 0 2 2h3M16 21h3a2 2 0 0 0 2-2v-3"/></svg>Fullscreen</button></div><pre class="mermaid-src">flowchart TD
 
 subgraph group_runtime[&quot;Command Runtime&quot;]
+  node_launcher[&quot;Native Launcher&lt;br/&gt;[JarvisLauncher.cs]&quot;]
   node_main[&quot;Application Startup&lt;br/&gt;[main.py]&quot;]
   node_handler[&quot;Command Handler&lt;br/&gt;[CommandHandler.py]&quot;]
-  node_processor[&quot;Command Processor&lt;br/&gt;[Processor.py]&quot;]
+  node_processor[&quot;Reflex + Router&lt;br/&gt;[Processor.py]&quot;]
   node_agentbrain[&quot;Agentic Brain&lt;br/&gt;[AgenticBrain.py]&quot;]
-  node_fastbrain[&quot;Fast Brain&lt;br/&gt;[FastBrain.py]&quot;]
+  node_fastbrain[&quot;Fast Brain + Live Vision&lt;br/&gt;[FastBrain.py]&quot;]
   node_executor[&quot;Action Executor&lt;br/&gt;[executor.py]&quot;]
 end
 
 subgraph group_memory[&quot;Memory and Retrieval&quot;]
   node_memory[(&quot;Context Memory&lt;br/&gt;[Memory.py]&quot;)]
-  node_ltm[(&quot;Lifetime Memory&lt;br/&gt;[LifetimeMemory.py]&quot;)]
-  node_behavior[(&quot;Behavior Patterns&quot;)]
+  node_store[(&quot;Unified Memory Store&lt;br/&gt;[MemoryStore.py]&quot;)]
   node_rag[(&quot;Hybrid RAG&lt;br/&gt;[RagEngine.py]&quot;)]
   node_indexer[&quot;Knowledge Indexer&quot;]
 end
 
-subgraph group_voice[&quot;Voice and Interfaces&quot;]
-  node_voicein[&quot;Voice Input&lt;br/&gt;[stt.py]&quot;]
-  node_hotkey[&quot;Keyboard Input&lt;br/&gt;[HotKeyManager.py]&quot;]
+subgraph group_voice[&quot;Voice and Overlays&quot;]
+  node_voicein[&quot;Nova-3 STT + Silero VAD&lt;br/&gt;[stt_engines.py]&quot;]
+  node_hotkey[&quot;Hotkeys + Warm Popup&lt;br/&gt;[HotKeyManager.py]&quot;]
   node_remote[&quot;Telegram Remote&quot;]
-  node_tts[&quot;Speech Output&lt;br/&gt;[tts.py]&quot;]
-  node_ui[&quot;Desktop Interfaces&quot;]
+  node_tts[&quot;Flux TTS + Edge Fallback&lt;br/&gt;[tts_engines.py]&quot;]
+  node_ui[&quot;Liquid Obsidian UIs&quot;]
 end
 
 subgraph group_actions[&quot;Tools and Integrations&quot;]
   node_tools[&quot;Native Tools&quot;]
+  node_gui[&quot;Unified GUI Engine&lt;br/&gt;[GuiTools.py]&quot;]
+  node_canvas[&quot;Screen Canvas&lt;br/&gt;[ScreenCanvasTool.py]&quot;]
   node_mcp[&quot;MCP Manager&lt;br/&gt;[MCPManager.py]&quot;]
   node_mobile[&quot;Mobile Bridge&lt;br/&gt;[server.py]&quot;]
 end
@@ -305,27 +312,30 @@ end
 node_user((&quot;User&quot;))
 
 node_user --&gt;|&quot;speaks to&quot;| node_voicein
-node_user --&gt;|&quot;types via&quot;| node_hotkey
+node_user --&gt;|&quot;types / hotkey&quot;| node_hotkey
 node_user --&gt;|&quot;commands via&quot;| node_remote
+node_launcher --&gt;|&quot;launches / wakes&quot;| node_main
 node_main --&gt;|&quot;starts&quot;| node_handler
 node_main --&gt;|&quot;starts&quot;| node_voicein
 node_voicein --&gt;|&quot;submits command&quot;| node_handler
-node_hotkey --&gt;|&quot;dispatches command&quot;| node_handler
+node_hotkey --&gt;|&quot;dispatches / feedback&quot;| node_handler
 node_remote --&gt;|&quot;routes command&quot;| node_handler
-node_handler --&gt;|&quot;processes command&quot;| node_processor
-node_processor --&gt;|&quot;selects complex tasks&quot;| node_agentbrain
-node_processor --&gt;|&quot;selects simple tasks&quot;| node_fastbrain
+node_handler --&gt;|&quot;processes + chains&quot;| node_processor
+node_processor --&gt;|&quot;complex tasks&quot;| node_agentbrain
+node_processor --&gt;|&quot;simple + vision&quot;| node_fastbrain
 node_handler --&gt;|&quot;executes actions&quot;| node_executor
 node_handler --&gt;|&quot;records exchange&quot;| node_memory
-node_agentbrain --&gt;|&quot;uses memory&quot;| node_memory
-node_fastbrain --&gt;|&quot;uses memory&quot;| node_memory
-node_memory --&gt;|&quot;uses lifetime store&quot;| node_ltm
-node_memory --&gt;|&quot;uses patterns&quot;| node_behavior
+node_agentbrain --&gt;|&quot;reads context&quot;| node_memory
+node_fastbrain --&gt;|&quot;reads context&quot;| node_memory
+node_memory --&gt;|&quot;2-stage reconcile&quot;| node_store
 node_agentbrain --&gt;|&quot;invokes tools&quot;| node_tools
-node_fastbrain --&gt;|&quot;invokes tools&quot;| node_tools
-node_agentbrain -.-&gt;|&quot;uses MCP tools&quot;| node_mcp
+node_fastbrain --&gt;|&quot;fast GUI + draw&quot;| node_gui
+node_fastbrain --&gt;|&quot;quick overlays&quot;| node_canvas
+node_agentbrain --&gt;|&quot;full studio&quot;| node_canvas
+node_tools --&gt;|&quot;includes&quot;| node_gui
+node_agentbrain -.-&gt;|&quot;hot-reload MCP&quot;| node_mcp
 node_main --&gt;|&quot;starts service&quot;| node_rag
-node_rag --&gt;|&quot;loads index settings&quot;| node_indexer
+node_rag --&gt;|&quot;loads settings&quot;| node_indexer
 node_main --&gt;|&quot;starts&quot;| node_proactive
 node_channels --&gt;|&quot;pushes events&quot;| node_events
 node_events --&gt;|&quot;batches for&quot;| node_proactive
@@ -333,45 +343,46 @@ node_proactive -.-&gt;|&quot;announces / teases&quot;| node_tts
 node_proactive --&gt;|&quot;buffers inbox&quot;| node_memory
 node_main --&gt;|&quot;starts service&quot;| node_mcp
 node_tools -.-&gt;|&quot;includes bridge&quot;| node_mobile
-node_handler -.-&gt;|&quot;speaks response&quot;| node_tts
-node_main -.-&gt;|&quot;starts interfaces&quot;| node_ui
+node_handler -.-&gt;|&quot;streams speech&quot;| node_tts
+node_main -.-&gt;|&quot;starts overlays&quot;| node_ui
 
-click node_main &quot;https://github.com/thekaifansari01/jarvis-os-agent/blob/main/main.py&quot;
-click node_voicein &quot;https://github.com/thekaifansari01/jarvis-os-agent/blob/main/core/voice/stt.py&quot;
-click node_hotkey &quot;https://github.com/thekaifansari01/jarvis-os-agent/blob/main/core/main/HotKeyManager.py&quot;
-click node_remote &quot;https://github.com/thekaifansari01/jarvis-os-agent/blob/main/core/main/TelegramRemoteBot.py&quot;
-click node_handler &quot;https://github.com/thekaifansari01/jarvis-os-agent/blob/main/core/main/CommandHandler.py&quot;
-click node_processor &quot;https://github.com/thekaifansari01/jarvis-os-agent/blob/main/core/brain/Processor/Processor.py&quot;
-click node_agentbrain &quot;https://github.com/thekaifansari01/jarvis-os-agent/blob/main/core/brain/Processor/AgenticBrain.py&quot;
-click node_fastbrain &quot;https://github.com/thekaifansari01/jarvis-os-agent/blob/main/core/brain/Processor/FastBrain.py&quot;
-click node_executor &quot;https://github.com/thekaifansari01/jarvis-os-agent/blob/main/core/brain/executor.py&quot;
-click node_memory &quot;https://github.com/thekaifansari01/jarvis-os-agent/blob/main/core/brain/Memory/Memory.py&quot;
-click node_ltm &quot;https://github.com/thekaifansari01/jarvis-os-agent/blob/main/core/brain/Memory/LifetimeMemory.py&quot;
-click node_behavior &quot;https://github.com/thekaifansari01/jarvis-os-agent/blob/main/core/brain/Memory/BehavioralEngine.py&quot;
-click node_rag &quot;https://github.com/thekaifansari01/jarvis-os-agent/blob/main/core/brain/RagEngine.py&quot;
-click node_indexer &quot;https://github.com/thekaifansari01/jarvis-os-agent/tree/main/core/brain/Indexer&quot;
-click node_tools &quot;https://github.com/thekaifansari01/jarvis-os-agent/tree/main/tools&quot;
-click node_mcp &quot;https://github.com/thekaifansari01/jarvis-os-agent/blob/main/core/mcp/MCPManager.py&quot;
-click node_mobile &quot;https://github.com/thekaifansari01/jarvis-os-agent/blob/main/tools/MobileBridge/server.py&quot;
-click node_proactive &quot;https://github.com/thekaifansari01/jarvis-os-agent/blob/main/Proactive/proactive_agent.py&quot;
-click node_events &quot;https://github.com/thekaifansari01/jarvis-os-agent/blob/main/Proactive/event_queue.py&quot;
-click node_channels &quot;https://github.com/thekaifansari01/jarvis-os-agent/tree/main/Proactive&quot;
-click node_tts &quot;https://github.com/thekaifansari01/jarvis-os-agent/blob/main/core/voice/tts.py&quot;
-click node_ui &quot;https://github.com/thekaifansari01/jarvis-os-agent/tree/main/core/ui&quot;
+click node_launcher &quot;[https://github.com/thekaifansari01/Jarvis-OS-Agent/blob/main/launcher/JarvisLauncher.cs](https://github.com/thekaifansari01/Jarvis-OS-Agent/blob/main/launcher/JarvisLauncher.cs)&quot;
+click node_main &quot;[https://github.com/thekaifansari01/Jarvis-OS-Agent/blob/main/main.py](https://github.com/thekaifansari01/Jarvis-OS-Agent/blob/main/main.py)&quot;
+click node_handler &quot;[https://github.com/thekaifansari01/Jarvis-OS-Agent/blob/main/core/main/CommandHandler.py](https://github.com/thekaifansari01/Jarvis-OS-Agent/blob/main/core/main/CommandHandler.py)&quot;
+click node_processor &quot;[https://github.com/thekaifansari01/Jarvis-OS-Agent/blob/main/core/brain/Processor/Processor.py](https://github.com/thekaifansari01/Jarvis-OS-Agent/blob/main/core/brain/Processor/Processor.py)&quot;
+click node_agentbrain &quot;[https://github.com/thekaifansari01/Jarvis-OS-Agent/blob/main/core/brain/Processor/AgenticBrain.py](https://github.com/thekaifansari01/Jarvis-OS-Agent/blob/main/core/brain/Processor/AgenticBrain.py)&quot;
+click node_fastbrain &quot;[https://github.com/thekaifansari01/Jarvis-OS-Agent/blob/main/core/brain/Processor/FastBrain.py](https://github.com/thekaifansari01/Jarvis-OS-Agent/blob/main/core/brain/Processor/FastBrain.py)&quot;
+click node_executor &quot;[https://github.com/thekaifansari01/Jarvis-OS-Agent/blob/main/core/brain/executor.py](https://github.com/thekaifansari01/Jarvis-OS-Agent/blob/main/core/brain/executor.py)&quot;
+click node_memory &quot;[https://github.com/thekaifansari01/Jarvis-OS-Agent/blob/main/core/brain/Memory/Memory.py](https://github.com/thekaifansari01/Jarvis-OS-Agent/blob/main/core/brain/Memory/Memory.py)&quot;
+click node_store &quot;[https://github.com/thekaifansari01/Jarvis-OS-Agent/blob/main/core/brain/Memory/MemoryStore.py](https://github.com/thekaifansari01/Jarvis-OS-Agent/blob/main/core/brain/Memory/MemoryStore.py)&quot;
+click node_rag &quot;[https://github.com/thekaifansari01/Jarvis-OS-Agent/blob/main/core/brain/RagEngine.py](https://github.com/thekaifansari01/Jarvis-OS-Agent/blob/main/core/brain/RagEngine.py)&quot;
+click node_indexer &quot;[https://github.com/thekaifansari01/Jarvis-OS-Agent/tree/main/core/brain/Indexer](https://github.com/thekaifansari01/Jarvis-OS-Agent/tree/main/core/brain/Indexer)&quot;
+click node_voicein &quot;[https://github.com/thekaifansari01/Jarvis-OS-Agent/blob/main/core/voice/stt_engines.py](https://github.com/thekaifansari01/Jarvis-OS-Agent/blob/main/core/voice/stt_engines.py)&quot;
+click node_hotkey &quot;[https://github.com/thekaifansari01/Jarvis-OS-Agent/blob/main/core/main/HotKeyManager.py](https://github.com/thekaifansari01/Jarvis-OS-Agent/blob/main/core/main/HotKeyManager.py)&quot;
+click node_remote &quot;[https://github.com/thekaifansari01/Jarvis-OS-Agent/blob/main/core/main/TelegramRemoteBot.py](https://github.com/thekaifansari01/Jarvis-OS-Agent/blob/main/core/main/TelegramRemoteBot.py)&quot;
+click node_tts &quot;[https://github.com/thekaifansari01/Jarvis-OS-Agent/blob/main/core/voice/tts_engines.py](https://github.com/thekaifansari01/Jarvis-OS-Agent/blob/main/core/voice/tts_engines.py)&quot;
+click node_ui &quot;[https://github.com/thekaifansari01/Jarvis-OS-Agent/tree/main/core/ui](https://github.com/thekaifansari01/Jarvis-OS-Agent/tree/main/core/ui)&quot;
+click node_tools &quot;[https://github.com/thekaifansari01/Jarvis-OS-Agent/tree/main/tools](https://github.com/thekaifansari01/Jarvis-OS-Agent/tree/main/tools)&quot;
+click node_gui &quot;[https://github.com/thekaifansari01/Jarvis-OS-Agent/blob/main/tools/SystemTools/GuiTools.py](https://github.com/thekaifansari01/Jarvis-OS-Agent/blob/main/tools/SystemTools/GuiTools.py)&quot;
+click node_canvas &quot;[https://github.com/thekaifansari01/Jarvis-OS-Agent/blob/main/tools/SystemTools/ScreenCanvasTool.py](https://github.com/thekaifansari01/Jarvis-OS-Agent/blob/main/tools/SystemTools/ScreenCanvasTool.py)&quot;
+click node_mcp &quot;[https://github.com/thekaifansari01/Jarvis-OS-Agent/blob/main/core/mcp/MCPManager.py](https://github.com/thekaifansari01/Jarvis-OS-Agent/blob/main/core/mcp/MCPManager.py)&quot;
+click node_mobile &quot;[https://github.com/thekaifansari01/Jarvis-OS-Agent/blob/main/tools/MobileBridge/server.py](https://github.com/thekaifansari01/Jarvis-OS-Agent/blob/main/tools/MobileBridge/server.py)&quot;
+click node_proactive &quot;[https://github.com/thekaifansari01/Jarvis-OS-Agent/blob/main/Proactive/proactive_agent.py](https://github.com/thekaifansari01/Jarvis-OS-Agent/blob/main/Proactive/proactive_agent.py)&quot;
+click node_events &quot;[https://github.com/thekaifansari01/Jarvis-OS-Agent/blob/main/Proactive/event_queue.py](https://github.com/thekaifansari01/Jarvis-OS-Agent/blob/main/Proactive/event_queue.py)&quot;
+click node_channels &quot;[https://github.com/thekaifansari01/Jarvis-OS-Agent/tree/main/Proactive](https://github.com/thekaifansari01/Jarvis-OS-Agent/tree/main/Proactive)&quot;
 
-classDef toneNeutral fill:#151924,stroke:#64748b,stroke-width:1.5px,color:#cbd5e1,rx:10,ry:10
 classDef toneBlue fill:#0b1930,stroke:#3b82f6,stroke-width:2px,color:#93c5fd,rx:10,ry:10
 classDef toneAmber fill:#241505,stroke:#f59e0b,stroke-width:2px,color:#fcd34d,rx:10,ry:10
 classDef toneMint fill:#05261e,stroke:#10b981,stroke-width:2px,color:#6ee7b7,rx:10,ry:10
 classDef toneRose fill:#240914,stroke:#f43f5e,stroke-width:2px,color:#fda4af,rx:10,ry:10
 classDef toneIndigo fill:#120f38,stroke:#818cf8,stroke-width:2px,color:#c7d2fe,rx:10,ry:10
-classDef toneTeal fill:#032820,stroke:#14b8a6,stroke-width:2px,color:#5eead4,rx:10,ry:10
 classDef toneUser fill:#1e3a8a,stroke:#60a5fa,stroke-width:2.5px,color:#e0e7ff
-class node_main,node_handler,node_processor,node_agentbrain,node_fastbrain,node_executor toneBlue
+
+class node_launcher,node_main,node_handler,node_processor,node_agentbrain,node_fastbrain,node_executor toneBlue
 class node_user toneUser
-class node_memory,node_ltm,node_behavior,node_rag,node_indexer toneAmber
+class node_memory,node_store,node_rag,node_indexer toneAmber
 class node_voicein,node_hotkey,node_remote,node_tts,node_ui toneMint
-class node_tools,node_mcp,node_mobile toneRose
+class node_tools,node_gui,node_canvas,node_mcp,node_mobile toneRose
 class node_proactive,node_events,node_channels toneIndigo
 
 style group_runtime fill:#3b82f61a,stroke:#3b82f666,stroke-width:1.5px,color:#93c5fd,rx:16,ry:16
@@ -381,32 +392,34 @@ style group_actions fill:#f43f5e1a,stroke:#f43f5e66,stroke-width:1.5px,color:#fd
 style group_proactive fill:#818cf81a,stroke:#818cf866,stroke-width:1.5px,color:#c7d2fe,rx:16,ry:16</pre><div class="mermaid-diagram"></div><div class="mermaid-fallback"><pre><code>flowchart TD
 
 subgraph group_runtime[&quot;Command Runtime&quot;]
+  node_launcher[&quot;Native Launcher&lt;br/&gt;[JarvisLauncher.cs]&quot;]
   node_main[&quot;Application Startup&lt;br/&gt;[main.py]&quot;]
   node_handler[&quot;Command Handler&lt;br/&gt;[CommandHandler.py]&quot;]
-  node_processor[&quot;Command Processor&lt;br/&gt;[Processor.py]&quot;]
+  node_processor[&quot;Reflex + Router&lt;br/&gt;[Processor.py]&quot;]
   node_agentbrain[&quot;Agentic Brain&lt;br/&gt;[AgenticBrain.py]&quot;]
-  node_fastbrain[&quot;Fast Brain&lt;br/&gt;[FastBrain.py]&quot;]
+  node_fastbrain[&quot;Fast Brain + Live Vision&lt;br/&gt;[FastBrain.py]&quot;]
   node_executor[&quot;Action Executor&lt;br/&gt;[executor.py]&quot;]
 end
 
 subgraph group_memory[&quot;Memory and Retrieval&quot;]
   node_memory[(&quot;Context Memory&lt;br/&gt;[Memory.py]&quot;)]
-  node_ltm[(&quot;Lifetime Memory&lt;br/&gt;[LifetimeMemory.py]&quot;)]
-  node_behavior[(&quot;Behavior Patterns&quot;)]
+  node_store[(&quot;Unified Memory Store&lt;br/&gt;[MemoryStore.py]&quot;)]
   node_rag[(&quot;Hybrid RAG&lt;br/&gt;[RagEngine.py]&quot;)]
   node_indexer[&quot;Knowledge Indexer&quot;]
 end
 
-subgraph group_voice[&quot;Voice and Interfaces&quot;]
-  node_voicein[&quot;Voice Input&lt;br/&gt;[stt.py]&quot;]
-  node_hotkey[&quot;Keyboard Input&lt;br/&gt;[HotKeyManager.py]&quot;]
+subgraph group_voice[&quot;Voice and Overlays&quot;]
+  node_voicein[&quot;Nova-3 STT + Silero VAD&lt;br/&gt;[stt_engines.py]&quot;]
+  node_hotkey[&quot;Hotkeys + Warm Popup&lt;br/&gt;[HotKeyManager.py]&quot;]
   node_remote[&quot;Telegram Remote&quot;]
-  node_tts[&quot;Speech Output&lt;br/&gt;[tts.py]&quot;]
-  node_ui[&quot;Desktop Interfaces&quot;]
+  node_tts[&quot;Flux TTS + Edge Fallback&lt;br/&gt;[tts_engines.py]&quot;]
+  node_ui[&quot;Liquid Obsidian UIs&quot;]
 end
 
 subgraph group_actions[&quot;Tools and Integrations&quot;]
   node_tools[&quot;Native Tools&quot;]
+  node_gui[&quot;Unified GUI Engine&lt;br/&gt;[GuiTools.py]&quot;]
+  node_canvas[&quot;Screen Canvas&lt;br/&gt;[ScreenCanvasTool.py]&quot;]
   node_mcp[&quot;MCP Manager&lt;br/&gt;[MCPManager.py]&quot;]
   node_mobile[&quot;Mobile Bridge&lt;br/&gt;[server.py]&quot;]
 end
@@ -420,27 +433,30 @@ end
 node_user((&quot;User&quot;))
 
 node_user --&gt;|&quot;speaks to&quot;| node_voicein
-node_user --&gt;|&quot;types via&quot;| node_hotkey
+node_user --&gt;|&quot;types / hotkey&quot;| node_hotkey
 node_user --&gt;|&quot;commands via&quot;| node_remote
+node_launcher --&gt;|&quot;launches / wakes&quot;| node_main
 node_main --&gt;|&quot;starts&quot;| node_handler
 node_main --&gt;|&quot;starts&quot;| node_voicein
 node_voicein --&gt;|&quot;submits command&quot;| node_handler
-node_hotkey --&gt;|&quot;dispatches command&quot;| node_handler
+node_hotkey --&gt;|&quot;dispatches / feedback&quot;| node_handler
 node_remote --&gt;|&quot;routes command&quot;| node_handler
-node_handler --&gt;|&quot;processes command&quot;| node_processor
-node_processor --&gt;|&quot;selects complex tasks&quot;| node_agentbrain
-node_processor --&gt;|&quot;selects simple tasks&quot;| node_fastbrain
+node_handler --&gt;|&quot;processes + chains&quot;| node_processor
+node_processor --&gt;|&quot;complex tasks&quot;| node_agentbrain
+node_processor --&gt;|&quot;simple + vision&quot;| node_fastbrain
 node_handler --&gt;|&quot;executes actions&quot;| node_executor
 node_handler --&gt;|&quot;records exchange&quot;| node_memory
-node_agentbrain --&gt;|&quot;uses memory&quot;| node_memory
-node_fastbrain --&gt;|&quot;uses memory&quot;| node_memory
-node_memory --&gt;|&quot;uses lifetime store&quot;| node_ltm
-node_memory --&gt;|&quot;uses patterns&quot;| node_behavior
+node_agentbrain --&gt;|&quot;reads context&quot;| node_memory
+node_fastbrain --&gt;|&quot;reads context&quot;| node_memory
+node_memory --&gt;|&quot;2-stage reconcile&quot;| node_store
 node_agentbrain --&gt;|&quot;invokes tools&quot;| node_tools
-node_fastbrain --&gt;|&quot;invokes tools&quot;| node_tools
-node_agentbrain -.-&gt;|&quot;uses MCP tools&quot;| node_mcp
+node_fastbrain --&gt;|&quot;fast GUI + draw&quot;| node_gui
+node_fastbrain --&gt;|&quot;quick overlays&quot;| node_canvas
+node_agentbrain --&gt;|&quot;full studio&quot;| node_canvas
+node_tools --&gt;|&quot;includes&quot;| node_gui
+node_agentbrain -.-&gt;|&quot;hot-reload MCP&quot;| node_mcp
 node_main --&gt;|&quot;starts service&quot;| node_rag
-node_rag --&gt;|&quot;loads index settings&quot;| node_indexer
+node_rag --&gt;|&quot;loads settings&quot;| node_indexer
 node_main --&gt;|&quot;starts&quot;| node_proactive
 node_channels --&gt;|&quot;pushes events&quot;| node_events
 node_events --&gt;|&quot;batches for&quot;| node_proactive
@@ -448,45 +464,46 @@ node_proactive -.-&gt;|&quot;announces / teases&quot;| node_tts
 node_proactive --&gt;|&quot;buffers inbox&quot;| node_memory
 node_main --&gt;|&quot;starts service&quot;| node_mcp
 node_tools -.-&gt;|&quot;includes bridge&quot;| node_mobile
-node_handler -.-&gt;|&quot;speaks response&quot;| node_tts
-node_main -.-&gt;|&quot;starts interfaces&quot;| node_ui
+node_handler -.-&gt;|&quot;streams speech&quot;| node_tts
+node_main -.-&gt;|&quot;starts overlays&quot;| node_ui
 
-click node_main &quot;https://github.com/thekaifansari01/jarvis-os-agent/blob/main/main.py&quot;
-click node_voicein &quot;https://github.com/thekaifansari01/jarvis-os-agent/blob/main/core/voice/stt.py&quot;
-click node_hotkey &quot;https://github.com/thekaifansari01/jarvis-os-agent/blob/main/core/main/HotKeyManager.py&quot;
-click node_remote &quot;https://github.com/thekaifansari01/jarvis-os-agent/blob/main/core/main/TelegramRemoteBot.py&quot;
-click node_handler &quot;https://github.com/thekaifansari01/jarvis-os-agent/blob/main/core/main/CommandHandler.py&quot;
-click node_processor &quot;https://github.com/thekaifansari01/jarvis-os-agent/blob/main/core/brain/Processor/Processor.py&quot;
-click node_agentbrain &quot;https://github.com/thekaifansari01/jarvis-os-agent/blob/main/core/brain/Processor/AgenticBrain.py&quot;
-click node_fastbrain &quot;https://github.com/thekaifansari01/jarvis-os-agent/blob/main/core/brain/Processor/FastBrain.py&quot;
-click node_executor &quot;https://github.com/thekaifansari01/jarvis-os-agent/blob/main/core/brain/executor.py&quot;
-click node_memory &quot;https://github.com/thekaifansari01/jarvis-os-agent/blob/main/core/brain/Memory/Memory.py&quot;
-click node_ltm &quot;https://github.com/thekaifansari01/jarvis-os-agent/blob/main/core/brain/Memory/LifetimeMemory.py&quot;
-click node_behavior &quot;https://github.com/thekaifansari01/jarvis-os-agent/blob/main/core/brain/Memory/BehavioralEngine.py&quot;
-click node_rag &quot;https://github.com/thekaifansari01/jarvis-os-agent/blob/main/core/brain/RagEngine.py&quot;
-click node_indexer &quot;https://github.com/thekaifansari01/jarvis-os-agent/tree/main/core/brain/Indexer&quot;
-click node_tools &quot;https://github.com/thekaifansari01/jarvis-os-agent/tree/main/tools&quot;
-click node_mcp &quot;https://github.com/thekaifansari01/jarvis-os-agent/blob/main/core/mcp/MCPManager.py&quot;
-click node_mobile &quot;https://github.com/thekaifansari01/jarvis-os-agent/blob/main/tools/MobileBridge/server.py&quot;
-click node_proactive &quot;https://github.com/thekaifansari01/jarvis-os-agent/blob/main/Proactive/proactive_agent.py&quot;
-click node_events &quot;https://github.com/thekaifansari01/jarvis-os-agent/blob/main/Proactive/event_queue.py&quot;
-click node_channels &quot;https://github.com/thekaifansari01/jarvis-os-agent/tree/main/Proactive&quot;
-click node_tts &quot;https://github.com/thekaifansari01/jarvis-os-agent/blob/main/core/voice/tts.py&quot;
-click node_ui &quot;https://github.com/thekaifansari01/jarvis-os-agent/tree/main/core/ui&quot;
+click node_launcher &quot;[https://github.com/thekaifansari01/Jarvis-OS-Agent/blob/main/launcher/JarvisLauncher.cs](https://github.com/thekaifansari01/Jarvis-OS-Agent/blob/main/launcher/JarvisLauncher.cs)&quot;
+click node_main &quot;[https://github.com/thekaifansari01/Jarvis-OS-Agent/blob/main/main.py](https://github.com/thekaifansari01/Jarvis-OS-Agent/blob/main/main.py)&quot;
+click node_handler &quot;[https://github.com/thekaifansari01/Jarvis-OS-Agent/blob/main/core/main/CommandHandler.py](https://github.com/thekaifansari01/Jarvis-OS-Agent/blob/main/core/main/CommandHandler.py)&quot;
+click node_processor &quot;[https://github.com/thekaifansari01/Jarvis-OS-Agent/blob/main/core/brain/Processor/Processor.py](https://github.com/thekaifansari01/Jarvis-OS-Agent/blob/main/core/brain/Processor/Processor.py)&quot;
+click node_agentbrain &quot;[https://github.com/thekaifansari01/Jarvis-OS-Agent/blob/main/core/brain/Processor/AgenticBrain.py](https://github.com/thekaifansari01/Jarvis-OS-Agent/blob/main/core/brain/Processor/AgenticBrain.py)&quot;
+click node_fastbrain &quot;[https://github.com/thekaifansari01/Jarvis-OS-Agent/blob/main/core/brain/Processor/FastBrain.py](https://github.com/thekaifansari01/Jarvis-OS-Agent/blob/main/core/brain/Processor/FastBrain.py)&quot;
+click node_executor &quot;[https://github.com/thekaifansari01/Jarvis-OS-Agent/blob/main/core/brain/executor.py](https://github.com/thekaifansari01/Jarvis-OS-Agent/blob/main/core/brain/executor.py)&quot;
+click node_memory &quot;[https://github.com/thekaifansari01/Jarvis-OS-Agent/blob/main/core/brain/Memory/Memory.py](https://github.com/thekaifansari01/Jarvis-OS-Agent/blob/main/core/brain/Memory/Memory.py)&quot;
+click node_store &quot;[https://github.com/thekaifansari01/Jarvis-OS-Agent/blob/main/core/brain/Memory/MemoryStore.py](https://github.com/thekaifansari01/Jarvis-OS-Agent/blob/main/core/brain/Memory/MemoryStore.py)&quot;
+click node_rag &quot;[https://github.com/thekaifansari01/Jarvis-OS-Agent/blob/main/core/brain/RagEngine.py](https://github.com/thekaifansari01/Jarvis-OS-Agent/blob/main/core/brain/RagEngine.py)&quot;
+click node_indexer &quot;[https://github.com/thekaifansari01/Jarvis-OS-Agent/tree/main/core/brain/Indexer](https://github.com/thekaifansari01/Jarvis-OS-Agent/tree/main/core/brain/Indexer)&quot;
+click node_voicein &quot;[https://github.com/thekaifansari01/Jarvis-OS-Agent/blob/main/core/voice/stt_engines.py](https://github.com/thekaifansari01/Jarvis-OS-Agent/blob/main/core/voice/stt_engines.py)&quot;
+click node_hotkey &quot;[https://github.com/thekaifansari01/Jarvis-OS-Agent/blob/main/core/main/HotKeyManager.py](https://github.com/thekaifansari01/Jarvis-OS-Agent/blob/main/core/main/HotKeyManager.py)&quot;
+click node_remote &quot;[https://github.com/thekaifansari01/Jarvis-OS-Agent/blob/main/core/main/TelegramRemoteBot.py](https://github.com/thekaifansari01/Jarvis-OS-Agent/blob/main/core/main/TelegramRemoteBot.py)&quot;
+click node_tts &quot;[https://github.com/thekaifansari01/Jarvis-OS-Agent/blob/main/core/voice/tts_engines.py](https://github.com/thekaifansari01/Jarvis-OS-Agent/blob/main/core/voice/tts_engines.py)&quot;
+click node_ui &quot;[https://github.com/thekaifansari01/Jarvis-OS-Agent/tree/main/core/ui](https://github.com/thekaifansari01/Jarvis-OS-Agent/tree/main/core/ui)&quot;
+click node_tools &quot;[https://github.com/thekaifansari01/Jarvis-OS-Agent/tree/main/tools](https://github.com/thekaifansari01/Jarvis-OS-Agent/tree/main/tools)&quot;
+click node_gui &quot;[https://github.com/thekaifansari01/Jarvis-OS-Agent/blob/main/tools/SystemTools/GuiTools.py](https://github.com/thekaifansari01/Jarvis-OS-Agent/blob/main/tools/SystemTools/GuiTools.py)&quot;
+click node_canvas &quot;[https://github.com/thekaifansari01/Jarvis-OS-Agent/blob/main/tools/SystemTools/ScreenCanvasTool.py](https://github.com/thekaifansari01/Jarvis-OS-Agent/blob/main/tools/SystemTools/ScreenCanvasTool.py)&quot;
+click node_mcp &quot;[https://github.com/thekaifansari01/Jarvis-OS-Agent/blob/main/core/mcp/MCPManager.py](https://github.com/thekaifansari01/Jarvis-OS-Agent/blob/main/core/mcp/MCPManager.py)&quot;
+click node_mobile &quot;[https://github.com/thekaifansari01/Jarvis-OS-Agent/blob/main/tools/MobileBridge/server.py](https://github.com/thekaifansari01/Jarvis-OS-Agent/blob/main/tools/MobileBridge/server.py)&quot;
+click node_proactive &quot;[https://github.com/thekaifansari01/Jarvis-OS-Agent/blob/main/Proactive/proactive_agent.py](https://github.com/thekaifansari01/Jarvis-OS-Agent/blob/main/Proactive/proactive_agent.py)&quot;
+click node_events &quot;[https://github.com/thekaifansari01/Jarvis-OS-Agent/blob/main/Proactive/event_queue.py](https://github.com/thekaifansari01/Jarvis-OS-Agent/blob/main/Proactive/event_queue.py)&quot;
+click node_channels &quot;[https://github.com/thekaifansari01/Jarvis-OS-Agent/tree/main/Proactive](https://github.com/thekaifansari01/Jarvis-OS-Agent/tree/main/Proactive)&quot;
 
-classDef toneNeutral fill:#151924,stroke:#64748b,stroke-width:1.5px,color:#cbd5e1,rx:10,ry:10
 classDef toneBlue fill:#0b1930,stroke:#3b82f6,stroke-width:2px,color:#93c5fd,rx:10,ry:10
 classDef toneAmber fill:#241505,stroke:#f59e0b,stroke-width:2px,color:#fcd34d,rx:10,ry:10
 classDef toneMint fill:#05261e,stroke:#10b981,stroke-width:2px,color:#6ee7b7,rx:10,ry:10
 classDef toneRose fill:#240914,stroke:#f43f5e,stroke-width:2px,color:#fda4af,rx:10,ry:10
 classDef toneIndigo fill:#120f38,stroke:#818cf8,stroke-width:2px,color:#c7d2fe,rx:10,ry:10
-classDef toneTeal fill:#032820,stroke:#14b8a6,stroke-width:2px,color:#5eead4,rx:10,ry:10
 classDef toneUser fill:#1e3a8a,stroke:#60a5fa,stroke-width:2.5px,color:#e0e7ff
-class node_main,node_handler,node_processor,node_agentbrain,node_fastbrain,node_executor toneBlue
+
+class node_launcher,node_main,node_handler,node_processor,node_agentbrain,node_fastbrain,node_executor toneBlue
 class node_user toneUser
-class node_memory,node_ltm,node_behavior,node_rag,node_indexer toneAmber
+class node_memory,node_store,node_rag,node_indexer toneAmber
 class node_voicein,node_hotkey,node_remote,node_tts,node_ui toneMint
-class node_tools,node_mcp,node_mobile toneRose
+class node_tools,node_gui,node_canvas,node_mcp,node_mobile toneRose
 class node_proactive,node_events,node_channels toneIndigo
 
 style group_runtime fill:#3b82f61a,stroke:#3b82f666,stroke-width:1.5px,color:#93c5fd,rx:16,ry:16
@@ -494,7 +511,7 @@ style group_memory fill:#f59e0b1a,stroke:#f59e0b66,stroke-width:1.5px,color:#fcd
 style group_voice fill:#10b9811a,stroke:#10b98166,stroke-width:1.5px,color:#6ee7b7,rx:16,ry:16
 style group_actions fill:#f43f5e1a,stroke:#f43f5e66,stroke-width:1.5px,color:#fda4af,rx:16,ry:16
 style group_proactive fill:#818cf81a,stroke:#818cf866,stroke-width:1.5px,color:#c7d2fe,rx:16,ry:16</code></pre></div></div>
-<p>Colors follow the code-level architecture: <strong>runtime</strong> in blue, <strong>memory</strong> in amber, <strong>voice and interfaces</strong> in mint, <strong>tools and integrations</strong> in rose, <strong>proactive services</strong> in indigo. Click any node to open its file on GitHub.</p>
+<p>Colors match the subsystem boundaries: <strong>runtime</strong> in blue, <strong>memory</strong> in amber, <strong>voice and overlays</strong> in mint, <strong>tools and integrations</strong> in rose, and <strong>proactive services</strong> in indigo.</p>
 
         <div class="feedback-bar" data-feedback="architecture">
           <div class="feedback-main">
@@ -526,10 +543,11 @@ style group_proactive fill:#818cf81a,stroke:#818cf866,stroke-width:1.5px,color:#
   <aside class="toc" aria-label="On this page">
     <div class="toc-label">On this page</div>
     <ul id="tocList">
-      <li><a href="#arch-dual" data-id="arch-dual">Dual-brain routing</a></li>
-      <li><a href="#arch-fallback" data-id="arch-fallback">3-tier fallback chain</a></li>
-      <li><a href="#arch-providers" data-id="arch-providers">Provider failover</a></li>
-      <li><a href="#arch-watchdog" data-id="arch-watchdog">ServiceWatchdog</a></li>
+      <li><a href="#arch-reflex" data-id="arch-reflex">Zero-hop local reflexes</a></li>
+      <li><a href="#arch-dual" data-id="arch-dual">Dual-brain routing &amp; Fast Chain</a></li>
+      <li><a href="#arch-fallback" data-id="arch-fallback">3-tier routing fallback chain</a></li>
+      <li><a href="#arch-agentic" data-id="arch-agentic">AgenticBrain reliability &amp; Live Vision</a></li>
+      <li><a href="#arch-watchdog" data-id="arch-watchdog">ServiceWatchdog, single-instance wake &amp; sleep recovery</a></li>
       <li><a href="#arch-proactive" data-id="arch-proactive">Proactive Scout &amp; FastBrain reveal</a></li>
       <li><a href="#arch-observability" data-id="arch-observability">Observability, Terminal UI &amp; Multi-Process Logging</a></li>
       <li><a href="#arch-flow" data-id="arch-flow">System flow diagram</a></li>
@@ -581,10 +599,11 @@ style group_proactive fill:#818cf81a,stroke:#818cf866,stroke-width:1.5px,color:#
     <button type="button" class="toc-sheet-close" aria-label="Close table of contents"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
   </div>
   <div class="toc-sheet-list" id="tocSheetList">
-    <a href="#arch-dual" data-id="arch-dual">Dual-brain routing</a>
-    <a href="#arch-fallback" data-id="arch-fallback">3-tier fallback chain</a>
-    <a href="#arch-providers" data-id="arch-providers">Provider failover</a>
-    <a href="#arch-watchdog" data-id="arch-watchdog">ServiceWatchdog</a>
+    <a href="#arch-reflex" data-id="arch-reflex">Zero-hop local reflexes</a>
+    <a href="#arch-dual" data-id="arch-dual">Dual-brain routing &amp; Fast Chain</a>
+    <a href="#arch-fallback" data-id="arch-fallback">3-tier routing fallback chain</a>
+    <a href="#arch-agentic" data-id="arch-agentic">AgenticBrain reliability &amp; Live Vision</a>
+    <a href="#arch-watchdog" data-id="arch-watchdog">ServiceWatchdog, single-instance wake &amp; sleep recovery</a>
     <a href="#arch-proactive" data-id="arch-proactive">Proactive Scout &amp; FastBrain reveal</a>
     <a href="#arch-observability" data-id="arch-observability">Observability, Terminal UI &amp; Multi-Process Logging</a>
     <a href="#arch-flow" data-id="arch-flow">System flow diagram</a>

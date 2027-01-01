@@ -1,108 +1,110 @@
 > Source: https://jarvis-os-agent.vercel.app/documentation/update
-> Updated: 2026-11-13
+> Updated: 2027-01-01
 
-# Update & Rollback
-Keep JARVIS current with a single command. Every update automatically backs up your `.env`, lifelong memory graph, indexer settings, and MCP config to the Desktop — then updates the code and dependencies in place. Rollback is one command away if anything breaks.
+# Update &amp; Rollback
+Keep JARVIS current with a single command. Every update creates a safety backup inside `%LOCALAPPDATA%\Jarvis\Backups\`, stops active processes cleanly, switches the Git install to the target tag or commit, merges any new keys from `.env.example`, syncs Python/Node dependencies only when changed, verifies core imports, refreshes the native `Data\bin\jarvis.exe` launcher if stale, and automatically rolls back if health verification fails.
 
 <div class="prereq-box">
-          
-          <div class="prereq-body">
-            <div class="prereq-label">Before you start</div>
-            <ul class="prereq-list">
-              <li><strong>Stop JARVIS</strong> (Ctrl+C in the running terminal)</li>
-              <li><strong>~2 GB free disk</strong> for the new release + backup</li>
-              <li><strong>Internet connection</strong> to reach GitHub</li>
-            </ul>
-          </div>
-        </div>
+  
+  <div class="prereq-body">
+    <div class="prereq-label">Before you start</div>
+    <ul class="prereq-list">
+      <li><strong>Active Git installation</strong> (created by <code>install.ps1</code> or manual <code>git clone</code>)</li>
+      <li><strong>Internet connection</strong> to fetch GitHub tags and updates</li>
+      <li><strong>Free disk space</strong> for backups and updated packages</li>
+    </ul>
+  </div>
+</div>
 
 ## Update via CLI (recommended)
-The `jarvis update` command is the safest path. It checks for a newer release, runs the backup, and updates in place. All subcommands are safe to re-run.
+`jarvis update` calls `update.ps1` with your installation path and tracks state inside `.jarvis_state.json`. It automatically stops running JARVIS processes before applying changes.
 
 | Command | What it does |
 | --- | --- |
-| `jarvis update` | Check for updates and upgrade to the latest release |
-| `jarvis update --check` | Print current version + latest version without changing anything |
-| `jarvis update --channel stable` | Track the stable release channel (default) |
-| `jarvis update --channel edge` | Track edge builds — features land earlier, minor bugs possible |
-| `jarvis update --channel pinned` | Pin to a specific version, no automatic upgrades |
-| `jarvis update --rollback` | Restore the previous working version and its backup |
+| `jarvis update` | Check for updates on the active channel and apply them |
+| `jarvis update --check` | Show current version, channel, latest stable tag, and edge commit count without modifying files (alias: `--status`) |
+| `jarvis update --channel stable` | Track tagged stable releases (shorthand: `--stable`) |
+| `jarvis update --channel edge` | Track latest `origin/main` commits (shorthand: `--edge`) |
+| `jarvis update --channel pinned` | Freeze on the current commit and skip auto-updates (shorthand: `--pinned`) |
+| `jarvis update --rollback` | Restore the previous recorded commit/version and backup (alias: `--revert`) |
+| `jarvis update --force` | Force re-sync codebase and Python/Node dependencies even if hashes match (`-f`) |
+| `jarvis update --auto-update` | Skip interactive update confirmation prompts (`--auto`, `--yes`, `-y`) |
+| `jarvis update --silent` | Minimal output for scripted checks or automation (`--quiet`, `-q`) |
+| `jarvis update --cooldown <days>` | Override the edge-channel suggestion cooldown in days (default `7`) |
 
 ## Update via PowerShell one-liner
-Use this if the `jarvis` CLI is not on PATH, or you want to update without entering the virtual environment. The script is downloaded from the latest GitHub release and executed in-process:
+Use this if the `jarvis` CLI is broken, missing from PATH, or unregistered:
 
-```text
-Set-ExecutionPolicy Bypass -Scope Process -Force; [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; & ([scriptblock]::Create((Invoke-RestMethod -Uri 'https://github.com/thekaifansari01/Jarvis-OS-Agent/releases/latest/download/update.ps1')))
+```powershell
+Set-ExecutionPolicy Bypass -Scope Process -Force; [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; & ([scriptblock]::Create((Invoke-RestMethod -Uri '[https://github.com/thekaifansari01/Jarvis-OS-Agent/releases/latest/download/update.ps1](https://github.com/thekaifansari01/Jarvis-OS-Agent/releases/latest/download/update.ps1)')))
 ```
 
 > [!INFO]
-> **Same behavior as the CLI.** The one-liner runs the exact same update logic as `jarvis update` — backup prompt, dependency refresh, and rollback safety net included. No admin rights required.
+> **Same updater engine.** The one-liner runs the exact same `update.ps1` logic as `jarvis update` — auto-detecting your install path from the Registry (`Software\Classes\jarvis`), CLI shims, or standard folders like `%USERPROFILE%\Jarvis-OS-Agent`.
 
 ## Update channels
-Channels let you trade stability for bleeding-edge features. Switch any time — your data is preserved.
-
-| Channel | Best for | Frequency |
+| Channel | Target Ref | Best for |
 | --- | --- | --- |
-| **stable** | Everyday use — tested, tagged releases | Weekly to monthly |
-| **edge** | Early adopters — latest features, minor regressions possible | Daily to weekly |
-| **pinned** | Air-gapped installs, frozen deployments | Manual only |
+| **stable** | Latest non-prerelease `v*` Git tag | Everyday use — tagged releases |
+| **edge** | `origin/main` HEAD | Early adopters testing bleeding-edge commits |
+| **pinned** | Current local commit | Frozen deployments (manual `--force` only) |
 
-## What gets preserved
-The updater never touches your personal data. Before any file is changed, everything below is copied to `Desktop\Jarvis_Backup_yyyyMMdd_HHmmss\`:
+When running `jarvis update` on `stable` and `origin/main` has newer commits ahead of the current tag, the updater shows an optional interactive prompt offering: `[1]` stay on stable, `[2]` try edge, `[3]` remind in 30 days, or `[4]` never ask again.
 
-- **`.env`** — all your API keys and provider config
-- **`Data\jarvis_memory\`** — lifelong memory graph, behavioral patterns, RAG index, chat history, retry queue
-- **`Data\jarvis_indexer\`** — indexer folders, filters, settings
-- **`Data\mcp_servers.json`** — MCP configs, including tokens
-- **`Data\model\`** — wake word models (Azure + Vosk)
-- **`Data\fonts\`** — custom fonts for the UI
+## What gets preserved &amp; backed up
+Before modifying code, `update.ps1` saves a timestamped snapshot to **`%LOCALAPPDATA%\Jarvis\Backups\Update_yyyyMMdd_HHmmss\`** (automatically retaining the latest **5** backups and pruning older ones):
 
-Only the `.venv`, `node_modules`, and source code are replaced. Dependencies are reinstalled fresh on the new release.
+- **`.env`** — API keys and settings (new keys from `.env.example` are appended without overwriting existing values or writing `your_key_here` placeholders)
+- **`Data\jarvis_memory\`** — `memories.jsonl`, chat history, daily summaries, retry queue, and RAG index
+- **`Data\jarvis_indexer\`** — indexed folders, filters, and settings
+- **`Data\mcp_servers.json`** — MCP server configurations
+- **`Data\SessionCookies\`** — encrypted tokens, `secret.key`, WhatsApp/Telegram sessions, and mobile bridge token
+
+Local uncommitted modifications outside runtime lock/state files are automatically stashed (`jarvis-pre-update-*`) and re-applied after the update completes. Models (`Data\model\`) and fonts (`Data\fonts\`) stay in place untouched.
 
 ## Rolling back
-If the new version introduces a regression, rollback is a single command:
+If an update introduces a regression, restore the previous working commit and user-data snapshot in one command:
 
-```text
+```powershell
 jarvis update --rollback
 ```
 
-This restores the last known-good version from the most recent backup, then reinstalls dependencies against the previous `requirements.txt`. State files are restored from the backup taken during the original update.
+Rollback checks out the previous recorded commit/version from `.jarvis_state.json`, restores the backup snapshot, force-reinstalls Python dependencies matching that commit's `requirements.txt`, syncs Node packages, refreshes the native launcher if stale, and updates `.jarvis_state.json`.
 
 > [!WARNING]
-> **Only one step back.** Rollback restores the single previous version, not a full history. For older states, unpack a manual backup from `Desktop\Jarvis_Backup_*`.
+> **Single-step automatic rollback.** `.jarvis_state.json` records the single previous commit/version. For older snapshots, inspect the retained folders under `%LOCALAPPDATA%\Jarvis\Backups\Update_*\` (up to 5 kept).
 
 ## What happens step by step
-1. **Version check** — queries the latest GitHub release and compares against local version.
-2. **Backup** — copies `.env`, memory, indexer, MCP config, models, and fonts to a timestamped Desktop folder.
-3. **Fetch** — downloads the new release archive and verifies its checksum.
-4. **Replace code** — swaps source files, preserves user data directories.
-5. **Refresh Python env** — reinstalls `requirements.txt` against the existing venv (CPU-optimized PyTorch re-applied).
-6. **Refresh Node bridge** — runs `npm install` inside `tools/Messanger/whatsapp/BaileysServer`.
-7. **Sanity check** — imports the new code and validates all required modules load.
-8. **Success banner** — prints the new version and reminder to restart.
+1. **Fetch remote metadata** — runs `git fetch --tags --prune --force origin` (automatically unshallowing shallow clones when needed).
+2. **Determine target version** — selects latest stable `v*` tag, `origin/main` (edge), or stops if pinned / already current; shows recent changelog commits for stable upgrades.
+3. **Create safety backup** — stashes dirty working tree changes if present and copies `.env`, `Data\mcp_servers.json`, `Data\jarvis_memory`, `Data\jarvis_indexer`, and `Data\SessionCookies` to `%LOCALAPPDATA%\Jarvis\Backups\Update_<timestamp>\`.
+4. **Stop active processes** — terminates running JARVIS `python.exe`, `pythonw.exe`, `node.exe`, `jarvis.exe`, and `pip.exe` processes and clears lock files.
+5. **Apply update &amp; merge `.env.example`** — resets Git to the target ref and appends any newly introduced keys from `.env.example` without clobbering existing settings.
+6. **Smart dependency sync** — compares SHA-256 hashes of `requirements.txt` (`deps_hash`) and `BaileysServer/package*.json` (`npm_hash`), skipping `pip install` / `npm ci` when unchanged unless `--force` is passed.
+7. **Health check &amp; launcher refresh** — verifies `.venv` Python responds and `import JarvisProtocol` succeeds (auto-rolling back on failure), re-runs `SetupRegistry.py --non-interactive` if `Data\bin\jarvis.exe` or `Jarvis.lnk` is missing/outdated, restores any stash, and writes `.jarvis_state.json`.
 
 ## Troubleshooting
 <details class="faq">
-          <summary>Update fails with "JARVIS is still running"</summary>
-          <div class="faq-body">Stop JARVIS with <code>Ctrl+C</code> first. The updater refuses to touch files while the process tree is alive. If Ctrl+C hangs, close the terminal window — the lock file will be cleared on the next successful update.</div>
-        </details>
+  <summary>"Another update is already running" error</summary>
+  <div class="faq-body"><code>update.ps1</code> guards concurrent runs with <code>.jarvis_update.lock</code>. Wait for the active PowerShell updater window to finish; stale locks from dead PIDs are cleared automatically on the next run.</div>
+</details>
 
 <details class="faq">
-          <summary>Rollback restores code but dependencies still broken</summary>
-          <div class="faq-body">Manually activate the venv and run <code>pip install -r requirements.txt</code>. In rare cases, a transitive dependency cache becomes stale — delete <code>.venv</code> and re-run the installer.</div>
-        </details>
+  <summary>Health check failed and updater rolled back automatically</summary>
+  <div class="faq-body">Your previous version and data backup were restored safely. Inspect the Python dependency or <code>JarvisProtocol</code> error printed above rollback, or retry with <code>jarvis update --force</code> once resolved.</div>
+</details>
 
 <details class="faq">
-          <summary>Backup folder is huge on Desktop</summary>
-          <div class="faq-body">Backups include the full memory graph and models. After a successful update, old <code>Jarvis_Backup_*</code> folders can be safely deleted — keep only the most recent one for rollback safety.</div>
-        </details>
+  <summary>Local modifications caused a stash pop warning</summary>
+  <div class="faq-body">If your local edits conflicted with the updated release, your edits remain preserved safely in Git stash (<code>git stash list</code>). Resolve conflicts manually or discard if no longer needed.</div>
+</details>
 
 <details class="faq">
-          <summary>Update downloaded but JARVIS won't start</summary>
-          <div class="faq-body">Check the startup error. Most failures are missing Python packages. Run <code>.\.venv\Scripts\Activate.ps1</code> then <code>pip install -r requirements.txt</code>. If persistent, run <code>jarvis update --rollback</code> to restore the previous version.</div>
-        </details>
+  <summary>Where are old update backups stored?</summary>
+  <div class="faq-body">Inside <code>%LOCALAPPDATA%\Jarvis\Backups\</code>. The updater automatically keeps only the 5 most recent <code>Update_*</code> directories so disk usage stays bounded.</div>
+</details>
 
 <details class="faq">
-          <summary>PowerShell one-liner is blocked by antivirus</summary>
-          <div class="faq-body">Add PowerShell to the exclusion list temporarily, or download <code>update.ps1</code> manually from the latest GitHub release and run <code>&amp; .\update.ps1</code>. Same script, just bypasses the Invoke-RestMethod pattern that AV flags.</div>
-        </details>
+  <summary>PowerShell one-liner is blocked by antivirus</summary>
+  <div class="faq-body">Download <code>update.ps1</code> directly from the latest GitHub release, inspect it in Notepad, and run <code>powershell -ExecutionPolicy Bypass -File .\update.ps1</code>.</div>
+</details>

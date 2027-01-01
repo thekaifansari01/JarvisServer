@@ -1,227 +1,238 @@
 ---
 title: "Troubleshooting"
-description: "JARVIS troubleshooting guide with interactive diagnostic decision tree covering startup issues, voice problems, Agent Panel, MCP servers, WhatsApp, Telegram, and performance tuning."
-updated: "2026-12-09"
+description: "JARVIS OS Agent v3.0 troubleshooting guide with jarvis doctor diagnostics, live isolated log commands, and an interactive decision tree covering startup, native launcher, voice, Live Vision, Screen Canvas, overlays, MCP, messaging, Android, and performance."
+updated: "2027-01-01"
 published: "2026-11-01"
 proficiency: "Beginner"
 ---
 # Troubleshooting {#troubleshooting}
 
-Common issues and their fixes. For anything not listed here, [open an issue on GitHub](https://github.com/thekaifansari01/Jarvis-OS-Agent/issues).
+Start every diagnosis with `jarvis doctor`, then narrow down specific services using isolated logs. For issues not listed here, [open an issue on GitHub](https://github.com/thekaifansari01/Jarvis-OS-Agent/issues).
 
 :::info icon=terminal
-**Start with live logs.** Run `jarvis logs --follow --errors` in a second terminal (or open `http://127.0.0.1:8000` → **Live Logs**) to inspect `Data/logs/jarvis.log`, `mobile_bridge.log`, `portal.log`, `baileys.log`, `agent_panel.log`, `stt_popup.log`, and `faulthandler.log` in real time. For deeper run-time tracing, launch with `jarvis --verbose` or `jarvis --debug`.
+**Start with `jarvis doctor` and live logs.** Run `jarvis doctor` for an instant Rich diagnostic table covering Python 3.11 64-bit, active PID, `Data\bin\jarvis.exe` freshness, Start Menu shortcut, auto-start, `.env` keys &amp; endpoint mismatches, mic/speaker, wake/VAD models, ports (`8000`, `8090`, `5556`, `5557`), Node/Baileys, MCP JSON validity, sessions, and `faulthandler.log`. For live streams, run `jarvis logs --follow --errors` (or open `http://127.0.0.1:8000` → **Live Logs**), or launch with `jarvis --verbose` / `jarvis --debug`.
 :::
 
 ## Diagnostic decision tree {#trouble-tree}
 
-Start with the symptom you're seeing. Each branch shows the most common cause and the fix.
+Pick the symptom you are seeing to jump straight to the most likely cause and fix.
 
 <div class="decision-tree">
 
-          <details class="decision-node">
-            <summary>
-              {{icon:rocket_launch}}
-              <span>JARVIS won't start</span>
-              {{icon:expand_more}}
-            </summary>
-            <div class="decision-body">
-              <div class="decision-symptom"><strong>Python not found:</strong> Running <code>jarvis</code> returns "command not recognized".</div>
-              <div class="decision-fix"><strong>Fix:</strong> Run <code>python SetupRegistry.py</code> from the repo root with virtual environment active. Then open a <strong>new</strong> terminal.</div>
-              <div class="decision-symptom"><strong>ModuleNotFoundError:</strong> Missing dependency.</div>
-              <div class="decision-fix"><strong>Fix:</strong> Activate venv, then <code>pip install -r requirements.txt</code>.</div>
-              <div class="decision-symptom"><strong>"Already running":</strong> Lock file is stale from a previous crash.</div>
-              <div class="decision-fix"><strong>Fix:</strong> Delete the lock file in repo root. Check Task Manager for orphan <code>python.exe</code>.</div>
-              <div class="decision-symptom"><strong>Instantly closes:</strong> Some DLL or C extension failed to load.</div>
-              <div class="decision-fix"><strong>Fix:</strong> Run from PowerShell directly (not via .bat) to see the error. Most common cause: missing Visual C++ Redistributable.</div>
-            </div>
-          </details>
+  <details class="decision-node">
+    <summary>
+      {{icon:rocket_launch}}
+      <span>JARVIS won't start or exits immediately</span>
+      {{icon:expand_more}}
+    </summary>
+    <div class="decision-body">
+      <div class="decision-symptom"><strong><code>jarvis</code> not recognized:</strong> Running <code>jarvis</code> returns "command not recognized".</div>
+      <div class="decision-fix"><strong>Fix:</strong> Activate <code>.venv</code>, run <code>python SetupRegistry.py</code> from the repo root to rebuild <code>Data\bin\jarvis.exe</code> and refresh User PATH, then open a <strong>new</strong> terminal.</div>
+      <div class="decision-symptom"><strong>Re-running <code>jarvis</code> closes right away:</strong> Single-instance Mutex detected an existing instance.</div>
+      <div class="decision-fix"><strong>Fix:</strong> Expected behavior — re-launching wakes the existing tray/console window via <code>Local\JarvisOSAgent_Wake_*</code>. Check the active PID with <code>jarvis doctor</code>. Delete <code>.jarvis.lock</code> only if no <code>jarvis.exe</code> or <code>python.exe</code> process is running.</div>
+      <div class="decision-symptom"><strong><code>ModuleNotFoundError</code> or DLL load failure:</strong> Missing package or Visual C++ runtime.</div>
+      <div class="decision-fix"><strong>Fix:</strong> Activate <code>.venv</code> and run <code>pip install -r requirements.txt</code>. Install Microsoft Visual C++ Redistributable (x64) if C extensions fail to load.</div>
+      <div class="decision-symptom"><strong>Standalone window paused on crash:</strong> Unexpected non-zero exit code.</div>
+      <div class="decision-fix"><strong>Fix:</strong> Inspect <code>jarvis logs --errors</code> and <code>jarvis logs --source fault</code> (<code>Data/logs/faulthandler.log</code>). Run <code>jarvis doctor</code> to catch missing core API keys or Groq-key/OpenAI-URL mismatches.</div>
+    </div>
+  </details>
 
-          <details class="decision-node">
-            <summary>
-              {{icon:mic}}
-              <span>Voice not working</span>
-              {{icon:expand_more}}
-            </summary>
-            <div class="decision-body">
-              <div class="decision-symptom"><strong>No wake word response:</strong> Saying "Jarvis" does nothing.</div>
-              <div class="decision-fix"><strong>Fix:</strong> Check startup logs for <code>Azure keyword recognition started</code> or <code>Vosk initialized</code>. If neither, no wake model is present. Install one at <code>Data/model/azure/jarvis.table</code> OR <code>Data/model/vosk-model-small/</code>.</div>
-              <div class="decision-symptom"><strong>Wake fires but no transcription:</strong> STT popup shows "Listening..." forever.</div>
-              <div class="decision-fix"><strong>Fix:</strong> Verify <code>DEEPGRAM_API_KEY</code> in <code>.env</code>. Check UDP port 5556 not blocked by firewall.</div>
-              <div class="decision-symptom"><strong>High false wake triggers:</strong> JARVIS triggers on random words.</div>
-              <div class="decision-fix"><strong>Fix:</strong> Vosk fallback is ~66% accurate. Build an Azure Custom Keyword model for 97%+ accuracy (see Voice Setup).</div>
-            </div>
-          </details>
+  <details class="decision-node">
+    <summary>
+      {{icon:mic}}
+      <span>Voice, wake word, or TTS not working</span>
+      {{icon:expand_more}}
+    </summary>
+    <div class="decision-body">
+      <div class="decision-symptom"><strong>No wake word response:</strong> Saying "Jarvis" does nothing.</div>
+      <div class="decision-fix"><strong>Fix:</strong> Run <code>jarvis doctor</code> and check the <code>Voice Models</code> row (<code>Azure (jarvis.table)</code> or <code>Vosk fallback</code>). Test instant capture anytime with <code>Ctrl+Shift+Space</code> (requires a detected microphone).</div>
+      <div class="decision-symptom"><strong>STT popup stuck on "Listening...":</strong> No transcript arrives.</div>
+      <div class="decision-fix"><strong>Fix:</strong> Confirm <code>DEEPGRAM_API_KEY</code> is set in <code>.env</code> (shared by Nova-3 STT and Flux TTS). Allow local UDP <code>5556</code> in Windows Firewall and inspect <code>jarvis logs --source stt --follow</code>.</div>
+      <div class="decision-symptom"><strong>False triggers or clipped words:</strong> Background noise wakes or cuts off speech.</div>
+      <div class="decision-fix"><strong>Fix:</strong> Tune <code>STT_VAD_START_THRESHOLD</code> (default <code>0.55</code>), <code>STT_VAD_WAKE_THRESHOLD</code> (<code>0.42</code>), <code>STT_MIN_CONFIDENCE</code> (<code>0.50</code>), and <code>STT_MIN_VOICED_S</code> (<code>0.14</code>), or train an offline Azure <code>.table</code> model at <code>Data/model/azure/jarvis.table</code>.</div>
+      <div class="decision-symptom"><strong>No spoken audio or Deepgram Flux error:</strong> Silent replies.</div>
+      <div class="decision-fix"><strong>Fix:</strong> Verify your default speaker via <code>jarvis doctor</code>. If <code>DEEPGRAM_API_KEY</code> is missing or hits quota, TTS automatically falls back to Edge-TTS (<code>EDGE_TTS_VOICE=hi-IN-MadhurNeural</code>).</div>
+      <div class="decision-symptom"><strong>Audio died after PC sleep:</strong> Mic or speaker unresponsive after resume.</div>
+      <div class="decision-fix"><strong>Fix:</strong> Wait ~5 seconds for <code>JarvisPowerMonitor</code> sleep/wake recovery to reinitialize audio. Inspect <code>jarvis logs --grep "resume"</code> if it stays offline.</div>
+    </div>
+  </details>
 
-          <details class="decision-node">
-            <summary>
-              {{icon:dashboard}}
-              <span>Agent Panel not appearing</span>
-              {{icon:expand_more}}
-            </summary>
-            <div class="decision-body">
-              <div class="decision-symptom"><strong>Command runs but no panel:</strong> Response works, no floating UI.</div>
-              <div class="decision-fix"><strong>Fix:</strong> Check startup log for <code>ZmqListener loop error</code>. Verify ports 5555–5557 not firewalled. Whitelist <code>python.exe</code> in Windows Defender.</div>
-              <div class="decision-symptom"><strong>Panel shows stale "Step 03":</strong> Frozen mid-loop.</div>
-              <div class="decision-fix"><strong>Fix:</strong> Agent likely crashed. Restart JARVIS. Panel resets on next status update.</div>
-              <div class="decision-symptom"><strong>Text unreadable:</strong> Thought stream shows boxes or garbled.</div>
-              <div class="decision-fix"><strong>Fix:</strong> Missing fonts. Ensure <code>english.ttf</code>, <code>devangri.ttf</code>, <code>code.ttf</code> exist in <code>Data/fonts/</code>.</div>
-            </div>
-          </details>
+  <details class="decision-node">
+    <summary>
+      {{icon:dashboard}}
+      <span>Agent Panel, Typing Popup, or Input Popup issues</span>
+      {{icon:expand_more}}
+    </summary>
+    <div class="decision-body">
+      <div class="decision-symptom"><strong>Clicking console X didn't close JARVIS:</strong> Window vanished but app still runs.</div>
+      <div class="decision-fix"><strong>Fix:</strong> Expected in v3.0 — the close-to-tray hook hides JARVIS to the system tray. Right-click the tray icon and select <strong>Exit Jarvis</strong>, or press <code>Ctrl+C</code> inside the console.</div>
+      <div class="decision-symptom"><strong>FastBrain replies don't open Typing Popup:</strong> Only a compact bar appears.</div>
+      <div class="decision-fix"><strong>Fix:</strong> Expected in v3.0 — FastBrain uses the <code>48px</code> Stage 2 <code>FastHudPill</code>; the resident <code>TypingPopup</code> handles richer AgenticBrain responses.</div>
+      <div class="decision-symptom"><strong>Panel missing or HITL card never shows:</strong> Commands run with no overlay.</div>
+      <div class="decision-fix"><strong>Fix:</strong> Check ports <code>5556</code> and <code>5557</code> with <code>jarvis doctor</code> and inspect <code>jarvis logs --source panel</code>. Allow <code>python.exe</code> through Windows Defender Firewall.</div>
+      <div class="decision-symptom"><strong><code>Ctrl+Shift+J</code> slow or doesn't trigger:</strong> Warm InputPopup daemon missing or hotkey conflict.</div>
+      <div class="decision-fix"><strong>Fix:</strong> Check <code>jarvis logs --grep "InputPopup"</code> and <code>jarvis logs --warnings</code> for hotkey registration conflicts with other apps.</div>
+      <div class="decision-symptom"><strong>Panel crashed on local image or shows garbled Hindi:</strong> Crash or missing glyphs.</div>
+      <div class="decision-fix"><strong>Fix:</strong> v3.0 fixes the Qt re-entrant document crash on local images; check <code>jarvis logs --source fault</code> for any native trace. Verify <code>english.ttf</code>, <code>devangri.ttf</code>, and <code>code.ttf</code> exist in <code>Data/fonts/</code>.</div>
+    </div>
+  </details>
 
-          <details class="decision-node">
-            <summary>
-              {{icon:extension}}
-              <span>MCP tools not appearing</span>
-              {{icon:expand_more}}
-            </summary>
-            <div class="decision-body">
-              <div class="decision-symptom"><strong>Zero MCP tools:</strong> No <code>mcp__*</code> functions in agent's tool list.</div>
-              <div class="decision-fix"><strong>Fix:</strong> Run <code>jarvis mcp list</code>. Confirm <code>pip install mcp</code> succeeded. Check <code>Data/mcp_servers.json</code> is valid JSON.</div>
-              <div class="decision-symptom"><strong>"Connection closed" in logs:</strong> Server crashes on startup.</div>
-              <div class="decision-fix"><strong>Fix:</strong> Run <code>jarvis mcp test &lt;name&gt;</code> to see exact <code>stderr</code>. Verify Node.js 18+ (24+ for latest servers).</div>
-              <div class="decision-symptom"><strong>Tools appear then disappear:</strong> Server unstable mid-session.</div>
-              <div class="decision-fix"><strong>Fix:</strong> Check <code>MCPWatcher</code> logs. MCP client auto-reconnects once; if it keeps failing, the server has a bug.</div>
-            </div>
-          </details>
+  <details class="decision-node">
+    <summary>
+      {{icon:palette}}
+      <span>Live Vision, GUI Automation &amp; Screen Canvas</span>
+      {{icon:expand_more}}
+    </summary>
+    <div class="decision-body">
+      <div class="decision-symptom"><strong>Live Vision says configured model lacks vision:</strong> Refuses screen Q&amp;A.</div>
+      <div class="decision-fix"><strong>Fix:</strong> Live Vision locks strictly to your configured <code>FAST_BRAIN_MODEL</code> with no hardcoded override. Set a vision-capable model in <code>.env</code> and restart JARVIS.</div>
+      <div class="decision-symptom"><strong>GUI automation stopped unexpectedly:</strong> Returns <code>[GUI_ABORTED]</code> or <code>[SAFETY_BRAKE]</code>.</div>
+      <div class="decision-fix"><strong>Fix:</strong> Moving the mouse or pressing <code>Esc</code> aborts automation by design. High-stakes buttons (Delete, Uninstall, Format, Send, Pay, Logout) pause behind <code>[SAFETY_BRAKE]</code> until confirmed via <code>ask_user</code>.</div>
+      <div class="decision-symptom"><strong>Custom SVG blank on Screen Canvas:</strong> Missing diagram or rejected markup.</div>
+      <div class="decision-fix"><strong>Fix:</strong> Screen Canvas uses Qt SVG 1.2 Tiny — avoid <code>&lt;style&gt;</code>, <code>&lt;marker&gt;</code>, <code>&lt;filter&gt;</code>, and <code>rgba()</code> colors. See <a href="/documentation/screen-canvas#canvas-svg-rules">Screen Canvas SVG Rules</a> or let AgenticBrain render a dark transparent PNG via <code>run_python_code</code>.</div>
+    </div>
+  </details>
 
-          <details class="decision-node">
-            <summary>
-              {{icon:chat}}
-              <span>WhatsApp / Telegram issues</span>
-              {{icon:expand_more}}
-            </summary>
-            <div class="decision-body">
-              <div class="decision-symptom"><strong>WhatsApp won't connect:</strong> Baileys subprocess exits immediately.</div>
-              <div class="decision-fix"><strong>Fix:</strong> Verify Node.js 18+. Run <code>npm install</code> inside <code>tools/Messanger/whatsapp/BaileysServer</code>. Port 3000 must be free.</div>
-              <div class="decision-symptom"><strong>Telegram bot unresponsive:</strong> Messages to bot get no reply.</div>
-              <div class="decision-fix"><strong>Fix:</strong> Run <code>jarvis bot --status</code>. If unconfigured, run <code>jarvis bot --activate</code> with JARVIS off.</div>
-              <div class="decision-symptom"><strong>Login popups on every boot:</strong> Annoying QR prompts.</div>
-              <div class="decision-fix"><strong>Fix:</strong> Run <code>jarvis logout --service</code> for unused integrations. Listeners only start if credentials exist.</div>
-            </div>
-          </details>
+  <details class="decision-node">
+    <summary>
+      {{icon:extension}}
+      <span>MCP tools not appearing</span>
+      {{icon:expand_more}}
+    </summary>
+    <div class="decision-body">
+      <div class="decision-symptom"><strong>Zero MCP tools or invalid JSON:</strong> No <code>mcp__*</code> tools loaded.</div>
+      <div class="decision-fix"><strong>Fix:</strong> Run <code>jarvis doctor</code> to validate <code>Data/mcp_servers.json</code> and run <code>jarvis mcp list</code>. Note <code>mcp</code> is already included in <code>requirements.txt</code>.</div>
+      <div class="decision-symptom"><strong>First-run timeout or "Connection closed":</strong> Server exits while downloading packages.</div>
+      <div class="decision-fix"><strong>Fix:</strong> Run <code>jarvis mcp test &lt;name&gt; --timeout 180</code> to view live initialization output (activity-aware startup allows up to 300s for <code>npx</code>/<code>uvx</code> downloads). Verify Node.js 18+ is installed.</div>
+      <div class="decision-symptom"><strong>Server dropped after sleep/wake:</strong> Tools stop responding after resume.</div>
+      <div class="decision-fix"><strong>Fix:</strong> <code>BackgroundServices.recover_after_sleep()</code> automatically triggers <code>mcp_manager.recover()</code>. Re-check with <code>jarvis logs --grep "MCP"</code> or toggle with <code>jarvis mcp disable/enable &lt;name&gt;</code>.</div>
+    </div>
+  </details>
 
-          <details class="decision-node">
-            <summary>
-              {{icon:mail}}
-              <span>Gmail / Email issues</span>
-              {{icon:expand_more}}
-            </summary>
-            <div class="decision-body">
-              <div class="decision-symptom"><strong>IMAP or SMTP authentication failed:</strong> Regular Google account password is rejected.</div>
-              <div class="decision-fix"><strong>Fix:</strong> Enable 2-Step Verification on Google Account, generate a 16-character App Password at <code>myaccount.google.com/apppasswords</code>, stop JARVIS, and run <code>jarvis login --mail</code>.</div>
-              <div class="decision-symptom"><strong>Legacy OAuth token detected:</strong> Upgraded from an older OAuth-based release.</div>
-              <div class="decision-fix"><strong>Fix:</strong> Run <code>jarvis logout --mail</code> followed by <code>jarvis login --mail</code> to switch to IMAP/SMTP App Password.</div>
-              <div class="decision-symptom"><strong>Proactive email alerts not firing:</strong> Incoming mail does not show up.</div>
-              <div class="decision-fix"><strong>Fix:</strong> Confirm IMAP access is enabled in Gmail settings and verify <code>Data/SessionCookies/token.enc</code> exists. Only new unread emails arriving after startup trigger proactive events.</div>
-            </div>
-          </details>
+  <details class="decision-node">
+    <summary>
+      {{icon:chat}}
+      <span>WhatsApp / Telegram issues</span>
+      {{icon:expand_more}}
+    </summary>
+    <div class="decision-body">
+      <div class="decision-symptom"><strong>WhatsApp won't connect:</strong> Baileys subprocess exits immediately.</div>
+      <div class="decision-fix"><strong>Fix:</strong> Run <code>jarvis doctor</code> to check <code>Node / Baileys</code>. Re-run <code>npm install</code> inside <code>tools/Messanger/whatsapp/BaileysServer</code>, ensure port <code>3000</code> is free, and inspect <code>jarvis logs --source baileys</code>.</div>
+      <div class="decision-symptom"><strong>Telegram Remote Bot unresponsive:</strong> Messages get no reply.</div>
+      <div class="decision-fix"><strong>Fix:</strong> Run <code>jarvis bot --status</code> to confirm your numeric <code>allowed_chat_id</code> matches your account. If unconfigured, stop JARVIS and run <code>jarvis bot --activate</code>.</div>
+      <div class="decision-symptom"><strong>Unused service warnings:</strong> Trying to disable an integration cleanly.</div>
+      <div class="decision-fix"><strong>Fix:</strong> Run <code>jarvis logout --&lt;service&gt;</code> while JARVIS is stopped. Listeners only boot when session credentials exist.</div>
+    </div>
+  </details>
 
-          <details class="decision-node">
-            <summary>
-              {{icon:phone_android}}
-              <span>Android / Mobile Bridge issues</span>
-              {{icon:expand_more}}
-            </summary>
-            <div class="decision-body">
-              <div class="decision-symptom"><strong>Termux pairing times out or fails to reconnect after IP change:</strong> Firewall blocking TCP 8090 or UDP 8091.</div>
-              <div class="decision-fix"><strong>Fix:</strong> Confirm both devices are on the same WiFi, pick your WiFi LAN IP in the Unified Portal dropdown and click Refresh, and allow inbound TCP <code>8090</code> + UDP <code>8091</code> in Windows Defender Firewall.</div>
-              <div class="decision-symptom"><strong>HTTP 401 Unauthorized on Mobile Bridge:</strong> Pairing token rotated or old Termux script running.</div>
-              <div class="decision-fix"><strong>Fix:</strong> Re-run the latest QR / pairing command from Unified Portal → Mobile Bridge so <code>~/.jarvis_bridge.py</code> picks up the current <code>X-Jarvis-Token</code>.</div>
-              <div class="decision-symptom"><strong>SMS, Call Logs, Contacts, or Open File fails on phone:</strong> Play Store build or missing Android permissions.</div>
-              <div class="decision-fix"><strong>Fix:</strong> Install Termux and Termux:API from <strong>F-Droid</strong> (not Play Store), run <code>pkg install termux-api</code> and <code>termux-setup-storage</code>, and grant <em>Display over other apps</em> if <code>open_on_phone</code> doesn't open while minimized.</div>
-              <div class="decision-symptom"><strong>Mobile Bridge shows Down in portal:</strong> Server crashed or port 8090 is busy.</div>
-              <div class="decision-fix"><strong>Fix:</strong> Inspect <code>Data/logs/mobile_bridge.log</code> for bind or startup errors.</div>
-            </div>
-          </details>
+  <details class="decision-node">
+    <summary>
+      {{icon:mail}}
+      <span>Gmail / Email issues</span>
+      {{icon:expand_more}}
+    </summary>
+    <div class="decision-body">
+      <div class="decision-symptom"><strong>IMAP or SMTP authentication failed:</strong> Regular Google password is rejected.</div>
+      <div class="decision-fix"><strong>Fix:</strong> Enable 2-Step Verification on your Google Account, generate a 16-character App Password at <code>myaccount.google.com/apppasswords</code>, stop JARVIS, and run <code>jarvis login --mail</code>.</div>
+      <div class="decision-symptom"><strong>Legacy OAuth token detected:</strong> Upgraded from an older OAuth-based release.</div>
+      <div class="decision-fix"><strong>Fix:</strong> Run <code>jarvis logout --mail</code> followed by <code>jarvis login --mail</code> to switch to IMAP/SMTP App Password.</div>
+      <div class="decision-symptom"><strong>Proactive email alerts silent:</strong> Incoming emails aren't announced.</div>
+      <div class="decision-fix"><strong>Fix:</strong> Confirm IMAP is enabled in Gmail, <code>Data/SessionCookies/token.enc</code> exists, and <code>PROACTIVE_API_KEY</code> is set. Only new unread mail arriving after startup is evaluated.</div>
+    </div>
+  </details>
 
-          <details class="decision-node">
-            <summary>
-              {{icon:speed}}
-              <span>Performance / slow responses</span>
-              {{icon:expand_more}}
-            </summary>
-            <div class="decision-body">
-              <div class="decision-symptom"><strong>Every reply takes 30+ seconds:</strong> Timeouts on every command.</div>
-              <div class="decision-fix"><strong>Fix:</strong> Check provider status page. Verify <code>PRIMARY_BASE_URL</code> ends with <code>/v1</code>. FastBrain should respond under 2s — if not, it's a network issue.</div>
-              <div class="decision-symptom"><strong>Cold start is 60+ seconds:</strong> Every reboot is slow.</div>
-              <div class="decision-fix"><strong>Fix:</strong> That's the embedding model load (~14s) + service boots. Disable unused integrations via <code>jarvis logout --service</code> to reduce boot time.</div>
-              <div class="decision-symptom"><strong>CPU pegged at 100%:</strong> System feels sluggish.</div>
-              <div class="decision-fix"><strong>Fix:</strong> Long agentic runs (8+ min reasoning) hog a core. Use FastBrain for quick commands. On 4GB RAM hardware, this is expected.</div>
-            </div>
-          </details>
+  <details class="decision-node">
+    <summary>
+      {{icon:phone_android}}
+      <span>Android / Mobile Bridge issues</span>
+      {{icon:expand_more}}
+    </summary>
+    <div class="decision-body">
+      <div class="decision-symptom"><strong>Pairing times out or IP change breaks reconnect:</strong> Firewall blocking bridge or discovery.</div>
+      <div class="decision-fix"><strong>Fix:</strong> Put both devices on the same WiFi, choose your WiFi LAN IP in the Portal dropdown, and allow inbound TCP <code>8090</code> and UDP <code>8091</code> (or adjusted <code>JARVIS_MOBILE_PORT</code>) in Windows Defender Firewall.</div>
+      <div class="decision-symptom"><strong>HTTP 401 Unauthorized:</strong> Stale pairing token on phone.</div>
+      <div class="decision-fix"><strong>Fix:</strong> Re-scan the latest QR / pairing command from Unified Portal → Mobile Bridge so <code>~/.jarvis_bridge.py</code> picks up the current <code>X-Jarvis-Token</code>.</div>
+      <div class="decision-symptom"><strong>SMS, Call Logs, Contacts, or Open File fails:</strong> Play Store build or missing permissions.</div>
+      <div class="decision-fix"><strong>Fix:</strong> Install Termux and Termux:API from <strong>F-Droid</strong>, run <code>pkg install termux-api</code> and <code>termux-setup-storage</code>, and grant <em>Display over other apps</em> on Android 10+.</div>
+      <div class="decision-symptom"><strong>Bridge shows Down in Portal:</strong> Port busy or subprocess crashed.</div>
+      <div class="decision-fix"><strong>Fix:</strong> Check port <code>:8090</code> in <code>jarvis doctor</code> and inspect <code>jarvis logs --source mobile</code> (<code>Data/logs/mobile_bridge.log</code>).</div>
+    </div>
+  </details>
 
-        </div>
+  <details class="decision-node">
+    <summary>
+      {{icon:speed}}
+      <span>Performance, billing errors, or slow responses</span>
+      {{icon:expand_more}}
+    </summary>
+    <div class="decision-body">
+      <div class="decision-symptom"><strong>Responses suddenly stall or switch provider:</strong> Rate limits or HTTP <code>402</code> billing error.</div>
+      <div class="decision-fix"><strong>Fix:</strong> Inspect <code>jarvis logs --warnings</code>. v3.0 places providers hitting HTTP <code>402</code> / billing errors into cooldown and fails over to <code>FALLBACK_*</code> automatically. Verify all base URLs end with <code>/v1</code>.</div>
+      <div class="decision-symptom"><strong>Slow simple commands:</strong> OS toggles waiting on an LLM.</div>
+      <div class="decision-fix"><strong>Fix:</strong> Keep <code>FAST_LOCAL_REFLEX_ENABLED=true</code> and <code>FAST_PREWARM_ENABLED=true</code> in <code>.env</code> so volume, brightness, app open/close, and canvas clears execute locally with zero LLM latency.</div>
+      <div class="decision-symptom"><strong>Long CPU spike on cold start:</strong> Initial embedding/model load.</div>
+      <div class="decision-fix"><strong>Fix:</strong> Expected while CPU-only <code>BAAI/bge-small-en-v1.5</code>, Silero ONNX VAD, and RapidOCR initialize. Log out of unused services to lighten startup.</div>
+    </div>
+  </details>
+
+</div>
 
 ## ModuleNotFoundError on startup {#trouble-modules}
 
-Your virtual environment isn't active, or dependencies are missing:
+Activate the project's virtual environment and sync packages from `requirements.txt`:
 
-```text title="terminal"
+```powershell title="terminal"
 .\.venv\Scripts\Activate.ps1
 pip install -r requirements.txt
 ```
 
 ## Wake word not working {#trouble-wake}
 
-JARVIS requires at least one wake-word model:
+Run `jarvis doctor` to verify both microphone detection and wake/VAD model status:
 
-- Azure: `Data/model/azure/jarvis.table`
-- Vosk: `Data/model/vosk-model-small/` (auto-downloads on first run)
+- **Azure (offline):** `Data/model/azure/jarvis.table`
+- **Vosk fallback:** `Data/model/vosk-model-small/` (auto-downloads on first run)
+- **Silero VAD:** `Data/model/vad/silero_vad.onnx` (auto-downloads on first run; falls back to WebRTC VAD)
 
-If both are missing, JARVIS boots with voice disabled — no crash, just text mode via `Ctrl+Shift+J`.
+If no microphone is detected, JARVIS automatically runs in text-only mode via `Ctrl+Shift+J`.
 
 ## WhatsApp won't start {#trouble-whatsapp}
 
-1. **Verify Node.js 18+** — run `node --version`.
-2. **Reinstall the bridge** — `cd tools/Messanger/whatsapp/BaileysServer && npm install`.
-3. **Check port 3000** — if busy, kill the process or change the port.
+1. **Verify Node.js 18+** with `node --version`.
+2. **Install bridge dependencies:** `cd tools/Messanger/whatsapp/BaileysServer && npm install`.
+3. **Inspect logs:** `jarvis logs --source baileys` and verify port `3000` is free.
 
 ## MCP tools not appearing {#trouble-mcp}
 
 <ol class="steps">
-          <li><strong>Confirm <code>pip install mcp</code></strong> succeeded.</li>
-          <li><strong>Verify <code>Data/mcp_servers.json</code></strong> exists and is valid JSON. Check with:
-            <div class="code-block">
-              <div class="code-block-header">
-                <span class="code-block-lang">{{icon:terminal}}powershell</span>
-                <button type="button" class="code-copy" data-copy-target>Copy</button>
-              </div>
-<pre><code>python -c <span class="code-str">"import json; json.load(open('Data/mcp_servers.json'))"</span></code></pre>
-            </div>
-          </li>
-          <li><strong>Check startup logs</strong> for <code>MCP: ready with N tools</code>.</li>
-        </ol>
+  <li><strong>Run <code>jarvis doctor</code></strong> to verify <code>Data/mcp_servers.json</code> is valid JSON and check enabled server count.</li>
+  <li><strong>Confirm active entries</strong> with <code>jarvis mcp list</code> (remember <code>mcp</code> is already bundled in <code>requirements.txt</code>).</li>
+  <li><strong>Inspect startup logs</strong> via <code>jarvis logs --grep "MCP"</code> for <code>MCP: ready with N tools</code>.</li>
+</ol>
 
 ## MCP server logs "Connection closed" {#trouble-mcp-win}
 
-Run `jarvis mcp test <name>` to inspect the exact `stderr` output from the server:
+Test the server directly with live stdout/stderr timestamps (up to `300s` activity-aware timeout for first-run package downloads):
 
-```text title="terminal"
-jarvis mcp test everything
+```powershell title="terminal"
+jarvis mcp test everything --timeout 180
 ```
 
 ## RAG indexer stuck {#trouble-rag}
 
-If indexing hangs on a folder, check startup logs for `permission_denied=N`. Windows legacy junctions (My Music, My Pictures) are auto-skipped. Reduce scope via the dashboard filters.
+Check `jarvis logs --grep "permission_denied"` or reduce scope in the Unified Portal's **Filters** tab. Legacy Windows junctions and build folders (`node_modules`, `.git`, `.venv`) are skipped automatically.
 
 ## Primary provider keeps failing {#trouble-providers}
 
-- Verify `PRIMARY_BASE_URL` ends with `/v1`.
-- Check `PRIMARY_API_KEY` is valid (not expired).
-- Confirm model name exists at that provider.
-- JARVIS auto-falls back to `FALLBACK_*` if primary fails — check logs for confirmation.
+- Run `jarvis doctor` to catch missing keys or Groq `gsk_` keys paired with OpenAI URLs.
+- Verify `PRIMARY_BASE_URL`, `FALLBACK_BASE_URL`, and `FAST_BRAIN_ENDPOINT` all end with `/v1`.
+- Confirm each model ID exists on the configured endpoint.
+- Check `jarvis logs --warnings` for HTTP `402` billing cooldowns or failover notices.
 
 ## Live correction is ignored {#trouble-correction}
 
-Live correction only works in **AgenticBrain** mode. FastBrain is stateless and doesn't support mid-run re-planning. Check the router decision at the top of any log — you'll see `Decision -> AGENTIC` when the agentic loop is active.
+Live mid-execution feedback applies only to **AgenticBrain** tasks. When **FastBrain** is active, extra commands queue into the FIFO **Fast Chain** (up to 8 steps) instead of interrupting a multi-step plan.
 
 ## Portal won't open {#trouble-dashboard}
 
-The Unified Portal at `http://127.0.0.1:8000` needs both the Indexer Dashboard (Flask, port 8080) and Mobile Bridge (FastAPI, port 8090) alive. Verify all three Python dependencies:
-
-```text title="terminal"
-pip install flask fastapi uvicorn httpx jinja2
-```
-
-If ports `8000`, `8080`, or `8090` are busy, JARVIS auto-shifts them (8080→8081–8095). Check startup logs for actual ports. Symptom of only one backend being down: portal loads, but one status pill shows **Down** and its tab shows an offline overlay.
+The Unified Portal serves at `http://127.0.0.1:8000` and aggregates the Indexer Dashboard (internal backend port `8080` default) and Mobile Bridge (`8090` via `JARVIS_MOBILE_PORT`). Run `jarvis doctor` to check `:8000` and `:8090`, then inspect `jarvis logs --source portal` (`Data/logs/portal.log`) and `jarvis logs --source mobile`.

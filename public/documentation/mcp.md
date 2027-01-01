@@ -1,28 +1,30 @@
 > Source: https://jarvis-os-agent.vercel.app/documentation/mcp
-> Updated: 2026-12-11
+> Updated: 2027-01-01
 
 # MCP Integration
-The Model Context Protocol lets JARVIS plug into 18,000+ community-built tool servers — GitHub, Brave Search, SQLite, Postgres, Notion, Slack, Docker, Puppeteer, and more — via a single JSON file.
+The Model Context Protocol (MCP) lets JARVIS connect external tool servers — GitHub, Brave Search, SQLite, Postgres, Notion, Slack, Docker, Fetch, Playwright, or your own custom servers — through `jarvis mcp` commands or `Data/mcp_servers.json`, with live hot-reload and zero restarts.
 
 <div class="prereq-box">
-          
-          <div class="prereq-body">
-            <div class="prereq-label">Before you start</div>
-            <ul class="prereq-list">
-              <li><strong>Node.js 18+</strong> (24+ recommended for newest servers)</li>
-              <li><code>pip install mcp</code> completed</li>
-              <li><strong>API keys</strong> only if the chosen MCP server requires them</li>
-            </ul>
-          </div>
-        </div>
+  
+  <div class="prereq-body">
+    <div class="prereq-label">Before you start</div>
+    <ul class="prereq-list">
+      <li><strong>Node.js 18+</strong> for <code>npx</code> servers (auto-installed by <code>install.ps1</code> in user scope without admin rights)</li>
+      <li><strong><code>mcp</code> Python package</strong> (already included in <code>requirements.txt</code>)</li>
+      <li><strong>API keys</strong> only if the specific MCP server requires them</li>
+    </ul>
+  </div>
+</div>
 
 ## How it works
-When `Data/mcp_servers.json` exists with valid configs, JARVIS:
+On startup, `MCPManager` (`core/mcp/MCPManager.py`) automatically ensures `Data/mcp_servers.json` exists. When active servers are configured, JARVIS:
 
-- Spawns each configured MCP server as a subprocess
-- Performs a JSON-RPC handshake to discover tools
-- Converts tool schemas into native function declarations
-- Exposes them to the agent as `mcp__<server>__<tool>`
+- Connects enabled servers in parallel (`ThreadPoolExecutor`, up to 6 concurrent workers) over `stdio`, streamable HTTP, or SSE
+- Performs the JSON-RPC handshake and converts discovered schemas (including zero-argument tools) into native AgenticBrain declarations
+- Namespaces every external tool cleanly as `mcp__<server>__<tool>`
+- Injects a compact `<connected_mcp_servers>` summary into AgenticBrain and router hints so mentioning `mcp` or a connected server/tool name routes directly to `AGENTIC`
+- Keeps external headless MCP workflows clearly separated from visible desktop `gui_controller` tasks
+- Watches `Data/mcp_servers.json` every 2 seconds (checking `mtime_ns` and file size) to hot-reload additions, updates, disables, removals, and retries automatically
 
 <div class="interactive-widget mcp-builder" data-widget="mcp-builder">
   <div class="widget-head">
@@ -57,28 +59,36 @@ When `Data/mcp_servers.json` exists with valid configs, JARVIS:
   </div>
 </div>
 
-## One-liner CLI & live hot-reload
-Add, remove, test, or toggle MCP servers directly from your terminal. If JARVIS is running, changes are hot-reloaded in the background within 2 seconds with zero restarts:
+## One-liner CLI &amp; live hot-reload
+All `jarvis mcp` commands are safe to run while JARVIS is active. Updates write atomically to `Data/mcp_servers.json` and hot-reload in the background within roughly 2 seconds:
 
-```text
-# Add an NPX or Python MCP server
+```powershell
 jarvis mcp add everything npx @modelcontextprotocol/server-everything
-
-# Add a server with environment variables
 jarvis mcp add github npx @modelcontextprotocol/server-github -e GITHUB_PERSONAL_ACCESS_TOKEN=ghp_xxx
-
-# List, test, disable, enable, or remove servers live
+jarvis mcp add remote_docs [https://example.com/mcp/sse](https://example.com/mcp/sse) -H Authorization="Bearer xxx"
 jarvis mcp list
 jarvis mcp test everything
+jarvis mcp test everything --timeout 180
 jarvis mcp disable everything
 jarvis mcp enable everything
 jarvis mcp remove everything
 ```
 
-## JSON configuration example
-You can also edit `Data/mcp_servers.json` directly (saved changes auto-sync live):
+### Supported `jarvis mcp add` flags
+| Flag | Applies To | Purpose |
+| --- | --- | --- |
+| `-e K=V` / `--env K=V` | `stdio` | Passes environment variables to the server subprocess |
+| `-H K=V` / `--header K=V` | `URL` (`http://` / `https://`) | Adds HTTP request headers (also accepts `K:V`) |
+| `--cwd <dir>` | `stdio` | Sets the working directory for the server command |
+| `--timeout <sec>` | Both | Overrides startup handshake timeout (minimum `5s`) |
+| `--call-timeout <sec>` | Both | Overrides per-tool execution timeout (minimum `5s`) |
+| `--max-timeout <sec>` | Both | Overrides maximum activity-aware timeout ceiling (minimum `5s`) |
+| `--` | Both | Stops flag parsing so subsequent tokens pass straight to the server command |
 
-```text
+## JSON configuration example
+You can also edit `Data/mcp_servers.json` directly:
+
+```json
 {
   "mcpServers": {
     "github": {
@@ -92,12 +102,18 @@ You can also edit `Data/mcp_servers.json` directly (saved changes auto-sync live
     "sqlite": {
       "command": "npx",
       "args": ["-y", "@modelcontextprotocol/server-sqlite", "C:/data/mydb.sqlite"]
+    },
+    "remote_docs": {
+      "url": "[https://example.com/mcp/sse](https://example.com/mcp/sse)",
+      "headers": {
+        "Authorization": "Bearer xxxxxxxxxxxx"
+      }
     }
   }
 }
 ```
 
-Startup or live hot-reload logs confirm the active tools immediately:
+Confirm live connection and discovered tools with `jarvis mcp test <name>` or inside `Data/logs/jarvis.log`:
 
 ```text
 MCP: server 'github' connected (40 tools).
@@ -105,25 +121,35 @@ MCP: server 'sqlite' connected (6 tools).
 MCP: ready with 46 tools from 2 servers.
 ```
 
+## Activity-aware timeouts, recovery &amp; diagnostics
+- **First-launch package downloads:** For `npx`, `uvx`, `npm`, `pnpm`, `bunx`, `yarn`, and `uv` servers, JARVIS uses an activity-aware startup timeout (up to `300s`) so initial binary/package downloads do not falsely abort. `jarvis mcp test <name>` streams live progress timestamps as the server initializes.
+- **Playwright tip:** When adding a Playwright MCP server, pass `--browser msedge` or `--browser chrome` to reuse an installed browser instead of downloading Chromium.
+- **Watchdog &amp; sleep/wake recovery:** `ServiceWatchdog` tracks `is_alive()` and `is_ready()`, and `BackgroundServices.recover_after_sleep()` triggers `mcp_manager.recover()` after Windows resumes from sleep to reconnect any dropped servers.
+- **Error detection:** Both `ToolBridge` and `AgenticBrain` inspect structured and text-formatted MCP errors so silent server failures surface cleanly as `[ERROR] [MCP:<server>]` observations.
+- **Quick check:** Run `jarvis doctor` to validate `Data/mcp_servers.json` JSON syntax and active/enabled counts.
+
 ## Native Windows resolution
 > [!INFO]
-> JARVIS automatically resolves `npx` shims on Windows directly to `node.exe` + `npx-cli.js` and injects `-y` automatically — no `cmd /c` wrapper needed.
+> JARVIS resolves Windows `npx` shims directly for smooth subprocess handling without extra manual wrappers. If a server fails to launch, run `jarvis mcp test <name>` to see the exact live stderr progress and error line.
 
 ## Popular servers
 | Server | What it adds | API key? |
 | --- | --- | --- |
-| GitHub | Repos, issues, PRs, search | Personal access token |
-| Brave Search | Web, news, local search | Free tier (2k/mo) |
-| SQLite | Natural-language DB queries | None |
-| Postgres | DB queries on live databases | Connection string |
-| Notion | Pages, databases, comments | Integration token |
-| Slack | Channels, messages, users | Bot token |
-| Docker | Container lifecycle | None |
-| Puppeteer | Headless browser automation | None |
-| Fetch | URL fetch + readability | None |
+| GitHub | Repos, issues, PRs, code search | Personal access token |
+| Brave Search | Web, news, and local search | Server API key |
+| SQLite | Natural-language SQLite queries | None |
+| Postgres | Queries against live Postgres databases | Connection string |
+| Notion | Pages, databases, and comments | Integration token |
+| Slack | Channels, messages, and users | Bot token |
+| Docker | Container lifecycle operations | None |
+| Playwright | Headless browser workflows | None |
+| Fetch | URL fetching and content extraction | None |
 
 > [!INFO]
-> **Skip redundant servers.** Filesystem MCP overlaps with native `file_operations`. Memory MCP overlaps with the built-in 5-tier memory. Puppeteer overlaps with `gui_controller`. Only add servers that introduce net-new capabilities.
+> **Avoid overlapping servers.** Built-in native tools already cover local file access (`file_operations`), personal memory (`memory_actions` + hybrid RAG), and visible desktop automation (`gui_controller`). Add MCP servers for external platforms or headless workflows that add net-new capabilities.
 
 ## Disabling MCP
-MCP is **opt-in by design**. Delete `Data/mcp_servers.json` or set it to `{ "mcpServers": {} }`. JARVIS boots identically to the pre-MCP version with zero overhead.
+MCP is opt-in and runs in standby with minimal overhead when no active servers are configured. Because `MCPManager` recreates a missing `Data/mcp_servers.json` automatically during hot-reload watching, disable servers using either:
+
+- `jarvis mcp disable <name>` (adds `"disabled": true` without deleting config)
+- `jarvis mcp remove <name>` or setting `Data/mcp_servers.json` to `{ "mcpServers": {} }`

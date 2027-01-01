@@ -1,41 +1,52 @@
 ---
 title: "Telegram Bot"
-description: "Control your PC remotely via Telegram bot with live step updates, /silent voice-mute mode, /status checks, and mid-run live feedback."
-updated: "2026-12-10"
+description: "Control your Windows PC remotely via JARVIS Telegram Remote Bot: BotFather token + mandatory Chat ID lock, encrypted storage, /silent voice-mute mode, /status checks, live mid-run feedback, and Windows sleep/wake reconnect."
+updated: "2027-01-01"
 published: "2026-11-01"
 proficiency: "Intermediate"
 ---
 # Telegram Bot {#telegram}
 
-Trigger silent background PC commands from anywhere via Telegram. Perfect for when you're away from your desk.
+Control your Windows PC remotely from anywhere using a private Telegram bot backed by live status updates, `/silent` voice-muted commands, and mid-execution feedback.
 
 :::info icon=info
-**Telegram Remote Bot vs. Telegram Messenger Tool:** This page covers the **Remote Bot** (`jarvis bot --activate` with a BotFather token) used to control your PC remotely. To send messages or read personal Telegram chats via `telegram_action` and Proactive alerts, authenticate your personal account separately using `TELEGRAM_API_ID`, `TELEGRAM_API_HASH`, and `jarvis login --telegram`. See [Communication Tools](/documentation/tools#tools-comms).
+**Telegram Remote Bot vs. Telegram Messenger Tool:** This page covers the **Remote Bot** (`jarvis bot --activate` using a BotFather token) for controlling your PC remotely. To read personal Telegram chats, receive personal DM proactive alerts, or send messages via `telegram_action`, authenticate your personal account separately using `TELEGRAM_API_ID`, `TELEGRAM_API_HASH`, and `jarvis login --telegram`. See [Communication Tools](/documentation/tools#tools-comms).
 :::
 
 <div class="prereq-box">
-          {{icon:checklist}}
-          <div class="prereq-body">
-            <div class="prereq-label">Before you start</div>
-            <ul class="prereq-list">
-              <li><strong>Telegram account</strong> on your phone</li>
-              <li><strong>BotFather bot</strong> created (saves token)</li>
-              <li><strong>JARVIS stopped</strong> for activation</li>
-            </ul>
-          </div>
-        </div>
+  {{icon:checklist}}
+  <div class="prereq-body">
+    <div class="prereq-label">Before you start</div>
+    <ul class="prereq-list">
+      <li><strong>Telegram account</strong> on your phone or desktop</li>
+      <li><strong>Bot token</strong> created via <code>@BotFather</code> (<code>/newbot</code>)</li>
+      <li><strong>Your numeric Telegram Chat ID</strong> (message <code>@userinfobot</code> on Telegram)</li>
+      <li><strong>JARVIS stopped</strong> while running <code>--activate</code> or <code>--deactivate</code></li>
+    </ul>
+  </div>
+</div>
 
 ## Setup {#telegram-setup}
 
-1. **Create a bot** — message [@BotFather](https://t.me/BotFather) on Telegram, send `/newbot`, follow the prompts, and copy the token.
-2. **Stop JARVIS** on your PC. The bot activation command requires it to be offline.
-3. **Run activation:** `jarvis bot --activate`
-4. **Paste your BotFather token** when prompted.
-5. **Start JARVIS** again. Send any message to your bot on Telegram to confirm.
+1. **Create a bot:** Message [@BotFather](https://t.me/BotFather), send `/newbot`, and copy the API token.
+2. **Find your Chat ID:** Message `@userinfobot` on Telegram and copy your numeric ID (mandatory for access control).
+3. **Stop JARVIS** if it is currently running — `jarvis bot --activate` enforces that the agent is offline before updating credentials.
+4. **Run activation:**
+
+```powershell title="terminal"
+jarvis bot --activate
+```
+
+5. **Enter the Bot Token and Chat ID** when prompted. JARVIS verifies the token live against Telegram's `getMe` API and saves the token, bot metadata, and `allowed_chat_id` encrypted locally to `Data/SessionCookies/telegram_bot_token.enc`.
+6. **Start JARVIS.** The remote bot listener starts automatically in the background (and reconnects automatically after Windows wakes from sleep).
+
+:::danger icon=security
+**Locked to your Chat ID.** Only messages coming from your configured numeric `allowed_chat_id` are accepted — keeping random users from issuing commands to your PC even if they discover your bot username.
+:::
 
 ## Remote commands {#telegram-commands}
 
-Once connected, you can message your bot on Telegram the same way you'd talk to JARVIS at your desk. Examples:
+Message your bot just like you would speak or type to JARVIS on your PC:
 
 - *"Open VS Code"*
 - *"What's my CPU usage?"*
@@ -45,14 +56,20 @@ Once connected, you can message your bot on Telegram the same way you'd talk to 
 
 | Telegram Command | Behavior |
 | --- | --- |
-| `<any message>` | Runs the command on your PC, suppresses desktop popups, streams Agentic step updates to Telegram, and mirrors execution in the PC terminal |
-| `/silent <command>` | Runs the command with both desktop popups and PC speaker TTS muted (tagged `[TELEGRAM · SILENT]` in terminal) |
-| `/status` | Reports whether JARVIS is currently idle or busy executing a task |
-| *Message while busy* | Automatically injected into the active AgenticBrain run as live mid-execution feedback |
+| `<any message>` | Runs on your PC with desktop popups suppressed (`force_silent_agentic=true`), mirrors status in the PC terminal, and streams updates back to Telegram |
+| `/silent <command>` | Runs with **both** desktop popups and PC speaker TTS muted (`command_mute_voice=true`, tagged `telegram · silent` in the terminal UI) |
+| `/status` | Reports whether JARVIS is idle or busy executing a task |
+| *Message while busy* | Routes directly into the running AgenticBrain task as live mid-execution feedback |
 
-## Status & control {#telegram-status}
+## Status &amp; control {#telegram-status}
 
-```text title="terminal"
-jarvis bot --status      # show live status
-jarvis bot --deactivate  # revoke & offline the bot
+`jarvis bot --status` runs safely while JARVIS is active. `--deactivate` requires JARVIS to be stopped — it calls Telegram's `deleteWebhook` endpoint (`drop_pending_updates=true`) and removes the encrypted token file:
+
+```powershell title="terminal"
+jarvis bot --status
+jarvis bot --deactivate
 ```
+
+:::info icon=terminal
+**Diagnostics:** Run `jarvis doctor` anytime to confirm `RemoteBot:on` under `Integrations → Sessions`.
+:::

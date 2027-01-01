@@ -762,7 +762,7 @@ function buildLlmsTxt(pageResults) {
   const lines = [
     `# ${nav.site.name} (${nav.site.version})`,
     '',
-    '> Open-source autonomous AI operating system for Windows (GPLv3). Four isolated PyQt5 desktop overlays, dual-brain semantic routing, live mid-execution correction, ask_user clarification, ZMQ-enforced HITL gates, privacy-first Proactive Engine, 5-tier local memory with hybrid RAG, Android Termux bridge, and 18,000+ hot-reload MCP tools.',
+    '> Open-source autonomous AI operating system for Windows (GPLv3). Liquid Obsidian PyQt5 overlays with 60fps ScreenCanvas, dual-brain semantic routing with local reflexes and Live Vision Co-Pilot, unified UIA + RapidOCR GUI automation, Deepgram Nova-3 STT and 48kHz Flux TTS with Edge-TTS fallback, Mem0-style unified memory with hybrid RAG, privacy-first Proactive Engine, Android Termux bridge, and hot-reload MCP tools.',
     '',
     `- Website: ${nav.site.baseUrl}/`,
     `- Full Docs (single file): ${nav.site.baseUrl}/llms-full.txt`,

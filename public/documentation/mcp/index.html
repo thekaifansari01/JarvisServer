@@ -4,7 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <title>MCP Integration — JARVIS OS Agent Docs</title>
-<meta name="description" content="Model Context Protocol integration with 18,000+ community servers. Add MCP tools via jarvis mcp CLI or Data/mcp_servers.json with live hot-reload, auto-namespacing as mcp__server__tool, and native Windows npx resolution." />
+<meta name="description" content="JARVIS OS Agent v3.0 Model Context Protocol integration: auto-created Data/mcp_servers.json, live 2-second hot-reload, stdio/HTTP/SSE transports, activity-aware startup timeouts up to 300s, Windows npx resolution, watchdog recovery, and sleep/wake reconnect." />
 <meta name="keywords" content="JARVIS OS Agent, MCP Integration, Windows AI agent, documentation" />
 <meta name="author" content="Kaif Ansari" />
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
@@ -38,7 +38,7 @@
 <meta property="og:site_name" content="JARVIS OS Agent" />
 <meta property="og:locale" content="en_US" />
 <meta property="og:title" content="MCP Integration — JARVIS OS Agent Docs" />
-<meta property="og:description" content="Model Context Protocol integration with 18,000+ community servers. Add MCP tools via jarvis mcp CLI or Data/mcp_servers.json with live hot-reload, auto-namespacing as mcp__server__tool, and native Windows npx resolution." />
+<meta property="og:description" content="JARVIS OS Agent v3.0 Model Context Protocol integration: auto-created Data/mcp_servers.json, live 2-second hot-reload, stdio/HTTP/SSE transports, activity-aware startup timeouts up to 300s, Windows npx resolution, watchdog recovery, and sleep/wake reconnect." />
 <meta property="og:url" content="https://jarvis-os-agent.vercel.app/documentation/mcp" />
 <meta property="og:image" content="https://jarvis-os-agent.vercel.app/screenshots/ui/agent-panel-hero.png" />
 <meta property="og:image:width" content="1200" />
@@ -47,7 +47,7 @@
 <meta name="twitter:site" content="@thekaifansari01" />
 <meta name="twitter:creator" content="@thekaifansari01" />
 <meta name="twitter:title" content="MCP Integration — JARVIS OS Agent Docs" />
-<meta name="twitter:description" content="Model Context Protocol integration with 18,000+ community servers. Add MCP tools via jarvis mcp CLI or Data/mcp_servers.json with live hot-reload, auto-namespacing as mcp__server__tool, and native Windows npx resolution." />
+<meta name="twitter:description" content="JARVIS OS Agent v3.0 Model Context Protocol integration: auto-created Data/mcp_servers.json, live 2-second hot-reload, stdio/HTTP/SSE transports, activity-aware startup timeouts up to 300s, Windows npx resolution, watchdog recovery, and sleep/wake reconnect." />
 <meta name="twitter:image" content="https://jarvis-os-agent.vercel.app/screenshots/ui/agent-panel-hero.png" />
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg' role='img' aria-label='JARVIS Infinity-J'%3E%3Cdefs%3E%3ClinearGradient id='jg1' x1='16' y1='16' x2='496' y2='496' gradientUnits='userSpaceOnUse'%3E%3Cstop offset='0%25' stop-color='%2300f0ff'/%3E%3Cstop offset='52%25' stop-color='%230066ff'/%3E%3Cstop offset='100%25' stop-color='%23a855f7'/%3E%3C/linearGradient%3E%3ClinearGradient id='jg2' x1='496' y1='16' x2='16' y2='496' gradientUnits='userSpaceOnUse'%3E%3Cstop offset='0%25' stop-color='%23a855f7'/%3E%3Cstop offset='52%25' stop-color='%230066ff'/%3E%3Cstop offset='100%25' stop-color='%2300f0ff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M168 24 L348 14 Q298 44 252 60 L204 92 L168 24 Z' fill='url(%23jg1)' fill-rule='evenodd' stroke='rgba(6%2C8%2C18%2C0.55)' stroke-width='1.15' stroke-linejoin='round'/%3E%3Cpath d='M348 14 C338 72 338 176 340 272 L298 232 L298 136 L260 186 L260 92 L302 58 C314 38 330 24 348 14 Z' fill='url(%23jg2)' fill-rule='evenodd' stroke='rgba(6%2C8%2C18%2C0.55)' stroke-width='1.15' stroke-linejoin='round'/%3E%3Cpath d='M172 110 C84 94 12 152 12 232 C12 310 70 350 132 346 C76 330 38 286 38 230 C38 164 98 118 172 110 Z' fill='url(%23jg1)' fill-rule='evenodd' stroke='rgba(6%2C8%2C18%2C0.55)' stroke-width='1.15' stroke-linejoin='round'/%3E%3Cpath d='M128 326 C74 322 46 280 46 230 C46 156 98 112 156 114 C194 115 224 138 258 172 L352 266 C392 306 434 300 456 266 C446 314 402 344 352 328 C316 316 288 288 216 214 C188 186 168 164 146 160 C104 154 78 188 78 230 C78 274 100 308 128 326 Z' fill='url(%23jg2)' fill-rule='evenodd' stroke='rgba(6%2C8%2C18%2C0.55)' stroke-width='1.15' stroke-linejoin='round'/%3E%3Cpath d='M346 114 C420 94 500 150 500 228 C500 302 448 354 386 348 C442 336 476 292 476 228 C476 164 412 122 346 138 L346 168 C402 152 450 184 450 236 C450 290 416 326 370 332 C410 318 432 284 432 236 C432 192 396 170 346 184 Z' fill='url(%23jg1)' fill-rule='evenodd' stroke='rgba(6%2C8%2C18%2C0.55)' stroke-width='1.15' stroke-linejoin='round'/%3E%3Cpath d='M228 234 L256 262 L176 346 C176 392 204 414 234 408 C256 404 260 378 260 342 L260 276 L300 314 L336 342 C332 422 282 478 216 478 C154 478 110 426 108 352 Z' fill='url(%23jg2)' fill-rule='evenodd' stroke='rgba(6%2C8%2C18%2C0.55)' stroke-width='1.15' stroke-linejoin='round'/%3E%3C/svg%3E" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -56,7 +56,7 @@
 <link rel="stylesheet" href="/documentation/css/docs.css" />
 
 <script type="application/ld+json">
-{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://jarvis-os-agent.vercel.app/"},{"@type":"ListItem","position":2,"name":"Documentation","item":"https://jarvis-os-agent.vercel.app/documentation"},{"@type":"ListItem","position":3,"name":"MCP Integration","item":"https://jarvis-os-agent.vercel.app/documentation/mcp"}]},{"@type":"TechArticle","headline":"MCP Integration","description":"Model Context Protocol integration with 18,000+ community servers. Add MCP tools via jarvis mcp CLI or Data/mcp_servers.json with live hot-reload, auto-namespacing as mcp__server__tool, and native Windows npx resolution.","articleSection":"Integrations","url":"https://jarvis-os-agent.vercel.app/documentation/mcp","datePublished":"2026-11-01","dateModified":"2026-12-11","proficiencyLevel":"Intermediate","inLanguage":"en-US","isAccessibleForFree":true,"author":{"@type":"Person","name":"Kaif Ansari","url":"https://github.com/thekaifansari01"}}]}
+{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://jarvis-os-agent.vercel.app/"},{"@type":"ListItem","position":2,"name":"Documentation","item":"https://jarvis-os-agent.vercel.app/documentation"},{"@type":"ListItem","position":3,"name":"MCP Integration","item":"https://jarvis-os-agent.vercel.app/documentation/mcp"}]},{"@type":"TechArticle","headline":"MCP Integration","description":"JARVIS OS Agent v3.0 Model Context Protocol integration: auto-created Data/mcp_servers.json, live 2-second hot-reload, stdio/HTTP/SSE transports, activity-aware startup timeouts up to 300s, Windows npx resolution, watchdog recovery, and sleep/wake reconnect.","articleSection":"Integrations","url":"https://jarvis-os-agent.vercel.app/documentation/mcp","datePublished":"2026-11-01","dateModified":"2027-01-01","proficiencyLevel":"Intermediate","inLanguage":"en-US","isAccessibleForFree":true,"author":{"@type":"Person","name":"Kaif Ansari","url":"https://github.com/thekaifansari01"}}]}
 </script>
 </head>
 <body data-page="mcp" data-brand-state="thinking" data-prev-url="/documentation/memory" data-next-url="/documentation/android" data-raw-md="/documentation/mcp.md">
@@ -87,7 +87,7 @@
       </button>
     </div>
     <div class="topbar-right">
-      <a href="/documentation/changelog" class="topbar-version">v2.0</a>
+      <a href="/documentation/changelog" class="topbar-version">v3.0</a>
       <a href="/llms.txt" class="topbar-link topbar-llm" rel="nofollow" title="AI-friendly documentation index">
         <svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M8 16v-4l2 2 2-2v4M15 14h2"/></svg>
         <span>llms.txt</span>
@@ -161,6 +161,7 @@
       <li><a href="/documentation/typing-popup" data-page="typing-popup"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H9l-5 3V6z"/></svg>Typing Popup</a></li>
       <li><a href="/documentation/stt-popup" data-page="stt-popup"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M8 7v10M16 7v10M4 10v4M20 10v4"/></svg>STT Popup</a></li>
       <li><a href="/documentation/input-popup" data-page="input-popup"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M8 14h8"/></svg>Input Popup</a></li>
+      <li><a href="/documentation/screen-canvas" data-page="screen-canvas"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="8.5" cy="10" r="1"/><circle cx="12" cy="8" r="1"/><circle cx="15.5" cy="10" r="1"/><circle cx="9.5" cy="14.5" r="1"/></svg>Screen Canvas</a></li>
       <li><a href="/documentation/ui-comparison" data-page="ui-comparison"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="8" height="16" rx="1.5"/><rect x="13" y="4" width="8" height="16" rx="1.5"/></svg>UI Comparison</a></li>
     </ul>
   </div>
@@ -230,8 +231,8 @@
             <strong class="breadcrumb-current">MCP Integration</strong>
           </div>
           <div class="breadcrumb-actions">
-            <span class="page-updated">Updated Dec 11, 2026</span>
-            <span class="page-read">~2 min read</span>
+            <span class="page-updated">Updated Jan 1, 2027</span>
+            <span class="page-read">~4 min read</span>
             <a href="/documentation/mcp.md" class="raw-md-btn" target="_blank" rel="noopener nofollow" title="View raw Markdown">
               <svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M8 16v-4l2 2 2-2v4M15 14h2"/></svg>
               <span class="copy-page-label">Raw .md</span>
@@ -244,21 +245,21 @@
         </nav>
 
 <h1 id="mcp">MCP Integration</h1>
-<p class="lead">The Model Context Protocol lets JARVIS plug into 18,000+ community-built tool servers — GitHub, Brave Search, SQLite, Postgres, Notion, Slack, Docker, Puppeteer, and more — via a single JSON file.</p>
+<p class="lead">The Model Context Protocol (MCP) lets JARVIS connect external tool servers — GitHub, Brave Search, SQLite, Postgres, Notion, Slack, Docker, Fetch, Playwright, or your own custom servers — through <code>jarvis mcp</code> commands or <code>Data/mcp_servers.json</code>, with live hot-reload and zero restarts.</p>
 <div class="prereq-box">
-          <svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M3 6l1.5 1.5L7 5M3 12l1.5 1.5L7 11M3 18l1.5 1.5L7 17"/></svg>
-          <div class="prereq-body">
-            <div class="prereq-label">Before you start</div>
-            <ul class="prereq-list">
-              <li><strong>Node.js 18+</strong> (24+ recommended for newest servers)</li>
-              <li><code>pip install mcp</code> completed</li>
-              <li><strong>API keys</strong> only if the chosen MCP server requires them</li>
-            </ul>
-          </div>
-        </div>
+  <svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M3 6l1.5 1.5L7 5M3 12l1.5 1.5L7 11M3 18l1.5 1.5L7 17"/></svg>
+  <div class="prereq-body">
+    <div class="prereq-label">Before you start</div>
+    <ul class="prereq-list">
+      <li><strong>Node.js 18+</strong> for <code>npx</code> servers (auto-installed by <code>install.ps1</code> in user scope without admin rights)</li>
+      <li><strong><code>mcp</code> Python package</strong> (already included in <code>requirements.txt</code>)</li>
+      <li><strong>API keys</strong> only if the specific MCP server requires them</li>
+    </ul>
+  </div>
+</div>
 <h2 id="mcp-how">How it works<a href="#mcp-how" class="anchor" aria-label="Copy link to How it works"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
-<p>When <code>Data/mcp_servers.json</code> exists with valid configs, JARVIS:</p>
-<ul class="bullets"><li>Spawns each configured MCP server as a subprocess</li><li>Performs a JSON-RPC handshake to discover tools</li><li>Converts tool schemas into native function declarations</li><li>Exposes them to the agent as <code>mcp__&lt;server&gt;__&lt;tool&gt;</code></li></ul>
+<p>On startup, <code>MCPManager</code> (<code>core/mcp/MCPManager.py</code>) automatically ensures <code>Data/mcp_servers.json</code> exists. When active servers are configured, JARVIS:</p>
+<ul class="bullets"><li>Connects enabled servers in parallel (<code>ThreadPoolExecutor</code>, up to 6 concurrent workers) over <code>stdio</code>, streamable HTTP, or SSE</li><li>Performs the JSON-RPC handshake and converts discovered schemas (including zero-argument tools) into native AgenticBrain declarations</li><li>Namespaces every external tool cleanly as <code>mcp__&lt;server&gt;__&lt;tool&gt;</code></li><li>Injects a compact <code>&lt;connected_mcp_servers&gt;</code> summary into AgenticBrain and router hints so mentioning <code>mcp</code> or a connected server/tool name routes directly to <code>AGENTIC</code></li><li>Keeps external headless MCP workflows clearly separated from visible desktop <code>gui_controller</code> tasks</li><li>Watches <code>Data/mcp_servers.json</code> every 2 seconds (checking <code>mtime_ns</code> and file size) to hot-reload additions, updates, disables, removals, and retries automatically</li></ul>
 <div class="interactive-widget mcp-builder" data-widget="mcp-builder">
   <div class="widget-head">
     <div>
@@ -291,49 +292,57 @@
     <pre><code data-mcp-code></code></pre>
   </div>
 </div>
-<h2 id="mcp-cli">One-liner CLI & live hot-reload<a href="#mcp-cli" class="anchor" aria-label="Copy link to One-liner CLI &amp; live hot-reload"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
-<p>Add, remove, test, or toggle MCP servers directly from your terminal. If JARVIS is running, changes are hot-reloaded in the background within 2 seconds with zero restarts:</p>
-<div class="code-block"><div class="code-block-header"><span class="code-block-lang"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17l6-6-6-6M12 19h8"/></svg>terminal</span><button type="button" class="code-copy" data-copy-target>Copy</button></div><pre><code># Add an NPX or Python MCP server
-jarvis mcp add everything npx @modelcontextprotocol/server-everything
-
-# Add a server with environment variables
-jarvis mcp add github npx @modelcontextprotocol/server-github -e GITHUB_PERSONAL_ACCESS_TOKEN=ghp_xxx
-
-# List, test, disable, enable, or remove servers live
-jarvis mcp list
-jarvis mcp test everything
-jarvis mcp disable everything
-jarvis mcp enable everything
-jarvis mcp remove everything</code></pre></div>
+<h2 id="mcp-cli">One-liner CLI &amp; live hot-reload<a href="#mcp-cli" class="anchor" aria-label="Copy link to One-liner CLI &amp; live hot-reload"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
+<p>All <code>jarvis mcp</code> commands are safe to run while JARVIS is active. Updates write atomically to <code>Data/mcp_servers.json</code> and hot-reload in the background within roughly 2 seconds:</p>
+<div class="code-block"><div class="code-block-header"><span class="code-block-lang"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17l6-6-6-6M12 19h8"/></svg>terminal</span><button type="button" class="code-copy" data-copy-target>Copy</button></div><pre><code><span class="code-kw">jarvis</span> mcp add everything <span class="code-kw">npx</span> @modelcontextprotocol/server-everything
+<span class="code-kw">jarvis</span> mcp add github <span class="code-kw">npx</span> @modelcontextprotocol/server-github -e GITHUB_PERSONAL_ACCESS_TOKEN=ghp_xxx
+<span class="code-kw">jarvis</span> mcp add remote_docs [https://example.com/mcp/sse](https://example.com/mcp/sse) -H Authorization=<span class="code-str">&quot;Bearer xxx&quot;</span>
+<span class="code-kw">jarvis</span> mcp list
+<span class="code-kw">jarvis</span> mcp test everything
+<span class="code-kw">jarvis</span> mcp test everything --timeout 180
+<span class="code-kw">jarvis</span> mcp disable everything
+<span class="code-kw">jarvis</span> mcp enable everything
+<span class="code-kw">jarvis</span> mcp remove everything</code></pre></div>
+<h3 id="mcp-flags">Supported <code>jarvis mcp add</code> flags<a href="#mcp-flags" class="anchor" aria-label="Copy link to Supported jarvis mcp add flags"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h3>
+<div class="table-wrap"><table class="data-table"><thead><tr><th>Flag</th><th>Applies To</th><th>Purpose</th></tr></thead><tbody><tr><td><code>-e K=V</code> / <code>--env K=V</code></td><td><code>stdio</code></td><td>Passes environment variables to the server subprocess</td></tr><tr><td><code>-H K=V</code> / <code>--header K=V</code></td><td><code>URL</code> (<code>http://</code> / <code>https://</code>)</td><td>Adds HTTP request headers (also accepts <code>K:V</code>)</td></tr><tr><td><code>--cwd &lt;dir&gt;</code></td><td><code>stdio</code></td><td>Sets the working directory for the server command</td></tr><tr><td><code>--timeout &lt;sec&gt;</code></td><td>Both</td><td>Overrides startup handshake timeout (minimum <code>5s</code>)</td></tr><tr><td><code>--call-timeout &lt;sec&gt;</code></td><td>Both</td><td>Overrides per-tool execution timeout (minimum <code>5s</code>)</td></tr><tr><td><code>--max-timeout &lt;sec&gt;</code></td><td>Both</td><td>Overrides maximum activity-aware timeout ceiling (minimum <code>5s</code>)</td></tr><tr><td><code>--</code></td><td>Both</td><td>Stops flag parsing so subsequent tokens pass straight to the server command</td></tr></tbody></table></div>
 <h2 id="mcp-config">JSON configuration example<a href="#mcp-config" class="anchor" aria-label="Copy link to JSON configuration example"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
-<p>You can also edit <code>Data/mcp_servers.json</code> directly (saved changes auto-sync live):</p>
-<div class="code-block"><div class="code-block-header"><span class="code-block-lang"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17l6-6-6-6M12 19h8"/></svg>description</span><button type="button" class="code-copy" data-copy-target>Copy</button></div><pre><code>{
-  &quot;mcpServers&quot;: {
-    &quot;github&quot;: {
-      &quot;command&quot;: &quot;npx&quot;,
-      &quot;args&quot;: [&quot;-y&quot;, &quot;@modelcontextprotocol/server-github&quot;],
-      &quot;env&quot;: {
-        &quot;GITHUB_PERSONAL_ACCESS_TOKEN&quot;: &quot;ghp_xxxxxxxxxxxx&quot;
+<p>You can also edit <code>Data/mcp_servers.json</code> directly:</p>
+<div class="code-block"><div class="code-block-header"><span class="code-block-lang"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M8 13h8M8 17h6"/></svg>Data/mcp_servers.json</span><button type="button" class="code-copy" data-copy-target>Copy</button></div><pre><code>{
+  <span class="code-kw">&quot;mcpServers&quot;:</span> {
+    <span class="code-kw">&quot;github&quot;:</span> {
+      <span class="code-kw">&quot;command&quot;:</span> <span class="code-str">&quot;npx&quot;</span>,
+      <span class="code-kw">&quot;args&quot;:</span> [<span class="code-str">&quot;-y&quot;</span>, <span class="code-str">&quot;@modelcontextprotocol/server-github&quot;</span>],
+      <span class="code-kw">&quot;env&quot;:</span> {
+        <span class="code-kw">&quot;GITHUB_PERSONAL_ACCESS_TOKEN&quot;:</span> <span class="code-str">&quot;ghp_xxxxxxxxxxxx&quot;</span>
       },
-      &quot;call_timeout&quot;: 60
+      <span class="code-kw">&quot;call_timeout&quot;:</span> <span class="code-var">60</span>
     },
-    &quot;sqlite&quot;: {
-      &quot;command&quot;: &quot;npx&quot;,
-      &quot;args&quot;: [&quot;-y&quot;, &quot;@modelcontextprotocol/server-sqlite&quot;, &quot;C:/data/mydb.sqlite&quot;]
+    <span class="code-kw">&quot;sqlite&quot;:</span> {
+      <span class="code-kw">&quot;command&quot;:</span> <span class="code-str">&quot;npx&quot;</span>,
+      <span class="code-kw">&quot;args&quot;:</span> [<span class="code-str">&quot;-y&quot;</span>, <span class="code-str">&quot;@modelcontextprotocol/server-sqlite&quot;</span>, <span class="code-str">&quot;C:/data/mydb.sqlite&quot;</span>]
+    },
+    <span class="code-kw">&quot;remote_docs&quot;:</span> {
+      <span class="code-kw">&quot;url&quot;:</span> <span class="code-str">&quot;[https://example.com/mcp/sse](https://example.com/mcp/sse)&quot;</span>,
+      <span class="code-kw">&quot;headers&quot;:</span> {
+        <span class="code-kw">&quot;Authorization&quot;:</span> <span class="code-str">&quot;Bearer xxxxxxxxxxxx&quot;</span>
+      }
     }
   }
 }</code></pre></div>
-<p>Startup or live hot-reload logs confirm the active tools immediately:</p>
+<p>Confirm live connection and discovered tools with <code>jarvis mcp test &lt;name&gt;</code> or inside <code>Data/logs/jarvis.log</code>:</p>
 <div class="code-block"><div class="code-block-header"><span class="code-block-lang"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17l6-6-6-6M12 19h8"/></svg>terminal</span><button type="button" class="code-copy" data-copy-target>Copy</button></div><pre><code>MCP: server &#39;github&#39; connected (40 tools).
 MCP: server &#39;sqlite&#39; connected (6 tools).
 MCP: ready with 46 tools from 2 servers.</code></pre></div>
+<h2 id="mcp-timeouts">Activity-aware timeouts, recovery &amp; diagnostics<a href="#mcp-timeouts" class="anchor" aria-label="Copy link to Activity-aware timeouts, recovery &amp; diagnostics"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
+<ul class="bullets"><li><strong>First-launch package downloads:</strong> For <code>npx</code>, <code>uvx</code>, <code>npm</code>, <code>pnpm</code>, <code>bunx</code>, <code>yarn</code>, and <code>uv</code> servers, JARVIS uses an activity-aware startup timeout (up to <code>300s</code>) so initial binary/package downloads do not falsely abort. <code>jarvis mcp test &lt;name&gt;</code> streams live progress timestamps as the server initializes.</li><li><strong>Playwright tip:</strong> When adding a Playwright MCP server, pass <code>--browser msedge</code> or <code>--browser chrome</code> to reuse an installed browser instead of downloading Chromium.</li><li><strong>Watchdog &amp; sleep/wake recovery:</strong> <code>ServiceWatchdog</code> tracks <code>is_alive()</code> and <code>is_ready()</code>, and <code>BackgroundServices.recover_after_sleep()</code> triggers <code>mcp_manager.recover()</code> after Windows resumes from sleep to reconnect any dropped servers.</li><li><strong>Error detection:</strong> Both <code>ToolBridge</code> and <code>AgenticBrain</code> inspect structured and text-formatted MCP errors so silent server failures surface cleanly as <code>[ERROR] [MCP:&lt;server&gt;]</code> observations.</li><li><strong>Quick check:</strong> Run <code>jarvis doctor</code> to validate <code>Data/mcp_servers.json</code> JSON syntax and active/enabled counts.</li></ul>
 <h2 id="mcp-windows">Native Windows resolution<a href="#mcp-windows" class="anchor" aria-label="Copy link to Native Windows resolution"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
-<div class="callout info"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 16v-4M12 8h.01"/></svg><div class="callout-body"><p>JARVIS automatically resolves <code>npx</code> shims on Windows directly to <code>node.exe</code> + <code>npx-cli.js</code> and injects <code>-y</code> automatically — no <code>cmd /c</code> wrapper needed.</p></div></div>
+<div class="callout info"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 16v-4M12 8h.01"/></svg><div class="callout-body"><p>JARVIS resolves Windows <code>npx</code> shims directly for smooth subprocess handling without extra manual wrappers. If a server fails to launch, run <code>jarvis mcp test &lt;name&gt;</code> to see the exact live stderr progress and error line.</p></div></div>
 <h2 id="mcp-popular">Popular servers<a href="#mcp-popular" class="anchor" aria-label="Copy link to Popular servers"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
-<div class="table-wrap"><table class="data-table"><thead><tr><th>Server</th><th>What it adds</th><th>API key?</th></tr></thead><tbody><tr><td>GitHub</td><td>Repos, issues, PRs, search</td><td>Personal access token</td></tr><tr><td>Brave Search</td><td>Web, news, local search</td><td>Free tier (2k/mo)</td></tr><tr><td>SQLite</td><td>Natural-language DB queries</td><td>None</td></tr><tr><td>Postgres</td><td>DB queries on live databases</td><td>Connection string</td></tr><tr><td>Notion</td><td>Pages, databases, comments</td><td>Integration token</td></tr><tr><td>Slack</td><td>Channels, messages, users</td><td>Bot token</td></tr><tr><td>Docker</td><td>Container lifecycle</td><td>None</td></tr><tr><td>Puppeteer</td><td>Headless browser automation</td><td>None</td></tr><tr><td>Fetch</td><td>URL fetch + readability</td><td>None</td></tr></tbody></table></div>
-<div class="callout info"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 16v-4M12 8h.01"/></svg><div class="callout-body"><p><strong>Skip redundant servers.</strong> Filesystem MCP overlaps with native <code>file_operations</code>. Memory MCP overlaps with the built-in 5-tier memory. Puppeteer overlaps with <code>gui_controller</code>. Only add servers that introduce net-new capabilities.</p></div></div>
+<div class="table-wrap"><table class="data-table"><thead><tr><th>Server</th><th>What it adds</th><th>API key?</th></tr></thead><tbody><tr><td>GitHub</td><td>Repos, issues, PRs, code search</td><td>Personal access token</td></tr><tr><td>Brave Search</td><td>Web, news, and local search</td><td>Server API key</td></tr><tr><td>SQLite</td><td>Natural-language SQLite queries</td><td>None</td></tr><tr><td>Postgres</td><td>Queries against live Postgres databases</td><td>Connection string</td></tr><tr><td>Notion</td><td>Pages, databases, and comments</td><td>Integration token</td></tr><tr><td>Slack</td><td>Channels, messages, and users</td><td>Bot token</td></tr><tr><td>Docker</td><td>Container lifecycle operations</td><td>None</td></tr><tr><td>Playwright</td><td>Headless browser workflows</td><td>None</td></tr><tr><td>Fetch</td><td>URL fetching and content extraction</td><td>None</td></tr></tbody></table></div>
+<div class="callout info"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 16v-4M12 8h.01"/></svg><div class="callout-body"><p><strong>Avoid overlapping servers.</strong> Built-in native tools already cover local file access (<code>file_operations</code>), personal memory (<code>memory_actions</code> + hybrid RAG), and visible desktop automation (<code>gui_controller</code>). Add MCP servers for external platforms or headless workflows that add net-new capabilities.</p></div></div>
 <h2 id="mcp-disable">Disabling MCP<a href="#mcp-disable" class="anchor" aria-label="Copy link to Disabling MCP"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
-<p>MCP is <strong>opt-in by design</strong>. Delete <code>Data/mcp_servers.json</code> or set it to <code>{ &quot;mcpServers&quot;: {} }</code>. JARVIS boots identically to the pre-MCP version with zero overhead.</p>
+<p>MCP is opt-in and runs in standby with minimal overhead when no active servers are configured. Because <code>MCPManager</code> recreates a missing <code>Data/mcp_servers.json</code> automatically during hot-reload watching, disable servers using either:</p>
+<ul class="bullets"><li><code>jarvis mcp disable &lt;name&gt;</code> (adds <code>&quot;disabled&quot;: true</code> without deleting config)</li><li><code>jarvis mcp remove &lt;name&gt;</code> or setting <code>Data/mcp_servers.json</code> to <code>{ &quot;mcpServers&quot;: {} }</code></li></ul>
 
         <div class="feedback-bar" data-feedback="mcp">
           <div class="feedback-main">
@@ -367,7 +376,9 @@ MCP: ready with 46 tools from 2 servers.</code></pre></div>
     <ul id="tocList">
       <li><a href="#mcp-how" data-id="mcp-how">How it works</a></li>
       <li><a href="#mcp-cli" data-id="mcp-cli">One-liner CLI &amp; live hot-reload</a></li>
+      <li><a href="#mcp-flags" data-id="mcp-flags" class="toc-h3">Supported jarvis mcp add flags</a></li>
       <li><a href="#mcp-config" data-id="mcp-config">JSON configuration example</a></li>
+      <li><a href="#mcp-timeouts" data-id="mcp-timeouts">Activity-aware timeouts, recovery &amp; diagnostics</a></li>
       <li><a href="#mcp-windows" data-id="mcp-windows">Native Windows resolution</a></li>
       <li><a href="#mcp-popular" data-id="mcp-popular">Popular servers</a></li>
       <li><a href="#mcp-disable" data-id="mcp-disable">Disabling MCP</a></li>
@@ -421,7 +432,9 @@ MCP: ready with 46 tools from 2 servers.</code></pre></div>
   <div class="toc-sheet-list" id="tocSheetList">
     <a href="#mcp-how" data-id="mcp-how">How it works</a>
     <a href="#mcp-cli" data-id="mcp-cli">One-liner CLI &amp; live hot-reload</a>
+    <a href="#mcp-flags" data-id="mcp-flags" class="toc-h3">Supported jarvis mcp add flags</a>
     <a href="#mcp-config" data-id="mcp-config">JSON configuration example</a>
+    <a href="#mcp-timeouts" data-id="mcp-timeouts">Activity-aware timeouts, recovery &amp; diagnostics</a>
     <a href="#mcp-windows" data-id="mcp-windows">Native Windows resolution</a>
     <a href="#mcp-popular" data-id="mcp-popular">Popular servers</a>
     <a href="#mcp-disable" data-id="mcp-disable">Disabling MCP</a>

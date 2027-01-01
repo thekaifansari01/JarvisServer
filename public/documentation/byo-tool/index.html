@@ -4,7 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <title>Bring Your Own Tool — JARVIS OS Agent Docs</title>
-<meta name="description" content="Two ways to extend JARVIS: MCP servers via Data/mcp_servers.json or jarvis mcp CLI with hot-reload, or native tools by editing get_native_tools() in Prompts.py and handlers in executor.py." />
+<meta name="description" content="Extend JARVIS OS Agent v3.0 via hot-reload MCP servers (Data/mcp_servers.json or jarvis mcp add with timeout flags) or native Python tools registered in Prompts.py and TOOL_REGISTRY in core/brain/executor.py." />
 <meta name="keywords" content="JARVIS OS Agent, Bring Your Own Tool, Windows AI agent, documentation" />
 <meta name="author" content="Kaif Ansari" />
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
@@ -38,7 +38,7 @@
 <meta property="og:site_name" content="JARVIS OS Agent" />
 <meta property="og:locale" content="en_US" />
 <meta property="og:title" content="Bring Your Own Tool — JARVIS OS Agent Docs" />
-<meta property="og:description" content="Two ways to extend JARVIS: MCP servers via Data/mcp_servers.json or jarvis mcp CLI with hot-reload, or native tools by editing get_native_tools() in Prompts.py and handlers in executor.py." />
+<meta property="og:description" content="Extend JARVIS OS Agent v3.0 via hot-reload MCP servers (Data/mcp_servers.json or jarvis mcp add with timeout flags) or native Python tools registered in Prompts.py and TOOL_REGISTRY in core/brain/executor.py." />
 <meta property="og:url" content="https://jarvis-os-agent.vercel.app/documentation/byo-tool" />
 <meta property="og:image" content="https://jarvis-os-agent.vercel.app/screenshots/ui/agent-panel-hero.png" />
 <meta property="og:image:width" content="1200" />
@@ -47,7 +47,7 @@
 <meta name="twitter:site" content="@thekaifansari01" />
 <meta name="twitter:creator" content="@thekaifansari01" />
 <meta name="twitter:title" content="Bring Your Own Tool — JARVIS OS Agent Docs" />
-<meta name="twitter:description" content="Two ways to extend JARVIS: MCP servers via Data/mcp_servers.json or jarvis mcp CLI with hot-reload, or native tools by editing get_native_tools() in Prompts.py and handlers in executor.py." />
+<meta name="twitter:description" content="Extend JARVIS OS Agent v3.0 via hot-reload MCP servers (Data/mcp_servers.json or jarvis mcp add with timeout flags) or native Python tools registered in Prompts.py and TOOL_REGISTRY in core/brain/executor.py." />
 <meta name="twitter:image" content="https://jarvis-os-agent.vercel.app/screenshots/ui/agent-panel-hero.png" />
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg' role='img' aria-label='JARVIS Infinity-J'%3E%3Cdefs%3E%3ClinearGradient id='jg1' x1='16' y1='16' x2='496' y2='496' gradientUnits='userSpaceOnUse'%3E%3Cstop offset='0%25' stop-color='%2300f0ff'/%3E%3Cstop offset='52%25' stop-color='%230066ff'/%3E%3Cstop offset='100%25' stop-color='%23a855f7'/%3E%3C/linearGradient%3E%3ClinearGradient id='jg2' x1='496' y1='16' x2='16' y2='496' gradientUnits='userSpaceOnUse'%3E%3Cstop offset='0%25' stop-color='%23a855f7'/%3E%3Cstop offset='52%25' stop-color='%230066ff'/%3E%3Cstop offset='100%25' stop-color='%2300f0ff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M168 24 L348 14 Q298 44 252 60 L204 92 L168 24 Z' fill='url(%23jg1)' fill-rule='evenodd' stroke='rgba(6%2C8%2C18%2C0.55)' stroke-width='1.15' stroke-linejoin='round'/%3E%3Cpath d='M348 14 C338 72 338 176 340 272 L298 232 L298 136 L260 186 L260 92 L302 58 C314 38 330 24 348 14 Z' fill='url(%23jg2)' fill-rule='evenodd' stroke='rgba(6%2C8%2C18%2C0.55)' stroke-width='1.15' stroke-linejoin='round'/%3E%3Cpath d='M172 110 C84 94 12 152 12 232 C12 310 70 350 132 346 C76 330 38 286 38 230 C38 164 98 118 172 110 Z' fill='url(%23jg1)' fill-rule='evenodd' stroke='rgba(6%2C8%2C18%2C0.55)' stroke-width='1.15' stroke-linejoin='round'/%3E%3Cpath d='M128 326 C74 322 46 280 46 230 C46 156 98 112 156 114 C194 115 224 138 258 172 L352 266 C392 306 434 300 456 266 C446 314 402 344 352 328 C316 316 288 288 216 214 C188 186 168 164 146 160 C104 154 78 188 78 230 C78 274 100 308 128 326 Z' fill='url(%23jg2)' fill-rule='evenodd' stroke='rgba(6%2C8%2C18%2C0.55)' stroke-width='1.15' stroke-linejoin='round'/%3E%3Cpath d='M346 114 C420 94 500 150 500 228 C500 302 448 354 386 348 C442 336 476 292 476 228 C476 164 412 122 346 138 L346 168 C402 152 450 184 450 236 C450 290 416 326 370 332 C410 318 432 284 432 236 C432 192 396 170 346 184 Z' fill='url(%23jg1)' fill-rule='evenodd' stroke='rgba(6%2C8%2C18%2C0.55)' stroke-width='1.15' stroke-linejoin='round'/%3E%3Cpath d='M228 234 L256 262 L176 346 C176 392 204 414 234 408 C256 404 260 378 260 342 L260 276 L300 314 L336 342 C332 422 282 478 216 478 C154 478 110 426 108 352 Z' fill='url(%23jg2)' fill-rule='evenodd' stroke='rgba(6%2C8%2C18%2C0.55)' stroke-width='1.15' stroke-linejoin='round'/%3E%3C/svg%3E" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -56,7 +56,7 @@
 <link rel="stylesheet" href="/documentation/css/docs.css" />
 
 <script type="application/ld+json">
-{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://jarvis-os-agent.vercel.app/"},{"@type":"ListItem","position":2,"name":"Documentation","item":"https://jarvis-os-agent.vercel.app/documentation"},{"@type":"ListItem","position":3,"name":"Bring Your Own Tool","item":"https://jarvis-os-agent.vercel.app/documentation/byo-tool"}]},{"@type":"TechArticle","headline":"Bring Your Own Tool","description":"Two ways to extend JARVIS: MCP servers via Data/mcp_servers.json or jarvis mcp CLI with hot-reload, or native tools by editing get_native_tools() in Prompts.py and handlers in executor.py.","articleSection":"Guides","url":"https://jarvis-os-agent.vercel.app/documentation/byo-tool","datePublished":"2026-11-01","dateModified":"2026-11-07","proficiencyLevel":"Advanced","inLanguage":"en-US","isAccessibleForFree":true,"author":{"@type":"Person","name":"Kaif Ansari","url":"https://github.com/thekaifansari01"}}]}
+{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://jarvis-os-agent.vercel.app/"},{"@type":"ListItem","position":2,"name":"Documentation","item":"https://jarvis-os-agent.vercel.app/documentation"},{"@type":"ListItem","position":3,"name":"Bring Your Own Tool","item":"https://jarvis-os-agent.vercel.app/documentation/byo-tool"}]},{"@type":"TechArticle","headline":"Bring Your Own Tool","description":"Extend JARVIS OS Agent v3.0 via hot-reload MCP servers (Data/mcp_servers.json or jarvis mcp add with timeout flags) or native Python tools registered in Prompts.py and TOOL_REGISTRY in core/brain/executor.py.","articleSection":"Guides","url":"https://jarvis-os-agent.vercel.app/documentation/byo-tool","datePublished":"2026-11-01","dateModified":"2027-01-01","proficiencyLevel":"Advanced","inLanguage":"en-US","isAccessibleForFree":true,"author":{"@type":"Person","name":"Kaif Ansari","url":"https://github.com/thekaifansari01"}}]}
 </script>
 </head>
 <body data-page="byo-tool" data-brand-state="thinking" data-prev-url="/documentation/custom-prompt" data-next-url="/documentation/data-model" data-raw-md="/documentation/byo-tool.md">
@@ -87,7 +87,7 @@
       </button>
     </div>
     <div class="topbar-right">
-      <a href="/documentation/changelog" class="topbar-version">v2.0</a>
+      <a href="/documentation/changelog" class="topbar-version">v3.0</a>
       <a href="/llms.txt" class="topbar-link topbar-llm" rel="nofollow" title="AI-friendly documentation index">
         <svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M8 16v-4l2 2 2-2v4M15 14h2"/></svg>
         <span>llms.txt</span>
@@ -161,6 +161,7 @@
       <li><a href="/documentation/typing-popup" data-page="typing-popup"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H9l-5 3V6z"/></svg>Typing Popup</a></li>
       <li><a href="/documentation/stt-popup" data-page="stt-popup"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M8 7v10M16 7v10M4 10v4M20 10v4"/></svg>STT Popup</a></li>
       <li><a href="/documentation/input-popup" data-page="input-popup"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M8 14h8"/></svg>Input Popup</a></li>
+      <li><a href="/documentation/screen-canvas" data-page="screen-canvas"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="8.5" cy="10" r="1"/><circle cx="12" cy="8" r="1"/><circle cx="15.5" cy="10" r="1"/><circle cx="9.5" cy="14.5" r="1"/></svg>Screen Canvas</a></li>
       <li><a href="/documentation/ui-comparison" data-page="ui-comparison"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="8" height="16" rx="1.5"/><rect x="13" y="4" width="8" height="16" rx="1.5"/></svg>UI Comparison</a></li>
     </ul>
   </div>
@@ -230,8 +231,8 @@
             <strong class="breadcrumb-current">Bring Your Own Tool</strong>
           </div>
           <div class="breadcrumb-actions">
-            <span class="page-updated">Updated Nov 7, 2026</span>
-            <span class="page-read">~6 min read</span>
+            <span class="page-updated">Updated Jan 1, 2027</span>
+            <span class="page-read">~5 min read</span>
             <a href="/documentation/byo-tool.md" class="raw-md-btn" target="_blank" rel="noopener nofollow" title="View raw Markdown">
               <svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M8 16v-4l2 2 2-2v4M15 14h2"/></svg>
               <span class="copy-page-label">Raw .md</span>
@@ -244,141 +245,94 @@
         </nav>
 
 <h1 id="byo-tool">Bring Your Own Tool</h1>
-<p class="lead">JARVIS supports two distinct paths for adding new capabilities. <strong>MCP is the recommended path</strong> — zero code changes, live hot-reload, and no restart. Native tools require editing two Python files but give deeper access to JARVIS internals.</p>
+<p class="lead">JARVIS gives you two ways to add new capabilities. <strong>MCP is the recommended default</strong> — zero Python edits, isolated subprocesses, and 2-second live hot-reload. Write a <strong>native tool</strong> only when you need direct access to JARVIS runtime internals (memory, ZMQ HITL cards, overlays, or zero-IPC latency).</p>
 <div class="prereq-box">
-          <svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M3 6l1.5 1.5L7 5M3 12l1.5 1.5L7 11M3 18l1.5 1.5L7 17"/></svg>
-          <div class="prereq-body">
-            <div class="prereq-label">Before you start</div>
-            <ul class="prereq-list">
-              <li><strong>For MCP:</strong> Node.js 18+ and <code>pip install mcp</code></li>
-              <li><strong>For native:</strong> Python 3.10+ and JARVIS installed</li>
-              <li>Basic familiarity with JSON</li>
-            </ul>
-          </div>
-        </div>
+  <svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M3 6l1.5 1.5L7 5M3 12l1.5 1.5L7 11M3 18l1.5 1.5L7 17"/></svg>
+  <div class="prereq-body">
+    <div class="prereq-label">Before you start</div>
+    <ul class="prereq-list">
+      <li><strong>For MCP:</strong> Node.js 18+ for <code>npx</code> servers (<code>mcp</code> is already included in <code>requirements.txt</code>)</li>
+      <li><strong>For native tools:</strong> Python 3.11 (64-bit) and JARVIS source checkout</li>
+      <li>Basic familiarity with JSON (and Python for native tools)</li>
+    </ul>
+  </div>
+</div>
 <h2 id="byo-tool-which-path">Which path should you pick?<a href="#byo-tool-which-path" class="anchor" aria-label="Copy link to Which path should you pick?"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
-<div class="table-wrap"><table class="data-table"><thead><tr><th>Scenario</th><th>Recommended</th><th>Why</th></tr></thead><tbody><tr><td>Wrap an API, CLI, or database</td><td><strong>MCP</strong></td><td>Zero code changes, hot-reload, community-maintained servers exist</td></tr><tr><td>Reuse existing Node/Python MCP server</td><td><strong>MCP</strong></td><td>Plug in via JSON or CLI in 10 seconds</td></tr><tr><td>Access JARVIS internals (memory, session, HITL)</td><td><strong>Native</strong></td><td>MCP tools run in isolated subprocess and cannot touch JARVIS state</td></tr><tr><td>Extremely low latency tool (<100ms)</td><td><strong>Native</strong></td><td>MCP adds IPC overhead per call</td></tr><tr><td>Reversible, stateless operation</td><td><strong>MCP</strong></td><td>Simplest to build and maintain</td></tr></tbody></table></div>
-<p>If unsure, start with MCP. Only write a native tool when MCP genuinely does not fit.</p>
+<div class="table-wrap"><table class="data-table"><thead><tr><th>Scenario</th><th>Recommended</th><th>Why</th></tr></thead><tbody><tr><td>Wrap an API, database, SaaS, or CLI</td><td><strong>MCP</strong></td><td>Zero core edits, live hot-reload, reusable ecosystem</td></tr><tr><td>Reuse an existing Node/Python MCP server</td><td><strong>MCP</strong></td><td>One CLI command or JSON block</td></tr><tr><td>Access internal state (ZMQ HITL, overlays, session objects)</td><td><strong>Native</strong></td><td>Runs inside JARVIS's process space</td></tr><tr><td>Tight visual/UI coupling (like <code>gui_controller</code> or <code>screen_canvas</code>)</td><td><strong>Native</strong></td><td>Shares window handles and overlay transport</td></tr></tbody></table></div>
 <h2 id="byo-tool-mcp">Adding an MCP tool (recommended)<a href="#byo-tool-mcp" class="anchor" aria-label="Copy link to Adding an MCP tool (recommended)"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
-<p>MCP tools are external servers that JARVIS spawns as subprocesses. They speak the Model Context Protocol over stdio, SSE, or streamable HTTP. JARVIS exposes every discovered tool to the AgenticBrain as <code>mcp__&lt;server_name&gt;__&lt;tool_name&gt;</code>.</p>
-<h3 id="method-1-cli-fastest">Method 1 — CLI (fastest)<a href="#method-1-cli-fastest" class="anchor" aria-label="Copy link to Method 1 — CLI (fastest)"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h3>
-<p>Run these commands from any terminal. If JARVIS is running, changes hot-reload within 2 seconds with zero restart:</p>
-<div class="code-block"><div class="code-block-header"><span class="code-block-lang"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17l6-6-6-6M12 19h8"/></svg>terminal</span><button type="button" class="code-copy" data-copy-target>Copy</button></div><pre><code>jarvis mcp add everything npx @modelcontextprotocol/server-everything
-jarvis mcp add github npx @modelcontextprotocol/server-github -e GITHUB_PERSONAL_ACCESS_TOKEN=ghp_xxx
-jarvis mcp add remote_docs https://example.com/mcp/sse -H Authorization=&quot;Bearer xxx&quot;
-jarvis mcp list
-jarvis mcp test github
-jarvis mcp disable github
-jarvis mcp enable github
-jarvis mcp remove github</code></pre></div>
+<p><code>MCPManager</code> auto-creates <code>Data/mcp_servers.json</code> on first launch, connects servers in parallel over <code>stdio</code>, streamable HTTP, or SSE, and exposes every discovered tool (including zero-argument tools) to AgenticBrain as <code>mcp__&lt;server&gt;__&lt;tool&gt;</code>.</p>
+<h3 id="method-1-cli-live-hot-reload">Method 1 — CLI (live hot-reload)<a href="#method-1-cli-live-hot-reload" class="anchor" aria-label="Copy link to Method 1 — CLI (live hot-reload)"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h3>
+<div class="code-block"><div class="code-block-header"><span class="code-block-lang"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17l6-6-6-6M12 19h8"/></svg>terminal</span><button type="button" class="code-copy" data-copy-target>Copy</button></div><pre><code><span class="code-kw">jarvis</span> mcp add everything <span class="code-kw">npx</span> @modelcontextprotocol/server-everything
+<span class="code-kw">jarvis</span> mcp add github <span class="code-kw">npx</span> @modelcontextprotocol/server-github -e GITHUB_PERSONAL_ACCESS_TOKEN=ghp_xxx
+<span class="code-kw">jarvis</span> mcp add remote_docs [https://example.com/mcp/sse](https://example.com/mcp/sse) -H Authorization=<span class="code-str">&quot;Bearer xxx&quot;</span>
+<span class="code-kw">jarvis</span> mcp list
+<span class="code-kw">jarvis</span> mcp test github --timeout 180
+<span class="code-kw">jarvis</span> mcp disable github
+<span class="code-kw">jarvis</span> mcp enable github
+<span class="code-kw">jarvis</span> mcp remove github</code></pre></div>
 <h3 id="cli-flags-reference">CLI flags reference<a href="#cli-flags-reference" class="anchor" aria-label="Copy link to CLI flags reference"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h3>
-<div class="table-wrap"><table class="data-table"><thead><tr><th>Flag</th><th>Purpose</th><th>Applies to</th></tr></thead><tbody><tr><td><code>-e KEY=VALUE</code> / <code>--env KEY=VALUE</code></td><td>Inject environment variable into subprocess</td><td>stdio servers</td></tr><tr><td><code>-H Key=Value</code> / <code>--header Key=Value</code></td><td>HTTP header for remote server</td><td>URL servers</td></tr><tr><td><code>--cwd PATH</code></td><td>Working directory for subprocess</td><td>stdio servers</td></tr><tr><td><code>--timeout SECONDS</code></td><td>Call timeout override</td><td>All</td></tr><tr><td><code>--</code></td><td>Separator before command args that look like flags</td><td>stdio servers</td></tr></tbody></table></div>
-<h3 id="method-2-edit-json-directly">Method 2 — Edit JSON directly<a href="#method-2-edit-json-directly" class="anchor" aria-label="Copy link to Method 2 — Edit JSON directly"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h3>
-<p>Edit <code>Data/mcp_servers.json</code>. Saved changes auto-hot-reload in background:</p>
-<div class="code-block"><div class="code-block-header"><span class="code-block-lang"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17l6-6-6-6M12 19h8"/></svg>description</span><button type="button" class="code-copy" data-copy-target>Copy</button></div><pre><code>{
-  &quot;mcpServers&quot;: {
-    &quot;github&quot;: {
-      &quot;command&quot;: &quot;npx&quot;,
-      &quot;args&quot;: [&quot;-y&quot;, &quot;@modelcontextprotocol/server-github&quot;],
-      &quot;env&quot;: {
-        &quot;GITHUB_PERSONAL_ACCESS_TOKEN&quot;: &quot;ghp_xxxxxxxxxxxx&quot;
+<div class="table-wrap"><table class="data-table"><thead><tr><th>Flag</th><th>Purpose</th><th>Applies to</th></tr></thead><tbody><tr><td><code>-e K=V</code> / <code>--env K=V</code></td><td>Passes environment variable to subprocess</td><td><code>stdio</code> servers</td></tr><tr><td><code>-H K=V</code> / <code>--header K=V</code></td><td>Passes HTTP header (also accepts <code>K:V</code>)</td><td>URL servers</td></tr><tr><td><code>--cwd &lt;dir&gt;</code></td><td>Working directory for subprocess</td><td><code>stdio</code> servers</td></tr><tr><td><code>--timeout &lt;sec&gt;</code></td><td>Startup handshake timeout override (min <code>5s</code>)</td><td>All</td></tr><tr><td><code>--call-timeout &lt;sec&gt;</code></td><td>Per-tool execution timeout override (min <code>5s</code>)</td><td>All</td></tr><tr><td><code>--max-timeout &lt;sec&gt;</code></td><td>Activity-aware timeout ceiling (min <code>5s</code>; defaults allow up to <code>300s</code> for <code>npx</code>/<code>uvx</code> first-run downloads)</td><td>All</td></tr><tr><td><code>--</code></td><td>Separator before server args that start with <code>-</code></td><td>All</td></tr></tbody></table></div>
+<h3 id="method-2-edit-datamcpserversjson">Method 2 — Edit <code>Data/mcp_servers.json</code><a href="#method-2-edit-datamcpserversjson" class="anchor" aria-label="Copy link to Method 2 — Edit Data/mcp_servers.json"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h3>
+<p>Changes written directly to <code>Data/mcp_servers.json</code> hot-reload automatically within roughly 2 seconds:</p>
+<div class="code-block"><div class="code-block-header"><span class="code-block-lang"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M8 13h8M8 17h6"/></svg>Data/mcp_servers.json</span><button type="button" class="code-copy" data-copy-target>Copy</button></div><pre><code>{
+  <span class="code-kw">&quot;mcpServers&quot;:</span> {
+    <span class="code-kw">&quot;github&quot;:</span> {
+      <span class="code-kw">&quot;command&quot;:</span> <span class="code-str">&quot;npx&quot;</span>,
+      <span class="code-kw">&quot;args&quot;:</span> [<span class="code-str">&quot;-y&quot;</span>, <span class="code-str">&quot;@modelcontextprotocol/server-github&quot;</span>],
+      <span class="code-kw">&quot;env&quot;:</span> {
+        <span class="code-kw">&quot;GITHUB_PERSONAL_ACCESS_TOKEN&quot;:</span> <span class="code-str">&quot;ghp_xxxxxxxxxxxx&quot;</span>
       },
-      &quot;timeout&quot;: 60
+      <span class="code-kw">&quot;call_timeout&quot;:</span> <span class="code-var">60</span>
     },
-    &quot;sqlite&quot;: {
-      &quot;command&quot;: &quot;npx&quot;,
-      &quot;args&quot;: [&quot;-y&quot;, &quot;@modelcontextprotocol/server-sqlite&quot;, &quot;C:/data/mydb.sqlite&quot;]
-    },
-    &quot;brave_search&quot;: {
-      &quot;command&quot;: &quot;npx&quot;,
-      &quot;args&quot;: [&quot;-y&quot;, &quot;@modelcontextprotocol/server-brave-search&quot;],
-      &quot;env&quot;: {
-        &quot;BRAVE_API_KEY&quot;: &quot;BSAxxxxxxxxxx&quot;
+    <span class="code-kw">&quot;remote_docs&quot;:</span> {
+      <span class="code-kw">&quot;url&quot;:</span> <span class="code-str">&quot;[https://example.com/mcp/sse](https://example.com/mcp/sse)&quot;</span>,
+      <span class="code-kw">&quot;headers&quot;:</span> {
+        <span class="code-kw">&quot;Authorization&quot;:</span> <span class="code-str">&quot;Bearer xxx&quot;</span>
       }
     },
-    &quot;remote_docs&quot;: {
-      &quot;url&quot;: &quot;https://example.com/mcp/sse&quot;,
-      &quot;headers&quot;: {
-        &quot;Authorization&quot;: &quot;Bearer xxx&quot;
-      }
-    },
-    &quot;disabled_server&quot;: {
-      &quot;command&quot;: &quot;npx&quot;,
-      &quot;args&quot;: [&quot;-y&quot;, &quot;some-mcp-server&quot;],
-      &quot;disabled&quot;: true
+    <span class="code-kw">&quot;disabled_server&quot;:</span> {
+      <span class="code-kw">&quot;command&quot;:</span> <span class="code-str">&quot;npx&quot;</span>,
+      <span class="code-kw">&quot;args&quot;:</span> [<span class="code-str">&quot;-y&quot;</span>, <span class="code-str">&quot;some-mcp-server&quot;</span>],
+      <span class="code-kw">&quot;disabled&quot;:</span> <span class="code-fn">true</span>
     }
   }
 }</code></pre></div>
-<h3 id="config-field-reference">Config field reference<a href="#config-field-reference" class="anchor" aria-label="Copy link to Config field reference"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h3>
-<div class="table-wrap"><table class="data-table"><thead><tr><th>Field</th><th>Type</th><th>Required</th><th>Notes</th></tr></thead><tbody><tr><td><code>command</code></td><td>string</td><td>Yes for stdio</td><td>Binary to spawn (e.g., <code>npx</code>, <code>python</code>, <code>uvx</code>)</td></tr><tr><td><code>args</code></td><td>array</td><td>No</td><td>Arguments passed to command</td></tr><tr><td><code>env</code></td><td>object</td><td>No</td><td>Environment variables for subprocess</td></tr><tr><td><code>url</code></td><td>string</td><td>Yes for HTTP/SSE</td><td>Remote server URL (overrides command)</td></tr><tr><td><code>headers</code></td><td>object</td><td>No</td><td>HTTP headers (only for URL servers)</td></tr><tr><td><code>cwd</code></td><td>string</td><td>No</td><td>Working directory for subprocess</td></tr><tr><td><code>timeout</code></td><td>integer</td><td>No</td><td>Call timeout in seconds, default 30</td></tr><tr><td><code>disabled</code></td><td>boolean</td><td>No</td><td>Set <code>true</code> to skip loading</td></tr></tbody></table></div>
 <h3 id="what-happens-under-the-hood">What happens under the hood<a href="#what-happens-under-the-hood" class="anchor" aria-label="Copy link to What happens under the hood"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h3>
-<ol class="steps"><li><strong>Startup or hot-reload</strong> — <code>MCPManager</code> reads <code>Data/mcp_servers.json</code></li><li><strong>Spawn subprocess</strong> — each server runs in its own isolated process via <code>MCPClient</code> + <code>AsyncBridge</code></li><li><strong>JSON-RPC handshake</strong> — <code>initialize</code> then <code>tools/list</code> discovers schemas</li><li><strong>Schema conversion</strong> — each MCP tool becomes a Gemini <code>FunctionDeclaration</code></li><li><strong>Namespacing</strong> — exposed to the LLM as <code>mcp__&lt;server&gt;__&lt;tool&gt;</code></li><li><strong>Runtime dispatch</strong> — when the agent calls an <code>mcp__</code> tool, the executor routes it through <code>MCPManager</code> to the correct server</li></ol>
-<div class="callout success"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9 12l2 2 4-4"/></svg><div class="callout-body"><p><strong>Zero restart required.</strong> <code>MCPWatcher</code> polls the config file <code>mtime</code> and hot-loads or unloads servers within ~2 seconds. You can add, remove, enable, or disable servers while JARVIS is running.</p></div></div>
-<div class="callout warning"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0zM12 9v4M12 17h.01"/></svg><div class="callout-body"><p><strong>Windows npx resolution.</strong> JARVIS auto-resolves <code>npx</code> shims to <code>node.exe</code> + <code>npx-cli.js</code> and injects <code>-y</code> automatically. No <code>cmd /c</code> wrappers needed — just pass <code>npx</code> and the package name.</p></div></div>
+<ol class="steps"><li><code>MCPManager</code> watches <code>Data/mcp_servers.json</code> (<code>mtime_ns</code> + size) every 2 seconds.</li><li>Each enabled server connects via <code>MCPClient</code> + <code>AsyncBridge</code>.</li><li><code>ToolBridge.convert_mcp_tools()</code> registers tool declarations namespaced as <code>mcp__&lt;server&gt;__&lt;tool&gt;</code>.</li><li><code>MCPManager.get_router_hint()</code> and <code>get_prompt_summary()</code> keep the semantic router and AgenticBrain aware of active MCP servers.</li><li><code>ToolBridge.format_tool_result()</code> catches both structured and text-formatted MCP errors so failures return cleanly as <code>Observation: [ERROR] [MCP:&lt;server&gt;] ...</code>.</li></ol>
 <h2 id="byo-tool-native">Adding a native tool<a href="#byo-tool-native" class="anchor" aria-label="Copy link to Adding a native tool"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
-<p>Native tools live inside JARVIS process space. They can access memory, session state, and HITL confirmation gates. Two files need edits: <code>Prompts.py</code> to declare the schema and <code>executor.py</code> to handle the call.</p>
+<p>AgenticBrain currently registers <strong>19 native tools</strong> inside <code>TOOL_REGISTRY</code> in <code>core/brain/executor.py</code> (while FastBrain uses its focused subset of up to 5 tools inside <code>core/brain/Processor/FastBrain.py</code>). Adding a native Agentic tool takes two edits plus a restart:</p>
 <h3 id="step-1-declare-the-tool-schema">Step 1 — Declare the tool schema<a href="#step-1-declare-the-tool-schema" class="anchor" aria-label="Copy link to Step 1 — Declare the tool schema"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h3>
-<p>Open <code>core/brain/Processor/Prompts.py</code> and find the <code>get_native_tools()</code> function. Add a new <code>types.FunctionDeclaration</code> inside the returned <code>types.Tool(function_declarations=[...])</code> list:</p>
-<div class="code-block"><div class="code-block-header"><span class="code-block-lang"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17l6-6-6-6M12 19h8"/></svg>description</span><button type="button" class="code-copy" data-copy-target>Copy</button></div><pre><code>types.FunctionDeclaration(
-    name=&quot;weather_action&quot;,
-    description=(
-        &quot;[WHEN TO USE]: Fetch current weather for a given city.\n&quot;
-        &quot;[WHEN NOT TO USE]: Do not use for historical weather or forecasts beyond today.&quot;
-    ),
-    parameters=types.Schema(
-        type=types.Type.OBJECT,
-        properties={
-            &quot;city&quot;: types.Schema(
-                type=types.Type.STRING,
-                description=&quot;City name, e.g. Mumbai or New Delhi&quot;
-            ),
-            &quot;unit&quot;: types.Schema(
-                type=types.Type.STRING,
-                description=&quot;Temperature unit: &#39;celsius&#39; or &#39;fahrenheit&#39;&quot;
-            )
-        },
-        required=[&quot;city&quot;]
-    )
-)</code></pre></div>
-<div class="callout info"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 16v-4M12 8h.01"/></svg><div class="callout-body"><p><strong>Return format matters.</strong> The description should start with <code>[WHEN TO USE]:</code> and <code>[WHEN NOT TO USE]:</code> sections — this is how every existing native tool is documented inside <code>get_native_tools()</code>. Following this convention helps the LLM route correctly.</p></div></div>
-<h3 id="step-2-register-the-handler">Step 2 — Register the handler<a href="#step-2-register-the-handler" class="anchor" aria-label="Copy link to Step 2 — Register the handler"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h3>
-<p>Open <code>core/brain/executor.py</code>. Locate the tool dispatch table (usually a dictionary mapping tool names to callables, referenced by <code>execute_single_tool_sync</code> and <code>execute_tools_parallel</code>). Add an entry for your new tool:</p>
-<div class="code-block"><div class="code-block-header"><span class="code-block-lang"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17l6-6-6-6M12 19h8"/></svg>description</span><button type="button" class="code-copy" data-copy-target>Copy</button></div><pre><code>def _handle_weather_action(params: dict) -&gt; str:
-    city = params.get(&quot;city&quot;, &quot;&quot;).strip()
-    unit = params.get(&quot;unit&quot;, &quot;celsius&quot;).strip().lower()
-    if not city:
-        return &quot;[ERROR] Missing required parameter: city&quot;
-    try:
-        url = f&quot;https://wttr.in/{city}?format=j1&quot;
-        response = requests.get(url, timeout=10)
-        data = response.json()
-        temp_c = data[&quot;current_condition&quot;][0][&quot;temp_C&quot;]
-        desc = data[&quot;current_condition&quot;][0][&quot;weatherDesc&quot;][0][&quot;value&quot;]
-        if unit == &quot;fahrenheit&quot;:
+<p>Open <code>core/brain/Processor/Prompts.py</code> and locate <code>get_native_tools()</code>. Add a new tool declaration matching the exact schema format used by the existing native tools (such as <code>clipboard_action</code> or <code>calendar_action</code>). Include clear usage guidance describing when to call the tool, when not to call it, parameter descriptions, and required fields.</p>
+<h3 id="step-2-implement-and-register-the-handler-in-corebrainexecutorpy">Step 2 — Implement and register the handler in <code>core/brain/executor.py</code><a href="#step-2-implement-and-register-the-handler-in-corebrainexecutorpy" class="anchor" aria-label="Copy link to Step 2 — Implement and register the handler in core/brain/executor.py"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h3>
+<p>Write a <code>handle_&lt;name&gt;(params: dict)</code> function and register it inside <strong><code>TOOL_REGISTRY</code></strong> (used by <code>execute_single_tool_sync</code>, <code>execute_tools_parallel</code>, and <code>execute_tool_calls_batch</code>):</p>
+<div class="code-block"><div class="code-block-header"><span class="code-block-lang"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17l6-6-6-6M12 19h8"/></svg>core/brain/executor.py</span><button type="button" class="code-copy" data-copy-target>Copy</button></div><pre><code><span class="code-kw">def</span> handle_weather_action(weather_cmd: dict) -&gt; str:
+    city = str(weather_cmd.get(<span class="code-str">&quot;city&quot;</span>) <span class="code-kw">or</span> <span class="code-str">&quot;&quot;</span>).strip()
+    unit = str(weather_cmd.get(<span class="code-str">&quot;unit&quot;</span>) <span class="code-kw">or</span> <span class="code-str">&quot;celsius&quot;</span>).strip().lower()
+    <span class="code-kw">if</span> <span class="code-kw">not</span> city:
+        <span class="code-kw">return</span> <span class="code-str">&quot;Observation: [ERROR] Missing required parameter: city&quot;</span>
+    <span class="code-kw">try</span>:
+        resp = requests.get(f<span class="code-str">&quot;[https://wttr.in/](https://wttr.in/){city}?format=j1&quot;</span>, timeout=10)
+        resp.raise_for_status()
+        data = resp.json()
+        current = data[<span class="code-str">&quot;current_condition&quot;</span>][0]
+        temp_c = current[<span class="code-str">&quot;temp_C&quot;</span>]
+        desc = current[<span class="code-str">&quot;weatherDesc&quot;</span>][0][<span class="code-str">&quot;value&quot;</span>]
+        <span class="code-kw">if</span> unit == <span class="code-str">&quot;fahrenheit&quot;</span>:
             temp_f = round(float(temp_c) * 9 / 5 + 32)
-            return f&quot;[OK] {city}: {temp_f}°F, {desc}&quot;
-        return f&quot;[OK] {city}: {temp_c}°C, {desc}&quot;
-    except Exception as e:
-        return f&quot;[ERROR] Weather lookup failed: {e}&quot;
-
-
-TOOL_HANDLERS = {
-    &quot;weather_action&quot;: _handle_weather_action,
-    &quot;system_controller&quot;: _handle_system_controller,
-    &quot;file_operations&quot;: _handle_file_operations,
-}</code></pre></div>
-<div class="callout warning"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0zM12 9v4M12 17h.01"/></svg><div class="callout-body"><p><strong>The exact dispatch mechanism varies by JARVIS version.</strong> Open <code>core/brain/executor.py</code> and look at how <code>system_controller</code> is handled — then mirror that same pattern for your new tool. The dispatch table may be a dict, an if/elif chain, or a class method map.</p></div></div>
-<h3 id="step-3-restart-jarvis">Step 3 — Restart JARVIS<a href="#step-3-restart-jarvis" class="anchor" aria-label="Copy link to Step 3 — Restart JARVIS"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h3>
-<p>Unlike MCP tools, native tools are loaded once at module import. After editing both files, restart JARVIS with <code>Ctrl+C</code> then <code>jarvis</code>. On the next agent loop, the LLM will see <code>weather_action</code> in its tool list.</p>
+            <span class="code-kw">return</span> f<span class="code-str">&quot;Observation: {city}: {temp_f} F, {desc}&quot;</span>
+        <span class="code-kw">return</span> f<span class="code-str">&quot;Observation: {city}: {temp_c} C, {desc}&quot;</span>
+    <span class="code-kw">except</span> Exception <span class="code-kw">as</span> exc:
+        <span class="code-kw">return</span> f<span class="code-str">&quot;Observation: [ERROR] Weather lookup failed: {exc}&quot;</span></code></pre></div>
+<p>Add <code>&quot;weather_action&quot;: handle_weather_action</code> to the <code>TOOL_REGISTRY</code> dict in <code>core/brain/executor.py</code>.</p>
+<div class="callout info"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 16v-4M12 8h.01"/></svg><div class="callout-body"><p><strong>Smart batch execution.</strong> <code>execute_tool_calls_batch()</code> runs non-visual native and MCP tools concurrently while keeping visual tools (<code>gui_controller</code>, <code>screen_canvas</code>) sequenced safely in order. If your tool needs to attach images inline for a vision model, return a dictionary containing <code>&quot;observation&quot;</code> (text) and <code>&quot;data&quot;</code> (list of image payloads), matching how <code>gui_controller</code> and <code>screen_canvas</code> return visual frames.</p></div></div>
+<h3 id="step-3-update-routing-hints-optional-amp-restart">Step 3 — Update routing hints (optional) &amp; restart<a href="#step-3-update-routing-hints-optional-amp-restart" class="anchor" aria-label="Copy link to Step 3 — Update routing hints (optional) &amp; restart"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h3>
+<p>If your tool belongs to a specialized domain, update <code>infer_domains_from_command()</code> in <code>core/brain/prompts/__init__.py</code> and add concise instructions in the corresponding domain module. Because native tools load at startup, restart JARVIS (<code>Ctrl+C</code> or Tray → Exit, then <code>jarvis</code>).</p>
 <h2 id="byo-tool-conventions">Conventions and best practices<a href="#byo-tool-conventions" class="anchor" aria-label="Copy link to Conventions and best practices"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
-<ul class="bullets"><li><strong>Return format:</strong> Always return a string starting with <code>[OK]</code> or <code>[ERROR]</code> so the LLM can parse success vs failure.</li><li><strong>Timeout:</strong> Wrap network calls with explicit <code>timeout=</code>. Never let a tool hang the agent loop.</li><li><strong>Idempotency:</strong> If the tool modifies state, make it reversible when possible.</li><li><strong>HITL gate:</strong> If the tool is irreversible (sends money, deletes data, sends external messages), it must raise a HITL confirmation before executing.</li><li><strong>No side effects in schema:</strong> The <code>parameters</code> block is pure data description — no logic, no defaults evaluated at schema build time.</li><li><strong>Naming:</strong> Suffix tool names with <code>_action</code> or <code>_command</code> to match existing convention (<code>weather_action</code>, <code>email_action</code>, <code>image_command</code>).</li></ul>
+<ul class="bullets"><li><strong>Clear observations:</strong> Start returned errors with <code>Observation: [ERROR]</code> so <code>AgenticBrain</code>'s <code>_is_failure_prefix()</code> and UI status badges detect failures accurately.</li><li><strong>Explicit timeouts:</strong> Always pass <code>timeout=</code> on HTTP/network calls and subprocesses.</li><li><strong>HITL consent gates:</strong> Route irreversible external actions (outgoing messages, SMS, calls) through <code>request_action_confirmation()</code> so the Agent Panel ZMQ confirmation card cannot be bypassed.</li><li><strong>Safe naming:</strong> Match existing tool naming (<code>&lt;domain&gt;_action</code> or <code>&lt;domain&gt;_command</code>).</li></ul>
 <h2 id="byo-tool-test">Testing your tool<a href="#byo-tool-test" class="anchor" aria-label="Copy link to Testing your tool"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
-<p>Before wiring it into the full agent loop, test the handler standalone:</p>
-<div class="code-block"><div class="code-block-header"><span class="code-block-lang"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17l6-6-6-6M12 19h8"/></svg>terminal</span><button type="button" class="code-copy" data-copy-target>Copy</button></div><pre><code>python -c &quot;from core.brain.executor import _handle_weather_action; print(_handle_weather_action({&#39;city&#39;: &#39;Mumbai&#39;, &#39;unit&#39;: &#39;celsius&#39;}))&quot;</code></pre></div>
-<p>If that returns clean output, restart JARVIS and test through the agent:</p>
-<div class="demo-quote" style="margin: 12px 0; padding: 12px 14px; background: rgba(255,255,255,0.02); border-left: 2px solid var(--accent); border-radius: 6px; font-family: 'JetBrains Mono', monospace; font-size: 0.82rem; color: var(--text-dim); font-style: italic; line-height: 1.5;">"Jarvis, what's the weather in Mumbai?"</div>
-<p>Open the Agent Panel — you should see <code>weather_action</code> execute and return the observation. If it does not appear, verify the tool name in <code>get_native_tools()</code> matches the key in your handler dispatch exactly.</p>
-<div class="callout success"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9 12l2 2 4-4"/></svg><div class="callout-body"><p><strong>MCP tools auto-appear.</strong> If you chose the MCP path, you do not need to touch <code>Prompts.py</code> or <code>executor.py</code> — the tool appears as <code>mcp__&lt;server&gt;__&lt;tool&gt;</code> automatically after a hot-reload.</p></div></div>
+<p>Test the handler directly from PowerShell before restarting the full loop:</p>
+<div class="code-block"><div class="code-block-header"><span class="code-block-lang"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17l6-6-6-6M12 19h8"/></svg>terminal</span><button type="button" class="code-copy" data-copy-target>Copy</button></div><pre><code><span class="code-kw">python</span> -c &quot;from core.brain.executor import handle_weather_action; print(handle_weather_action({<span class="code-str">&#39;city&#39;</span>: <span class="code-str">&#39;Mumbai&#39;</span>, <span class="code-str">&#39;unit&#39;</span>: <span class="code-str">&#39;celsius&#39;</span>}))&quot;</code></pre></div>
+<p>Then restart JARVIS and test end-to-end with <code>Ctrl+Shift+J</code> or voice while watching the Agent Panel (or <code>jarvis --verbose</code>).</p>
 
         <div class="feedback-bar" data-feedback="byo-tool">
           <div class="feedback-main">
@@ -412,15 +366,14 @@ TOOL_HANDLERS = {
     <ul id="tocList">
       <li><a href="#byo-tool-which-path" data-id="byo-tool-which-path">Which path should you pick?</a></li>
       <li><a href="#byo-tool-mcp" data-id="byo-tool-mcp">Adding an MCP tool (recommended)</a></li>
-      <li><a href="#method-1-cli-fastest" data-id="method-1-cli-fastest" class="toc-h3">Method 1 — CLI (fastest)</a></li>
+      <li><a href="#method-1-cli-live-hot-reload" data-id="method-1-cli-live-hot-reload" class="toc-h3">Method 1 — CLI (live hot-reload)</a></li>
       <li><a href="#cli-flags-reference" data-id="cli-flags-reference" class="toc-h3">CLI flags reference</a></li>
-      <li><a href="#method-2-edit-json-directly" data-id="method-2-edit-json-directly" class="toc-h3">Method 2 — Edit JSON directly</a></li>
-      <li><a href="#config-field-reference" data-id="config-field-reference" class="toc-h3">Config field reference</a></li>
+      <li><a href="#method-2-edit-datamcpserversjson" data-id="method-2-edit-datamcpserversjson" class="toc-h3">Method 2 — Edit Data/mcp_servers.json</a></li>
       <li><a href="#what-happens-under-the-hood" data-id="what-happens-under-the-hood" class="toc-h3">What happens under the hood</a></li>
       <li><a href="#byo-tool-native" data-id="byo-tool-native">Adding a native tool</a></li>
       <li><a href="#step-1-declare-the-tool-schema" data-id="step-1-declare-the-tool-schema" class="toc-h3">Step 1 — Declare the tool schema</a></li>
-      <li><a href="#step-2-register-the-handler" data-id="step-2-register-the-handler" class="toc-h3">Step 2 — Register the handler</a></li>
-      <li><a href="#step-3-restart-jarvis" data-id="step-3-restart-jarvis" class="toc-h3">Step 3 — Restart JARVIS</a></li>
+      <li><a href="#step-2-implement-and-register-the-handler-in-corebrainexecutorpy" data-id="step-2-implement-and-register-the-handler-in-corebrainexecutorpy" class="toc-h3">Step 2 — Implement and register the handler in core/brain/executor.py</a></li>
+      <li><a href="#step-3-update-routing-hints-optional-amp-restart" data-id="step-3-update-routing-hints-optional-amp-restart" class="toc-h3">Step 3 — Update routing hints (optional) &amp; restart</a></li>
       <li><a href="#byo-tool-conventions" data-id="byo-tool-conventions">Conventions and best practices</a></li>
       <li><a href="#byo-tool-test" data-id="byo-tool-test">Testing your tool</a></li>
     </ul>
@@ -473,15 +426,14 @@ TOOL_HANDLERS = {
   <div class="toc-sheet-list" id="tocSheetList">
     <a href="#byo-tool-which-path" data-id="byo-tool-which-path">Which path should you pick?</a>
     <a href="#byo-tool-mcp" data-id="byo-tool-mcp">Adding an MCP tool (recommended)</a>
-    <a href="#method-1-cli-fastest" data-id="method-1-cli-fastest" class="toc-h3">Method 1 — CLI (fastest)</a>
+    <a href="#method-1-cli-live-hot-reload" data-id="method-1-cli-live-hot-reload" class="toc-h3">Method 1 — CLI (live hot-reload)</a>
     <a href="#cli-flags-reference" data-id="cli-flags-reference" class="toc-h3">CLI flags reference</a>
-    <a href="#method-2-edit-json-directly" data-id="method-2-edit-json-directly" class="toc-h3">Method 2 — Edit JSON directly</a>
-    <a href="#config-field-reference" data-id="config-field-reference" class="toc-h3">Config field reference</a>
+    <a href="#method-2-edit-datamcpserversjson" data-id="method-2-edit-datamcpserversjson" class="toc-h3">Method 2 — Edit Data/mcp_servers.json</a>
     <a href="#what-happens-under-the-hood" data-id="what-happens-under-the-hood" class="toc-h3">What happens under the hood</a>
     <a href="#byo-tool-native" data-id="byo-tool-native">Adding a native tool</a>
     <a href="#step-1-declare-the-tool-schema" data-id="step-1-declare-the-tool-schema" class="toc-h3">Step 1 — Declare the tool schema</a>
-    <a href="#step-2-register-the-handler" data-id="step-2-register-the-handler" class="toc-h3">Step 2 — Register the handler</a>
-    <a href="#step-3-restart-jarvis" data-id="step-3-restart-jarvis" class="toc-h3">Step 3 — Restart JARVIS</a>
+    <a href="#step-2-implement-and-register-the-handler-in-corebrainexecutorpy" data-id="step-2-implement-and-register-the-handler-in-corebrainexecutorpy" class="toc-h3">Step 2 — Implement and register the handler in core/brain/executor.py</a>
+    <a href="#step-3-update-routing-hints-optional-amp-restart" data-id="step-3-update-routing-hints-optional-amp-restart" class="toc-h3">Step 3 — Update routing hints (optional) &amp; restart</a>
     <a href="#byo-tool-conventions" data-id="byo-tool-conventions">Conventions and best practices</a>
     <a href="#byo-tool-test" data-id="byo-tool-test">Testing your tool</a>
   </div>

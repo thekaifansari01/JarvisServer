@@ -4,7 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <title>Data Model Reference — JARVIS OS Agent Docs</title>
-<meta name="description" content="Complete JARVIS data storage reference: jarvis_memory, lifetime graph schema, behavioral patterns JSONL, RAG chunk metadata, rolling history, backup and restore commands, and migration between machines." />
+<meta name="description" content="Complete JARVIS OS Agent v3.0 storage layout: memories.jsonl atomic store, episodic history, Silero VAD and wake models, native launcher binary, isolated rotating logs, .jarvis_state.json, backups, and machine migration." />
 <meta name="keywords" content="JARVIS OS Agent, Data Model Reference, Windows AI agent, documentation" />
 <meta name="author" content="Kaif Ansari" />
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
@@ -38,7 +38,7 @@
 <meta property="og:site_name" content="JARVIS OS Agent" />
 <meta property="og:locale" content="en_US" />
 <meta property="og:title" content="Data Model Reference — JARVIS OS Agent Docs" />
-<meta property="og:description" content="Complete JARVIS data storage reference: jarvis_memory, lifetime graph schema, behavioral patterns JSONL, RAG chunk metadata, rolling history, backup and restore commands, and migration between machines." />
+<meta property="og:description" content="Complete JARVIS OS Agent v3.0 storage layout: memories.jsonl atomic store, episodic history, Silero VAD and wake models, native launcher binary, isolated rotating logs, .jarvis_state.json, backups, and machine migration." />
 <meta property="og:url" content="https://jarvis-os-agent.vercel.app/documentation/data-model" />
 <meta property="og:image" content="https://jarvis-os-agent.vercel.app/screenshots/ui/agent-panel-hero.png" />
 <meta property="og:image:width" content="1200" />
@@ -47,7 +47,7 @@
 <meta name="twitter:site" content="@thekaifansari01" />
 <meta name="twitter:creator" content="@thekaifansari01" />
 <meta name="twitter:title" content="Data Model Reference — JARVIS OS Agent Docs" />
-<meta name="twitter:description" content="Complete JARVIS data storage reference: jarvis_memory, lifetime graph schema, behavioral patterns JSONL, RAG chunk metadata, rolling history, backup and restore commands, and migration between machines." />
+<meta name="twitter:description" content="Complete JARVIS OS Agent v3.0 storage layout: memories.jsonl atomic store, episodic history, Silero VAD and wake models, native launcher binary, isolated rotating logs, .jarvis_state.json, backups, and machine migration." />
 <meta name="twitter:image" content="https://jarvis-os-agent.vercel.app/screenshots/ui/agent-panel-hero.png" />
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg' role='img' aria-label='JARVIS Infinity-J'%3E%3Cdefs%3E%3ClinearGradient id='jg1' x1='16' y1='16' x2='496' y2='496' gradientUnits='userSpaceOnUse'%3E%3Cstop offset='0%25' stop-color='%2300f0ff'/%3E%3Cstop offset='52%25' stop-color='%230066ff'/%3E%3Cstop offset='100%25' stop-color='%23a855f7'/%3E%3C/linearGradient%3E%3ClinearGradient id='jg2' x1='496' y1='16' x2='16' y2='496' gradientUnits='userSpaceOnUse'%3E%3Cstop offset='0%25' stop-color='%23a855f7'/%3E%3Cstop offset='52%25' stop-color='%230066ff'/%3E%3Cstop offset='100%25' stop-color='%2300f0ff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M168 24 L348 14 Q298 44 252 60 L204 92 L168 24 Z' fill='url(%23jg1)' fill-rule='evenodd' stroke='rgba(6%2C8%2C18%2C0.55)' stroke-width='1.15' stroke-linejoin='round'/%3E%3Cpath d='M348 14 C338 72 338 176 340 272 L298 232 L298 136 L260 186 L260 92 L302 58 C314 38 330 24 348 14 Z' fill='url(%23jg2)' fill-rule='evenodd' stroke='rgba(6%2C8%2C18%2C0.55)' stroke-width='1.15' stroke-linejoin='round'/%3E%3Cpath d='M172 110 C84 94 12 152 12 232 C12 310 70 350 132 346 C76 330 38 286 38 230 C38 164 98 118 172 110 Z' fill='url(%23jg1)' fill-rule='evenodd' stroke='rgba(6%2C8%2C18%2C0.55)' stroke-width='1.15' stroke-linejoin='round'/%3E%3Cpath d='M128 326 C74 322 46 280 46 230 C46 156 98 112 156 114 C194 115 224 138 258 172 L352 266 C392 306 434 300 456 266 C446 314 402 344 352 328 C316 316 288 288 216 214 C188 186 168 164 146 160 C104 154 78 188 78 230 C78 274 100 308 128 326 Z' fill='url(%23jg2)' fill-rule='evenodd' stroke='rgba(6%2C8%2C18%2C0.55)' stroke-width='1.15' stroke-linejoin='round'/%3E%3Cpath d='M346 114 C420 94 500 150 500 228 C500 302 448 354 386 348 C442 336 476 292 476 228 C476 164 412 122 346 138 L346 168 C402 152 450 184 450 236 C450 290 416 326 370 332 C410 318 432 284 432 236 C432 192 396 170 346 184 Z' fill='url(%23jg1)' fill-rule='evenodd' stroke='rgba(6%2C8%2C18%2C0.55)' stroke-width='1.15' stroke-linejoin='round'/%3E%3Cpath d='M228 234 L256 262 L176 346 C176 392 204 414 234 408 C256 404 260 378 260 342 L260 276 L300 314 L336 342 C332 422 282 478 216 478 C154 478 110 426 108 352 Z' fill='url(%23jg2)' fill-rule='evenodd' stroke='rgba(6%2C8%2C18%2C0.55)' stroke-width='1.15' stroke-linejoin='round'/%3E%3C/svg%3E" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -56,7 +56,7 @@
 <link rel="stylesheet" href="/documentation/css/docs.css" />
 
 <script type="application/ld+json">
-{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://jarvis-os-agent.vercel.app/"},{"@type":"ListItem","position":2,"name":"Documentation","item":"https://jarvis-os-agent.vercel.app/documentation"},{"@type":"ListItem","position":3,"name":"Data Model Reference","item":"https://jarvis-os-agent.vercel.app/documentation/data-model"}]},{"@type":"TechArticle","headline":"Data Model Reference","description":"Complete JARVIS data storage reference: jarvis_memory, lifetime graph schema, behavioral patterns JSONL, RAG chunk metadata, rolling history, backup and restore commands, and migration between machines.","articleSection":"Guides","url":"https://jarvis-os-agent.vercel.app/documentation/data-model","datePublished":"2026-11-01","dateModified":"2026-12-07","proficiencyLevel":"Advanced","inLanguage":"en-US","isAccessibleForFree":true,"author":{"@type":"Person","name":"Kaif Ansari","url":"https://github.com/thekaifansari01"}}]}
+{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://jarvis-os-agent.vercel.app/"},{"@type":"ListItem","position":2,"name":"Documentation","item":"https://jarvis-os-agent.vercel.app/documentation"},{"@type":"ListItem","position":3,"name":"Data Model Reference","item":"https://jarvis-os-agent.vercel.app/documentation/data-model"}]},{"@type":"TechArticle","headline":"Data Model Reference","description":"Complete JARVIS OS Agent v3.0 storage layout: memories.jsonl atomic store, episodic history, Silero VAD and wake models, native launcher binary, isolated rotating logs, .jarvis_state.json, backups, and machine migration.","articleSection":"Guides","url":"https://jarvis-os-agent.vercel.app/documentation/data-model","datePublished":"2026-11-01","dateModified":"2027-01-01","proficiencyLevel":"Advanced","inLanguage":"en-US","isAccessibleForFree":true,"author":{"@type":"Person","name":"Kaif Ansari","url":"https://github.com/thekaifansari01"}}]}
 </script>
 </head>
 <body data-page="data-model" data-brand-state="thinking" data-prev-url="/documentation/byo-tool" data-next-url="/documentation/glossary" data-raw-md="/documentation/data-model.md">
@@ -87,7 +87,7 @@
       </button>
     </div>
     <div class="topbar-right">
-      <a href="/documentation/changelog" class="topbar-version">v2.0</a>
+      <a href="/documentation/changelog" class="topbar-version">v3.0</a>
       <a href="/llms.txt" class="topbar-link topbar-llm" rel="nofollow" title="AI-friendly documentation index">
         <svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M8 16v-4l2 2 2-2v4M15 14h2"/></svg>
         <span>llms.txt</span>
@@ -161,6 +161,7 @@
       <li><a href="/documentation/typing-popup" data-page="typing-popup"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H9l-5 3V6z"/></svg>Typing Popup</a></li>
       <li><a href="/documentation/stt-popup" data-page="stt-popup"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M8 7v10M16 7v10M4 10v4M20 10v4"/></svg>STT Popup</a></li>
       <li><a href="/documentation/input-popup" data-page="input-popup"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M8 14h8"/></svg>Input Popup</a></li>
+      <li><a href="/documentation/screen-canvas" data-page="screen-canvas"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="8.5" cy="10" r="1"/><circle cx="12" cy="8" r="1"/><circle cx="15.5" cy="10" r="1"/><circle cx="9.5" cy="14.5" r="1"/></svg>Screen Canvas</a></li>
       <li><a href="/documentation/ui-comparison" data-page="ui-comparison"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="8" height="16" rx="1.5"/><rect x="13" y="4" width="8" height="16" rx="1.5"/></svg>UI Comparison</a></li>
     </ul>
   </div>
@@ -230,7 +231,7 @@
             <strong class="breadcrumb-current">Data Model Reference</strong>
           </div>
           <div class="breadcrumb-actions">
-            <span class="page-updated">Updated Dec 7, 2026</span>
+            <span class="page-updated">Updated Jan 1, 2027</span>
             <span class="page-read">~5 min read</span>
             <a href="/documentation/data-model.md" class="raw-md-btn" target="_blank" rel="noopener nofollow" title="View raw Markdown">
               <svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M8 16v-4l2 2 2-2v4M15 14h2"/></svg>
@@ -244,153 +245,105 @@
         </nav>
 
 <h1 id="data-model">Data Model Reference</h1>
-<p class="lead">Everything JARVIS stores lives under <code>Data/</code>. This page documents every file, its schema, and how to back up or migrate your data safely.</p>
+<p class="lead">Everything persistent lives inside <code>Data/</code> (plus <code>.jarvis_state.json</code> at the repo root and update backups under <code>%LOCALAPPDATA%\Jarvis\Backups\</code>). This page documents every file, schema, and safe backup or migration steps.</p>
 <h2 id="data-model-directory">Directory map<a href="#data-model-directory" class="anchor" aria-label="Copy link to Directory map"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
-<div class="code-block"><div class="code-block-header"><span class="code-block-lang"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17l6-6-6-6M12 19h8"/></svg>folder</span><button type="button" class="code-copy" data-copy-target>Copy</button></div><pre><code>Data/
-├── jarvis_memory/
-│   ├── lifetime_graph.json                # LTM (NetworkX MultiDiGraph)
-│   ├── behavioral_patterns.jsonl          # Behavioral engine
-│   ├── master_chat_history.jsonl          # Raw rolling history
-│   ├── master_chat_history.json           # Legacy format (auto-migrated)
-│   ├── daily_summaries.jsonl              # Compressed past days
-│   ├── extraction_retry_queue.jsonl       # Failed-extraction retry queue
-│   ├── rag_chroma_db/                     # Vector index
-│   └── rag_hashes.json                    # Change detection hashes
-├── jarvis_indexer/
-│   ├── folders.json                       # Indexed folders
-│   ├── filters.json                       # Exclusion rules
-│   └── settings.json                      # Indexer config
-├── SessionCookies/
-│   ├── token.enc                          # Fernet AES-encrypted Gmail IMAP/SMTP creds
-│   ├── gmail_history.json                 # IMAP UID &amp; UIDVALIDITY sync state
-│   ├── announced_reminders.json           # Persistent 24h Calendar reminder dedup state
-│   ├── calendar_token.enc                 # Fernet AES-encrypted Calendar token
-│   ├── telegram_bot_token.enc             # Fernet AES-encrypted Bot token
-│   ├── jarvis_telegram_session.session    # Telethon proactive MTProto session
-│   ├── auth_info_baileys/                 # WhatsApp Baileys session credentials
-│   └── secret.key                         # Local Fernet encryption key
-├── cache/
-│   └── meta_cache.json                    # Link preview metadata
-├── fonts/
-│   ├── english.ttf
-│   ├── devangri.ttf
-│   └── code.ttf
-├── model/
-│   ├── azure/jarvis.table                 # Wake word model
-│   └── vosk-model-small/                  # Fallback
-├── typing_status.json                     # Typing popup IPC
-├── tts_status.json                        # TTS IPC
-├── tts_word_sync.json                     # Word-sync IPC
-├── tts_command.json                       # TTS control IPC
-└── mcp_servers.json                       # MCP config</code></pre></div>
-<div class="callout info"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7z"/></svg><div class="callout-body"><p><strong>Proactive attachments & RAM inbox.</strong> Incoming email attachments and WhatsApp/Telegram media are saved under <code>Documents/Jarvis/MediaVault/</code> (<code>Email_Attachments</code>, <code>WhatsApp_Media</code>, <code>Telegram_Media</code>). The <strong>Pending Proactive Inbox Buffer</strong> (up to 10 items, 20-minute TTL) lives strictly in RAM inside <code>Memory.py</code> and is never written to disk.</p></div></div>
-<h2 id="data-model-memory-graph">Memory graph schema<a href="#data-model-memory-graph" class="anchor" aria-label="Copy link to Memory graph schema"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
-<p><code>jarvis_memory/lifetime_graph.json</code> is a NetworkX <code>MultiDiGraph</code> serialized in node-link format. Note the field is <code>links</code>, not <code>edges</code>:</p>
-<div class="code-block"><div class="code-block-header"><span class="code-block-lang"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17l6-6-6-6M12 19h8"/></svg>description</span><button type="button" class="code-copy" data-copy-target>Copy</button></div><pre><code>{
-  &quot;directed&quot;: true,
-  &quot;multigraph&quot;: true,
-  &quot;graph&quot;: {},
-  &quot;nodes&quot;: [
-    {
-      &quot;id&quot;: &quot;User&quot;,
-      &quot;created_at&quot;: &quot;2026-03-15T10:22:00Z&quot;
-    },
-    {
-      &quot;id&quot;: &quot;Mumbai&quot;,
-      &quot;created_at&quot;: &quot;2026-03-15T10:22:00Z&quot;
-    }
-  ],
-  &quot;links&quot;: [
-    {
-      &quot;source&quot;: &quot;User&quot;,
-      &quot;target&quot;: &quot;Mumbai&quot;,
-      &quot;relation&quot;: &quot;LIVES_IN&quot;,
-      &quot;weight&quot;: 3,
-      &quot;count&quot;: 3,
-      &quot;first_seen&quot;: &quot;2026-03-15&quot;,
-      &quot;last_seen&quot;: &quot;2026-10-20&quot;,
-      &quot;archived&quot;: false,
-      &quot;inverse_of&quot;: null,
-      &quot;metadata&quot;: {
-        &quot;confidence&quot;: 0.95,
-        &quot;context&quot;: &quot;User introduced themselves&quot;,
-        &quot;source_message&quot;: &quot;Mai Mumbai se hu&quot;
-      }
-    }
-  ]
+<div class="code-block"><div class="code-block-header"><span class="code-block-lang"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17l6-6-6-6M12 19h8"/></svg>folder</span><button type="button" class="code-copy" data-copy-target>Copy</button></div><pre><code>Jarvis-OS-Agent/
+├── .env                                   # API keys and runtime configuration
+├── .jarvis_state.json                     # Update channel, version, commit, hashes, rollback state
+├── .jarvis.lock                           # Active runtime PID lock file
+└── Data/
+    ├── bin/
+    │   └── jarvis.exe                     # Compiled native icon-embedded Windows launcher
+    ├── icons/
+    │   ├── jarvis.ico                     # Console, launcher, and Start Menu icon
+    │   └── jarvis.png                     # System tray icon
+    ├── jarvis_memory/
+    │   ├── memories.jsonl                 # Unified Mem0-style atomic fact &amp; preference store
+    │   ├── master_chat_history.jsonl      # Raw rolling chat history
+    │   ├── master_chat_history.json       # Legacy format (auto-migrated if present)
+    │   ├── daily_summaries.jsonl          # Compressed daily summaries
+    │   ├── extraction_retry_queue.jsonl   # Failed-extraction background retry queue
+    │   ├── rag_chroma_db/                 # Local ChromaDB vector index
+    │   └── rag_hashes.json                # Incremental RAG change-detection hashes
+    ├── jarvis_indexer/
+    │   ├── folders.json                   # Indexed folders
+    │   ├── filters.json                   # Exclusion rules
+    │   └── settings.json                  # Indexer settings
+    ├── logs/
+    │   ├── jarvis.log                     # Core runtime log
+    │   ├── mobile_bridge.log              # Mobile Bridge subprocess log
+    │   ├── portal.log                     # Unified Portal subprocess log
+    │   ├── baileys.log                    # WhatsApp Baileys Node bridge log
+    │   ├── agent_panel.log                # AgentPanel / TypingPopup / overlays log
+    │   ├── stt_popup.log                  # SttPopup subprocess log
+    │   └── faulthandler.log               # Native Python/Qt crash trace log
+    ├── SessionCookies/
+    │   ├── token.enc                      # Encrypted Gmail IMAP/SMTP creds
+    │   ├── gmail_history.json             # IMAP sync state
+    │   ├── announced_reminders.json       # Calendar reminder dedup state
+    │   ├── calendar_token.enc             # Encrypted Google Calendar token
+    │   ├── telegram_bot_token.enc         # Encrypted Telegram remote bot token
+    │   ├── jarvis_telegram_session.session# Telethon session
+    │   ├── auth_info_baileys/             # WhatsApp Baileys session credentials
+    │   ├── chats.db                       # Local Baileys SQLite chat DB
+    │   ├── mobile_bridge_token.json       # Local X-Jarvis-Token secret
+    │   ├── connected_devices.json         # Active paired phone IDs
+    │   ├── connected_devices_meta.json    # Phone battery, storage &amp; capability metadata
+    │   ├── FetchedEmails/                 # Saved email fetch JSON dumps
+    │   └── secret.key                     # Local Fernet encryption key
+    ├── model/
+    │   ├── azure/jarvis.table             # Offline Azure wake word model
+    │   ├── vosk-model-small/              # Fallback wake word model
+    │   └── vad/silero_vad.onnx            # Neural Silero VAD model (auto-downloaded)
+    └── mcp_servers.json                   # Auto-created MCP server configuration</code></pre></div>
+<div class="callout info"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7z"/></svg><div class="callout-body"><p><strong>MediaVault & RAM-only buffers.</strong> Downloaded email attachments, WhatsApp/Telegram media, generated images, and Deep Research reports live under <code>Documents\Jarvis\</code>. The <strong>Pending Proactive Inbox Buffer</strong>, <strong>VisionFrameBuffer</strong>, and live <strong>Screen Canvas</strong> scene state stay in memory and are not written to disk.</p></div></div>
+<h2 id="data-model-memory-store">Unified memory schema (<code>memories.jsonl</code>)<a href="#data-model-memory-store" class="anchor" aria-label="Copy link to Unified memory schema ( memories.jsonl )"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
+<p><code>Data/jarvis_memory/memories.jsonl</code> replaces the legacy <code>lifetime_graph.json</code> and <code>behavioral_patterns.jsonl</code> files. Each line is an atomic JSON record written safely via <code>.jsonl.tmp</code> swap:</p>
+<div class="code-block"><div class="code-block-header"><span class="code-block-lang"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M8 13h8M8 17h6"/></svg>memories.jsonl</span><button type="button" class="code-copy" data-copy-target>Copy</button></div><pre><code>{
+  <span class="code-kw">&quot;id&quot;:</span> <span class="code-str">&quot;mem_a1b2c3d4&quot;</span>,
+  <span class="code-kw">&quot;text&quot;:</span> <span class="code-str">&quot;User prefers concise code with no inline comments&quot;</span>,
+  <span class="code-kw">&quot;kind&quot;:</span> <span class="code-str">&quot;preference&quot;</span>,
+  <span class="code-kw">&quot;tier&quot;:</span> <span class="code-str">&quot;core&quot;</span>,
+  <span class="code-kw">&quot;status&quot;:</span> <span class="code-str">&quot;active&quot;</span>,
+  <span class="code-kw">&quot;entities&quot;:</span> [<span class="code-str">&quot;User&quot;</span>],
+  <span class="code-kw">&quot;confidence&quot;:</span> <span class="code-var">0.92</span>,
+  <span class="code-kw">&quot;evidence_count&quot;:</span> <span class="code-var">3</span>,
+  <span class="code-kw">&quot;source_message&quot;:</span> <span class="code-str">&quot;Always give me clean code without inline comments&quot;</span>,
+  <span class="code-kw">&quot;updated_at&quot;:</span> <span class="code-str">&quot;2027-01-01T14:20:00&quot;</span>
 }</code></pre></div>
-<p><strong>Auto-archive:</strong> Edges not seen in over 365 days are marked <code>archived: true</code> and filtered from queries. Re-mention the fact to un-archive and boost <code>weight</code>.</p>
-<p><strong>Singular relations</strong> (<code>LIVES_IN</code>, <code>WORKS_AT</code>, <code>HAS_PHONE</code>, etc.) supersede themselves — a new value archives the old one for the same <code>source</code> node.</p>
-<h2 id="data-model-behavioral">Behavioral patterns<a href="#data-model-behavioral" class="anchor" aria-label="Copy link to Behavioral patterns"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
-<p><code>jarvis_memory/behavioral_patterns.jsonl</code> — one JSON object per line:</p>
-<div class="code-block"><div class="code-block-header"><span class="code-block-lang"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17l6-6-6-6M12 19h8"/></svg>description</span><button type="button" class="code-copy" data-copy-target>Copy</button></div><pre><code>{
-  &quot;type&quot;: &quot;routine&quot;,
-  &quot;domain&quot;: &quot;scheduling&quot;,
-  &quot;topic&quot;: &quot;scheduling_timing&quot;,
-  &quot;raw_statement&quot;: &quot;I go to the gym at 8 AM every morning&quot;,
-  &quot;meaning&quot;: &quot;User typically goes to the gym at 8 AM daily&quot;,
-  &quot;trigger_contexts&quot;: &quot;morning fitness schedule gym workout&quot;,
-  &quot;confidence&quot;: 0.87,
-  &quot;evidence_count&quot;: 4,
-  &quot;active&quot;: true,
-  &quot;first_mentioned&quot;: &quot;2026-03-15T06:12:00&quot;,
-  &quot;last_mentioned&quot;: &quot;2026-10-20T07:45:00&quot;
-}</code></pre></div>
-<ul class="bullets"><li><strong>domain</strong> — one of <code>coding</code>, <code>scheduling</code>, <code>communication</code>, <code>ui_design</code>, <code>lifestyle</code></li><li><strong>topic</strong> — snake_case slot (e.g., <code>ui_theme</code>, <code>code_comments</code>, <code>communication_style</code>)</li><li><strong>active</strong> — <code>false</code> means candidate awaiting a second confirmation; promoted automatically on repeat or explicit permanent keyword</li><li><strong>evidence_count</strong> — incremented on each reinforcement; confidence scales with it</li></ul>
-<p>Retrieved via cosine similarity against the current command + recent turns. Top-2 above threshold auto-injected into the prompt. Contradictions (dark↔light, morning↔night, short↔detailed, formal↔casual, modular↔monolithic) supersede the old pattern.</p>
+<ul class="bullets"><li><strong><code>kind</code></strong> — <code>&quot;fact&quot;</code> or <code>&quot;preference&quot;</code></li><li><strong><code>tier</code></strong> — <code>&quot;core&quot;</code> (always included in compact Fast/Agentic previews) or <code>&quot;contextual&quot;</code> (retrieved on demand via lexical or hybrid vector search)</li><li><strong><code>status</code></strong> — <code>&quot;active&quot;</code> or <code>&quot;superseded&quot;</code> (old conflicting records remain auditable after replacement while excluded from active recall)</li><li><strong><code>entities</code></strong> — normalized entity list defaulting to <code>[&quot;User&quot;]</code></li><li><strong><code>evidence_count</code> & <code>confidence</code></strong> — incremented and reinforced whenever Stage B reconciliation confirms the same memory again</li></ul>
 <h2 id="data-model-rag">RAG chunk metadata<a href="#data-model-rag" class="anchor" aria-label="Copy link to RAG chunk metadata"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
-<p>ChromaDB chunks carry metadata for incremental reindexing:</p>
-<div class="code-block"><div class="code-block-header"><span class="code-block-lang"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17l6-6-6-6M12 19h8"/></svg>description</span><button type="button" class="code-copy" data-copy-target>Copy</button></div><pre><code>{
-  &quot;file_path&quot;: &quot;C:\\Users\\Kaif\\Documents\\notes.md&quot;,
-  &quot;chunk_index&quot;: 3,
-  &quot;total_chunks&quot;: 12,
-  &quot;content&quot;: &quot;...chunk text...&quot;,
-  &quot;file_hash&quot;: &quot;sha256:abc123...&quot;,
-  &quot;embedding_model&quot;: &quot;BAAI/bge-small-en-v1.5&quot;,
-  &quot;chunk_type&quot;: &quot;text&quot;,
-  &quot;file_modified&quot;: &quot;2026-10-15T10:22:00Z&quot;
-}</code></pre></div>
-<p><code>rag_hashes.json</code> stores <code>file_path</code> → <code>hash</code> mapping for incremental scans. If the model changes, hashes are compared against model-embedded markers and the index auto-purges.</p>
-<h2 id="data-model-history">Rolling history<a href="#data-model-history" class="anchor" aria-label="Copy link to Rolling history"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
-<p><code>master_chat_history.jsonl</code> (raw, recent days):</p>
-<div class="code-block"><div class="code-block-header"><span class="code-block-lang"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17l6-6-6-6M12 19h8"/></svg>description</span><button type="button" class="code-copy" data-copy-target>Copy</button></div><pre><code>{
-  &quot;timestamp&quot;: &quot;2026-11-06T17:32:11Z&quot;,
-  &quot;role&quot;: &quot;user&quot;,
-  &quot;content&quot;: &quot;build a todo app&quot;,
-  &quot;system_log&quot;: {
-    &quot;apps_opened&quot;: [&quot;code.exe&quot;],
-    &quot;apps_closed&quot;: [],
-    &quot;files_touched&quot;: [&quot;tasks.py&quot;, &quot;test_tasks.py&quot;],
-    &quot;system_events&quot;: [&quot;pytest_passed&quot;]
-  }
-}</code></pre></div>
-<p><code>daily_summaries.jsonl</code> (compressed older days):</p>
-<div class="code-block"><div class="code-block-header"><span class="code-block-lang"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17l6-6-6-6M12 19h8"/></svg>description</span><button type="button" class="code-copy" data-copy-target>Copy</button></div><pre><code>{
-  &quot;date&quot;: &quot;2026-10-25&quot;,
-  &quot;summary&quot;: &quot;User built a SQLite CLI todo app and iterated on pytest failures...&quot;,
-  &quot;message_count&quot;: 14,
-  &quot;generated_at&quot;: &quot;2026-10-26T02:00:00&quot;
+<p>ChromaDB chunks under <code>Data/jarvis_memory/rag_chroma_db/</code> use <code>BAAI/bge-small-en-v1.5</code> (384-dim CPU embeddings) paired with <code>rag_hashes.json</code> for incremental change detection. If the embedding model changes or the index feels stale, delete <code>rag_chroma_db/</code> and <code>rag_hashes.json</code> and restart JARVIS to rebuild automatically.</p>
+<h2 id="data-model-history">Rolling history & summaries<a href="#data-model-history" class="anchor" aria-label="Copy link to Rolling history &amp; summaries"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
+<p><code>master_chat_history.jsonl</code> keeps recent verbatim turns (<code>MEMORY_RAW_RETENTION_DAYS=2</code>), including optional <code>metadata</code> (<code>apps_opened</code>, <code>apps_closed</code>, <code>files_touched</code>, <code>system_events</code>). Older days roll into <code>daily_summaries.jsonl</code> (<code>MEMORY_SUMMARY_RETENTION_DAYS=15</code>, minimum <code>MEMORY_SUMMARY_MIN_MESSAGES=5</code>):</p>
+<div class="code-block"><div class="code-block-header"><span class="code-block-lang"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M8 13h8M8 17h6"/></svg>daily_summaries.jsonl</span><button type="button" class="code-copy" data-copy-target>Copy</button></div><pre><code>{
+  <span class="code-kw">&quot;date&quot;:</span> <span class="code-str">&quot;2026-12-28&quot;</span>,
+  <span class="code-kw">&quot;summary&quot;:</span> <span class="code-str">&quot;User updated Voice TTS configuration and verified diagnostics.&quot;</span>,
+  <span class="code-kw">&quot;message_count&quot;:</span> <span class="code-var">14</span>,
+  <span class="code-kw">&quot;generated_at&quot;:</span> <span class="code-str">&quot;2026-12-29T02:00:00&quot;</span>
 }</code></pre></div>
 <h2 id="data-model-retry">Extraction retry queue<a href="#data-model-retry" class="anchor" aria-label="Copy link to Extraction retry queue"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
-<p><code>jarvis_memory/extraction_retry_queue.jsonl</code> — failed memory-extraction attempts awaiting retry:</p>
-<div class="code-block"><div class="code-block-header"><span class="code-block-lang"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17l6-6-6-6M12 19h8"/></svg>description</span><button type="button" class="code-copy" data-copy-target>Copy</button></div><pre><code>{
-  &quot;message&quot;: &quot;Mera new project Nova launch ho gaya&quot;,
-  &quot;timestamp&quot;: &quot;2026-11-07T17:32:11&quot;,
-  &quot;last_attempt&quot;: &quot;2026-11-07T17:42:15&quot;,
-  &quot;attempts&quot;: 1,
-  &quot;reason&quot;: &quot;api_error: timeout&quot;
+<p>Failed memory extraction calls are queued in <code>Data/jarvis_memory/extraction_retry_queue.jsonl</code> and retried automatically in the background:</p>
+<div class="code-block"><div class="code-block-header"><span class="code-block-lang"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M8 13h8M8 17h6"/></svg>extraction_retry_queue.jsonl</span><button type="button" class="code-copy" data-copy-target>Copy</button></div><pre><code>{
+  <span class="code-kw">&quot;message&quot;:</span> <span class="code-str">&quot;My new repo is hosted on Vercel&quot;</span>,
+  <span class="code-kw">&quot;timestamp&quot;:</span> <span class="code-str">&quot;2027-01-01T12:10:00&quot;</span>,
+  <span class="code-kw">&quot;last_attempt&quot;:</span> <span class="code-str">&quot;2027-01-01T12:15:05&quot;</span>,
+  <span class="code-kw">&quot;attempts&quot;:</span> <span class="code-var">1</span>,
+  <span class="code-kw">&quot;reason&quot;:</span> <span class="code-str">&quot;api_error: timeout&quot;</span>
 }</code></pre></div>
-<p>A background drainer retries every 5 minutes. Entries drop after 3 failed attempts.</p>
+<h2 id="data-model-state">Update state file (<code>.jarvis_state.json</code>)<a href="#data-model-state" class="anchor" aria-label="Copy link to Update state file ( .jarvis_state.json )"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
+<p>Stored at the repository root and managed by <code>install.ps1</code> and <code>update.ps1</code>:</p>
+<ul class="bullets"><li>Tracks <code>channel</code> (<code>stable</code>, <code>edge</code>, <code>pinned</code>), <code>version</code>, <code>commit</code>, <code>previous_version</code>, <code>previous_commit</code>, <code>previous_channel</code>, <code>last_backup_path</code>, <code>deps_hash</code>, <code>npm_hash</code>, edge prompt snooze/mute flags, and timestamps.</li><li>Automated backups during <code>jarvis update</code> are saved in <code>%LOCALAPPDATA%\Jarvis\Backups\Update_&lt;timestamp&gt;\</code> (auto-retaining the latest 5 backups).</li></ul>
 <h2 id="data-model-backup">Backup & restore<a href="#data-model-backup" class="anchor" aria-label="Copy link to Backup &amp; restore"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
 <h3 id="what-to-back-up">What to back up<a href="#what-to-back-up" class="anchor" aria-label="Copy link to What to back up"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h3>
-<div class="table-wrap"><table class="data-table"><thead><tr><th>Path</th><th>Priority</th><th>Notes</th></tr></thead><tbody><tr><td><code>jarvis_memory/</code></td><td>🔥 Critical</td><td>Memory graph, chat history, RAG index, retry queue</td></tr><tr><td><code>SessionCookies/</code></td><td>🔥 Critical</td><td>Encrypted Gmail IMAP/SMTP creds, Calendar/Bot tokens & <code>secret.key</code></td></tr><tr><td><code>model/</code></td><td>⚠️ Recommended</td><td>Wake word models — re-downloadable but slow</td></tr><tr><td><code>mcp_servers.json</code></td><td>⚠️ Recommended</td><td>MCP configs with API keys</td></tr><tr><td><code>jarvis_indexer/</code></td><td>✅ Nice-to-have</td><td>Can be rebuilt from scratch</td></tr><tr><td><code>cache/</code></td><td>❌ Skip</td><td>Regenerated on demand</td></tr><tr><td><code>typing_status.json</code> etc.</td><td>❌ Skip</td><td>Ephemeral IPC files</td></tr></tbody></table></div>
+<div class="table-wrap"><table class="data-table"><thead><tr><th>Path</th><th>Priority</th><th>Notes</th></tr></thead><tbody><tr><td><code>Data/jarvis_memory/</code></td><td>Critical</td><td><code>memories.jsonl</code>, chat history, summaries, RAG index, retry queue</td></tr><tr><td><code>Data/SessionCookies/</code></td><td>Critical</td><td>Encrypted tokens, <code>secret.key</code>, WhatsApp/Telegram sessions, mobile bridge token</td></tr><tr><td><code>.env</code></td><td>Critical</td><td>API keys and tuning settings</td></tr><tr><td><code>Data/mcp_servers.json</code></td><td>Recommended</td><td>MCP server definitions and env vars</td></tr><tr><td><code>Data/model/</code></td><td>Recommended</td><td>Wake word and Silero VAD models (re-downloadable)</td></tr><tr><td><code>Data/jarvis_indexer/</code></td><td>Optional</td><td>Folder list and filters</td></tr><tr><td><code>Data/logs/</code>, <code>Data/bin/</code></td><td>Skip</td><td>Recreated automatically (<code>SetupRegistry.py</code> rebuilds <code>jarvis.exe</code>)</td></tr></tbody></table></div>
 <h3 id="backup-command">Backup command<a href="#backup-command" class="anchor" aria-label="Copy link to Backup command"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h3>
-<div class="code-block"><div class="code-block-header"><span class="code-block-lang"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17l6-6-6-6M12 19h8"/></svg>terminal</span><button type="button" class="code-copy" data-copy-target>Copy</button></div><pre><code>Compress-Archive -Path Data\jarvis_memory, Data\SessionCookies, Data\mcp_servers.json -DestinationPath jarvis-backup-$(Get-Date -Format yyyyMMdd).zip</code></pre></div>
+<div class="code-block"><div class="code-block-header"><span class="code-block-lang"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17l6-6-6-6M12 19h8"/></svg>terminal</span><button type="button" class="code-copy" data-copy-target>Copy</button></div><pre><code>Compress-Archive -Path .env, Data\jarvis_memory, Data\SessionCookies, Data\mcp_servers.json -DestinationPath <span class="code-kw">jarvis</span>-backup-$(Get-Date -Format yyyyMMdd).zip</code></pre></div>
 <h3 id="restore-command">Restore command<a href="#restore-command" class="anchor" aria-label="Copy link to Restore command"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h3>
-<div class="code-block"><div class="code-block-header"><span class="code-block-lang"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17l6-6-6-6M12 19h8"/></svg>terminal</span><button type="button" class="code-copy" data-copy-target>Copy</button></div><pre><code>Expand-Archive -Path jarvis-backup-20261107.zip -DestinationPath . -Force</code></pre></div>
-<div class="callout warning"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0zM12 9v4M12 17h.01"/></svg><div class="callout-body"><p><strong>Keep <code>secret.key</code> private.</strong> All <code>.enc</code> files inside <code>Data/SessionCookies/</code> are Fernet AES-encrypted using <code>Data/SessionCookies/secret.key</code>. When migrating to a new machine, prefer re-authenticating fresh via <code>jarvis login --all</code> instead of copying session keys.</p></div></div>
+<div class="code-block"><div class="code-block-header"><span class="code-block-lang"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17l6-6-6-6M12 19h8"/></svg>terminal</span><button type="button" class="code-copy" data-copy-target>Copy</button></div><pre><code>Expand-Archive -Path <span class="code-kw">jarvis</span>-backup-20270101.zip -DestinationPath . -Force</code></pre></div>
+<div class="callout warning"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0zM12 9v4M12 17h.01"/></svg><div class="callout-body"><p><strong>Keep <code>secret.key</code> private.</strong> All <code>.enc</code> credential files in <code>Data/SessionCookies/</code> are Fernet AES-encrypted using <code>secret.key</code>. On a new machine, prefer re-authenticating fresh via <code>jarvis login --all</code>.</p></div></div>
 <h2 id="data-model-migrate">Migrating between machines<a href="#data-model-migrate" class="anchor" aria-label="Copy link to Migrating between machines"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
-<ol class="steps"><li><strong>On old machine</strong> — run the backup command above.</li><li><strong>On new machine</strong> — install JARVIS, then <code>jarvis reset --hard</code> to clear any auto-generated data.</li><li><strong>Extract backup</strong> — copy the zip and extract into <code>Data/</code>.</li><li><strong>Re-authenticate</strong> — run <code>jarvis login --all</code> because tokens are machine-bound.</li><li><strong>Rebuild RAG index</strong> — delete <code>Data/jarvis_memory/rag_chroma_db</code> and <code>rag_hashes.json</code>, then restart JARVIS. It rebuilds automatically.</li><li><strong>Verify</strong> — check that memory recall works: <em>"What do you know about me?"</em></li></ol>
+<ol class="steps"><li><strong>On the old machine</strong>, create the zip backup above.</li><li><strong>On the new machine</strong>, install JARVIS, stop it, and run <code>jarvis reset --hard</code> if needed.</li><li><strong>Extract the backup</strong> into the repository root so <code>.env</code> and <code>Data/</code> line up cleanly.</li><li><strong>Re-authenticate</strong> with <code>jarvis login --all</code> for fresh machine sessions.</li><li><strong>Rebuild RAG</strong> by deleting <code>Data\jarvis_memory\rag_chroma_db</code> and <code>Data\jarvis_memory\rag_hashes.json</code>, then run <code>jarvis</code>.</li><li><strong>Verify</strong> by running <code>jarvis doctor</code> and asking <em>"What do you know about me?"</em>.</li></ol>
 
         <div class="feedback-bar" data-feedback="data-model">
           <div class="feedback-main">
@@ -423,11 +376,11 @@
     <div class="toc-label">On this page</div>
     <ul id="tocList">
       <li><a href="#data-model-directory" data-id="data-model-directory">Directory map</a></li>
-      <li><a href="#data-model-memory-graph" data-id="data-model-memory-graph">Memory graph schema</a></li>
-      <li><a href="#data-model-behavioral" data-id="data-model-behavioral">Behavioral patterns</a></li>
+      <li><a href="#data-model-memory-store" data-id="data-model-memory-store">Unified memory schema ( memories.jsonl )</a></li>
       <li><a href="#data-model-rag" data-id="data-model-rag">RAG chunk metadata</a></li>
-      <li><a href="#data-model-history" data-id="data-model-history">Rolling history</a></li>
+      <li><a href="#data-model-history" data-id="data-model-history">Rolling history &amp; summaries</a></li>
       <li><a href="#data-model-retry" data-id="data-model-retry">Extraction retry queue</a></li>
+      <li><a href="#data-model-state" data-id="data-model-state">Update state file ( .jarvis_state.json )</a></li>
       <li><a href="#data-model-backup" data-id="data-model-backup">Backup &amp; restore</a></li>
       <li><a href="#what-to-back-up" data-id="what-to-back-up" class="toc-h3">What to back up</a></li>
       <li><a href="#backup-command" data-id="backup-command" class="toc-h3">Backup command</a></li>
@@ -482,11 +435,11 @@
   </div>
   <div class="toc-sheet-list" id="tocSheetList">
     <a href="#data-model-directory" data-id="data-model-directory">Directory map</a>
-    <a href="#data-model-memory-graph" data-id="data-model-memory-graph">Memory graph schema</a>
-    <a href="#data-model-behavioral" data-id="data-model-behavioral">Behavioral patterns</a>
+    <a href="#data-model-memory-store" data-id="data-model-memory-store">Unified memory schema ( memories.jsonl )</a>
     <a href="#data-model-rag" data-id="data-model-rag">RAG chunk metadata</a>
-    <a href="#data-model-history" data-id="data-model-history">Rolling history</a>
+    <a href="#data-model-history" data-id="data-model-history">Rolling history &amp; summaries</a>
     <a href="#data-model-retry" data-id="data-model-retry">Extraction retry queue</a>
+    <a href="#data-model-state" data-id="data-model-state">Update state file ( .jarvis_state.json )</a>
     <a href="#data-model-backup" data-id="data-model-backup">Backup &amp; restore</a>
     <a href="#what-to-back-up" data-id="what-to-back-up" class="toc-h3">What to back up</a>
     <a href="#backup-command" data-id="backup-command" class="toc-h3">Backup command</a>

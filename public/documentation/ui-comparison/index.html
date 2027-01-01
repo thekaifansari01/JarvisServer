@@ -4,7 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <title>UI Comparison — JARVIS OS Agent Docs</title>
-<meta name="description" content="Side-by-side comparison of all four JARVIS UI components: Agent Panel, Typing Popup, STT Popup, Input Popup. IPC mechanisms, positioning, persistence, and interaction models." />
+<meta name="description" content="Side-by-side comparison of all JARVIS OS Agent v3.0 Liquid Obsidian overlays: Agent Panel, Typing Popup, FastHudPill, ScreenActionOverlay, ScreenCanvasOverlay, STT Popup, and warm Input Popup daemon." />
 <meta name="keywords" content="JARVIS OS Agent, UI Comparison, Windows AI agent, documentation" />
 <meta name="author" content="Kaif Ansari" />
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
@@ -38,7 +38,7 @@
 <meta property="og:site_name" content="JARVIS OS Agent" />
 <meta property="og:locale" content="en_US" />
 <meta property="og:title" content="UI Comparison — JARVIS OS Agent Docs" />
-<meta property="og:description" content="Side-by-side comparison of all four JARVIS UI components: Agent Panel, Typing Popup, STT Popup, Input Popup. IPC mechanisms, positioning, persistence, and interaction models." />
+<meta property="og:description" content="Side-by-side comparison of all JARVIS OS Agent v3.0 Liquid Obsidian overlays: Agent Panel, Typing Popup, FastHudPill, ScreenActionOverlay, ScreenCanvasOverlay, STT Popup, and warm Input Popup daemon." />
 <meta property="og:url" content="https://jarvis-os-agent.vercel.app/documentation/ui-comparison" />
 <meta property="og:image" content="https://jarvis-os-agent.vercel.app/screenshots/ui/agent-panel-hero.png" />
 <meta property="og:image:width" content="1200" />
@@ -47,7 +47,7 @@
 <meta name="twitter:site" content="@thekaifansari01" />
 <meta name="twitter:creator" content="@thekaifansari01" />
 <meta name="twitter:title" content="UI Comparison — JARVIS OS Agent Docs" />
-<meta name="twitter:description" content="Side-by-side comparison of all four JARVIS UI components: Agent Panel, Typing Popup, STT Popup, Input Popup. IPC mechanisms, positioning, persistence, and interaction models." />
+<meta name="twitter:description" content="Side-by-side comparison of all JARVIS OS Agent v3.0 Liquid Obsidian overlays: Agent Panel, Typing Popup, FastHudPill, ScreenActionOverlay, ScreenCanvasOverlay, STT Popup, and warm Input Popup daemon." />
 <meta name="twitter:image" content="https://jarvis-os-agent.vercel.app/screenshots/ui/agent-panel-hero.png" />
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg' role='img' aria-label='JARVIS Infinity-J'%3E%3Cdefs%3E%3ClinearGradient id='jg1' x1='16' y1='16' x2='496' y2='496' gradientUnits='userSpaceOnUse'%3E%3Cstop offset='0%25' stop-color='%2300f0ff'/%3E%3Cstop offset='52%25' stop-color='%230066ff'/%3E%3Cstop offset='100%25' stop-color='%23a855f7'/%3E%3C/linearGradient%3E%3ClinearGradient id='jg2' x1='496' y1='16' x2='16' y2='496' gradientUnits='userSpaceOnUse'%3E%3Cstop offset='0%25' stop-color='%23a855f7'/%3E%3Cstop offset='52%25' stop-color='%230066ff'/%3E%3Cstop offset='100%25' stop-color='%2300f0ff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M168 24 L348 14 Q298 44 252 60 L204 92 L168 24 Z' fill='url(%23jg1)' fill-rule='evenodd' stroke='rgba(6%2C8%2C18%2C0.55)' stroke-width='1.15' stroke-linejoin='round'/%3E%3Cpath d='M348 14 C338 72 338 176 340 272 L298 232 L298 136 L260 186 L260 92 L302 58 C314 38 330 24 348 14 Z' fill='url(%23jg2)' fill-rule='evenodd' stroke='rgba(6%2C8%2C18%2C0.55)' stroke-width='1.15' stroke-linejoin='round'/%3E%3Cpath d='M172 110 C84 94 12 152 12 232 C12 310 70 350 132 346 C76 330 38 286 38 230 C38 164 98 118 172 110 Z' fill='url(%23jg1)' fill-rule='evenodd' stroke='rgba(6%2C8%2C18%2C0.55)' stroke-width='1.15' stroke-linejoin='round'/%3E%3Cpath d='M128 326 C74 322 46 280 46 230 C46 156 98 112 156 114 C194 115 224 138 258 172 L352 266 C392 306 434 300 456 266 C446 314 402 344 352 328 C316 316 288 288 216 214 C188 186 168 164 146 160 C104 154 78 188 78 230 C78 274 100 308 128 326 Z' fill='url(%23jg2)' fill-rule='evenodd' stroke='rgba(6%2C8%2C18%2C0.55)' stroke-width='1.15' stroke-linejoin='round'/%3E%3Cpath d='M346 114 C420 94 500 150 500 228 C500 302 448 354 386 348 C442 336 476 292 476 228 C476 164 412 122 346 138 L346 168 C402 152 450 184 450 236 C450 290 416 326 370 332 C410 318 432 284 432 236 C432 192 396 170 346 184 Z' fill='url(%23jg1)' fill-rule='evenodd' stroke='rgba(6%2C8%2C18%2C0.55)' stroke-width='1.15' stroke-linejoin='round'/%3E%3Cpath d='M228 234 L256 262 L176 346 C176 392 204 414 234 408 C256 404 260 378 260 342 L260 276 L300 314 L336 342 C332 422 282 478 216 478 C154 478 110 426 108 352 Z' fill='url(%23jg2)' fill-rule='evenodd' stroke='rgba(6%2C8%2C18%2C0.55)' stroke-width='1.15' stroke-linejoin='round'/%3E%3C/svg%3E" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -56,10 +56,10 @@
 <link rel="stylesheet" href="/documentation/css/docs.css" />
 
 <script type="application/ld+json">
-{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://jarvis-os-agent.vercel.app/"},{"@type":"ListItem","position":2,"name":"Documentation","item":"https://jarvis-os-agent.vercel.app/documentation"},{"@type":"ListItem","position":3,"name":"UI Comparison","item":"https://jarvis-os-agent.vercel.app/documentation/ui-comparison"}]},{"@type":"TechArticle","headline":"UI Comparison","description":"Side-by-side comparison of all four JARVIS UI components: Agent Panel, Typing Popup, STT Popup, Input Popup. IPC mechanisms, positioning, persistence, and interaction models.","articleSection":"Interface","url":"https://jarvis-os-agent.vercel.app/documentation/ui-comparison","datePublished":"2026-11-01","dateModified":"2026-11-07","proficiencyLevel":"Intermediate","inLanguage":"en-US","isAccessibleForFree":true,"author":{"@type":"Person","name":"Kaif Ansari","url":"https://github.com/thekaifansari01"}}]}
+{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://jarvis-os-agent.vercel.app/"},{"@type":"ListItem","position":2,"name":"Documentation","item":"https://jarvis-os-agent.vercel.app/documentation"},{"@type":"ListItem","position":3,"name":"UI Comparison","item":"https://jarvis-os-agent.vercel.app/documentation/ui-comparison"}]},{"@type":"TechArticle","headline":"UI Comparison","description":"Side-by-side comparison of all JARVIS OS Agent v3.0 Liquid Obsidian overlays: Agent Panel, Typing Popup, FastHudPill, ScreenActionOverlay, ScreenCanvasOverlay, STT Popup, and warm Input Popup daemon.","articleSection":"Interface","url":"https://jarvis-os-agent.vercel.app/documentation/ui-comparison","datePublished":"2026-11-01","dateModified":"2027-01-01","proficiencyLevel":"Intermediate","inLanguage":"en-US","isAccessibleForFree":true,"author":{"@type":"Person","name":"Kaif Ansari","url":"https://github.com/thekaifansari01"}}]}
 </script>
 </head>
-<body data-page="ui-comparison" data-brand-state="idle" data-prev-url="/documentation/input-popup" data-next-url="/documentation/proactive" data-raw-md="/documentation/ui-comparison.md">
+<body data-page="ui-comparison" data-brand-state="idle" data-prev-url="/documentation/screen-canvas" data-next-url="/documentation/proactive" data-raw-md="/documentation/ui-comparison.md">
 
 <a href="#doc-main" class="skip-link">Skip to content</a>
 <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
@@ -87,7 +87,7 @@
       </button>
     </div>
     <div class="topbar-right">
-      <a href="/documentation/changelog" class="topbar-version">v2.0</a>
+      <a href="/documentation/changelog" class="topbar-version">v3.0</a>
       <a href="/llms.txt" class="topbar-link topbar-llm" rel="nofollow" title="AI-friendly documentation index">
         <svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M8 16v-4l2 2 2-2v4M15 14h2"/></svg>
         <span>llms.txt</span>
@@ -161,6 +161,7 @@
       <li><a href="/documentation/typing-popup" data-page="typing-popup"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H9l-5 3V6z"/></svg>Typing Popup</a></li>
       <li><a href="/documentation/stt-popup" data-page="stt-popup"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M8 7v10M16 7v10M4 10v4M20 10v4"/></svg>STT Popup</a></li>
       <li><a href="/documentation/input-popup" data-page="input-popup"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M8 14h8"/></svg>Input Popup</a></li>
+      <li><a href="/documentation/screen-canvas" data-page="screen-canvas"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="8.5" cy="10" r="1"/><circle cx="12" cy="8" r="1"/><circle cx="15.5" cy="10" r="1"/><circle cx="9.5" cy="14.5" r="1"/></svg>Screen Canvas</a></li>
       <li><a href="/documentation/ui-comparison" data-page="ui-comparison" class="active" aria-current="page"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="8" height="16" rx="1.5"/><rect x="13" y="4" width="8" height="16" rx="1.5"/></svg>UI Comparison</a></li>
     </ul>
   </div>
@@ -230,8 +231,8 @@
             <strong class="breadcrumb-current">UI Comparison</strong>
           </div>
           <div class="breadcrumb-actions">
-            <span class="page-updated">Updated Nov 7, 2026</span>
-            <span class="page-read">~1 min read</span>
+            <span class="page-updated">Updated Jan 1, 2027</span>
+            <span class="page-read">~2 min read</span>
             <a href="/documentation/ui-comparison.md" class="raw-md-btn" target="_blank" rel="noopener nofollow" title="View raw Markdown">
               <svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M8 16v-4l2 2 2-2v4M15 14h2"/></svg>
               <span class="copy-page-label">Raw .md</span>
@@ -244,31 +245,40 @@
         </nav>
 
 <h1 id="ui-comparison">UI Comparison</h1>
-<p class="lead">All four JARVIS UI components are independent processes with their own IPC mechanism. Crashing one doesn't take down the others — a deliberate resilience choice.</p>
+<p class="lead">JARVIS v3.0 expands the desktop interface into a cohesive <strong>Liquid Obsidian overlay suite</strong> spanning seven specialized surfaces across isolated processes — keeping Agentic reasoning, FastBrain replies, GUI visuals, Screen Canvas graphics, voice capture, and keyboard input completely decoupled.</p>
 <h2 id="ui-comparison-table">Side-by-side<a href="#ui-comparison-table" class="anchor" aria-label="Copy link to Side-by-side"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
-<div class="table-wrap"><table class="data-table"><thead><tr><th>Feature</th><th>Agent Panel</th><th>Typing Popup</th><th>STT Popup</th><th>Input Popup</th></tr></thead><tbody><tr><td><strong>Direction</strong></td><td>Output (live)</td><td>Output (final)</td><td>Input (voice)</td><td>Input (text)</td></tr><tr><td><strong>IPC</strong></td><td>ZMQ TCP</td><td>File JSON</td><td>UDP socket</td><td>Subprocess stdout</td></tr><tr><td><strong>Position</strong></td><td>Top center</td><td>Top center</td><td>Bottom center</td><td>Bottom center</td></tr><tr><td><strong>Clickable</strong></td><td>Yes (HITL, drag)</td><td>Yes (drag, copy)</td><td><strong>No</strong> (click-through)</td><td>Yes (typing focus)</td></tr><tr><td><strong>Persistent</strong></td><td>While loop active</td><td>Until dismissed</td><td>While speaking</td><td>While dialog open</td></tr><tr><td><strong>Multi-instance</strong></td><td>One</td><td>One</td><td>One</td><td>One per invocation</td></tr><tr><td><strong>Can overlap</strong></td><td>Yes</td><td>Yes</td><td>Yes</td><td>Blocks (modal)</td></tr><tr><td><strong>Interaction</strong></td><td>Read + HITL</td><td>Read + copy</td><td>None</td><td>Type + Enter</td></tr></tbody></table></div>
+<div class="table-wrap"><table class="data-table"><thead><tr><th>Surface</th><th>Direction / Role</th><th>Process &amp; IPC</th><th>Position</th><th>Click-Through</th><th>Capture Excluded</th></tr></thead><tbody><tr><td><strong>Agent Panel</strong></td><td>AgenticBrain thoughts + HITL gates</td><td><code>AgentPanel</code> process · ZMQ (<code>:5555</code>–<code>:5557</code>)</td><td>Top center (draggable/resizable)</td><td>No (HITL &amp; drag)</td><td>Yes + click-dodge</td></tr><tr><td><strong>Typing Popup</strong></td><td>AgenticBrain rich Markdown replies</td><td>Resident in <code>AgentPanel</code> (<code>TYPING_UPDATE</code> ZMQ) or standalone file-IPC</td><td>Top center (morphs from Agent Panel)</td><td>No (drag, copy, modal)</td><td>Yes</td></tr><tr><td><strong>FastHudPill</strong></td><td>FastBrain Stage 2 compact replies &amp; status (<code>48px</code>)</td><td><code>AgentPanel</code> overlay widget</td><td>Top center</td><td>Passive HUD</td><td>Yes</td></tr><tr><td><strong>ScreenActionOverlay</strong></td><td>GUI automation visuals (cursor comet, scan curtain, keycap HUD, safety brake)</td><td><code>AgentPanel</code> overlay widget</td><td>Full screen</td><td>Yes</td><td>Yes</td></tr><tr><td><strong>ScreenCanvasOverlay</strong></td><td>Dual-brain diagrams, widgets, cards, images, SVG 1.2 Tiny, tutorials</td><td><code>JarvisScreenCanvas</code> · <code>SCREEN_CANVAS</code> ZMQ</td><td>Anchor / <code>norm</code> / <code>bind_hwnd</code></td><td>Yes</td><td>Yes (<code>verify</code> toggle)</td></tr><tr><td><strong>STT Popup</strong></td><td>Live voice wave, dual-tone transcript, follow-up dock, queue badge</td><td>Separate process · UDP (<code>:5556</code>)</td><td>Bottom center</td><td><strong>Yes</strong></td><td>Overlay</td></tr><tr><td><strong>Input Popup</strong></td><td>Text command (<code>Ctrl+Shift+J</code>) &amp; <code>ask_user</code> clarification</td><td>Warm <code>--daemon</code> (<code>stdin</code>/<code>stdout</code> JSON + Base64 fallback)</td><td>Bottom center</td><td>No (modal)</td><td>—</td></tr></tbody></table></div>
 <h2 id="ui-comparison-flow">How they connect<a href="#ui-comparison-flow" class="anchor" aria-label="Copy link to How they connect"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
 <div class="arch-flow">
-          <div class="arch-flow-row">
-            <span class="arch-flow-label">Input</span>
-            <span class="arch-flow-node accent">STT Popup</span>
-            <span class="arch-flow-arrow">or</span>
-            <span class="arch-flow-node accent">Input Popup</span>
-            <span class="arch-flow-arrow">→</span>
-            <span class="arch-flow-node purple">Agent Loop</span>
-          </div>
-          <div class="arch-flow-row">
-            <span class="arch-flow-label">Output</span>
-            <span class="arch-flow-node purple">Agent Loop</span>
-            <span class="arch-flow-arrow">→</span>
-            <span class="arch-flow-node green">Agent Panel</span>
-            <span class="arch-flow-arrow">+</span>
-            <span class="arch-flow-node green">Typing Popup</span>
-          </div>
-        </div>
-<div class="callout success"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9 12l2 2 4-4"/></svg><div class="callout-body"><p><strong>Independent processes.</strong> A frozen Typing Popup doesn't stop the Agent Panel from showing live thoughts. A crashed Agent Panel doesn't stop STT from transcribing. If one crashes, the others keep running — and JARVIS auto-restarts the failed one via ServiceWatchdog.</p></div></div>
+  <div class="arch-flow-row">
+    <span class="arch-flow-label">Input</span>
+    <span class="arch-flow-node accent">STT Popup (Voice / Ctrl+Shift+Space)</span>
+    <span class="arch-flow-arrow">or</span>
+    <span class="arch-flow-node accent">Input Popup (Ctrl+Shift+J)</span>
+    <span class="arch-flow-arrow">→</span>
+    <span class="arch-flow-node purple">CommandHandler</span>
+  </div>
+  <div class="arch-flow-row">
+    <span class="arch-flow-label">Fast</span>
+    <span class="arch-flow-node purple">FastBrain</span>
+    <span class="arch-flow-arrow">→</span>
+    <span class="arch-flow-node green">FastHudPill</span>
+    <span class="arch-flow-arrow">+</span>
+    <span class="arch-flow-node green">ScreenActionOverlay / ScreenCanvas</span>
+  </div>
+  <div class="arch-flow-row">
+    <span class="arch-flow-label">Agentic</span>
+    <span class="arch-flow-node purple">AgenticBrain</span>
+    <span class="arch-flow-arrow">→</span>
+    <span class="arch-flow-node green">Agent Panel</span>
+    <span class="arch-flow-arrow">→</span>
+    <span class="arch-flow-node green">Resident Typing Popup</span>
+  </div>
+</div>
+<div class="callout success"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9 12l2 2 4-4"/></svg><div class="callout-body"><p><strong>Fault isolation.</strong> Crashing the STT Popup or Input Popup never stops the Agent Panel or core loop. If the warm Input Popup daemon exits, <code>HotKeyManager.py</code> falls back automatically to a one-shot subprocess launch; core background UI services are supervised by <code>ServiceWatchdog</code> and write separate logs to <code>Data/logs/</code>.</p></div></div>
+<p>Alongside the overlays, JARVIS also provides the <strong>24-bit TrueColor Terminal UI</strong> (with <code>--verbose</code> / <code>--debug</code> modes and <code>jarvis logs</code>) and the browser-based <strong>Unified Portal</strong> (<code>[http://127.0.0.1:8000](http://127.0.0.1:8000)</code>) for Knowledge Indexer, Mobile Bridge, and Live Logs.</p>
 <h2 id="ui-comparison-choose">Which input should you use?<a href="#ui-comparison-choose" class="anchor" aria-label="Copy link to Which input should you use?"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
-<div class="table-wrap"><table class="data-table"><thead><tr><th>Scenario</th><th>Best Option</th></tr></thead><tbody><tr><td>Hands busy, quick command</td><td>STT Popup — voice</td></tr><tr><td>Complex, multi-line command</td><td>Input Popup — text + Shift+Enter</td></tr><tr><td>Precise technical query</td><td>Input Popup — code formatting</td></tr><tr><td>Casual "hey Jarvis"</td><td>STT Popup — wake word</td></tr><tr><td>Drafting emails</td><td>Input Popup — long form</td></tr><tr><td>Away from keyboard</td><td>STT Popup + Telegram bot</td></tr></tbody></table></div>
+<div class="table-wrap"><table class="data-table"><thead><tr><th>Scenario</th><th>Best Option</th></tr></thead><tbody><tr><td>Hands-free everyday command</td><td>Wake word (<em>"Jarvis"</em>) or 6.5s follow-up dock</td></tr><tr><td>Quiet room or skip wake word</td><td><code>Ctrl+Shift+Space</code> (instant voice hotkey)</td></tr><tr><td>Multi-line command, code snippet, or no-mic PC</td><td><code>Ctrl+Shift+J</code> (warm <code>&lt;30ms</code> Input Popup)</td></tr><tr><td>Rapid follow-up while FastBrain is still running</td><td>Speak or submit — enters FIFO <strong>Fast Chain</strong> (up to 8 steps)</td></tr><tr><td>Mid-run correction while AgenticBrain is executing</td><td>Speak, <code>Ctrl+Shift+J</code>, or Telegram — injects <strong>live feedback</strong></td></tr><tr><td>Missing required info mid-task</td><td><code>ask_user</code> Clarification Mode inside Input Popup</td></tr><tr><td>Away from your desk</td><td>Telegram Remote Bot (including <code>/silent</code> mode)</td></tr></tbody></table></div>
 
         <div class="feedback-bar" data-feedback="ui-comparison">
           <div class="feedback-main">
@@ -290,7 +300,7 @@
         </div>
 
         <nav class="pager" aria-label="Page navigation">
-          <a href="/documentation/input-popup" class="pager-link"><span class="pager-label">Previous</span><span class="pager-title"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Input Popup</span></a>
+          <a href="/documentation/screen-canvas" class="pager-link"><span class="pager-label">Previous</span><span class="pager-title"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Screen Canvas</span></a>
           <a href="/documentation/proactive" class="pager-link next"><span class="pager-label">Next</span><span class="pager-title">Proactive Engine<svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
         </nav>
       </section>

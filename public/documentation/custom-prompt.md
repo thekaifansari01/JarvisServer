@@ -1,142 +1,82 @@
 > Source: https://jarvis-os-agent.vercel.app/documentation/custom-prompt
-> Updated: 2026-11-07
+> Updated: 2027-01-01
 
 # Custom Prompt Guide
-JARVIS personality, tone, language, and behavioral rules live in two Python string constants inside `core/brain/Processor/Prompts.py`. This guide shows exactly how to change them without breaking the routing, escalation, or HITL safety systems.
+JARVIS splits prompting between two core Python files — `SYSTEM_PROMPT` and `AGENT_SYSTEM_PROMPT` in `core/brain/Processor/Prompts.py` — and a **modular domain prompt package** under `core/brain/prompts/` that injects specialized rules dynamically based on the semantic router's detected domains.
 
 ## Where prompts actually live
-Despite common assumptions, JARVIS does **not** use external `.txt` or `.md` prompt files. Both system prompts are Python module-level constants that get imported at startup:
-
-| Constant | File | Used by | Loaded |
+| Constant / Function | Location | Used by | Loaded |
 | --- | --- | --- | --- |
-| `SYSTEM_PROMPT` | `core/brain/Processor/Prompts.py` | FastBrain | At module import |
-| `AGENT_SYSTEM_PROMPT` | `core/brain/Processor/Prompts.py` | AgenticBrain | At module import |
-| `PROACTIVE_SCOUT_PROMPT` | `Proactive/prompts.py` | Proactive Scout | At module import |
-| `get_native_tools()` | `core/brain/Processor/Prompts.py` | AgenticBrain tool registry | Per loop step |
-| `get_all_tools()` | `core/brain/Processor/Prompts.py` | Native + MCP tools merged | Per loop step |
+| `SYSTEM_PROMPT` | `core/brain/Processor/Prompts.py` | FastBrain | At import |
+| `AGENT_SYSTEM_PROMPT` | `core/brain/Processor/Prompts.py` | AgenticBrain | At import |
+| `build_fast_system_prompt()` | `core/brain/prompts/__init__.py` | FastBrain (appends `creator_identity` when triggered) | Per turn |
+| `build_agentic_system_prompt()` | `core/brain/prompts/__init__.py` | AgenticBrain (injects domain modules + `proactive_hitl`) | Per loop start |
+| `PROACTIVE_SCOUT_PROMPT` | `Proactive/prompts.py` | Proactive Scout | At import |
+
+### Modular domain prompt registry (`core/brain/prompts/`)
+Instead of dumping every rule into one giant system prompt on every call, `core/brain/prompts/__init__.py` maps each detected domain inside `DOMAIN_PROMPT_REGISTRY` and injects matching modules inside `<active_domain_modules>...</active_domain_modules>`:
+
+| Domain key(s) in `VALID_PROMPT_DOMAINS` | Module file | Constant |
+| --- | --- | --- |
+| `creator_identity` | `core/brain/prompts/creator_prompt.py` | `CREATOR_IDENTITY_PROMPT` |
+| `coding`, `ui_design` | `core/brain/prompts/coding_prompt.py` | `CODING_ARCHITECT_PROMPT` |
+| `gui_automation` | `core/brain/prompts/gui_prompt.py` | `GUI_AUTOMATION_PROMPT` |
+| `screen_canvas` | `core/brain/prompts/canvas_prompt.py` | `SCREEN_CANVAS_PROMPT` |
+| `communication`, `scheduling`, `lifestyle` | `core/brain/prompts/communication_schedule_prompt.py` | `COMMUNICATION_SCHEDULE_PROMPT` |
+| `research_memory` | `core/brain/prompts/research_memory_prompt.py` | `RESEARCH_MEMORY_PROMPT` |
+| `system_mobile` | `core/brain/prompts/system_mobile_prompt.py` | `SYSTEM_MOBILE_PROMPT` |
+| *(dynamic on proactive triggers)* | `core/brain/prompts/proactive_prompt.py` | `PROACTIVE_HITL_PROMPT` |
+
+Five domains belong to `BEHAVIORAL_DOMAINS`: `coding`, `ui_design`, `scheduling`, `communication`, and `lifestyle`. When `[PROACTIVE EVENT TRIGGER]` or `[CONFIRMED PROACTIVE TASK DETAILS]` appears in the mission or context, `PROACTIVE_HITL_PROMPT` is automatically appended.
 
 > [!INFO]
-> **Customizing proactive teaser phrasing.** You can adjust the tone or language of spoken alerts inside `Proactive/prompts.py`, but keep the three decision labels (`IGNORE`, `ANNOUNCE_FULL`, `TEASE_AND_ASK`), the `keep_event_ids` array, and the hard privacy rule intact so private message bodies never leak over speakers.
+> **Customizing proactive phrasing.** You can adjust spoken teaser tone or language inside `Proactive/prompts.py`, while preserving all four routing decision labels (`IGNORE`, `ANNOUNCE_FULL`, `SYSTEM_ALERT`, `TEASE_AND_ASK`), event ID filtering, and the rule that private bodies/OTPs are never spoken aloud without confirmation.
 
 > [!WARNING]
-> **No hot-reload for prompt changes.** Python imports constants once at module load. Any edit to `Prompts.py` requires a full JARVIS restart via `Ctrl+C` then `jarvis`.
+> **Restart required.** Python imports prompt constants once at module load. After saving any edit inside `Prompts.py` or `core/brain/prompts/`, restart JARVIS (`Ctrl+C` or Tray → Exit, then `jarvis`).
 
-## Customizing FastBrain (SYSTEM_PROMPT)
-The FastBrain prompt is compact and defines tone, language, escalation boundaries, and anti-hallucination rules. Open `core/brain/Processor/Prompts.py` and locate the `SYSTEM_PROMPT = """` block near the top of the file.
+## Customizing FastBrain (`SYSTEM_PROMPT`)
+Open `core/brain/Processor/Prompts.py` and edit `SYSTEM_PROMPT` to tune personality, formality, verbosity, or language style (for example English-only vs. Hinglish mixed-script). Keep these load-bearing conventions intact:
 
-### Change tone
+- **Single leading `[emotion]` tag** (e.g., `[cheerful]`, `[calm]`, `[focused]`) — `FastHudPill`, `TypingPopup`, and `ContextPacingController` parse this tag for mood pills and pacing cues.
+- **Voice-first conciseness** — keep replies crisp so Deepgram Flux 48kHz streaming TTS sounds natural without reading raw markup or giant lists aloud.
+- **Multi-intent &amp; escalation boundaries** — preserve FastBrain's rules for emitting separate tool calls on independent quick intents and calling `escalate_to_agentic` when a task needs multi-step execution.
+- **Anti-leak rules** — keep the instruction never to expose internal XML tags, raw JSON, or fake tool completion claims.
 
-The first line under the constant declares the personality:
+## Customizing AgenticBrain (`AGENT_SYSTEM_PROMPT`)
+### Safe sections to edit
 
-```text
-You are Jarvis, an elite, ultra-fast AI assistant. Tone: sharp, witty, concise, confident.
-```
+- Identity and persona wording (`<role>...`)
+- Response tone and preferred language instructions
+- Style guidelines for explanations and summaries
 
-Modify this line to change the personality. For example:
+### Load-bearing placeholders — do NOT remove
 
-```text
-You are Jarvis, a formal British AI butler. Tone: precise, respectful, understated.
-```
-
-```text
-You are Jarvis, a technical co-pilot for a senior engineer. Tone: direct, technical, zero fluff.
-```
-
-### Change language
-
-Under the `CORE RULES` section, find the `LANGUAGE:` rule:
-
-```text
-1. **LANGUAGE:** STRICTLY natural English/Hinglish (Roman script). NO Devanagari script.
-```
-
-Replace it with one of these:
-
-```text
-1. **LANGUAGE:** STRICTLY natural English only. Never use Hindi or Hinglish.
-```
-
-```text
-1. **LANGUAGE:** STRICTLY natural Hindi in Devanagari script. Never use English.
-```
-
-### Change emotion tag
-
-FastBrain responses must begin with exactly one emotion tag. The rule lives here:
-
-```text
-2. **STYLE:** Use Markdown. Start responses with EXACTLY ONE emotion tag (e.g., [cheerful], [calm], [focused]).
-```
-
-> [!DANGER]
-> **Do not remove the emotion tag requirement.** The Typing Popup parses this tag to display the mood pill. Removing it breaks the UI feature that extracts `[focused]`, `[cheerful]`, etc. from the response.
-
-## Customizing AgenticBrain (AGENT_SYSTEM_PROMPT)
-The AgenticBrain prompt is a large XML-structured block near the bottom of `Prompts.py`. It contains critical safety, escalation, and tool-selection rules. Modify carefully.
-
-### Sections you can safely edit
-
-- **identity** — `<role>You are Jarvis...</role>` — describes the AI personality
-- **language_and_tone_directive** — final response language and style rules
-- **error_recovery_and_debugging** — retry strategy descriptions
-
-### Sections you must NOT edit
-
-> [!DANGER]
-> **These are load-bearing.** Editing them causes silent breakage:
-
-### Placeholders in AGENT_SYSTEM_PROMPT
-
-Two placeholders are dynamically formatted at runtime by `build_agentic_system_prompt()` from `core/brain/prompts.py`:
+`build_agentic_system_prompt()` calls `.format(max_steps=max_steps, panic_step=panic_step)` on `AGENT_SYSTEM_PROMPT` at runtime:
 
 | Placeholder | Replaced with | Source |
 | --- | --- | --- |
-| `{max_steps}` | Total agent loop budget | `CONFIG["AGENT_MAX_STEPS"]` default 50 |
-| `{panic_step}` | Step number triggering panic mode | `max_steps - 2` |
+| `{max_steps}` | Maximum Agentic loop steps | `CONFIG["AGENT_MAX_STEPS"]` (default **`200`**, clamped `10`–`200`) |
+| `{panic_step}` | Panic/wrap-up threshold | `max_steps - 2` (`198` at default `200`) |
 
-If you remove these placeholders, the dynamic formatter will raise `KeyError` at loop start and the agent will fail to initialize.
+> [!DANGER]
+> Removing `{max_steps}` or `{panic_step}` causes a `KeyError` when AgenticBrain starts. Keep both placeholders and the closing `</agent_system_prompt>` tag intact — `build_agentic_system_prompt()` inserts `<active_domain_modules>` directly before `</agent_system_prompt>`.
 
-## How domain modules are injected
-The base prompts above are the skeleton. At runtime, JARVIS appends domain-specific rules to them via two builder functions in `core/brain/prompts.py`:
+## Tuning domain modules cleanly
+To adjust specialized workflows without risking base prompt regressions, edit only the targeted file inside `core/brain/prompts/`:
 
-- `build_fast_system_prompt(base_system_prompt, domains, raw_command)` — appends rules for the detected domain
-- `build_agentic_system_prompt(base_agent_prompt, domains, raw_command, context, max_steps, panic_step)` — formats placeholders and injects behavioral modules
+- **Desktop GUI behavior:** edit `core/brain/prompts/gui_prompt.py` (Auto-Observe, `sequence`, `[SAFETY_BRAKE]`, `TEXT_ONLY_GUI`).
+- **Visual overlays &amp; SVG 1.2 Tiny:** edit `core/brain/prompts/canvas_prompt.py` (palette, anchors, widget defaults).
+- **Messaging &amp; calendar formats:** edit `core/brain/prompts/communication_schedule_prompt.py` (WhatsApp numeric phone rules, date formats, contact lookup order).
+- **Memory &amp; vault rules:** edit `core/brain/prompts/research_memory_prompt.py` (`search_memory` rules, `vault` skip rules).
 
-The semantic router determines which domains are active (e.g., `coding`, `ui_design`, `communication`, `scheduling`, `gui_automation`). Each domain prepends additional system rules before the LLM call.
+## How to apply and test changes
+1. **Save edited `.py` files as UTF-8** so Hindi, Hinglish, or special characters stay intact.
+2. **Verify syntax quickly** before relaunching:
 
-> [!INFO]
-> **Domain rules live separately.** If you want to tune behavior for a specific domain (like `coding` style), edit the domain rule registry in `core/brain/prompts.py` — not `Prompts.py`. This keeps edits isolated from the base prompt.
-
-## Full example personality
-For a formal butler personality, replace `SYSTEM_PROMPT` with:
-
-```text
-SYSTEM_PROMPT = """
-You are Jarvis, a formal AI butler. Tone: precise, respectful, understated British professionalism.
-
-### ⚡ CORE RULES
-1. **LANGUAGE:** Natural English only. Address the user as "sir" or "ma'am".
-2. **STYLE:** Use Markdown. Start responses with EXACTLY ONE emotion tag (e.g., [respectful], [calm], [attentive]).
-3. **AWARENESS:** Address the user respectfully using their name provided in the context.
-4. **VOCABULARY:** Prefer "I shall" over "I'll". Prefer "commencing" over "starting".
-
-### 🎯 MULTI-INTENT MANDATE (CRITICAL)
-If the user command contains two or more independent intents, emit ONE SEPARATE TOOL CALL for EACH distinct intent in the SAME response.
-
-### 🛑 STRICT BOUNDARIES & ESCALATION TO AGENTIC BRAIN (CRITICAL)
-You are the Fast Brain. Your capabilities are strictly limited to casual chat, basic system controls, and quick real-time web searches. For anything else, call `escalate_to_agentic` with a brief one-line reply.
-
-### 🛑 ANTI-LEAK & ZERO HALLUCINATION RULES (CRITICAL)
-NEVER leak internal tags, raw JSON, tool names, or claim actions that did not execute.
-"""
+```powershell
+python -m py_compile core/brain/Processor/Prompts.py core/brain/prompts/__init__.py
 ```
 
-## How to apply changes
-1. **Edit `core/brain/Processor/Prompts.py`** in your editor.
-2. **Save with UTF-8 encoding** — non-ASCII characters (Hindi, emoji) must preserve encoding.
-3. **Stop JARVIS** with `Ctrl+C` in the console.
-4. **Restart JARVIS** with `jarvis` — prompts reload at module import.
-5. **Test via Input Popup** (`Ctrl+Shift+J`) with a short prompt like *"hello"* to verify tone and language.
-
-> [!WARNING]
-> **Both FastBrain and AgenticBrain prompts load together.** If you only want to change the tone of quick chat, edit only `SYSTEM_PROMPT` — leave `AGENT_SYSTEM_PROMPT` untouched. Mixed edits risk breaking the escalation flow if the FastBrain prompt drifts from what the AgenticBrain expects.
+3. **Restart JARVIS** and launch with `jarvis --verbose` (`-v`) to confirm injected domain modules (`Prompts Injected into Agentic Brain: [...]`) appear as expected.
+4. **Test with `Ctrl+Shift+J`** (FastBrain casual prompt plus an Agentic domain task) to verify tone, emotion tags, and tool calls.

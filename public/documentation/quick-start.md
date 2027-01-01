@@ -1,25 +1,26 @@
 > Source: https://jarvis-os-agent.vercel.app/documentation/quick-start
-> Updated: 2026-12-11
+> Updated: 2027-01-01
 
 # Quick Start
-Get JARVIS running in under five minutes with the 1-click auto-installer. It handles Git, Python 3.11, Node.js, the virtual environment, the WhatsApp bridge, and the global CLI — all automatically, including installing missing prerequisites via winget.
+Get JARVIS running quickly with the 1-click automated installer. It verifies or installs Git, Visual C++ Redistributable (x64), 64-bit Python 3.11, and portable user-scope Node.js, sets up `.venv` and the WhatsApp bridge, prompts for your API keys, compiles the native `jarvis.exe` launcher, and adds a Start Menu shortcut.
 
 <div class="prereq-box">
-          
-          <div class="prereq-body">
-            <div class="prereq-label">Before you start</div>
-            <ul class="prereq-list">
-              <li><strong>Windows 10 or 11</strong></li>
-              <li><strong>PowerShell</strong> (any version, no admin required)</li>
-              <li><strong>~2 GB free disk</strong></li>
-              <li><strong>Internet connection</strong></li>
-              <li><strong>One LLM API key</strong> (Groq, OpenRouter, or OpenAI)</li>
-            </ul>
-          </div>
-        </div>
+  
+  <div class="prereq-body">
+    <div class="prereq-label">Before you start</div>
+    <ul class="prereq-list">
+      <li><strong>Windows 10 or 11 (x64)</strong></li>
+      <li><strong>PowerShell</strong> (no admin required; UAC may prompt only if VC++ x64 is missing)</li>
+      <li><strong>~2 GB free disk</strong> for dependencies and local embedding/VAD models</li>
+      <li><strong>Internet connection</strong> for initial download</li>
+      <li><strong>At least one OpenAI-compatible LLM API key</strong> (Groq, OpenRouter, Gemini, OpenAI, or local Ollama)</li>
+      <li><strong>Optional:</strong> One <code>DEEPGRAM_API_KEY</code> for both Nova-3 STT and 48kHz Flux TTS</li>
+    </ul>
+  </div>
+</div>
 
 ## 1-Click Install (Recommended)
-Run this single command from PowerShell. The installer auto-installs any missing prerequisites, clones the repo to `%USERPROFILE%\Jarvis-OS-Agent`, sets up the Python and Node environments, registers the global `jarvis` CLI, and interactively prompts for your API keys.
+Run this single command from PowerShell. The installer clones the repository to `%USERPROFILE%\Jarvis-OS-Agent`, creates an isolated Python 3.11 environment, configures `.env` interactively, compiles `Data\bin\jarvis.exe`, and registers the global `jarvis` command.
 
 <div class="code-tabs install-trust-tabs" data-widget="install-tabs">
   <div class="code-tabs-header" role="tablist" aria-label="Installation methods">
@@ -34,40 +35,45 @@ Run this single command from PowerShell. The installer auto-installs any missing
   <div class="code-tab-panel">
 <pre><code>Invoke-WebRequest -Uri 'https://github.com/thekaifansari01/Jarvis-OS-Agent/releases/latest/download/install.ps1' -OutFile 'install.ps1'
 Invoke-WebRequest -Uri 'https://github.com/thekaifansari01/Jarvis-OS-Agent/releases/latest/download/checksums.txt' -OutFile 'checksums.txt'
-Get-FileHash .install.ps1 -Algorithm SHA256
-Get-Content .checksums.txt
-notepad .install.ps1
-powershell -ExecutionPolicy Bypass -File .install.ps1</code></pre>
+Get-FileHash .\install.ps1 -Algorithm SHA256
+Get-Content .\checksums.txt
+notepad .\install.ps1
+powershell -ExecutionPolicy Bypass -File .\install.ps1</code></pre>
   </div>
   <div class="code-tab-panel">
 <pre><code>git clone https://github.com/thekaifansari01/Jarvis-OS-Agent.git
 cd Jarvis-OS-Agent
 python -m venv .venv
-..venvScriptsActivate.ps1
+.\.venv\Scripts\Activate.ps1
 pip install --upgrade pip
 pip install -r requirements.txt
-pip install mcp
+Copy-Item .env.example .env
 python SetupRegistry.py</code></pre>
   </div>
 </div>
 
 > [!INFO]
-> **First run takes 5–10 minutes.** The installer downloads ~40 Python packages plus a local embedding model (~130 MB). Subsequent runs are near-instant. Windows may show a UAC prompt for the Visual C++ Redistributable — accept it.
+> **First run takes 5–10 minutes.** The installer downloads CPU-optimized PyTorch 2.8.0, Python dependencies (including `mcp`), Node packages for the WhatsApp bridge, and local model assets on first use. Re-running the installer is safe and keeps your existing `.env`, memory, and MCP config intact.
 
 ## Launch JARVIS
-The installer prompts for API keys at the end of setup. Once it finishes, open a **new** terminal (the current one won't have the updated PATH) and run:
+During step 6 of the installer, you can reuse your Fast Brain key across Semantic Router, LTM Extraction, and Proactive Agent, and optionally add one `DEEPGRAM_API_KEY` for voice (STT + Flux TTS; falls back to Edge-TTS if skipped). You will also be asked whether to enable silent system-tray auto-start on Windows login.
 
-```text
+Once finished, open a **new** terminal (so the updated PATH loads) and run:
+
+```powershell
 jarvis
-```
+You can also launch Jarvis directly from the Windows Start Menu. Once the TrueColor boot matrix finishes loading:
 
-You should see the ASCII banner and a status line confirming voice input is enabled. Say *"Jarvis"* or hit `Ctrl+Shift+J` to summon it.
-
+Say "Jarvis" to activate hands-free wake-word listening
+Press Ctrl+Shift+Space for instant voice listen without saying the wake word
+Press Ctrl+Shift+J anywhere in Windows to open the warm text input popup
+Press Esc or move your mouse to immediately abort active GUI automation
+Run jarvis --tray to launch silently in the system tray, or jarvis doctor to run a full local health check
 > [!SUCCESS]
-> **Done.** The next sections cover each subsystem in detail. If you hit an error, jump to [Troubleshooting](/documentation/troubleshooting).
+> Ready to go. Check Environment for fine-tuning models and Voice Setup for Nova-3 STT, Flux TTS, and offline Azure wake word setup. If anything fails, run jarvis doctor and visit Troubleshooting.
 
 > [!INFO]
-> **Keeping JARVIS current.** Run `jarvis update` — or paste the [update.ps1 one-liner](/documentation/update) — to fetch the latest release. Your `.env`, memory graph, and MCP config are automatically backed up before any change. Full guide: [Update & Rollback](/documentation/update).
+> Keeping JARVIS current. Run jarvis update — or paste the update.ps1 one-liner — to check for and install releases. Your .env, memory store, indexer data, MCP config, and session cookies are backed up automatically before applying changes.
 
 > [!INFO]
-> **Prefer manual setup?** See the [Installation](/documentation/installation) page for step-by-step instructions if you need a custom install path, are offline, or the 1-click installer failed.
+> Need manual control? See the Installation guide for custom paths, Node.js WhatsApp bridge setup, and offline or troubleshooting steps.

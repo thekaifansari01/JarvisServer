@@ -4,7 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <title>Voice Setup — JARVIS OS Agent Docs</title>
-<meta name="description" content="Complete voice setup for JARVIS: Azure Custom Keyword wake word with DSP conditioning and 5-gate acoustic verifier, Vosk KWS fallback, Deepgram Nova-2 STT with LTM vocabulary cache, and Sarvam TTS." />
+<meta name="description" content="Complete v3.0 voice pipeline guide: offline Azure Custom Keyword and Vosk wake word, Silero v5 ONNX VAD, Deepgram Nova-3 streaming Hinglish STT with HinglishNormalizer, Deepgram Flux 48kHz streaming TTS with barge-in and Edge-TTS fallback, and Ctrl+Shift+Space instant voice." />
 <meta name="keywords" content="JARVIS OS Agent, Voice Setup, Windows AI agent, documentation" />
 <meta name="author" content="Kaif Ansari" />
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
@@ -38,7 +38,7 @@
 <meta property="og:site_name" content="JARVIS OS Agent" />
 <meta property="og:locale" content="en_US" />
 <meta property="og:title" content="Voice Setup — JARVIS OS Agent Docs" />
-<meta property="og:description" content="Complete voice setup for JARVIS: Azure Custom Keyword wake word with DSP conditioning and 5-gate acoustic verifier, Vosk KWS fallback, Deepgram Nova-2 STT with LTM vocabulary cache, and Sarvam TTS." />
+<meta property="og:description" content="Complete v3.0 voice pipeline guide: offline Azure Custom Keyword and Vosk wake word, Silero v5 ONNX VAD, Deepgram Nova-3 streaming Hinglish STT with HinglishNormalizer, Deepgram Flux 48kHz streaming TTS with barge-in and Edge-TTS fallback, and Ctrl+Shift+Space instant voice." />
 <meta property="og:url" content="https://jarvis-os-agent.vercel.app/documentation/voice" />
 <meta property="og:image" content="https://jarvis-os-agent.vercel.app/screenshots/ui/agent-panel-hero.png" />
 <meta property="og:image:width" content="1200" />
@@ -47,7 +47,7 @@
 <meta name="twitter:site" content="@thekaifansari01" />
 <meta name="twitter:creator" content="@thekaifansari01" />
 <meta name="twitter:title" content="Voice Setup — JARVIS OS Agent Docs" />
-<meta name="twitter:description" content="Complete voice setup for JARVIS: Azure Custom Keyword wake word with DSP conditioning and 5-gate acoustic verifier, Vosk KWS fallback, Deepgram Nova-2 STT with LTM vocabulary cache, and Sarvam TTS." />
+<meta name="twitter:description" content="Complete v3.0 voice pipeline guide: offline Azure Custom Keyword and Vosk wake word, Silero v5 ONNX VAD, Deepgram Nova-3 streaming Hinglish STT with HinglishNormalizer, Deepgram Flux 48kHz streaming TTS with barge-in and Edge-TTS fallback, and Ctrl+Shift+Space instant voice." />
 <meta name="twitter:image" content="https://jarvis-os-agent.vercel.app/screenshots/ui/agent-panel-hero.png" />
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg' role='img' aria-label='JARVIS Infinity-J'%3E%3Cdefs%3E%3ClinearGradient id='jg1' x1='16' y1='16' x2='496' y2='496' gradientUnits='userSpaceOnUse'%3E%3Cstop offset='0%25' stop-color='%2300f0ff'/%3E%3Cstop offset='52%25' stop-color='%230066ff'/%3E%3Cstop offset='100%25' stop-color='%23a855f7'/%3E%3C/linearGradient%3E%3ClinearGradient id='jg2' x1='496' y1='16' x2='16' y2='496' gradientUnits='userSpaceOnUse'%3E%3Cstop offset='0%25' stop-color='%23a855f7'/%3E%3Cstop offset='52%25' stop-color='%230066ff'/%3E%3Cstop offset='100%25' stop-color='%2300f0ff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M168 24 L348 14 Q298 44 252 60 L204 92 L168 24 Z' fill='url(%23jg1)' fill-rule='evenodd' stroke='rgba(6%2C8%2C18%2C0.55)' stroke-width='1.15' stroke-linejoin='round'/%3E%3Cpath d='M348 14 C338 72 338 176 340 272 L298 232 L298 136 L260 186 L260 92 L302 58 C314 38 330 24 348 14 Z' fill='url(%23jg2)' fill-rule='evenodd' stroke='rgba(6%2C8%2C18%2C0.55)' stroke-width='1.15' stroke-linejoin='round'/%3E%3Cpath d='M172 110 C84 94 12 152 12 232 C12 310 70 350 132 346 C76 330 38 286 38 230 C38 164 98 118 172 110 Z' fill='url(%23jg1)' fill-rule='evenodd' stroke='rgba(6%2C8%2C18%2C0.55)' stroke-width='1.15' stroke-linejoin='round'/%3E%3Cpath d='M128 326 C74 322 46 280 46 230 C46 156 98 112 156 114 C194 115 224 138 258 172 L352 266 C392 306 434 300 456 266 C446 314 402 344 352 328 C316 316 288 288 216 214 C188 186 168 164 146 160 C104 154 78 188 78 230 C78 274 100 308 128 326 Z' fill='url(%23jg2)' fill-rule='evenodd' stroke='rgba(6%2C8%2C18%2C0.55)' stroke-width='1.15' stroke-linejoin='round'/%3E%3Cpath d='M346 114 C420 94 500 150 500 228 C500 302 448 354 386 348 C442 336 476 292 476 228 C476 164 412 122 346 138 L346 168 C402 152 450 184 450 236 C450 290 416 326 370 332 C410 318 432 284 432 236 C432 192 396 170 346 184 Z' fill='url(%23jg1)' fill-rule='evenodd' stroke='rgba(6%2C8%2C18%2C0.55)' stroke-width='1.15' stroke-linejoin='round'/%3E%3Cpath d='M228 234 L256 262 L176 346 C176 392 204 414 234 408 C256 404 260 378 260 342 L260 276 L300 314 L336 342 C332 422 282 478 216 478 C154 478 110 426 108 352 Z' fill='url(%23jg2)' fill-rule='evenodd' stroke='rgba(6%2C8%2C18%2C0.55)' stroke-width='1.15' stroke-linejoin='round'/%3E%3C/svg%3E" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -56,7 +56,7 @@
 <link rel="stylesheet" href="/documentation/css/docs.css" />
 
 <script type="application/ld+json">
-{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://jarvis-os-agent.vercel.app/"},{"@type":"ListItem","position":2,"name":"Documentation","item":"https://jarvis-os-agent.vercel.app/documentation"},{"@type":"ListItem","position":3,"name":"Voice Setup","item":"https://jarvis-os-agent.vercel.app/documentation/voice"}]},{"@type":"TechArticle","headline":"Voice Setup","description":"Complete voice setup for JARVIS: Azure Custom Keyword wake word with DSP conditioning and 5-gate acoustic verifier, Vosk KWS fallback, Deepgram Nova-2 STT with LTM vocabulary cache, and Sarvam TTS.","articleSection":"Configuration","url":"https://jarvis-os-agent.vercel.app/documentation/voice","datePublished":"2026-11-01","dateModified":"2026-11-07","proficiencyLevel":"Intermediate","inLanguage":"en-US","isAccessibleForFree":true,"author":{"@type":"Person","name":"Kaif Ansari","url":"https://github.com/thekaifansari01"}}]}
+{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://jarvis-os-agent.vercel.app/"},{"@type":"ListItem","position":2,"name":"Documentation","item":"https://jarvis-os-agent.vercel.app/documentation"},{"@type":"ListItem","position":3,"name":"Voice Setup","item":"https://jarvis-os-agent.vercel.app/documentation/voice"}]},{"@type":"TechArticle","headline":"Voice Setup","description":"Complete v3.0 voice pipeline guide: offline Azure Custom Keyword and Vosk wake word, Silero v5 ONNX VAD, Deepgram Nova-3 streaming Hinglish STT with HinglishNormalizer, Deepgram Flux 48kHz streaming TTS with barge-in and Edge-TTS fallback, and Ctrl+Shift+Space instant voice.","articleSection":"Configuration","url":"https://jarvis-os-agent.vercel.app/documentation/voice","datePublished":"2026-11-01","dateModified":"2027-01-01","proficiencyLevel":"Intermediate","inLanguage":"en-US","isAccessibleForFree":true,"author":{"@type":"Person","name":"Kaif Ansari","url":"https://github.com/thekaifansari01"}}]}
 </script>
 </head>
 <body data-page="voice" data-brand-state="listening" data-prev-url="/documentation/environment" data-next-url="/documentation/memory" data-raw-md="/documentation/voice.md">
@@ -87,7 +87,7 @@
       </button>
     </div>
     <div class="topbar-right">
-      <a href="/documentation/changelog" class="topbar-version">v2.0</a>
+      <a href="/documentation/changelog" class="topbar-version">v3.0</a>
       <a href="/llms.txt" class="topbar-link topbar-llm" rel="nofollow" title="AI-friendly documentation index">
         <svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M8 16v-4l2 2 2-2v4M15 14h2"/></svg>
         <span>llms.txt</span>
@@ -161,6 +161,7 @@
       <li><a href="/documentation/typing-popup" data-page="typing-popup"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H9l-5 3V6z"/></svg>Typing Popup</a></li>
       <li><a href="/documentation/stt-popup" data-page="stt-popup"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M8 7v10M16 7v10M4 10v4M20 10v4"/></svg>STT Popup</a></li>
       <li><a href="/documentation/input-popup" data-page="input-popup"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M8 14h8"/></svg>Input Popup</a></li>
+      <li><a href="/documentation/screen-canvas" data-page="screen-canvas"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="8.5" cy="10" r="1"/><circle cx="12" cy="8" r="1"/><circle cx="15.5" cy="10" r="1"/><circle cx="9.5" cy="14.5" r="1"/></svg>Screen Canvas</a></li>
       <li><a href="/documentation/ui-comparison" data-page="ui-comparison"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="8" height="16" rx="1.5"/><rect x="13" y="4" width="8" height="16" rx="1.5"/></svg>UI Comparison</a></li>
     </ul>
   </div>
@@ -230,8 +231,8 @@
             <strong class="breadcrumb-current">Voice Setup</strong>
           </div>
           <div class="breadcrumb-actions">
-            <span class="page-updated">Updated Nov 7, 2026</span>
-            <span class="page-read">~1 min read</span>
+            <span class="page-updated">Updated Jan 1, 2027</span>
+            <span class="page-read">~4 min read</span>
             <a href="/documentation/voice.md" class="raw-md-btn" target="_blank" rel="noopener nofollow" title="View raw Markdown">
               <svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M8 16v-4l2 2 2-2v4M15 14h2"/></svg>
               <span class="copy-page-label">Raw .md</span>
@@ -244,31 +245,36 @@
         </nav>
 
 <h1 id="voice">Voice Setup</h1>
-<p class="lead">JARVIS ships with dual-engine wake word detection, premium STT, and low-latency TTS. Everything runs on-device by default — no cloud round-trip for wake word.</p>
+<p class="lead">JARVIS v3.0 upgrades the entire voice stack with <strong>Silero ONNX hysteresis VAD</strong>, <strong>Deepgram Nova-3 streaming STT</strong> tuned for multilingual Hinglish, and <strong>Deepgram Flux 48kHz streaming TTS</strong> with barge-in, context-aware pacing, and automatic <strong>Edge-TTS</strong> fallback. Wake-word detection stays completely on-device.</p>
 <div class="prereq-box">
-          <svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M3 6l1.5 1.5L7 5M3 12l1.5 1.5L7 11M3 18l1.5 1.5L7 17"/></svg>
-          <div class="prereq-body">
-            <div class="prereq-label">Before you start</div>
-            <ul class="prereq-list">
-              <li><strong>Working microphone</strong> connected</li>
-              <li><strong>Deepgram API key</strong> for STT</li>
-              <li><strong>Optional:</strong> Azure Speech account (for higher accuracy wake word)</li>
-              <li><strong>Optional:</strong> TTS API key (Sarvam) — falls back to Edge TTS</li>
-            </ul>
-          </div>
-        </div>
+  <svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M3 6l1.5 1.5L7 5M3 12l1.5 1.5L7 11M3 18l1.5 1.5L7 17"/></svg>
+  <div class="prereq-body">
+    <div class="prereq-label">Before you start</div>
+    <ul class="prereq-list">
+      <li><strong>Working microphone and speaker</strong> (verify with <code>jarvis doctor</code>)</li>
+      <li><strong>One <code>DEEPGRAM_API_KEY</code></strong> — powers both Nova-3 STT and Flux TTS</li>
+      <li><strong>Optional:</strong> Offline Azure Custom Keyword file at <code>Data/model/azure/jarvis.table</code></li>
+      <li><strong>No extra TTS key required:</strong> Edge-TTS (<code>hi-IN-MadhurNeural</code>) activates automatically if Deepgram TTS is skipped or unavailable</li>
+    </ul>
+  </div>
+</div>
 <h2 id="voice-wake">Wake word engines<a href="#voice-wake" class="anchor" aria-label="Copy link to Wake word engines"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
-<p>Two independent engines, auto-selected on boot:</p>
-<div class="table-wrap"><table class="data-table"><thead><tr><th>Engine</th><th>When active</th><th>Accuracy</th></tr></thead><tbody><tr><td><strong>Azure Custom Keyword</strong></td><td>If <code>Data/model/azure/jarvis.table</code> exists</td><td>97%+</td></tr><tr><td><strong>Vosk KWS</strong></td><td>Fallback if Azure unavailable</td><td>~66%</td></tr></tbody></table></div>
+<p>Two on-device engines are auto-selected on boot, plus a global hotkey that bypasses wake word entirely:</p>
+<div class="table-wrap"><table class="data-table"><thead><tr><th>Engine / Trigger</th><th>When active</th><th>Notes</th></tr></thead><tbody><tr><td><strong>Azure Custom Keyword</strong></td><td><code>Data/model/azure/jarvis.table</code> exists</td><td>Runs offline on-device with no API key required after training</td></tr><tr><td><strong>Vosk KWS</strong></td><td>Fallback when Azure table is absent</td><td>Auto-downloads <code>Data/model/vosk-model-small</code> on first run</td></tr><tr><td><strong><code>Ctrl+Shift+Space</code></strong></td><td>Anytime while JARVIS runs with a mic</td><td>Triggers instant manual voice listening without saying "Jarvis"</td></tr></tbody></table></div>
 <h2 id="voice-azure">Building an Azure wake model<a href="#voice-azure" class="anchor" aria-label="Copy link to Building an Azure wake model"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
-<p>This is a one-time 30-minute process. After training, no API key or network call is needed for wake word.</p>
-<ol class="steps"><li><strong>Create a Foundry resource</strong> Go to Azure Portal → Foundry → Speech. Copy your key and region.</li><li><strong>Train a Custom Keyword</strong> Open Speech Studio → Custom Keyword → Create project (English US).</li><li><strong>Choose your model</strong> Basic (~30 min queue) or Advanced (~48h for better accuracy).</li><li><strong>Download the .table file</strong> Extract the <code>.table</code> from the zip and save as <code>Data/model/azure/jarvis.table</code>.</li><li><strong>Restart JARVIS</strong> Azure engine activates automatically. Check startup logs for confirmation.</li></ol>
-<div class="callout info"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 16v-4M12 8h.01"/></svg><div class="callout-body"><p><strong>No Azure subscription?</strong> Vosk works out of the box. It auto-downloads a small model on first run — no config required.</p></div></div>
+<p>This is a one-time setup. Once the <code>.table</code> file is saved locally, wake-word detection runs offline without network calls or an Azure key inside <code>.env</code>:</p>
+<ol class="steps"><li><strong>Create a Speech resource</strong> in Azure Portal and open Speech Studio.</li><li><strong>Train a Custom Keyword</strong> project targeting English (US) with your chosen wake phrase (e.g., <em>Jarvis</em>).</li><li><strong>Select a training tier</strong> — Basic or Advanced (higher accuracy, longer training queue).</li><li><strong>Download and extract the <code>.table</code> file</strong> into <code>Data/model/azure/jarvis.table</code>.</li><li><strong>Restart JARVIS</strong> — <code>jarvis doctor</code> and startup logs will confirm <code>Wake=Azure (jarvis.table)</code>.</li></ol>
+<div class="callout info"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 16v-4M12 8h.01"/></svg><div class="callout-body"><p><strong>No Azure account?</strong> Vosk works automatically with zero configuration, and <code>Ctrl+Shift+Space</code> gives instant push-to-trigger voice capture anytime.</p></div></div>
 <h2 id="voice-stt">Speech-to-text<a href="#voice-stt" class="anchor" aria-label="Copy link to Speech-to-text"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
-<p>STT uses Deepgram Nova-2 with a self-healing LTM vocabulary cache. Entity names from your memory graph are auto-synced into Deepgram's vocabulary, so it correctly recognizes names, projects, and jargon over time.</p>
-<div class="callout success"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9 12l2 2 4-4"/></svg><div class="callout-body"><p><strong>Zero training needed.</strong> Add someone to your memory and Deepgram starts recognizing their name within a session.</p></div></div>
+<p>The v3.0 STT pipeline (<code>core/voice/stt_engines.py</code>) runs four coordinated stages:</p>
+<ul class="bullets"><li><strong>Audio conditioning (<code>AudioFrontend</code>)</strong> — applies a high-pass filter (<code>STT_HIGHPASS_HZ=75.0</code>) and computes frame RMS at <code>16000 Hz</code> (<code>512</code> samples per frame).</li><li><strong>Neural VAD (<code>SileroVadOnnx</code> + <code>SileroVadController</code>)</strong> — runs <code>Data/model/vad/silero_vad.onnx</code> on CPU via ONNX Runtime (supports v5 and v4; auto-downloads if absent, falls back to WebRTC VAD). Pairs a rolling <code>AmbientNoiseTracker</code> noise floor with hysteresis thresholds (<code>0.55</code> start, <code>0.28</code> end, <code>0.64</code> follow-up, <code>0.42</code> wake), <code>256ms</code> hangover, and adaptive silence timeouts (<code>0.58s</code> short, <code>0.80s</code> medium, <code>1.05s</code> long, accelerated to <code>0.36s</code> on Deepgram <code>speech_final</code>).</li><li><strong>Deepgram Nova-3 Streaming (<code>DeepgramNova3Streamer</code>)</strong> — connects over <code>wss://api.deepgram.com/v1/listen</code> using <code>nova-3</code>, <code>DEEPGRAM_LANGUAGE=multi</code>, <code>DEEPGRAM_LANGUAGE_HINTS=en,hi</code>, <code>300ms</code> endpointing, and dynamic keyterm boosting (core vocab plus active window title tokens when <code>DEEPGRAM_KEYTERMS_ENABLED=true</code>). Confidence (<code>STT_MIN_CONFIDENCE=0.50</code>) and minimum voiced duration (<code>STT_MIN_VOICED_S=0.14</code>) gates filter out ambient hallucinations.</li><li><strong>Indic & Hinglish Normalization (<code>HinglishNormalizer</code>)</strong> — transliterates Devanagari, Gurmukhi, Gujarati, and Urdu scripts to clean Roman Hinglish (controlled by <code>STT_NORMALIZE_DEVANAGARI=true</code>), repairs common technical/phonetic variants, disambiguates <code>word</code> vs <code>world</code> from surrounding context, and respects your configured <code>USER_NAME</code>.</li></ul>
 <h2 id="voice-tts">Text-to-speech<a href="#voice-tts" class="anchor" aria-label="Copy link to Text-to-speech"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
-<p>Default TTS uses Sarvam for English + Hinglish (low-latency). Falls back to Edge TTS if the API key is missing. First audio typically lands in 0.8–2 seconds.</p>
+<p>TTS (<code>core/voice/tts_engines.py</code>) defaults to <strong>Deepgram Flux streaming</strong> over <code>wss://api.deepgram.com/v2/speak</code> using the same <code>DEEPGRAM_API_KEY</code>:</p>
+<ul class="bullets"><li><strong>48kHz native PCM playback (<code>PcmStreamPlayer</code>)</strong> — plays Int16 mono audio via PyAudio at <code>DEEPGRAM_TTS_SAMPLE_RATE=48000</code> with a <code>130ms</code> prebuffer, <code>40ms</code> lead-in silence, and idle stream release.</li><li><strong>Warm WebSocket & keepalive</strong> — prewarms the Flux session when <code>DEEPGRAM_TTS_PREWARM_ENABLED=true</code> and maintains keepalive pings (<code>25.0s</code> default) to reduce first-audio delay.</li><li><strong>Barge-in & interruption</strong> — calling <code>interrupt_active_turn()</code> tracks exact <code>playback_offset_ms</code> played so spoken output cuts cleanly when you say <code>&quot;stop&quot;</code> or trigger a new turn.</li><li><strong>Locked prosody & context pacing (<code>ContextPacingController</code>)</strong> — locks speed by default (<code>DEEPGRAM_TTS_DYNAMIC_SPEED_ENABLED=false</code>) using <code>DEEPGRAM_TTS_SPEED</code> (<code>0.70</code>–<code>1.30</code>, <code>0.05</code> increments), <code>DEEPGRAM_TTS_EXPRESSIVITY</code> (<code>-2</code> to <code>2</code>), and volume normalization. Turn <code>DEEPGRAM_TTS_DYNAMIC_SPEED_ENABLED=true</code> to modulate speed from mood and response length.</li><li><strong>Automatic Edge-TTS fallback</strong> — if <code>DEEPGRAM_API_KEY</code> is missing or Flux hits quota/transient errors, JARVIS seamlessly falls back to Edge-TTS (<code>EDGE_TTS_VOICE=hi-IN-MadhurNeural</code>).</li></ul>
+<h3 id="voice-followup">Follow-up window & Fast Chain<a href="#voice-followup" class="anchor" aria-label="Copy link to Follow-up window &amp; Fast Chain"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h3>
+<p>After FastBrain finishes speaking a voice reply, JARVIS waits for <code>STT_POST_TTS_GUARD_S</code> (<code>0.26s</code> default) and automatically reopens a <strong>6.5-second follow-up listening window</strong> without requiring the wake word.</p>
+<p>If you speak another quick command while FastBrain is still running, it enters a FIFO <strong>Fast Chain queue</strong> (up to 8 commands) and merges the final response smoothly. If AgenticBrain is active, voice input routes straight into <strong>live mid-execution feedback</strong> instead. Say <strong><code>&quot;stop&quot;</code></strong> to silence speech and clear any queued chain, or say <strong><code>&quot;exit jarvis&quot;</code></strong> / <strong><code>&quot;band ho jao jarvis&quot;</code></strong> to shut down.</p>
+<div class="callout success"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9 12l2 2 4-4"/></svg><div class="callout-body"><p><strong>Quick voice check.</strong> Run <code>jarvis doctor</code> anytime to verify your default microphone, default speaker, wake model (<code>Azure</code> or <code>Vosk</code>), VAD (<code>Silero ONNX</code> or <code>WebRTC</code>), and <code>Deepgram</code> key status in one table.</p></div></div>
 
         <div class="feedback-bar" data-feedback="voice">
           <div class="feedback-main">
@@ -304,6 +310,7 @@
       <li><a href="#voice-azure" data-id="voice-azure">Building an Azure wake model</a></li>
       <li><a href="#voice-stt" data-id="voice-stt">Speech-to-text</a></li>
       <li><a href="#voice-tts" data-id="voice-tts">Text-to-speech</a></li>
+      <li><a href="#voice-followup" data-id="voice-followup" class="toc-h3">Follow-up window &amp; Fast Chain</a></li>
     </ul>
     <div class="toc-footer">
       <a href="https://github.com/thekaifansari01/Jarvis-OS-Agent/blob/main/docs-src/pages/voice.md" target="_blank" rel="noopener noreferrer"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>Edit this page</a>
@@ -356,6 +363,7 @@
     <a href="#voice-azure" data-id="voice-azure">Building an Azure wake model</a>
     <a href="#voice-stt" data-id="voice-stt">Speech-to-text</a>
     <a href="#voice-tts" data-id="voice-tts">Text-to-speech</a>
+    <a href="#voice-followup" data-id="voice-followup" class="toc-h3">Follow-up window &amp; Fast Chain</a>
   </div>
 </div>
 

@@ -4,7 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <title>Typing Popup — JARVIS OS Agent Docs</title>
-<meta name="description" content="JARVIS Typing Popup: file-IPC response surface with token streaming, TTS word sync, async image and link previews, markdown streaming stabilizer, and LRU image cache." />
+<meta name="description" content="JARVIS OS Agent v3.0 Typing Popup: dual-mode resident AgenticBrain response surface inside AgentPanel over TYPING_UPDATE ZMQ with 60fps spring sizing, capture exclusion, markdown streaming stabilizer, and standalone file-IPC fallback." />
 <meta name="keywords" content="JARVIS OS Agent, Typing Popup, Windows AI agent, documentation" />
 <meta name="author" content="Kaif Ansari" />
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
@@ -38,7 +38,7 @@
 <meta property="og:site_name" content="JARVIS OS Agent" />
 <meta property="og:locale" content="en_US" />
 <meta property="og:title" content="Typing Popup — JARVIS OS Agent Docs" />
-<meta property="og:description" content="JARVIS Typing Popup: file-IPC response surface with token streaming, TTS word sync, async image and link previews, markdown streaming stabilizer, and LRU image cache." />
+<meta property="og:description" content="JARVIS OS Agent v3.0 Typing Popup: dual-mode resident AgenticBrain response surface inside AgentPanel over TYPING_UPDATE ZMQ with 60fps spring sizing, capture exclusion, markdown streaming stabilizer, and standalone file-IPC fallback." />
 <meta property="og:url" content="https://jarvis-os-agent.vercel.app/documentation/typing-popup" />
 <meta property="og:image" content="https://jarvis-os-agent.vercel.app/screenshots/ui/agent-panel-hero.png" />
 <meta property="og:image:width" content="1200" />
@@ -47,7 +47,7 @@
 <meta name="twitter:site" content="@thekaifansari01" />
 <meta name="twitter:creator" content="@thekaifansari01" />
 <meta name="twitter:title" content="Typing Popup — JARVIS OS Agent Docs" />
-<meta name="twitter:description" content="JARVIS Typing Popup: file-IPC response surface with token streaming, TTS word sync, async image and link previews, markdown streaming stabilizer, and LRU image cache." />
+<meta name="twitter:description" content="JARVIS OS Agent v3.0 Typing Popup: dual-mode resident AgenticBrain response surface inside AgentPanel over TYPING_UPDATE ZMQ with 60fps spring sizing, capture exclusion, markdown streaming stabilizer, and standalone file-IPC fallback." />
 <meta name="twitter:image" content="https://jarvis-os-agent.vercel.app/screenshots/ui/agent-panel-hero.png" />
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg' role='img' aria-label='JARVIS Infinity-J'%3E%3Cdefs%3E%3ClinearGradient id='jg1' x1='16' y1='16' x2='496' y2='496' gradientUnits='userSpaceOnUse'%3E%3Cstop offset='0%25' stop-color='%2300f0ff'/%3E%3Cstop offset='52%25' stop-color='%230066ff'/%3E%3Cstop offset='100%25' stop-color='%23a855f7'/%3E%3C/linearGradient%3E%3ClinearGradient id='jg2' x1='496' y1='16' x2='16' y2='496' gradientUnits='userSpaceOnUse'%3E%3Cstop offset='0%25' stop-color='%23a855f7'/%3E%3Cstop offset='52%25' stop-color='%230066ff'/%3E%3Cstop offset='100%25' stop-color='%2300f0ff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M168 24 L348 14 Q298 44 252 60 L204 92 L168 24 Z' fill='url(%23jg1)' fill-rule='evenodd' stroke='rgba(6%2C8%2C18%2C0.55)' stroke-width='1.15' stroke-linejoin='round'/%3E%3Cpath d='M348 14 C338 72 338 176 340 272 L298 232 L298 136 L260 186 L260 92 L302 58 C314 38 330 24 348 14 Z' fill='url(%23jg2)' fill-rule='evenodd' stroke='rgba(6%2C8%2C18%2C0.55)' stroke-width='1.15' stroke-linejoin='round'/%3E%3Cpath d='M172 110 C84 94 12 152 12 232 C12 310 70 350 132 346 C76 330 38 286 38 230 C38 164 98 118 172 110 Z' fill='url(%23jg1)' fill-rule='evenodd' stroke='rgba(6%2C8%2C18%2C0.55)' stroke-width='1.15' stroke-linejoin='round'/%3E%3Cpath d='M128 326 C74 322 46 280 46 230 C46 156 98 112 156 114 C194 115 224 138 258 172 L352 266 C392 306 434 300 456 266 C446 314 402 344 352 328 C316 316 288 288 216 214 C188 186 168 164 146 160 C104 154 78 188 78 230 C78 274 100 308 128 326 Z' fill='url(%23jg2)' fill-rule='evenodd' stroke='rgba(6%2C8%2C18%2C0.55)' stroke-width='1.15' stroke-linejoin='round'/%3E%3Cpath d='M346 114 C420 94 500 150 500 228 C500 302 448 354 386 348 C442 336 476 292 476 228 C476 164 412 122 346 138 L346 168 C402 152 450 184 450 236 C450 290 416 326 370 332 C410 318 432 284 432 236 C432 192 396 170 346 184 Z' fill='url(%23jg1)' fill-rule='evenodd' stroke='rgba(6%2C8%2C18%2C0.55)' stroke-width='1.15' stroke-linejoin='round'/%3E%3Cpath d='M228 234 L256 262 L176 346 C176 392 204 414 234 408 C256 404 260 378 260 342 L260 276 L300 314 L336 342 C332 422 282 478 216 478 C154 478 110 426 108 352 Z' fill='url(%23jg2)' fill-rule='evenodd' stroke='rgba(6%2C8%2C18%2C0.55)' stroke-width='1.15' stroke-linejoin='round'/%3E%3C/svg%3E" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -56,7 +56,7 @@
 <link rel="stylesheet" href="/documentation/css/docs.css" />
 
 <script type="application/ld+json">
-{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://jarvis-os-agent.vercel.app/"},{"@type":"ListItem","position":2,"name":"Documentation","item":"https://jarvis-os-agent.vercel.app/documentation"},{"@type":"ListItem","position":3,"name":"Typing Popup","item":"https://jarvis-os-agent.vercel.app/documentation/typing-popup"}]},{"@type":"TechArticle","headline":"Typing Popup","description":"JARVIS Typing Popup: file-IPC response surface with token streaming, TTS word sync, async image and link previews, markdown streaming stabilizer, and LRU image cache.","articleSection":"Interface","url":"https://jarvis-os-agent.vercel.app/documentation/typing-popup","datePublished":"2026-11-01","dateModified":"2026-11-07","proficiencyLevel":"Intermediate","inLanguage":"en-US","isAccessibleForFree":true,"author":{"@type":"Person","name":"Kaif Ansari","url":"https://github.com/thekaifansari01"}}]}
+{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://jarvis-os-agent.vercel.app/"},{"@type":"ListItem","position":2,"name":"Documentation","item":"https://jarvis-os-agent.vercel.app/documentation"},{"@type":"ListItem","position":3,"name":"Typing Popup","item":"https://jarvis-os-agent.vercel.app/documentation/typing-popup"}]},{"@type":"TechArticle","headline":"Typing Popup","description":"JARVIS OS Agent v3.0 Typing Popup: dual-mode resident AgenticBrain response surface inside AgentPanel over TYPING_UPDATE ZMQ with 60fps spring sizing, capture exclusion, markdown streaming stabilizer, and standalone file-IPC fallback.","articleSection":"Interface","url":"https://jarvis-os-agent.vercel.app/documentation/typing-popup","datePublished":"2026-11-01","dateModified":"2027-01-01","proficiencyLevel":"Intermediate","inLanguage":"en-US","isAccessibleForFree":true,"author":{"@type":"Person","name":"Kaif Ansari","url":"https://github.com/thekaifansari01"}}]}
 </script>
 </head>
 <body data-page="typing-popup" data-brand-state="fast" data-prev-url="/documentation/agent-panel" data-next-url="/documentation/stt-popup" data-raw-md="/documentation/typing-popup.md">
@@ -87,7 +87,7 @@
       </button>
     </div>
     <div class="topbar-right">
-      <a href="/documentation/changelog" class="topbar-version">v2.0</a>
+      <a href="/documentation/changelog" class="topbar-version">v3.0</a>
       <a href="/llms.txt" class="topbar-link topbar-llm" rel="nofollow" title="AI-friendly documentation index">
         <svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M8 16v-4l2 2 2-2v4M15 14h2"/></svg>
         <span>llms.txt</span>
@@ -161,6 +161,7 @@
       <li><a href="/documentation/typing-popup" data-page="typing-popup" class="active" aria-current="page"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H9l-5 3V6z"/></svg>Typing Popup</a></li>
       <li><a href="/documentation/stt-popup" data-page="stt-popup"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M8 7v10M16 7v10M4 10v4M20 10v4"/></svg>STT Popup</a></li>
       <li><a href="/documentation/input-popup" data-page="input-popup"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M8 14h8"/></svg>Input Popup</a></li>
+      <li><a href="/documentation/screen-canvas" data-page="screen-canvas"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="8.5" cy="10" r="1"/><circle cx="12" cy="8" r="1"/><circle cx="15.5" cy="10" r="1"/><circle cx="9.5" cy="14.5" r="1"/></svg>Screen Canvas</a></li>
       <li><a href="/documentation/ui-comparison" data-page="ui-comparison"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="8" height="16" rx="1.5"/><rect x="13" y="4" width="8" height="16" rx="1.5"/></svg>UI Comparison</a></li>
     </ul>
   </div>
@@ -230,8 +231,8 @@
             <strong class="breadcrumb-current">Typing Popup</strong>
           </div>
           <div class="breadcrumb-actions">
-            <span class="page-updated">Updated Nov 7, 2026</span>
-            <span class="page-read">~8 min read</span>
+            <span class="page-updated">Updated Jan 1, 2027</span>
+            <span class="page-read">~6 min read</span>
             <a href="/documentation/typing-popup.md" class="raw-md-btn" target="_blank" rel="noopener nofollow" title="View raw Markdown">
               <svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M8 16v-4l2 2 2-2v4M15 14h2"/></svg>
               <span class="copy-page-label">Raw .md</span>
@@ -245,146 +246,105 @@
 
 <h1 id="typing-popup">Typing Popup</h1>
 <div class="ui-hero-banner">
-          <div class="badge-row">
-            <span class="ui-hero-badge live"><span class="dot"></span>Live</span>
-            <span class="ui-hero-badge"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M8 13h8M8 17h6"/></svg>File IPC</span>
-            <span class="ui-hero-badge"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M8 7v10M16 7v10M4 10v4M20 10v4"/></svg>TTS Word Sync</span>
-            <span class="ui-hero-badge"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9" r="1.5"/><path d="M21 16l-5-5-4 4-3-3-6 6"/></svg>Async Previews</span>
-          </div>
-          <div class="ui-hero-title">The Typing Popup</div>
-          <p>The Typing Popup is JARVIS's response surface — the premium floating window where the agent's final answer streams in character-by-character, with live markdown rendering, syntax-highlighted code blocks, async image previews, and word-by-word text-to-speech highlighting. Where the Agent Panel shows what JARVIS is thinking, the Typing Popup shows what it's saying.</p>
-        </div>
+  <div class="badge-row">
+    <span class="ui-hero-badge live"><span class="dot"></span>Dual-Mode · v3.0</span>
+    <span class="ui-hero-badge"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z"/></svg>TYPING_UPDATE ZMQ</span>
+    <span class="ui-hero-badge"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19M1 1l22 22"/></svg>Capture Excluded</span>
+    <span class="ui-hero-badge"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9" r="1.5"/><path d="M21 16l-5-5-4 4-3-3-6 6"/></svg>Async Previews</span>
+  </div>
+  <div class="ui-hero-title">The Typing Popup</div>
+  <p>The Typing Popup is JARVIS's rich Markdown response surface for <strong>AgenticBrain</strong> replies — streaming syntax-highlighted code blocks, tables, async image and link previews, and mood pills inside the shared Liquid Obsidian <code>IslandContainer</code>. In v3.0, it runs as a <strong>resident embedded view</strong> inside <a href="/documentation/agent-panel">Agent Panel</a> with smooth morphing handoff, while keeping standalone file-IPC support intact. Quick <strong>FastBrain</strong> replies now render in the compact Stage 2 <code>FastHudPill</code> instead.</p>
+</div>
 <div class="ui-feature-grid">
-          <div class="ui-feature-card"><div class="icon-wrap"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M7 7h10M7 17h10"/></svg></div><h4>Token Streaming</h4><p>Text appears as it's generated — markdown heals mid-stream.</p></div>
-          <div class="ui-feature-card"><div class="icon-wrap"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M8 7v10M16 7v10M4 10v4M20 10v4"/></svg></div><h4>TTS Word Sync</h4><p>Every spoken word highlights in real-time, synced to audio.</p></div>
-          <div class="ui-feature-card"><div class="icon-wrap"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9" r="1.5"/><path d="M21 16l-5-5-4 4-3-3-6 6"/></svg></div><h4>Async Previews</h4><p>YouTube thumbnails, link cards, image cards — all fetched in background.</p></div>
-          <div class="ui-feature-card"><div class="icon-wrap"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 4.8L18.5 9.5l-4.7 1.7L12 16l-1.8-4.8-4.7-1.7 4.7-1.7L12 3zM19 16l.8 2.2 2.2.8-2.2.8L19 22l-.8-2.2-2.2-.8 2.2-.8L19 16z"/></svg></div><h4>Smart Self-Dismiss</h4><p>Fades out after 6s on short responses, stays on long ones.</p></div>
-        </div>
-<div class="callout info"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 16v-4M12 8h.01"/></svg><div class="callout-body"><p><strong>Read-only surface.</strong> The popup doesn't accept input — you talk to JARVIS via the Agent Panel or voice. It's auto-positioned and self-managing.</p></div></div>
+  <div class="ui-feature-card"><div class="icon-wrap"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a9 9 0 0 1-15 6.7L3 16M3 12a9 9 0 0 1 15-6.7L21 8M21 3v5h-5M3 21v-5h5"/></svg></div><h4>Embedded or Standalone</h4><p>Hosted inside AgentPanel via <code>TYPING_UPDATE</code> ZMQ for instant handoff, or runnable standalone via <code>Data/typing_status.json</code>.</p></div>
+  <div class="ui-feature-card"><div class="icon-wrap"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M7 7h10M7 17h10"/></svg></div><h4>Token Streaming &amp; 60fps Spring</h4><p>Auto-heals partial markdown mid-stream while smoothly animating window height at 60fps.</p></div>
+  <div class="ui-feature-card"><div class="icon-wrap"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9" r="1.5"/><path d="M21 16l-5-5-4 4-3-3-6 6"/></svg></div><h4>Async Previews (Crash-Safe)</h4><p>YouTube thumbnails, link cards, and local/remote image cards load asynchronously with v3.0 Qt re-entrancy crash fixes.</p></div>
+  <div class="ui-feature-card"><div class="icon-wrap"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19M1 1l22 22"/></svg></div><h4>Capture Excluded</h4><p>Excluded from desktop screen captures so GUI observations always see underlying applications cleanly.</p></div>
+</div>
+<div class="callout info"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 16v-4M12 8h.01"/></svg><div class="callout-body"><p><strong>AgenticBrain vs. FastBrain split.</strong> In v3.0, <code>CommandHandler.py</code> routes <strong>FastBrain</strong> quick replies and statuses to the <code>48px</code> Stage 2 <strong><code>FastHudPill</code></strong> (<code>update_fast_reply</code> / <code>update_fast_status</code>) and reserves <strong><code>TypingPopup</code></strong> (<code>update_typing_status</code>) for richer <strong>AgenticBrain</strong> answers.</p></div></div>
 <figure class="screenshot-frame"><img src="/screenshots/ui/typing-popup-hero.png" alt="Typing Popup showing streaming response with code block and image card rendering" loading="lazy"><figcaption><span class="badge">Live</span>Typing Popup mid-stream — code block + image card</figcaption></figure>
 <h2 id="typing-popup-when">When It Appears<a href="#typing-popup-when" class="anchor" aria-label="Copy link to When It Appears"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
-<ul class="bullets"><li><strong>File-triggered:</strong> appears the moment <code>Data/typing_status.json</code> receives <code>{status: &quot;typing&quot;, text: &quot;...&quot;}</code></li><li><strong>Auto-shows</strong> on <code>&quot;typing&quot;</code> or <code>&quot;completed&quot;</code> status change</li><li><strong>Re-shows</strong> if the file is re-written while the popup is fading out</li><li><strong>Re-renders live</strong> as the <code>text</code> field grows</li><li><strong>Always centered</strong> horizontally, 36px from top — unless dragged</li><li><strong>Slides down + fades in</strong> (320ms quint-eased entry)</li></ul>
-<div class="callout warning"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0zM12 9v4M12 17h.01"/></svg><div class="callout-body"><p><strong>File-driven, not socket-driven.</strong> The popup is entirely file-triggered — no ZMQ, no IPC server. If <code>Data/typing_status.json</code> is never written by the agent, the popup will never appear. This makes it safe to run standalone and easy to test manually.</p></div></div>
+<ul class="bullets"><li><strong>Embedded mode (default in v3.0):</strong> receives live <code>TYPING_UPDATE</code> messages over the AgentPanel ZMQ bridge and morphs seamlessly out of the active Agent Panel shell</li><li><strong>Standalone file-IPC mode:</strong> triggers whenever <code>Data/typing_status.json</code> updates with <code>{status: &quot;typing&quot;, text: &quot;...&quot;}</code> or <code>&quot;completed&quot;</code></li><li><strong>Auto-positioned</strong> horizontally centered near the top — unless dragged</li><li><strong>QThread-safe</strong> async markdown parsing and preview loading so the 60fps shell never freezes</li></ul>
 <h2 id="typing-popup-states">The Response Lifecycle<a href="#typing-popup-states" class="anchor" aria-label="Copy link to The Response Lifecycle"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
 <div class="arch-flow">
-          <div class="arch-flow-row"><span class="arch-flow-label">State 1</span><span class="arch-flow-node accent">TYPING</span><span class="arch-flow-arrow">→</span><span style="color: var(--text-dim); font-size: 0.88rem;">Purple orb, auto-scroll, height animates up</span></div>
-          <div class="arch-flow-row"><span class="arch-flow-label">State 2</span><span class="arch-flow-node green">COMPLETED</span><span class="arch-flow-arrow">→</span><span style="color: var(--text-dim); font-size: 0.88rem;">Green check, final render, scroll unlocks</span></div>
-          <div class="arch-flow-row"><span class="arch-flow-label">State 3</span><span class="arch-flow-node">DISMISSED</span><span class="arch-flow-arrow">→</span><span style="color: var(--text-dim); font-size: 0.88rem;">250ms fade out, app exits if standalone</span></div>
-        </div>
-<div class="table-wrap"><table class="data-table"><thead><tr><th>State</th><th>Status Tag</th><th>Orb Color</th><th>Auto-Behaviors</th></tr></thead><tbody><tr><td><code>typing</code></td><td>"Jarvis Responding"</td><td>Purple <code>#BF5AF2</code></td><td>Auto-scroll ON, height animates up, idle counter reset</td></tr><tr><td><code>completed</code></td><td>"Response Ready"</td><td>Green <code>#30D158</code></td><td>Scroll unlocks, final render, idle counter starts</td></tr><tr><td><code>dismissed</code></td><td>—</td><td>—</td><td>250ms fade out, app exits</td></tr></tbody></table></div>
+  <div class="arch-flow-row"><span class="arch-flow-label">State 1</span><span class="arch-flow-node accent">TYPING</span><span class="arch-flow-arrow">→</span><span style="color: var(--text-dim); font-size: 0.88rem;">Purple orb, auto-scroll, 60fps spring height growth</span></div>
+  <div class="arch-flow-row"><span class="arch-flow-label">State 2</span><span class="arch-flow-node green">COMPLETED</span><span class="arch-flow-arrow">→</span><span style="color: var(--text-dim); font-size: 0.88rem;">Green check, final render, scroll unlocks</span></div>
+  <div class="arch-flow-row"><span class="arch-flow-label">State 3</span><span class="arch-flow-node">DISMISSED</span><span class="arch-flow-arrow">→</span><span style="color: var(--text-dim); font-size: 0.88rem;">Smooth fade out (returns to idle in embedded mode)</span></div>
+</div>
+<div class="table-wrap"><table class="data-table"><thead><tr><th>State</th><th>Status Tag</th><th>Orb Color</th><th>Auto-Behaviors</th></tr></thead><tbody><tr><td><code>typing</code></td><td>"Jarvis Responding"</td><td>Purple <code>#BF5AF2</code></td><td>Auto-scroll ON, spring height growth, idle counter reset</td></tr><tr><td><code>completed</code></td><td>"Response Ready"</td><td>Green <code>#30D158</code></td><td>Scroll unlocks, final render, idle counter starts</td></tr><tr><td><code>dismissed</code></td><td>—</td><td>—</td><td>Smooth fade out</td></tr></tbody></table></div>
 <div class="gallery-row">
-          <figure class="screenshot-frame"><img src="/screenshots/ui/typing-popup-typing.png" alt="Typing state with purple orb and streaming text" loading="lazy"><figcaption><span class="badge">Typing</span>Purple orb, streaming text</figcaption></figure>
-          <figure class="screenshot-frame"><img src="/screenshots/ui/typing-popup-completed.png" alt="Completed state with green check and final markdown" loading="lazy"><figcaption><span class="badge">Completed</span>Green check, final markdown</figcaption></figure>
-          <figure class="screenshot-frame"><img src="/screenshots/ui/typing-popup-tts.png" alt="TTS active with word highlighted in purple" loading="lazy"><figcaption><span class="badge">TTS</span>Word highlighted in accent color</figcaption></figure>
-        </div>
+  <figure class="screenshot-frame"><img src="/screenshots/ui/typing-popup-typing.png" alt="Typing state with purple orb and streaming text" loading="lazy"><figcaption><span class="badge">Typing</span>Purple orb, streaming text</figcaption></figure>
+  <figure class="screenshot-frame"><img src="/screenshots/ui/typing-popup-completed.png" alt="Completed state with green check and final markdown" loading="lazy"><figcaption><span class="badge">Completed</span>Green check, final markdown</figcaption></figure>
+  <figure class="screenshot-frame"><img src="/screenshots/ui/typing-popup-tts.png" alt="TTS active with word highlighted in purple" loading="lazy"><figcaption><span class="badge">TTS</span>Word highlighted when timings are available</figcaption></figure>
+</div>
 <h2 id="typing-popup-anatomy">Anatomy of the Popup<a href="#typing-popup-anatomy" class="anchor" aria-label="Copy link to Anatomy of the Popup"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
 <div class="shot-annotated">
-          <img src="/screenshots/ui/typing-popup-anatomy.png" alt="Typing Popup anatomy with numbered pins overlaid" loading="lazy">
-          <span class="pin" style="top: 12%; left: 5%;">1</span>
-          <span class="pin" style="top: 12%; left: 18%;">2</span>
-          <span class="pin" style="top: 12%; left: 32%;">3</span>
-          <span class="pin" style="top: 12%; left: 76%;">4</span>
-          <span class="pin" style="top: 12%; left: 84%;">5</span>
-          <span class="pin" style="top: 12%; left: 92%;">6</span>
-          <span class="pin" style="top: 18%; left: 50%;">7</span>
-          <span class="pin" style="top: 55%; left: 50%;">8</span>
-          <span class="pin" style="top: 85%; left: 50%;">9</span>
-        </div>
+  <img src="/screenshots/ui/typing-popup-anatomy.png" alt="Typing Popup anatomy with numbered pins overlaid" loading="lazy">
+  <span class="pin" style="top: 12%; left: 5%;">1</span>
+  <span class="pin" style="top: 12%; left: 18%;">2</span>
+  <span class="pin" style="top: 12%; left: 32%;">3</span>
+  <span class="pin" style="top: 12%; left: 76%;">4</span>
+  <span class="pin" style="top: 12%; left: 84%;">5</span>
+  <span class="pin" style="top: 12%; left: 92%;">6</span>
+  <span class="pin" style="top: 18%; left: 50%;">7</span>
+  <span class="pin" style="top: 55%; left: 50%;">8</span>
+  <span class="pin" style="top: 85%; left: 50%;">9</span>
+</div>
 <ul class="anatomy-legend">
-          <li><span class="num">1</span>Status Orb</li>
-          <li><span class="num">2</span>Status Tag</li>
-          <li><span class="num">3</span>Mood Pill</li>
-          <li><span class="num">4</span>Speaker Button</li>
-          <li><span class="num">5</span>Copy Button</li>
-          <li><span class="num">6</span>Close Button</li>
-          <li><span class="num">7</span>Separator</li>
-          <li><span class="num">8</span>Content Area</li>
-          <li><span class="num">9</span>Preview Overlay</li>
-        </ul>
+  <li><span class="num">1</span>Status Orb</li>
+  <li><span class="num">2</span>Status Tag</li>
+  <li><span class="num">3</span>Mood Pill</li>
+  <li><span class="num">4</span>Speaker Button</li>
+  <li><span class="num">5</span>Copy Button</li>
+  <li><span class="num">6</span>Close Button</li>
+  <li><span class="num">7</span>Separator</li>
+  <li><span class="num">8</span>Content Area</li>
+  <li><span class="num">9</span>Preview Overlay</li>
+</ul>
 <h2 id="typing-popup-mood">The Mood Pill<a href="#typing-popup-mood" class="anchor" aria-label="Copy link to The Mood Pill"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
-<p>If the agent's response starts with an <code>[emotion]</code> tag (2-20 chars, alphanumeric + space + hyphen + underscore), it's extracted and displayed as a rounded pill next to the status tag. Common emotions include:</p>
+<p>Leading <code>[emotion]</code> tags (such as <code>[focused]</code>, <code>[cheerful]</code>, <code>[calm]</code>, or <code>[sad]</code>) are extracted into a compact pill beside the status tag and stripped from both rendered prose and copied clipboard text.</p>
 <div class="gallery-row">
-          <figure class="screenshot-frame"><img src="/screenshots/ui/typing-popup-mood-pills.png" alt="Three mood pills showing Focused, Happy, and Curious variants" loading="lazy"><figcaption><span class="badge">Moods</span>Focused · Happy · Curious</figcaption></figure>
-        </div>
-<ul class="bullets"><li>Example: <code>[focused] Let me analyze that codebase...</code> → pill shows <code>Focused</code></li><li><strong>Stripped from rendered text</strong> — users never see the raw tag</li><li><strong>Stripped from copy text</strong> — clipboard gets clean response only</li><li>Hidden automatically when no emotion tag is present</li></ul>
-<div class="callout success"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9 12l2 2 4-4"/></svg><div class="callout-body"><p><strong>Cosmetic layer.</strong> The mood pill doesn't affect agent behavior — it just makes the popup feel alive. Especially effective during long responses where <code>[focused]</code> shifts to <code>[confident]</code> at the end.</p></div></div>
+  <figure class="screenshot-frame"><img src="/screenshots/ui/typing-popup-mood-pills.png" alt="Three mood pills showing Focused, Happy, and Curious variants" loading="lazy"><figcaption><span class="badge">Moods</span>Focused · Happy · Curious</figcaption></figure>
+</div>
 <h2 id="typing-popup-markdown">Rich Content Rendering<a href="#typing-popup-markdown" class="anchor" aria-label="Copy link to Rich Content Rendering"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
-<div class="table-wrap"><table class="data-table"><thead><tr><th>Feature</th><th>Rendering</th></tr></thead><tbody><tr><td>Headings (H1-H6)</td><td>Size-scaled, purple bottom-border on H1</td></tr><tr><td>Bold / italic / strikethrough</td><td>Inline styled</td></tr><tr><td>Inline <code>code</code></td><td>Dark chip, purple text, monospace</td></tr><tr><td>Fenced code blocks</td><td>Traffic-light header, language label, monokai syntax</td></tr><tr><td>Tables</td><td>Bordered grid, header row with 7% white bg</td></tr><tr><td>Blockquotes</td><td>Left purple border, italic, tinted bg</td></tr><tr><td>Bullet / numbered lists</td><td>Nested indentation, custom bullets</td></tr><tr><td>Links</td><td>Purple, underlined, click opens in external browser</td></tr><tr><td>Images (URL, path)</td><td>Rendered as styled card, click opens full preview</td></tr><tr><td>YouTube URLs</td><td>Auto-detected, thumbnail with play button</td></tr><tr><td>Checkboxes</td><td>☐ / ☑ glyphs</td></tr></tbody></table></div>
+<div class="table-wrap"><table class="data-table"><thead><tr><th>Feature</th><th>Rendering</th></tr></thead><tbody><tr><td>Headings (H1–H6)</td><td>Size-scaled, accent bottom border on H1</td></tr><tr><td>Bold / italic / strikethrough</td><td>Inline styled</td></tr><tr><td>Inline <code>code</code></td><td>Dark chip, monospace</td></tr><tr><td>Fenced code blocks</td><td>Traffic-light header, language label, syntax highlighting</td></tr><tr><td>Tables</td><td>Bordered grid with subtle header row</td></tr><tr><td>Blockquotes</td><td>Left accent border, italic</td></tr><tr><td>Bullet / numbered lists & checkboxes</td><td>Nested indentation, <code>☐</code> / <code>☑</code> glyphs</td></tr><tr><td>Links & YouTube URLs</td><td>Clickable external links + auto-detected thumbnail cards</td></tr><tr><td>Local & remote images</td><td>Styled rounded cards with full-screen preview modal (re-entrancy crash fixed in v3.0)</td></tr></tbody></table></div>
 <div class="gallery-row">
-          <figure class="screenshot-frame"><img src="/screenshots/ui/typing-popup-code-block.png" alt="Code block with traffic lights, PYTHON label, and syntax highlighting" loading="lazy"><figcaption><span class="badge">Code</span>Traffic lights + PYTHON label + monokai</figcaption></figure>
-          <figure class="screenshot-frame"><img src="/screenshots/ui/typing-popup-markdown-table.png" alt="Markdown table with proper cell borders and header row" loading="lazy"><figcaption><span class="badge">Table</span>Bordered grid with header row</figcaption></figure>
-        </div>
+  <figure class="screenshot-frame"><img src="/screenshots/ui/typing-popup-code-block.png" alt="Code block with traffic lights, PYTHON label, and syntax highlighting" loading="lazy"><figcaption><span class="badge">Code</span>Traffic lights + PYTHON label + syntax highlight</figcaption></figure>
+  <figure class="screenshot-frame"><img src="/screenshots/ui/typing-popup-markdown-table.png" alt="Markdown table with proper cell borders and header row" loading="lazy"><figcaption><span class="badge">Table</span>Bordered grid with header row</figcaption></figure>
+</div>
 <h3 id="typing-popup-streaming">The Streaming Stabilizer<a href="#typing-popup-streaming" class="anchor" aria-label="Copy link to The Streaming Stabilizer"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h3>
-<p>While text is streaming, markdown is often <strong>incomplete</strong> — unclosed code fences, partial links, broken image syntax. The parser auto-heals on every render:</p>
+<p>While responses stream token-by-token, unclosed code fences, partial image tags, and trailing URLs are auto-healed before rendering so the layout never breaks mid-stream.</p>
 <div class="storyboard">
-          <div class="frame"><div class="frame-time">Frame 1</div><div class="frame-desc">User sees: <code>```py</code> start, code streaming</div></div>
-          <span class="arrow">→</span>
-          <div class="frame"><div class="frame-time">Frame 2</div><div class="frame-desc">Partial fence auto-closed, renders as block</div></div>
-          <span class="arrow">→</span>
-          <div class="frame"><div class="frame-time">Frame 3</div><div class="frame-desc">Full render, syntax highlighting active</div></div>
-        </div>
-<div class="callout success"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9 12l2 2 4-4"/></svg><div class="callout-body"><p><strong>No broken renders.</strong> Unclosed code fences auto-append `````, partial image syntax is replaced with a "Loading Image..." card, trailing URLs become link preview placeholders. Users never see a broken UI, even if markdown is 40% complete.</p></div></div>
+  <div class="frame"><div class="frame-time">Frame 1</div><div class="frame-desc"><code>```py</code> starts streaming</div></div>
+  <span class="arrow">→</span>
+  <div class="frame"><div class="frame-time">Frame 2</div><div class="frame-desc">Unclosed fence auto-healed</div></div>
+  <span class="arrow">→</span>
+  <div class="frame"><div class="frame-time">Frame 3</div><div class="frame-desc">Final syntax-highlighted block</div></div>
+</div>
 <h2 id="typing-popup-previews">Async Image & Link Previews<a href="#typing-popup-previews" class="anchor" aria-label="Copy link to Async Image &amp; Link Previews"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
-<p>Four custom URL schemes drive the preview system:</p>
-<div class="table-wrap"><table class="data-table"><thead><tr><th>Scheme</th><th>Purpose</th><th>Renderer</th></tr></thead><tbody><tr><td><code>img://&lt;url&gt;</code></td><td>Direct image</td><td>Styled rounded card with domain + resolution footer</td></tr><tr><td><code>preview://&lt;url&gt;</code></td><td>Link preview card</td><td>420×286 card with hero image + title + description</td></tr><tr><td><code>loading://image</code></td><td>Placeholder</td><td>Animated "Loading..." shimmer while fetching</td></tr><tr><td><code>imgpreview://&lt;url&gt;</code></td><td>Full-screen click</td><td>Opens the modal overlay</td></tr></tbody></table></div>
-<h3 id="link-preview-pipeline">Link preview pipeline<a href="#link-preview-pipeline" class="anchor" aria-label="Copy link to Link preview pipeline"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h3>
-<ol class="steps"><li><strong>Microlink API attempt</strong> — fetches title, description, image, publisher from the target URL.</li><li><strong>Fallback: direct scrape</strong> — if Microlink fails or times out, fetches the raw URL and parses OpenGraph tags.</li><li><strong>Hero image fetch</strong> — if an image URL is found, a second async request downloads it.</li><li><strong>Card render</strong> — composes a 420×286 card: hero (192px) + title + description + domain pill.</li><li><strong>Cache</strong> — meta cached in <code>Data/cache/meta_cache.json</code>, styled image cached in LRU.</li></ol>
+<p>Four internal URL schemes drive non-blocking previews: <code>img://&lt;url&gt;</code> (direct image card), <code>preview://&lt;url&gt;</code> (link preview card fetched via Microlink with OpenGraph fallback), <code>loading://image</code> (shimmer placeholder), and <code>imgpreview://&lt;url&gt;</code> (full-panel modal).</p>
 <div class="gallery-row">
-          <figure class="screenshot-frame"><img src="/screenshots/ui/typing-popup-link-preview.png" alt="Link preview card with hero image, title, description, and domain" loading="lazy"><figcaption><span class="badge">Link</span>Async link preview with hero image</figcaption></figure>
-          <figure class="screenshot-frame"><img src="/screenshots/ui/typing-popup-youtube.png" alt="YouTube thumbnail card with red play button pill" loading="lazy"><figcaption><span class="badge">YouTube</span>Auto-embed with red play pill</figcaption></figure>
-        </div>
-<h3 id="youtube-auto-embed">YouTube auto-embed<a href="#youtube-auto-embed" class="anchor" aria-label="Copy link to YouTube auto-embed"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h3>
-<ul class="bullets"><li>Any YouTube URL (<code>watch?v=</code>, <code>youtu.be/</code>, <code>shorts/</code>, <code>embed/</code>) auto-extracted for the 11-char video ID</li><li>Thumbnail fetched from <code>maxresdefault.jpg</code>, fallback to <code>hqdefault.jpg</code></li><li>Rendered with centered red YouTube play button pill (58×40)</li><li>Click opens the actual YouTube URL in external browser</li></ul>
-<h3 id="image-preview-modal">Image preview modal<a href="#image-preview-modal" class="anchor" aria-label="Copy link to Image preview modal"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h3>
-<p>Click any image card to open the full-panel overlay with:</p>
-<ul class="bullets"><li><strong>Top bar:</strong> resolution label (<code>1920 × 1080 px</code>) + close X</li><li><strong>Center:</strong> full image scaled to fit</li><li><strong>Bottom bar:</strong> "Open Original ↗" button (opens source URL in browser)</li><li><strong>Close:</strong> click anywhere OR press Esc</li></ul>
+  <figure class="screenshot-frame"><img src="/screenshots/ui/typing-popup-link-preview.png" alt="Link preview card with hero image, title, description, and domain" loading="lazy"><figcaption><span class="badge">Link</span>Async link preview with hero image</figcaption></figure>
+  <figure class="screenshot-frame"><img src="/screenshots/ui/typing-popup-youtube.png" alt="YouTube thumbnail card with red play button pill" loading="lazy"><figcaption><span class="badge">YouTube</span>Auto-embed with red play pill</figcaption></figure>
+</div>
 <figure class="screenshot-frame"><img src="/screenshots/ui/typing-popup-image-modal.png" alt="Image preview modal with resolution label and Open Original button" loading="lazy"><figcaption><span class="badge">Modal</span>Full-panel image preview with resolution + Open button</figcaption></figure>
-<h3 id="caching-strategy">Caching strategy<a href="#caching-strategy" class="anchor" aria-label="Copy link to Caching strategy"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h3>
-<div class="table-wrap"><table class="data-table"><thead><tr><th>Cache</th><th>Size</th><th>TTL</th><th>Purpose</th></tr></thead><tbody><tr><td>Styled images</td><td>100 (LRU)</td><td>Until evicted</td><td>Fast re-render on scroll</td></tr><tr><td>Raw images</td><td>35 (LRU)</td><td>Until evicted</td><td>Source for re-styling on resize</td></tr><tr><td>Failed URLs</td><td>∞</td><td>30s</td><td>Avoid retrying bad URLs</td></tr><tr><td>Meta cache</td><td>∞</td><td>Persistent</td><td>Link preview metadata</td></tr></tbody></table></div>
+<div class="table-wrap"><table class="data-table"><thead><tr><th>Cache</th><th>Size</th><th>TTL</th><th>Purpose</th></tr></thead><tbody><tr><td>Styled images</td><td>100 (LRU)</td><td>Until evicted</td><td>Smooth scroll re-renders</td></tr><tr><td>Raw images</td><td>35 (LRU)</td><td>Until evicted</td><td>Source for resize re-styling</td></tr><tr><td>Failed URLs</td><td>Unbounded</td><td>30s</td><td>Avoid retry loops</td></tr><tr><td>Meta cache</td><td>Persistent</td><td><code>Data/cache/meta_cache.json</code></td><td>Cached link preview metadata</td></tr></tbody></table></div>
 <h2 id="typing-popup-tts">Text-to-Speech Integration<a href="#typing-popup-tts" class="anchor" aria-label="Copy link to Text-to-Speech Integration"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
-<p>When TTS is configured, every spoken word highlights in real-time — perfectly synced to the audio, not estimated. This is done via a dedicated <code>tts_word_sync.json</code> channel that carries word-level timings from the TTS engine.</p>
-<div class="arch-flow">
-          <div class="arch-flow-row"><span class="arch-flow-label">Step 1</span><span class="arch-flow-node accent">TTS Status</span><span class="arch-flow-arrow">→</span><span style="color: var(--text-dim); font-size: 0.88rem;">Popup starts 33ms highlight ticker</span></div>
-          <div class="arch-flow-row"><span class="arch-flow-label">Step 2</span><span class="arch-flow-node purple">Word Sync</span><span class="arch-flow-arrow">→</span><span style="color: var(--text-dim); font-size: 0.88rem;">Popup builds char-span map for sentence</span></div>
-          <div class="arch-flow-row"><span class="arch-flow-label">Step 3</span><span class="arch-flow-node green">Highlight</span><span class="arch-flow-arrow">→</span><span style="color: var(--text-dim); font-size: 0.88rem;">Current word gets accent bg via ExtraSelection</span></div>
-        </div>
-<div class="storyboard">
-          <div class="frame"><div class="frame-time">0.00s</div><div class="frame-desc">"The" highlighted</div></div>
-          <span class="arrow">→</span>
-          <div class="frame"><div class="frame-time">0.15s</div><div class="frame-desc">"function" highlighted</div></div>
-          <span class="arrow">→</span>
-          <div class="frame"><div class="frame-time">0.48s</div><div class="frame-desc">"returns" highlighted</div></div>
-          <span class="arrow">→</span>
-          <div class="frame"><div class="frame-time">0.72s</div><div class="frame-desc">"a" highlighted</div></div>
-        </div>
-<div class="callout success"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z"/></svg><div class="callout-body"><p><strong>Frame-perfect.</strong> The TTS engine reports its own word timings, so the highlight is exact — even at 2× speed or with pauses mid-sentence. No estimated timing, no drift.</p></div></div>
-<h3 id="word-sync-compatibility">Word-sync compatibility<a href="#word-sync-compatibility" class="anchor" aria-label="Copy link to Word-sync compatibility"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h3>
-<div class="table-wrap"><table class="data-table"><thead><tr><th>TTS Provider</th><th>Word Sync Supported</th><th>Notes</th></tr></thead><tbody><tr><td>Sarvam</td><td>✅ Yes</td><td>Native word timings</td></tr><tr><td>Deepgram</td><td>✅ Yes</td><td>Native word timings</td></tr><tr><td>Edge TTS</td><td>❌ No</td><td>No timings — no highlight</td></tr><tr><td>Azure TTS</td><td>✅ Yes</td><td>Via WordBoundary events</td></tr></tbody></table></div>
-<div class="callout warning"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0zM12 9v4M12 17h.01"/></svg><div class="callout-body"><p>If the TTS provider doesn't support word timings, the <strong>audio still plays</strong> and the <strong>speaker button still works</strong> — only the word highlight is silently skipped. Nothing breaks.</p></div></div>
+<p>TTS in v3.0 runs <strong>Deepgram Flux 48kHz PCM streaming</strong> (<code>flux-vikram-hi</code>) with <strong>Edge-TTS</strong> (<code>hi-IN-MadhurNeural</code>) fallback. The popup listens to <code>Data/tts_status.json</code> for speaking state and <code>Data/tts_word_sync.json</code> for word-level highlighting whenever the active engine provides word timestamps.</p>
+<div class="table-wrap"><table class="data-table"><thead><tr><th>TTS Engine</th><th>Status in v3.0</th><th>Word Sync Behavior</th></tr></thead><tbody><tr><td><strong>Deepgram Flux (<code>flux-vikram-hi</code>)</strong></td><td>Primary streaming TTS (<code>DEEPGRAM_API_KEY</code>)</td><td>Plays 48kHz PCM with <code>playback_offset_ms</code> barge-in tracking; word highlighting activates only when <code>tts_word_sync.json</code> publishes active timings</td></tr><tr><td><strong>Edge-TTS (<code>hi-IN-MadhurNeural</code>)</strong></td><td>Automatic zero-key fallback</td><td>Audio playback and speaker controls work; word-level highlighting is skipped silently</td></tr></tbody></table></div>
+<div class="callout info"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 16v-4M12 8h.01"/></svg><div class="callout-body"><p>When word timings are unavailable, audio playback, stop/respeak controls, and copy actions remain fully functional without errors.</p></div></div>
 <h2 id="typing-popup-controls">Controls & Shortcuts<a href="#typing-popup-controls" class="anchor" aria-label="Copy link to Controls &amp; Shortcuts"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
-<h3 id="dragging">Dragging<a href="#dragging" class="anchor" aria-label="Copy link to Dragging"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h3>
-<div class="kbd-chord"><kbd class="kbd-key">Click &amp; drag</kbd><span class="kbd-plus">→</span><span style="color: var(--text-dim); font-size: 0.88rem;">Reposition popup (except on buttons/links)</span></div>
-<h3 id="keyboard">Keyboard<a href="#keyboard" class="anchor" aria-label="Copy link to Keyboard"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h3>
-<div class="kbd-chord"><kbd class="kbd-key">Esc</kbd><span class="kbd-plus">→</span><span style="color: var(--text-dim); font-size: 0.88rem;">Close modal, then fade out popup</span></div>
-<h3 id="scrolling">Scrolling<a href="#scrolling" class="anchor" aria-label="Copy link to Scrolling"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h3>
-<ul class="bullets"><li><strong>Auto-scroll ON</strong> while typing — always scrolls to bottom</li><li><strong>Scroll up</strong> — auto-scroll turns OFF (respects reading)</li><li><strong>Scroll to bottom</strong> — auto-scroll re-enables</li><li><strong>Smooth animation</strong> — cubic-eased, 25% distance per tick at 60fps</li></ul>
-<h3 id="auto-dismiss-conditions">Auto-dismiss conditions<a href="#auto-dismiss-conditions" class="anchor" aria-label="Copy link to Auto-dismiss conditions"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h3>
-<div class="table-wrap"><table class="data-table"><thead><tr><th>Condition</th><th>Value</th></tr></thead><tbody><tr><td>Status</td><td><code>completed</code></td></tr><tr><td>Mouse not hovering</td><td>Required</td></tr><tr><td>TTS not speaking</td><td>Required</td></tr><tr><td>Preview modal closed</td><td>Required</td></tr><tr><td>Word count</td><td>0 < words < 45</td></tr><tr><td>Idle duration</td><td>> 360 ticks (~6 seconds)</td></tr></tbody></table></div>
-<div class="callout info"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 16v-4M12 8h.01"/></svg><div class="callout-body"><p><strong>45-word threshold.</strong> Long answers stay visible (user is reading), short answers disappear (user already read it). Hover over the popup to reset the idle counter and keep it visible.</p></div></div>
+<ul class="bullets"><li><strong>Drag:</strong> Click and drag non-interactive areas of the header/shell to reposition.</li><li><strong>Keyboard:</strong> <code>Esc</code> closes the image preview modal first, then dismisses the popup.</li><li><strong>Auto-scroll:</strong> Follows streaming output until you scroll up; re-enables when you return to the bottom.</li><li><strong>Auto-dismiss:</strong> Short completed answers under 45 words auto-fade when unhovered, idle, not speaking, and preview modal closed. Longer answers remain open until dismissed.</li></ul>
 <figure class="screenshot-frame"><img src="/screenshots/ui/typing-popup-copy-btn.png" alt="Copy button showing transition from Copy to Copied state" loading="lazy"><figcaption><span class="badge">Copy</span>Copy button in "✓ Copied" feedback state</figcaption></figure>
-<h2 id="typing-popup-arch">Architecture — File-Based IPC<a href="#typing-popup-arch" class="anchor" aria-label="Copy link to Architecture — File-Based IPC"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
-<p>Unlike the Agent Panel (ZMQ), the Typing Popup uses <strong>file-based IPC</strong>. Four independent JSON channels carry all data:</p>
-<div class="table-wrap"><table class="data-table"><thead><tr><th>File</th><th>Direction</th><th>Writer</th><th>Purpose</th></tr></thead><tbody><tr><td><code>Data/typing_status.json</code></td><td>Agent → Popup</td><td>Agent loop</td><td>Response text + status</td></tr><tr><td><code>Data/tts_status.json</code></td><td>TTS → Popup</td><td>TTS engine</td><td>Speaking state + text</td></tr><tr><td><code>Data/tts_word_sync.json</code></td><td>TTS → Popup</td><td>TTS engine</td><td>Word-level timings</td></tr><tr><td><code>Data/tts_command.json</code></td><td>Popup → TTS</td><td>Popup</td><td>Stop / respeak commands</td></tr></tbody></table></div>
-<div class="callout info"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 16v-4M12 8h.01"/></svg><div class="callout-body"><p><strong>Why files, not ZMQ?</strong> The Typing Popup is a <strong>separate process</strong> that runs standalone. File IPC means it can start before the agent, survive agent restarts, and be tested with nothing more than <code>echo &#39;{...}&#39; &gt; Data/typing_status.json</code>. The trade-off is slightly higher latency (~16ms poll) — imperceptible for text.</p></div></div>
-<div class="callout success"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9 12l2 2 4-4"/></svg><div class="callout-body"><p><strong>Dual detection.</strong> QFileSystemWatcher fires immediately on file write AND a 16ms master timer polls <code>mtime</code> every 144ms as a fallback — in case watch events are lost on network drives. Belt + suspenders.</p></div></div>
+<h2 id="typing-popup-arch">Architecture — Dual ZMQ + File IPC<a href="#typing-popup-arch" class="anchor" aria-label="Copy link to Architecture — Dual ZMQ + File IPC"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
+<div class="table-wrap"><table class="data-table"><thead><tr><th>Channel</th><th>Mode</th><th>Direction</th><th>Purpose</th></tr></thead><tbody><tr><td><code>TYPING_UPDATE</code> over ZMQ</td><td>Embedded (default in AgentPanel)</td><td>Agent → Resident TypingPopup</td><td>Low-latency streaming updates and morph handoff</td></tr><tr><td><code>Data/typing_status.json</code></td><td>Standalone fallback</td><td>Agent → Popup</td><td>File-triggered response updates</td></tr><tr><td><code>Data/tts_status.json</code></td><td>Both</td><td>TTS → Popup</td><td>Speaking state + text</td></tr><tr><td><code>Data/tts_word_sync.json</code></td><td>Both</td><td>TTS → Popup</td><td>Word-level timings (when emitted)</td></tr><tr><td><code>Data/tts_command.json</code></td><td>Both</td><td>Popup → TTS</td><td>Stop / respeak control</td></tr></tbody></table></div>
 <h2 id="typing-popup-perf">Performance & Premium Details<a href="#typing-popup-perf" class="anchor" aria-label="Copy link to Performance &amp; Premium Details"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
-<div class="table-wrap"><table class="data-table"><thead><tr><th>Technique</th><th>What it does</th><th>Impact</th></tr></thead><tbody><tr><td><strong>16ms master timer</strong></td><td>Single timer drives RGB, height, scroll, polling, word highlight</td><td>60fps with one loop</td></tr><tr><td><strong>Async markdown worker</strong></td><td>Pygments + markdown2 on a QThread</td><td>No UI stall on large code blocks</td></tr><tr><td><strong>Debounced parse</strong></td><td>28ms debounce; cancels in-flight worker</td><td>Prevents N workers queuing</td></tr><tr><td><strong>Streaming tail stabilizer</strong></td><td>Repairs partial markdown on every render</td><td>No flicker mid-stream</td></tr><tr><td><strong>Styled image cache</strong></td><td>100 LRU entries with DPR-aware pixmaps</td><td>Zero repaint on scroll</td></tr><tr><td><strong>Meta cache persistence</strong></td><td>Disk-backed link preview metadata</td><td>Instant on second view</td></tr><tr><td><strong>Height animation</strong></td><td>Eased 26% per tick to target</td><td>Smooth expansion</td></tr><tr><td><strong>Dirty region tracking</strong></td><td>QTextDocument invalidates changed blocks only</td><td>Only repaints diffs</td></tr></tbody></table></div>
+<div class="table-wrap"><table class="data-table"><thead><tr><th>Technique</th><th>What it does</th><th>Impact</th></tr></thead><tbody><tr><td><strong>Shared <code>IslandContainer</code> & <code>StatusOrb</code></strong></td><td>Reuses AgentPanel Liquid Obsidian shell</td><td>Zero process-spawn flicker during Agentic handoff</td></tr><tr><td><strong>60fps spring sizing</strong></td><td>Smooth eased window growth</td><td>No layout snapping</td></tr><tr><td><strong>Async markdown worker (<code>QThread</code>)</strong></td><td>Moves Pygments + <code>markdown2</code> off the UI thread</td><td>Keeps streaming responsive on large code blocks</td></tr><tr><td><strong>Streaming tail stabilizer</strong></td><td>Auto-closes incomplete markdown syntax</td><td>Zero broken mid-stream markup</td></tr><tr><td><strong>LRU image & persistent meta cache</strong></td><td>Caches rendered cards and link metadata</td><td>Fast repeat renders</td></tr></tbody></table></div>
 <h2 id="typing-popup-trouble">Troubleshooting the Popup<a href="#typing-popup-trouble" class="anchor" aria-label="Copy link to Troubleshooting the Popup"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
-<details class="faq"><summary>Popup never appears<svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary><div class="faq-body">Check that <code>Data/typing_status.json</code> exists with <code>{"status": "typing", "text": "..."}</code>. If the file exists but the popup doesn't show, check Qt logs for <code>OpenType support missing</code> — the font may be corrupted.</div></details>
-<details class="faq"><summary>Images stay as "Loading Image..." forever<svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary><div class="faq-body">Microlink API may be down or rate-limited. Images still load directly via fallback scraper. Check <code>Data/cache/meta_cache.json</code> for stale entries and delete if needed.</div></details>
-<details class="faq"><summary>Word highlight doesn't sync with audio<svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary><div class="faq-body">Verify <code>Data/tts_word_sync.json</code> is being written by the TTS engine. If <code>active: false</code> persists, the TTS provider doesn't support word timings — check the compatibility table above. Edge TTS doesn't support it; Sarvam and Deepgram do.</div></details>
-<details class="faq"><summary>Popup flashes then disappears<svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary><div class="faq-body">Word count is under 45 and you're not hovering. Hover to lock it open, or increase the response length. This is intended behavior for short answers.</div></details>
-<details class="faq"><summary>Copy button copies wrong text<svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary><div class="faq-body">If the response starts with <code>[emotion]</code>, verify the tag matches the regex <code>^\[[a-zA-Z_ -]{2,20}\]</code>. Malformed tags (like <code>[happy_emoji_😀]</code>) are not stripped.</div></details>
+<details class="faq"><summary>FastBrain answers don't open Typing Popup<svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary><div class="faq-body">Expected in v3.0. FastBrain responses route to the compact <code>FastHudPill</code> to avoid opening a full window for quick queries; Typing Popup handles richer AgenticBrain responses.</div></details>
+<details class="faq"><summary>Local generated image doesn't render or causes flicker<svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary><div class="faq-body">v3.0 includes a fix for Qt's re-entrant document update crash on local images. Inspect <code>jarvis logs --source panel</code> and <code>jarvis logs --source fault</code> if any rendering error appears.</div></details>
+<details class="faq"><summary>Images stay on "Loading Image..."<svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary><div class="faq-body">Microlink may be slow or rate-limited; the fallback OpenGraph scraper handles direct loads. Clear <code>Data/cache/meta_cache.json</code> if stale entries persist.</div></details>
+<details class="faq"><summary>Word highlight doesn't move with speech<svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary><div class="faq-body">Highlight sync activates only when <code>Data/tts_word_sync.json</code> publishes active word timings. Audio playback and controls work normally regardless.</div></details>
 
         <div class="feedback-bar" data-feedback="typing-popup">
           <div class="feedback-main">
@@ -423,18 +383,9 @@
       <li><a href="#typing-popup-markdown" data-id="typing-popup-markdown">Rich Content Rendering</a></li>
       <li><a href="#typing-popup-streaming" data-id="typing-popup-streaming" class="toc-h3">The Streaming Stabilizer</a></li>
       <li><a href="#typing-popup-previews" data-id="typing-popup-previews">Async Image &amp; Link Previews</a></li>
-      <li><a href="#link-preview-pipeline" data-id="link-preview-pipeline" class="toc-h3">Link preview pipeline</a></li>
-      <li><a href="#youtube-auto-embed" data-id="youtube-auto-embed" class="toc-h3">YouTube auto-embed</a></li>
-      <li><a href="#image-preview-modal" data-id="image-preview-modal" class="toc-h3">Image preview modal</a></li>
-      <li><a href="#caching-strategy" data-id="caching-strategy" class="toc-h3">Caching strategy</a></li>
       <li><a href="#typing-popup-tts" data-id="typing-popup-tts">Text-to-Speech Integration</a></li>
-      <li><a href="#word-sync-compatibility" data-id="word-sync-compatibility" class="toc-h3">Word-sync compatibility</a></li>
       <li><a href="#typing-popup-controls" data-id="typing-popup-controls">Controls &amp; Shortcuts</a></li>
-      <li><a href="#dragging" data-id="dragging" class="toc-h3">Dragging</a></li>
-      <li><a href="#keyboard" data-id="keyboard" class="toc-h3">Keyboard</a></li>
-      <li><a href="#scrolling" data-id="scrolling" class="toc-h3">Scrolling</a></li>
-      <li><a href="#auto-dismiss-conditions" data-id="auto-dismiss-conditions" class="toc-h3">Auto-dismiss conditions</a></li>
-      <li><a href="#typing-popup-arch" data-id="typing-popup-arch">Architecture — File-Based IPC</a></li>
+      <li><a href="#typing-popup-arch" data-id="typing-popup-arch">Architecture — Dual ZMQ + File IPC</a></li>
       <li><a href="#typing-popup-perf" data-id="typing-popup-perf">Performance &amp; Premium Details</a></li>
       <li><a href="#typing-popup-trouble" data-id="typing-popup-trouble">Troubleshooting the Popup</a></li>
     </ul>
@@ -492,18 +443,9 @@
     <a href="#typing-popup-markdown" data-id="typing-popup-markdown">Rich Content Rendering</a>
     <a href="#typing-popup-streaming" data-id="typing-popup-streaming" class="toc-h3">The Streaming Stabilizer</a>
     <a href="#typing-popup-previews" data-id="typing-popup-previews">Async Image &amp; Link Previews</a>
-    <a href="#link-preview-pipeline" data-id="link-preview-pipeline" class="toc-h3">Link preview pipeline</a>
-    <a href="#youtube-auto-embed" data-id="youtube-auto-embed" class="toc-h3">YouTube auto-embed</a>
-    <a href="#image-preview-modal" data-id="image-preview-modal" class="toc-h3">Image preview modal</a>
-    <a href="#caching-strategy" data-id="caching-strategy" class="toc-h3">Caching strategy</a>
     <a href="#typing-popup-tts" data-id="typing-popup-tts">Text-to-Speech Integration</a>
-    <a href="#word-sync-compatibility" data-id="word-sync-compatibility" class="toc-h3">Word-sync compatibility</a>
     <a href="#typing-popup-controls" data-id="typing-popup-controls">Controls &amp; Shortcuts</a>
-    <a href="#dragging" data-id="dragging" class="toc-h3">Dragging</a>
-    <a href="#keyboard" data-id="keyboard" class="toc-h3">Keyboard</a>
-    <a href="#scrolling" data-id="scrolling" class="toc-h3">Scrolling</a>
-    <a href="#auto-dismiss-conditions" data-id="auto-dismiss-conditions" class="toc-h3">Auto-dismiss conditions</a>
-    <a href="#typing-popup-arch" data-id="typing-popup-arch">Architecture — File-Based IPC</a>
+    <a href="#typing-popup-arch" data-id="typing-popup-arch">Architecture — Dual ZMQ + File IPC</a>
     <a href="#typing-popup-perf" data-id="typing-popup-perf">Performance &amp; Premium Details</a>
     <a href="#typing-popup-trouble" data-id="typing-popup-trouble">Troubleshooting the Popup</a>
   </div>

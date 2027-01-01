@@ -4,7 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <title>Environment Configuration — JARVIS OS Agent Docs</title>
-<meta name="description" content="Complete reference for JARVIS .env configuration: required variables, optional variables, local LLM usage, and supported OpenAI-compatible providers including Groq, OpenRouter, Gemini, Ollama, LM Studio, and vLLM." />
+<meta name="description" content="Complete v3.0 .env reference for JARVIS OS Agent: required core keys, Fast Brain GUI &amp; Live Vision settings, Deepgram Nova-3 STT and Flux TTS controls, memory/RAG tuning, local LLMs, and supported OpenAI-compatible providers." />
 <meta name="keywords" content="JARVIS OS Agent, Environment Configuration, Windows AI agent, documentation" />
 <meta name="author" content="Kaif Ansari" />
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
@@ -38,7 +38,7 @@
 <meta property="og:site_name" content="JARVIS OS Agent" />
 <meta property="og:locale" content="en_US" />
 <meta property="og:title" content="Environment Configuration — JARVIS OS Agent Docs" />
-<meta property="og:description" content="Complete reference for JARVIS .env configuration: required variables, optional variables, local LLM usage, and supported OpenAI-compatible providers including Groq, OpenRouter, Gemini, Ollama, LM Studio, and vLLM." />
+<meta property="og:description" content="Complete v3.0 .env reference for JARVIS OS Agent: required core keys, Fast Brain GUI &amp; Live Vision settings, Deepgram Nova-3 STT and Flux TTS controls, memory/RAG tuning, local LLMs, and supported OpenAI-compatible providers." />
 <meta property="og:url" content="https://jarvis-os-agent.vercel.app/documentation/environment" />
 <meta property="og:image" content="https://jarvis-os-agent.vercel.app/screenshots/ui/agent-panel-hero.png" />
 <meta property="og:image:width" content="1200" />
@@ -47,7 +47,7 @@
 <meta name="twitter:site" content="@thekaifansari01" />
 <meta name="twitter:creator" content="@thekaifansari01" />
 <meta name="twitter:title" content="Environment Configuration — JARVIS OS Agent Docs" />
-<meta name="twitter:description" content="Complete reference for JARVIS .env configuration: required variables, optional variables, local LLM usage, and supported OpenAI-compatible providers including Groq, OpenRouter, Gemini, Ollama, LM Studio, and vLLM." />
+<meta name="twitter:description" content="Complete v3.0 .env reference for JARVIS OS Agent: required core keys, Fast Brain GUI &amp; Live Vision settings, Deepgram Nova-3 STT and Flux TTS controls, memory/RAG tuning, local LLMs, and supported OpenAI-compatible providers." />
 <meta name="twitter:image" content="https://jarvis-os-agent.vercel.app/screenshots/ui/agent-panel-hero.png" />
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg' role='img' aria-label='JARVIS Infinity-J'%3E%3Cdefs%3E%3ClinearGradient id='jg1' x1='16' y1='16' x2='496' y2='496' gradientUnits='userSpaceOnUse'%3E%3Cstop offset='0%25' stop-color='%2300f0ff'/%3E%3Cstop offset='52%25' stop-color='%230066ff'/%3E%3Cstop offset='100%25' stop-color='%23a855f7'/%3E%3C/linearGradient%3E%3ClinearGradient id='jg2' x1='496' y1='16' x2='16' y2='496' gradientUnits='userSpaceOnUse'%3E%3Cstop offset='0%25' stop-color='%23a855f7'/%3E%3Cstop offset='52%25' stop-color='%230066ff'/%3E%3Cstop offset='100%25' stop-color='%2300f0ff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M168 24 L348 14 Q298 44 252 60 L204 92 L168 24 Z' fill='url(%23jg1)' fill-rule='evenodd' stroke='rgba(6%2C8%2C18%2C0.55)' stroke-width='1.15' stroke-linejoin='round'/%3E%3Cpath d='M348 14 C338 72 338 176 340 272 L298 232 L298 136 L260 186 L260 92 L302 58 C314 38 330 24 348 14 Z' fill='url(%23jg2)' fill-rule='evenodd' stroke='rgba(6%2C8%2C18%2C0.55)' stroke-width='1.15' stroke-linejoin='round'/%3E%3Cpath d='M172 110 C84 94 12 152 12 232 C12 310 70 350 132 346 C76 330 38 286 38 230 C38 164 98 118 172 110 Z' fill='url(%23jg1)' fill-rule='evenodd' stroke='rgba(6%2C8%2C18%2C0.55)' stroke-width='1.15' stroke-linejoin='round'/%3E%3Cpath d='M128 326 C74 322 46 280 46 230 C46 156 98 112 156 114 C194 115 224 138 258 172 L352 266 C392 306 434 300 456 266 C446 314 402 344 352 328 C316 316 288 288 216 214 C188 186 168 164 146 160 C104 154 78 188 78 230 C78 274 100 308 128 326 Z' fill='url(%23jg2)' fill-rule='evenodd' stroke='rgba(6%2C8%2C18%2C0.55)' stroke-width='1.15' stroke-linejoin='round'/%3E%3Cpath d='M346 114 C420 94 500 150 500 228 C500 302 448 354 386 348 C442 336 476 292 476 228 C476 164 412 122 346 138 L346 168 C402 152 450 184 450 236 C450 290 416 326 370 332 C410 318 432 284 432 236 C432 192 396 170 346 184 Z' fill='url(%23jg1)' fill-rule='evenodd' stroke='rgba(6%2C8%2C18%2C0.55)' stroke-width='1.15' stroke-linejoin='round'/%3E%3Cpath d='M228 234 L256 262 L176 346 C176 392 204 414 234 408 C256 404 260 378 260 342 L260 276 L300 314 L336 342 C332 422 282 478 216 478 C154 478 110 426 108 352 Z' fill='url(%23jg2)' fill-rule='evenodd' stroke='rgba(6%2C8%2C18%2C0.55)' stroke-width='1.15' stroke-linejoin='round'/%3E%3C/svg%3E" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -56,7 +56,7 @@
 <link rel="stylesheet" href="/documentation/css/docs.css" />
 
 <script type="application/ld+json">
-{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://jarvis-os-agent.vercel.app/"},{"@type":"ListItem","position":2,"name":"Documentation","item":"https://jarvis-os-agent.vercel.app/documentation"},{"@type":"ListItem","position":3,"name":"Environment Configuration","item":"https://jarvis-os-agent.vercel.app/documentation/environment"}]},{"@type":"TechArticle","headline":"Environment Configuration","description":"Complete reference for JARVIS .env configuration: required variables, optional variables, local LLM usage, and supported OpenAI-compatible providers including Groq, OpenRouter, Gemini, Ollama, LM Studio, and vLLM.","articleSection":"Configuration","url":"https://jarvis-os-agent.vercel.app/documentation/environment","datePublished":"2026-11-01","dateModified":"2026-12-11","proficiencyLevel":"Beginner","inLanguage":"en-US","isAccessibleForFree":true,"author":{"@type":"Person","name":"Kaif Ansari","url":"https://github.com/thekaifansari01"}}]}
+{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://jarvis-os-agent.vercel.app/"},{"@type":"ListItem","position":2,"name":"Documentation","item":"https://jarvis-os-agent.vercel.app/documentation"},{"@type":"ListItem","position":3,"name":"Environment Configuration","item":"https://jarvis-os-agent.vercel.app/documentation/environment"}]},{"@type":"TechArticle","headline":"Environment Configuration","description":"Complete v3.0 .env reference for JARVIS OS Agent: required core keys, Fast Brain GUI & Live Vision settings, Deepgram Nova-3 STT and Flux TTS controls, memory/RAG tuning, local LLMs, and supported OpenAI-compatible providers.","articleSection":"Configuration","url":"https://jarvis-os-agent.vercel.app/documentation/environment","datePublished":"2026-11-01","dateModified":"2027-01-01","proficiencyLevel":"Beginner","inLanguage":"en-US","isAccessibleForFree":true,"author":{"@type":"Person","name":"Kaif Ansari","url":"https://github.com/thekaifansari01"}}]}
 </script>
 </head>
 <body data-page="environment" data-brand-state="thinking" data-prev-url="/documentation/installation" data-next-url="/documentation/voice" data-raw-md="/documentation/environment.md">
@@ -87,7 +87,7 @@
       </button>
     </div>
     <div class="topbar-right">
-      <a href="/documentation/changelog" class="topbar-version">v2.0</a>
+      <a href="/documentation/changelog" class="topbar-version">v3.0</a>
       <a href="/llms.txt" class="topbar-link topbar-llm" rel="nofollow" title="AI-friendly documentation index">
         <svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M8 16v-4l2 2 2-2v4M15 14h2"/></svg>
         <span>llms.txt</span>
@@ -161,6 +161,7 @@
       <li><a href="/documentation/typing-popup" data-page="typing-popup"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H9l-5 3V6z"/></svg>Typing Popup</a></li>
       <li><a href="/documentation/stt-popup" data-page="stt-popup"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M8 7v10M16 7v10M4 10v4M20 10v4"/></svg>STT Popup</a></li>
       <li><a href="/documentation/input-popup" data-page="input-popup"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M8 14h8"/></svg>Input Popup</a></li>
+      <li><a href="/documentation/screen-canvas" data-page="screen-canvas"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="8.5" cy="10" r="1"/><circle cx="12" cy="8" r="1"/><circle cx="15.5" cy="10" r="1"/><circle cx="9.5" cy="14.5" r="1"/></svg>Screen Canvas</a></li>
       <li><a href="/documentation/ui-comparison" data-page="ui-comparison"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="8" height="16" rx="1.5"/><rect x="13" y="4" width="8" height="16" rx="1.5"/></svg>UI Comparison</a></li>
     </ul>
   </div>
@@ -230,8 +231,8 @@
             <strong class="breadcrumb-current">Environment Configuration</strong>
           </div>
           <div class="breadcrumb-actions">
-            <span class="page-updated">Updated Dec 11, 2026</span>
-            <span class="page-read">~2 min read</span>
+            <span class="page-updated">Updated Jan 1, 2027</span>
+            <span class="page-read">~6 min read</span>
             <a href="/documentation/environment.md" class="raw-md-btn" target="_blank" rel="noopener nofollow" title="View raw Markdown">
               <svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M8 16v-4l2 2 2-2v4M15 14h2"/></svg>
               <span class="copy-page-label">Raw .md</span>
@@ -244,18 +245,18 @@
         </nav>
 
 <h1 id="environment">Environment Configuration</h1>
-<p class="lead">All API keys and configuration live in a single <code>.env</code> file at the repo root. Copy <code>.env.example</code> to <code>.env</code> and fill in the values you need.</p>
+<p class="lead">All API keys and runtime tuning live in a single <code>.env</code> file at the repository root. Copy <code>.env.example</code> to <code>.env</code> and fill in the providers you use. During <code>jarvis update</code>, any newly introduced keys from <code>.env.example</code> are merged into your <code>.env</code> automatically without overwriting existing values.</p>
 <div class="prereq-box">
-          <svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M3 6l1.5 1.5L7 5M3 12l1.5 1.5L7 11M3 18l1.5 1.5L7 17"/></svg>
-          <div class="prereq-body">
-            <div class="prereq-label">Before you start</div>
-            <ul class="prereq-list">
-              <li><strong>Text editor</strong> (VS Code recommended)</li>
-              <li><strong>API key</strong> from at least one provider (Groq, OpenRouter, Gemini, or Ollama)</li>
-              <li><strong>Optional:</strong> Deepgram + Tavily keys for voice + search</li>
-            </ul>
-          </div>
-        </div>
+  <svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M3 6l1.5 1.5L7 5M3 12l1.5 1.5L7 11M3 18l1.5 1.5L7 17"/></svg>
+  <div class="prereq-body">
+    <div class="prereq-label">Before you start</div>
+    <ul class="prereq-list">
+      <li><strong>Text editor</strong> (VS Code or Notepad)</li>
+      <li><strong>At least one OpenAI-compatible LLM key</strong> (Groq, OpenRouter, Gemini, OpenAI, or local Ollama)</li>
+      <li><strong>Optional:</strong> One <code>DEEPGRAM_API_KEY</code> for both Nova-3 STT and Flux TTS (Edge-TTS works with zero key)</li>
+    </ul>
+  </div>
+</div>
 <div class="interactive-widget env-builder" data-widget="env-builder">
   <div class="widget-head">
     <div>
@@ -273,19 +274,19 @@
       <button type="button" class="widget-chip active" data-env-provider="groq">Groq (Free Tier)</button>
       <button type="button" class="widget-chip" data-env-provider="openrouter">OpenRouter</button>
       <button type="button" class="widget-chip" data-env-provider="gemini">Gemini</button>
-      <button type="button" class="widget-chip" data-env-provider="ollama">Ollama (100% Local)</button>
+      <button type="button" class="widget-chip" data-env-provider="ollama">Ollama (Local)</button>
       <button type="button" class="widget-chip" data-env-provider="lmstudio">LM Studio (Local)</button>
     </div>
   </div>
   <div class="widget-row">
     <span class="widget-label">Optional Modules</span>
     <div class="widget-toggles">
-      <label class="widget-check"><input type="checkbox" data-env-mod="voice" checked /><span>Deepgram STT + Sarvam TTS</span></label>
+      <label class="widget-check"><input type="checkbox" data-env-mod="voice" checked /><span>Deepgram Nova-3 STT + Flux TTS</span></label>
       <label class="widget-check"><input type="checkbox" data-env-mod="tavily" checked /><span>Tavily Web Search</span></label>
       <label class="widget-check"><input type="checkbox" data-env-mod="proactive" checked /><span>Proactive Scout</span></label>
       <label class="widget-check"><input type="checkbox" data-env-mod="telegram" /><span>Telegram Personal + Bot</span></label>
       <label class="widget-check"><input type="checkbox" data-env-mod="image" /><span>Image Generation</span></label>
-      <label class="widget-check"><input type="checkbox" data-env-mod="azure" /><span>Azure Wake Word</span></label>
+      <label class="widget-check"><input type="checkbox" data-env-mod="azure" /><span>Azure Wake Word (Offline .table)</span></label>
     </div>
   </div>
   <div class="widget-output">
@@ -294,22 +295,56 @@
   </div>
 </div>
 <h2 id="env-required">Required variables<a href="#env-required" class="anchor" aria-label="Copy link to Required variables"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
-<div class="table-wrap"><table class="data-table"><thead><tr><th>Variable</th><th>Purpose</th></tr></thead><tbody><tr><td><code>PRIMARY_API_KEY</code></td><td>Primary LLM provider key (any OpenAI-compatible endpoint)</td></tr><tr><td><code>PRIMARY_BASE_URL</code></td><td>Endpoint, e.g. <code>https://api.groq.com/openai/v1</code></td></tr><tr><td><code>PRIMARY_MODEL</code></td><td>Model name, e.g. <code>llama-3.3-70b-versatile</code></td></tr><tr><td><code>FALLBACK_API_KEY</code></td><td>Fallback provider key (used if primary fails)</td></tr><tr><td><code>FAST_BRAIN_API_KEY</code></td><td>FastBrain key (can be the same provider)</td></tr><tr><td><code>ROUTER_API_KEY</code></td><td>Semantic router key</td></tr><tr><td><code>LTM_EXTRACTION_API_KEY</code></td><td>Long-term memory extraction</td></tr><tr><td><code>TAVILY_API_KEY</code></td><td>Real-time web search</td></tr><tr><td><code>DEEPGRAM_API_KEY</code></td><td>Speech-to-text</td></tr></tbody></table></div>
+<p>These six core LLM key groups are checked by <code>validate_config()</code> and <code>jarvis doctor</code>. You can reuse the same provider key and endpoint across Fast Brain, Semantic Router, LTM Extraction, and Proactive Agent.</p>
+<div class="table-wrap"><table class="data-table"><thead><tr><th>Variable</th><th>Default in <code>.env.example</code></th><th>Purpose</th></tr></thead><tbody><tr><td><code>FAST_BRAIN_API_KEY</code></td><td>—</td><td>FastBrain LLM key (also used directly by Live Vision Co-Pilot)</td></tr><tr><td><code>FAST_BRAIN_MODEL</code></td><td><code>llama-3.3-70b-versatile</code></td><td>FastBrain model name (set a vision-capable model for Live Vision)</td></tr><tr><td><code>FAST_BRAIN_ENDPOINT</code></td><td><code>https://api.groq.com/openai/v1</code></td><td>FastBrain OpenAI-compatible base URL</td></tr><tr><td><code>ROUTER_API_KEY</code></td><td>—</td><td>Semantic Router key</td></tr><tr><td><code>ROUTER_MODEL</code></td><td><code>llama-3.3-70b-versatile</code></td><td>Semantic Router model</td></tr><tr><td><code>ROUTER_ENDPOINT</code></td><td><code>https://api.groq.com/openai/v1</code></td><td>Semantic Router base URL</td></tr><tr><td><code>LTM_EXTRACTION_API_KEY</code></td><td>—</td><td>Memory extraction and reconciliation key (<code>MEMORY_SUMMARY_*</code> falls back here)</td></tr><tr><td><code>LTM_EXTRACTION_MODEL</code></td><td><code>llama-3.3-70b-versatile</code></td><td>Extraction model</td></tr><tr><td><code>LTM_EXTRACTION_ENDPOINT</code></td><td><code>https://api.groq.com/openai/v1</code></td><td>Extraction base URL</td></tr><tr><td><code>PROACTIVE_API_KEY</code></td><td>—</td><td>Proactive Scout key</td></tr><tr><td><code>PROACTIVE_MODEL</code></td><td><code>llama-3.3-70b-versatile</code></td><td>Proactive Scout model</td></tr><tr><td><code>PROACTIVE_ENDPOINT</code></td><td><code>https://api.groq.com/openai/v1</code></td><td>Proactive Scout base URL</td></tr><tr><td><code>PRIMARY_API_KEY</code></td><td>—</td><td>AgenticBrain primary LLM key</td></tr><tr><td><code>PRIMARY_BASE_URL</code></td><td><code>https://api.openai.com/v1</code></td><td>Primary OpenAI-compatible base URL</td></tr><tr><td><code>PRIMARY_MODEL</code></td><td><code>gpt-4o-mini</code></td><td>Primary Agentic model</td></tr><tr><td><code>FALLBACK_API_KEY</code></td><td>—</td><td>AgenticBrain fallback LLM key</td></tr><tr><td><code>FALLBACK_BASE_URL</code></td><td><code>https://api.openai.com/v1</code></td><td>Fallback OpenAI-compatible base URL</td></tr><tr><td><code>FALLBACK_MODEL</code></td><td><code>gpt-4o-mini</code></td><td>Fallback Agentic model</td></tr></tbody></table></div>
 <h2 id="env-optional">Optional variables<a href="#env-optional" class="anchor" aria-label="Copy link to Optional variables"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
-<p>The following are only needed for the integrations you actually use:</p>
-<ul class="bullets"><li><strong>Proactive Engine:</strong> <code>PROACTIVE_API_KEY</code>, <code>PROACTIVE_MODEL</code>, <code>PROACTIVE_ENDPOINT</code> (lightweight Scout model for spam filtering, reminder announcements, and privacy-first teasers)</li><li><strong>Voice:</strong> <code>AZURE_SPEECH_KEY</code>, <code>AZURE_SPEECH_REGION</code>, <code>AZURE_KEYWORD_MODEL_PATH</code></li><li><strong>Telegram:</strong> <code>TELEGRAM_API_ID</code>, <code>TELEGRAM_API_HASH</code>, <code>TELEGRAM_BOT_USERNAME</code></li><li><strong>Image generation:</strong> <code>IMAGE_GEN_API_KEY</code>, <code>IMAGE_GEN_ENDPOINT</code>, <code>IMAGE_GEN_MODEL</code>, <code>AI_HORDE_IMAGE_MODEL</code> (AI Horde fallback and image editing)</li><li><strong>Deep Research:</strong> <code>GEMINI_API_KEY</code> (optional AI report filename generation; falls back to slug naming if absent), <code>DEEP_RESEARCH_TIMEOUT</code> (default <code>240</code> seconds)</li><li><strong>Mobile Bridge:</strong> <code>JARVIS_MOBILE_PORT</code> (default <code>8090</code>; UDP discovery automatically uses <code>port + 1</code>)</li><li><strong>TTS:</strong> <code>TTS_API_KEY</code> (falls back to Edge TTS if absent)</li></ul>
+<h3 id="env-fast-gui-vision">Identity, Fast Brain, GUI & Live Vision<a href="#env-fast-gui-vision" class="anchor" aria-label="Copy link to Identity, Fast Brain, GUI &amp; Live Vision"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h3>
+<div class="table-wrap"><table class="data-table"><thead><tr><th>Variable</th><th>Default</th><th>Purpose</th></tr></thead><tbody><tr><td><code>USER_NAME</code></td><td><code>Sir</code> (in code)</td><td>Name used for greeting, context, and STT self-name awareness</td></tr><tr><td><code>FAST_BRAIN_THINKING_ENABLED</code></td><td><code>false</code></td><td>Enables reasoning mode on supported FastBrain models</td></tr><tr><td><code>FAST_BRAIN_MAX_TOKENS</code></td><td><code>3072</code></td><td>FastBrain response token cap (<code>512</code>–<code>8192</code>)</td></tr><tr><td><code>FAST_GUI_ENABLED</code></td><td><code>true</code></td><td>Enables prewarmed fast GUI reflex loop inside FastBrain</td></tr><tr><td><code>FAST_GUI_MAX_STEPS</code></td><td><code>6</code></td><td>Maximum FastBrain GUI steps per command (<code>1</code>–<code>10</code>)</td></tr><tr><td><code>FAST_GUI_VISION_MODE</code></td><td><code>auto</code></td><td><code>auto</code>, <code>on</code>, or <code>off</code> for FastBrain GUI screenshots</td></tr><tr><td><code>FAST_LOCAL_REFLEX_ENABLED</code></td><td><code>true</code></td><td>Enables instant zero-LLM local reflexes (volume, brightness, open/close apps, canvas clear)</td></tr><tr><td><code>FAST_PREWARM_ENABLED</code></td><td><code>true</code></td><td>Prewarms foreground UI snapshot on hotkey summon</td></tr><tr><td><code>JARVIS_UI_SFX</code></td><td><code>true</code></td><td>Enables synthesized micro sound effects across popups and overlays</td></tr><tr><td><code>PRIMARY_THINKING_ENABLED</code></td><td><code>true</code></td><td>Enables reasoning mode on primary Agentic provider</td></tr><tr><td><code>FALLBACK_THINKING_ENABLED</code></td><td><code>true</code></td><td>Enables reasoning mode on fallback Agentic provider</td></tr><tr><td><code>AGENT_MAX_STEPS</code></td><td><code>200</code></td><td>Maximum AgenticBrain loop steps (<code>10</code>–<code>200</code>)</td></tr><tr><td><code>GUI_VISION_MODE</code></td><td><code>auto</code></td><td><code>auto</code>, <code>on</code>, or <code>off</code> for Agentic GUI automation</td></tr><tr><td><code>LIVE_VISION_ENABLED</code></td><td><code>true</code></td><td>Enables Live Screen Vision Co-Pilot (uses <code>FAST_BRAIN_MODEL</code> directly)</td></tr><tr><td><code>LIVE_VISION_TTL_SECONDS</code></td><td><code>90</code></td><td>Auto-expiry duration for Live Vision mode (<code>20</code>–<code>600</code> seconds)</td></tr></tbody></table></div>
+<h3 id="env-voice">Voice: Deepgram Nova-3 STT & Flux TTS<a href="#env-voice" class="anchor" aria-label="Copy link to Voice: Deepgram Nova-3 STT &amp; Flux TTS"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h3>
+<p>A single <code>DEEPGRAM_API_KEY</code> powers both <strong>Deepgram Nova-3 STT</strong> and <strong>Deepgram Flux TTS</strong>. If it is left empty, STT is disabled and TTS automatically falls back to <strong>Edge-TTS</strong>.</p>
+<div class="table-wrap"><table class="data-table"><thead><tr><th>Variable</th><th>Default</th><th>Purpose</th></tr></thead><tbody><tr><td><code>DEEPGRAM_API_KEY</code></td><td>—</td><td>Shared key for Nova-3 STT streaming and Flux TTS streaming</td></tr><tr><td><code>DEEPGRAM_MODEL</code></td><td><code>nova-3</code></td><td>Deepgram streaming STT model</td></tr><tr><td><code>DEEPGRAM_LANGUAGE</code></td><td><code>multi</code></td><td>Multilingual recognition mode</td></tr><tr><td><code>DEEPGRAM_LANGUAGE_HINTS</code></td><td><code>en,hi</code></td><td>Comma-separated language hints for Hinglish accuracy</td></tr><tr><td><code>DEEPGRAM_KEYTERMS_ENABLED</code></td><td><code>true</code></td><td>Boosts active window terms, core vocab, and user/entity hints</td></tr><tr><td><code>STT_NORMALIZE_DEVANAGARI</code></td><td><code>true</code></td><td>Romanizes Devanagari/Indic output into clean Hinglish</td></tr><tr><td><code>STT_MIN_CONFIDENCE</code></td><td><code>0.50</code></td><td>Minimum confidence gate to reject hallucinated transcripts (<code>0.0</code>–<code>0.95</code>)</td></tr><tr><td><code>STT_MIN_VOICED_S</code></td><td><code>0.14</code></td><td>Minimum voiced speech duration in seconds (<code>0.0</code>–<code>1.0</code>)</td></tr><tr><td><code>DEEPGRAM_TTS_MODEL</code></td><td><code>flux-vikram-hi</code></td><td>Deepgram Flux TTS voice model</td></tr><tr><td><code>DEEPGRAM_TTS_SAMPLE_RATE</code></td><td><code>48000</code></td><td>PCM output sample rate (<code>8000</code>, <code>16000</code>, <code>24000</code>, <code>32000</code>, or <code>48000</code>)</td></tr><tr><td><code>DEEPGRAM_TTS_SPEED</code></td><td><code>1.0</code></td><td>Base speech speed (<code>0.70</code>–<code>1.30</code>, rounded to <code>0.05</code> steps)</td></tr><tr><td><code>DEEPGRAM_TTS_EXPRESSIVITY</code></td><td><code>0</code></td><td>Expressivity adjustment (<code>-2</code> to <code>2</code>)</td></tr><tr><td><code>DEEPGRAM_TTS_NORMALIZE_VOLUME</code></td><td><code>true</code></td><td>Enables server-side volume normalization</td></tr><tr><td><code>DEEPGRAM_TTS_CONTEXT_ENABLED</code></td><td><code>true</code></td><td>Enables conversation context tracking in <code>ContextPacingController</code></td></tr><tr><td><code>DEEPGRAM_TTS_DYNAMIC_SPEED_ENABLED</code></td><td><code>false</code></td><td>Adjusts speech speed dynamically from emotion/turn length when <code>true</code></td></tr><tr><td><code>DEEPGRAM_TTS_STREAMING_ENABLED</code></td><td><code>true</code></td><td>Streams tokens directly into Flux TTS WebSocket</td></tr><tr><td><code>DEEPGRAM_TTS_PREWARM_ENABLED</code></td><td><code>true</code></td><td>Keeps Flux TTS WebSocket warm before first utterance</td></tr><tr><td><code>EDGE_TTS_VOICE</code></td><td><code>hi-IN-MadhurNeural</code></td><td>Fallback voice used when Deepgram TTS is unavailable</td></tr></tbody></table></div>
+<p>Additional advanced STT/VAD and TTS timing variables supported in <code>core/brain/config.py</code> include <code>DEEPGRAM_ENDPOINTING_MS</code> (<code>300</code>), <code>DEEPGRAM_CONNECT_TIMEOUT</code> (<code>4.0</code>), <code>DEEPGRAM_FINALIZE_TIMEOUT</code> (<code>1.1</code>), <code>DEEPGRAM_TTS_KEEPALIVE_S</code> (<code>25.0</code>), <code>DEEPGRAM_TTS_CONNECT_TIMEOUT</code> (<code>4.0</code>), <code>DEEPGRAM_TTS_FIRST_AUDIO_TIMEOUT</code> (<code>2.8</code>), <code>DEEPGRAM_TTS_SESSION_MAX_AGE_S</code> (<code>3120.0</code>), <code>STT_VAD_START_THRESHOLD</code> (<code>0.55</code>), <code>STT_VAD_END_THRESHOLD</code> (<code>0.28</code>), <code>STT_VAD_FOLLOWUP_THRESHOLD</code> (<code>0.64</code>), <code>STT_VAD_WAKE_THRESHOLD</code> (<code>0.42</code>), <code>STT_VAD_HANGOVER_MS</code> (<code>256</code>), <code>STT_SILENCE_SHORT_S</code> (<code>0.58</code>), <code>STT_SILENCE_MEDIUM_S</code> (<code>0.80</code>), <code>STT_SILENCE_LONG_S</code> (<code>1.05</code>), <code>STT_SILENCE_DG_ACCEL_S</code> (<code>0.36</code>), <code>STT_MAX_WAIT_S</code> (<code>4.5</code>), <code>STT_MAX_DURATION_S</code> (<code>28.0</code>), <code>STT_POST_TTS_GUARD_S</code> (<code>0.26</code>), <code>STT_PREROLL_MS</code> (<code>576</code>), and <code>STT_HIGHPASS_HZ</code> (<code>75.0</code>).</p>
+<h3 id="env-integrations">Search, Image Generation, Messaging & Tuning<a href="#env-integrations" class="anchor" aria-label="Copy link to Search, Image Generation, Messaging &amp; Tuning"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h3>
+<div class="table-wrap"><table class="data-table"><thead><tr><th>Variable</th><th>Default</th><th>Purpose</th></tr></thead><tbody><tr><td><code>TAVILY_API_KEY</code></td><td>—</td><td>Real-time web search</td></tr><tr><td><code>GEMINI_API_KEY</code></td><td>—</td><td>Optional Gemini key for search/research helpers</td></tr><tr><td><code>IMAGE_GEN_API_KEY</code></td><td>—</td><td>Mandatory only if using image generation</td></tr><tr><td><code>IMAGE_GEN_MODEL</code></td><td><code>dall-e-3</code></td><td>Image generation model</td></tr><tr><td><code>IMAGE_GEN_ENDPOINT</code></td><td><code>https://api.openai.com/v1</code></td><td>OpenAI-compatible image endpoint</td></tr><tr><td><code>FLUX_IMAGE_MODEL</code></td><td><code>black-forest-labs/FLUX.1-schnell</code></td><td>Optional Flux image model override</td></tr><tr><td><code>AI_HORDE_IMAGE_MODEL</code></td><td><code>AlbedoBase XL (SDXL)</code></td><td>Optional AI Horde fallback model</td></tr><tr><td><code>DEEP_RESEARCH_TIMEOUT</code></td><td><code>420</code></td><td>Deep research timeout in seconds</td></tr><tr><td><code>TELEGRAM_API_ID</code></td><td>—</td><td>Telegram personal account API ID</td></tr><tr><td><code>TELEGRAM_API_HASH</code></td><td>—</td><td>Telegram personal account API hash</td></tr><tr><td><code>TELEGRAM_BOT_USERNAME</code></td><td>—</td><td>Optional Telegram remote bot username</td></tr><tr><td><code>API_BASE_URL</code></td><td><code>https://jarvis-os-agent.vercel.app</code></td><td>Base API URL (default works as-is)</td></tr><tr><td><code>JARVIS_MOBILE_PORT</code></td><td><code>8090</code></td><td>Mobile Bridge HTTP/WS port</td></tr><tr><td><code>MEMORY_RAW_RETENTION_DAYS</code></td><td><code>2</code></td><td>Days to retain raw chat logs before summary rollup</td></tr><tr><td><code>MEMORY_SUMMARY_RETENTION_DAYS</code></td><td><code>15</code></td><td>Days to retain daily chat summaries</td></tr><tr><td><code>MEMORY_SUMMARY_MIN_MESSAGES</code></td><td><code>5</code></td><td>Minimum messages required to generate a daily summary</td></tr><tr><td><code>RAG_CHUNK_SIZE</code> / <code>RAG_CHUNK_OVERLAP</code></td><td><code>1500</code> / <code>200</code></td><td>Local RAG chunking parameters</td></tr><tr><td><code>RAG_TOP_K</code> / <code>RAG_RECENCY_BOOST</code></td><td><code>15</code> / <code>0.2</code></td><td>Local RAG retrieval depth and recency weighting</td></tr></tbody></table></div>
+<p><code>MEMORY_SUMMARY_API_KEY</code>, <code>MEMORY_SUMMARY_MODEL</code>, and <code>MEMORY_SUMMARY_ENDPOINT</code> can also be set separately; when omitted they automatically reuse <code>LTM_EXTRACTION_*</code>.</p>
 <h2 id="env-local-llm">Using local LLMs<a href="#env-local-llm" class="anchor" aria-label="Copy link to Using local LLMs"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
-<p>For 100% local execution, point both providers at your local OpenAI-compatible server:</p>
-<div class="code-block"><div class="code-block-header"><span class="code-block-lang"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17l6-6-6-6M12 19h8"/></svg>description</span><button type="button" class="code-copy" data-copy-target>Copy</button></div><pre><code>PRIMARY_API_KEY=ollama
-PRIMARY_BASE_URL=http://localhost:11434/v1
-PRIMARY_MODEL=llama3.1
+<p>To run completely offline without external LLM calls, point all six core OpenAI-compatible groups (<code>PRIMARY_*</code>, <code>FALLBACK_*</code>, <code>FAST_BRAIN_*</code>, <code>ROUTER_*</code>, <code>LTM_EXTRACTION_*</code>, and <code>PROACTIVE_*</code>) to your local server:</p>
+<div class="code-block"><div class="code-block-header"><span class="code-block-lang"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M8 13h8M8 17h6"/></svg>.env</span><button type="button" class="code-copy" data-copy-target>Copy</button></div><pre><code><span class="code-kw">PRIMARY_API_KEY</span>=<span class="code-str">ollama</span>
+<span class="code-kw">PRIMARY_BASE_URL</span>=<span class="code-str">http://localhost:11434/v1</span>
+<span class="code-kw">PRIMARY_MODEL</span>=<span class="code-str">llama3.1</span>
 
-FALLBACK_API_KEY=ollama
-FALLBACK_BASE_URL=http://localhost:11434/v1
-FALLBACK_MODEL=llama3.1</code></pre></div>
-<div class="callout info"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 16v-4M12 8h.01"/></svg><div class="callout-body"><p>Both <code>PRIMARY_BASE_URL</code> and <code>FALLBACK_BASE_URL</code> <strong>must end with <code>/v1</code></strong>. This is the standard OpenAI-compatible route.</p></div></div>
-<h2 id="env-providers">Supported providers<a href="#env-providers" class="anchor" aria-label="Copy link to Supported providers"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
-<div class="table-wrap"><table class="data-table"><thead><tr><th>Provider</th><th>Base URL</th><th>Notes</th></tr></thead><tbody><tr><td>Groq</td><td><code>https://api.groq.com/openai/v1</code></td><td>Free tier, very fast</td></tr><tr><td>OpenRouter</td><td><code>https://openrouter.ai/api/v1</code></td><td>Many models, one key</td></tr><tr><td>Regolo</td><td><code>https://api.regolo.ai/v1</code></td><td>European hosting</td></tr><tr><td>Gemini</td><td><code>https://generativelanguage.googleapis.com/v1beta/openai</code></td><td>Use OpenAI-compat route</td></tr><tr><td>Ollama</td><td><code>http://localhost:11434/v1</code></td><td>Fully local</td></tr><tr><td>LM Studio</td><td><code>http://localhost:1234/v1</code></td><td>Fully local, GUI</td></tr><tr><td>vLLM</td><td><code>http://localhost:8000/v1</code></td><td>Self-hosted, GPU</td></tr></tbody></table></div>
+<span class="code-kw">FALLBACK_API_KEY</span>=<span class="code-str">ollama</span>
+<span class="code-kw">FALLBACK_BASE_URL</span>=<span class="code-str">http://localhost:11434/v1</span>
+<span class="code-kw">FALLBACK_MODEL</span>=<span class="code-str">llama3.1</span>
+
+<span class="code-kw">FAST_BRAIN_API_KEY</span>=<span class="code-str">ollama</span>
+<span class="code-kw">FAST_BRAIN_ENDPOINT</span>=<span class="code-str">http://localhost:11434/v1</span>
+<span class="code-kw">FAST_BRAIN_MODEL</span>=<span class="code-str">llama3.1</span>
+
+<span class="code-kw">ROUTER_API_KEY</span>=<span class="code-str">ollama</span>
+<span class="code-kw">ROUTER_ENDPOINT</span>=<span class="code-str">http://localhost:11434/v1</span>
+<span class="code-kw">ROUTER_MODEL</span>=<span class="code-str">llama3.1</span>
+
+<span class="code-kw">LTM_EXTRACTION_API_KEY</span>=<span class="code-str">ollama</span>
+<span class="code-kw">LTM_EXTRACTION_ENDPOINT</span>=<span class="code-str">http://localhost:11434/v1</span>
+<span class="code-kw">LTM_EXTRACTION_MODEL</span>=<span class="code-str">llama3.1</span>
+
+<span class="code-kw">PROACTIVE_API_KEY</span>=<span class="code-str">ollama</span>
+<span class="code-kw">PROACTIVE_ENDPOINT</span>=<span class="code-str">http://localhost:11434/v1</span>
+<span class="code-kw">PROACTIVE_MODEL</span>=<span class="code-str">llama3.1</span>
+:::info icon=info
+All OpenAI-compatible base URLs and endpoints must end with /v1. For Live Vision Co-Pilot, set FAST_BRAIN_MODEL to a vision-capable model — JARVIS locks Live Vision directly to your configured FAST_BRAIN_MODEL without overriding it.
+:::
+
+Supported providers {#env-providers}
+Provider	Base URL	Notes
+Groq	https://api.groq.com/openai/v1	Fast inference, free tier available
+OpenRouter	https://openrouter.ai/api/v1	Multiple models under one key
+Regolo	https://api.regolo.ai/v1	OpenAI-compatible endpoint
+Gemini	https://generativelanguage.googleapis.com/v1beta/openai	Use OpenAI-compatible route
+Ollama	http://localhost:11434/v1	Fully local
+LM Studio	http://localhost:1234/v1	Fully local with GUI
+vLLM	http://localhost:8000/v1	Self-hosted</code></pre></div>
 
         <div class="feedback-bar" data-feedback="environment">
           <div class="feedback-main">
@@ -343,8 +378,10 @@ FALLBACK_MODEL=llama3.1</code></pre></div>
     <ul id="tocList">
       <li><a href="#env-required" data-id="env-required">Required variables</a></li>
       <li><a href="#env-optional" data-id="env-optional">Optional variables</a></li>
+      <li><a href="#env-fast-gui-vision" data-id="env-fast-gui-vision" class="toc-h3">Identity, Fast Brain, GUI &amp; Live Vision</a></li>
+      <li><a href="#env-voice" data-id="env-voice" class="toc-h3">Voice: Deepgram Nova-3 STT &amp; Flux TTS</a></li>
+      <li><a href="#env-integrations" data-id="env-integrations" class="toc-h3">Search, Image Generation, Messaging &amp; Tuning</a></li>
       <li><a href="#env-local-llm" data-id="env-local-llm">Using local LLMs</a></li>
-      <li><a href="#env-providers" data-id="env-providers">Supported providers</a></li>
     </ul>
     <div class="toc-footer">
       <a href="https://github.com/thekaifansari01/Jarvis-OS-Agent/blob/main/docs-src/pages/environment.md" target="_blank" rel="noopener noreferrer"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>Edit this page</a>
@@ -395,8 +432,10 @@ FALLBACK_MODEL=llama3.1</code></pre></div>
   <div class="toc-sheet-list" id="tocSheetList">
     <a href="#env-required" data-id="env-required">Required variables</a>
     <a href="#env-optional" data-id="env-optional">Optional variables</a>
+    <a href="#env-fast-gui-vision" data-id="env-fast-gui-vision" class="toc-h3">Identity, Fast Brain, GUI &amp; Live Vision</a>
+    <a href="#env-voice" data-id="env-voice" class="toc-h3">Voice: Deepgram Nova-3 STT &amp; Flux TTS</a>
+    <a href="#env-integrations" data-id="env-integrations" class="toc-h3">Search, Image Generation, Messaging &amp; Tuning</a>
     <a href="#env-local-llm" data-id="env-local-llm">Using local LLMs</a>
-    <a href="#env-providers" data-id="env-providers">Supported providers</a>
   </div>
 </div>
 

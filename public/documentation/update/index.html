@@ -4,7 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <title>Update &amp; Rollback — JARVIS OS Agent Docs</title>
-<meta name="description" content="How to update JARVIS OS Agent using the jarvis update CLI, the PowerShell update.ps1 one-liner, and channel switching. Includes rollback and what state is preserved during upgrades." />
+<meta name="description" content="How to update JARVIS OS Agent v3.0 using jarvis update or update.ps1: release channels (stable, edge, pinned), automatic %LOCALAPPDATA% backups, .env.example merging, dependency hash skipping, native launcher refresh, and one-command rollback." />
 <meta name="keywords" content="JARVIS OS Agent, Update &amp; Rollback, Windows AI agent, documentation" />
 <meta name="author" content="Kaif Ansari" />
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
@@ -38,7 +38,7 @@
 <meta property="og:site_name" content="JARVIS OS Agent" />
 <meta property="og:locale" content="en_US" />
 <meta property="og:title" content="Update &amp; Rollback — JARVIS OS Agent Docs" />
-<meta property="og:description" content="How to update JARVIS OS Agent using the jarvis update CLI, the PowerShell update.ps1 one-liner, and channel switching. Includes rollback and what state is preserved during upgrades." />
+<meta property="og:description" content="How to update JARVIS OS Agent v3.0 using jarvis update or update.ps1: release channels (stable, edge, pinned), automatic %LOCALAPPDATA% backups, .env.example merging, dependency hash skipping, native launcher refresh, and one-command rollback." />
 <meta property="og:url" content="https://jarvis-os-agent.vercel.app/documentation/update" />
 <meta property="og:image" content="https://jarvis-os-agent.vercel.app/screenshots/ui/agent-panel-hero.png" />
 <meta property="og:image:width" content="1200" />
@@ -47,7 +47,7 @@
 <meta name="twitter:site" content="@thekaifansari01" />
 <meta name="twitter:creator" content="@thekaifansari01" />
 <meta name="twitter:title" content="Update &amp; Rollback — JARVIS OS Agent Docs" />
-<meta name="twitter:description" content="How to update JARVIS OS Agent using the jarvis update CLI, the PowerShell update.ps1 one-liner, and channel switching. Includes rollback and what state is preserved during upgrades." />
+<meta name="twitter:description" content="How to update JARVIS OS Agent v3.0 using jarvis update or update.ps1: release channels (stable, edge, pinned), automatic %LOCALAPPDATA% backups, .env.example merging, dependency hash skipping, native launcher refresh, and one-command rollback." />
 <meta name="twitter:image" content="https://jarvis-os-agent.vercel.app/screenshots/ui/agent-panel-hero.png" />
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg' role='img' aria-label='JARVIS Infinity-J'%3E%3Cdefs%3E%3ClinearGradient id='jg1' x1='16' y1='16' x2='496' y2='496' gradientUnits='userSpaceOnUse'%3E%3Cstop offset='0%25' stop-color='%2300f0ff'/%3E%3Cstop offset='52%25' stop-color='%230066ff'/%3E%3Cstop offset='100%25' stop-color='%23a855f7'/%3E%3C/linearGradient%3E%3ClinearGradient id='jg2' x1='496' y1='16' x2='16' y2='496' gradientUnits='userSpaceOnUse'%3E%3Cstop offset='0%25' stop-color='%23a855f7'/%3E%3Cstop offset='52%25' stop-color='%230066ff'/%3E%3Cstop offset='100%25' stop-color='%2300f0ff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M168 24 L348 14 Q298 44 252 60 L204 92 L168 24 Z' fill='url(%23jg1)' fill-rule='evenodd' stroke='rgba(6%2C8%2C18%2C0.55)' stroke-width='1.15' stroke-linejoin='round'/%3E%3Cpath d='M348 14 C338 72 338 176 340 272 L298 232 L298 136 L260 186 L260 92 L302 58 C314 38 330 24 348 14 Z' fill='url(%23jg2)' fill-rule='evenodd' stroke='rgba(6%2C8%2C18%2C0.55)' stroke-width='1.15' stroke-linejoin='round'/%3E%3Cpath d='M172 110 C84 94 12 152 12 232 C12 310 70 350 132 346 C76 330 38 286 38 230 C38 164 98 118 172 110 Z' fill='url(%23jg1)' fill-rule='evenodd' stroke='rgba(6%2C8%2C18%2C0.55)' stroke-width='1.15' stroke-linejoin='round'/%3E%3Cpath d='M128 326 C74 322 46 280 46 230 C46 156 98 112 156 114 C194 115 224 138 258 172 L352 266 C392 306 434 300 456 266 C446 314 402 344 352 328 C316 316 288 288 216 214 C188 186 168 164 146 160 C104 154 78 188 78 230 C78 274 100 308 128 326 Z' fill='url(%23jg2)' fill-rule='evenodd' stroke='rgba(6%2C8%2C18%2C0.55)' stroke-width='1.15' stroke-linejoin='round'/%3E%3Cpath d='M346 114 C420 94 500 150 500 228 C500 302 448 354 386 348 C442 336 476 292 476 228 C476 164 412 122 346 138 L346 168 C402 152 450 184 450 236 C450 290 416 326 370 332 C410 318 432 284 432 236 C432 192 396 170 346 184 Z' fill='url(%23jg1)' fill-rule='evenodd' stroke='rgba(6%2C8%2C18%2C0.55)' stroke-width='1.15' stroke-linejoin='round'/%3E%3Cpath d='M228 234 L256 262 L176 346 C176 392 204 414 234 408 C256 404 260 378 260 342 L260 276 L300 314 L336 342 C332 422 282 478 216 478 C154 478 110 426 108 352 Z' fill='url(%23jg2)' fill-rule='evenodd' stroke='rgba(6%2C8%2C18%2C0.55)' stroke-width='1.15' stroke-linejoin='round'/%3E%3C/svg%3E" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -56,7 +56,7 @@
 <link rel="stylesheet" href="/documentation/css/docs.css" />
 
 <script type="application/ld+json">
-{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://jarvis-os-agent.vercel.app/"},{"@type":"ListItem","position":2,"name":"Documentation","item":"https://jarvis-os-agent.vercel.app/documentation"},{"@type":"ListItem","position":3,"name":"Update & Rollback","item":"https://jarvis-os-agent.vercel.app/documentation/update"}]},{"@type":"TechArticle","headline":"Update & Rollback","description":"How to update JARVIS OS Agent using the jarvis update CLI, the PowerShell update.ps1 one-liner, and channel switching. Includes rollback and what state is preserved during upgrades.","articleSection":"Help","url":"https://jarvis-os-agent.vercel.app/documentation/update","datePublished":"2026-11-13","dateModified":"2026-11-13","proficiencyLevel":"Beginner","inLanguage":"en-US","isAccessibleForFree":true,"author":{"@type":"Person","name":"Kaif Ansari","url":"https://github.com/thekaifansari01"}}]}
+{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://jarvis-os-agent.vercel.app/"},{"@type":"ListItem","position":2,"name":"Documentation","item":"https://jarvis-os-agent.vercel.app/documentation"},{"@type":"ListItem","position":3,"name":"Update & Rollback","item":"https://jarvis-os-agent.vercel.app/documentation/update"}]},{"@type":"TechArticle","headline":"Update & Rollback","description":"How to update JARVIS OS Agent v3.0 using jarvis update or update.ps1: release channels (stable, edge, pinned), automatic %LOCALAPPDATA% backups, .env.example merging, dependency hash skipping, native launcher refresh, and one-command rollback.","articleSection":"Help","url":"https://jarvis-os-agent.vercel.app/documentation/update","datePublished":"2026-11-13","dateModified":"2027-01-01","proficiencyLevel":"Beginner","inLanguage":"en-US","isAccessibleForFree":true,"author":{"@type":"Person","name":"Kaif Ansari","url":"https://github.com/thekaifansari01"}}]}
 </script>
 </head>
 <body data-page="update" data-brand-state="interrupt" data-prev-url="/documentation/faq" data-next-url="/documentation/uninstall" data-raw-md="/documentation/update.md">
@@ -87,7 +87,7 @@
       </button>
     </div>
     <div class="topbar-right">
-      <a href="/documentation/changelog" class="topbar-version">v2.0</a>
+      <a href="/documentation/changelog" class="topbar-version">v3.0</a>
       <a href="/llms.txt" class="topbar-link topbar-llm" rel="nofollow" title="AI-friendly documentation index">
         <svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M8 16v-4l2 2 2-2v4M15 14h2"/></svg>
         <span>llms.txt</span>
@@ -161,6 +161,7 @@
       <li><a href="/documentation/typing-popup" data-page="typing-popup"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H9l-5 3V6z"/></svg>Typing Popup</a></li>
       <li><a href="/documentation/stt-popup" data-page="stt-popup"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M8 7v10M16 7v10M4 10v4M20 10v4"/></svg>STT Popup</a></li>
       <li><a href="/documentation/input-popup" data-page="input-popup"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M8 14h8"/></svg>Input Popup</a></li>
+      <li><a href="/documentation/screen-canvas" data-page="screen-canvas"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="8.5" cy="10" r="1"/><circle cx="12" cy="8" r="1"/><circle cx="15.5" cy="10" r="1"/><circle cx="9.5" cy="14.5" r="1"/></svg>Screen Canvas</a></li>
       <li><a href="/documentation/ui-comparison" data-page="ui-comparison"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="8" height="16" rx="1.5"/><rect x="13" y="4" width="8" height="16" rx="1.5"/></svg>UI Comparison</a></li>
     </ul>
   </div>
@@ -230,8 +231,8 @@
             <strong class="breadcrumb-current">Update &amp; Rollback</strong>
           </div>
           <div class="breadcrumb-actions">
-            <span class="page-updated">Updated Nov 13, 2026</span>
-            <span class="page-read">~4 min read</span>
+            <span class="page-updated">Updated Jan 1, 2027</span>
+            <span class="page-read">~5 min read</span>
             <a href="/documentation/update.md" class="raw-md-btn" target="_blank" rel="noopener nofollow" title="View raw Markdown">
               <svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M8 16v-4l2 2 2-2v4M15 14h2"/></svg>
               <span class="copy-page-label">Raw .md</span>
@@ -243,61 +244,61 @@
           </div>
         </nav>
 
-<h1 id="update">Update & Rollback</h1>
-<p class="lead">Keep JARVIS current with a single command. Every update automatically backs up your <code>.env</code>, lifelong memory graph, indexer settings, and MCP config to the Desktop — then updates the code and dependencies in place. Rollback is one command away if anything breaks.</p>
+<h1 id="update">Update &amp; Rollback</h1>
+<p class="lead">Keep JARVIS current with a single command. Every update creates a safety backup inside <code>%LOCALAPPDATA%\Jarvis\Backups\</code>, stops active processes cleanly, switches the Git install to the target tag or commit, merges any new keys from <code>.env.example</code>, syncs Python/Node dependencies only when changed, verifies core imports, refreshes the native <code>Data\bin\jarvis.exe</code> launcher if stale, and automatically rolls back if health verification fails.</p>
 <div class="prereq-box">
-          <svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M3 6l1.5 1.5L7 5M3 12l1.5 1.5L7 11M3 18l1.5 1.5L7 17"/></svg>
-          <div class="prereq-body">
-            <div class="prereq-label">Before you start</div>
-            <ul class="prereq-list">
-              <li><strong>Stop JARVIS</strong> (Ctrl+C in the running terminal)</li>
-              <li><strong>~2 GB free disk</strong> for the new release + backup</li>
-              <li><strong>Internet connection</strong> to reach GitHub</li>
-            </ul>
-          </div>
-        </div>
+  <svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M3 6l1.5 1.5L7 5M3 12l1.5 1.5L7 11M3 18l1.5 1.5L7 17"/></svg>
+  <div class="prereq-body">
+    <div class="prereq-label">Before you start</div>
+    <ul class="prereq-list">
+      <li><strong>Active Git installation</strong> (created by <code>install.ps1</code> or manual <code>git clone</code>)</li>
+      <li><strong>Internet connection</strong> to fetch GitHub tags and updates</li>
+      <li><strong>Free disk space</strong> for backups and updated packages</li>
+    </ul>
+  </div>
+</div>
 <h2 id="update-cli">Update via CLI (recommended)<a href="#update-cli" class="anchor" aria-label="Copy link to Update via CLI (recommended)"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
-<p>The <code>jarvis update</code> command is the safest path. It checks for a newer release, runs the backup, and updates in place. All subcommands are safe to re-run.</p>
-<div class="table-wrap"><table class="data-table"><thead><tr><th>Command</th><th>What it does</th></tr></thead><tbody><tr><td><code>jarvis update</code></td><td>Check for updates and upgrade to the latest release</td></tr><tr><td><code>jarvis update --check</code></td><td>Print current version + latest version without changing anything</td></tr><tr><td><code>jarvis update --channel stable</code></td><td>Track the stable release channel (default)</td></tr><tr><td><code>jarvis update --channel edge</code></td><td>Track edge builds — features land earlier, minor bugs possible</td></tr><tr><td><code>jarvis update --channel pinned</code></td><td>Pin to a specific version, no automatic upgrades</td></tr><tr><td><code>jarvis update --rollback</code></td><td>Restore the previous working version and its backup</td></tr></tbody></table></div>
+<p><code>jarvis update</code> calls <code>update.ps1</code> with your installation path and tracks state inside <code>.jarvis_state.json</code>. It automatically stops running JARVIS processes before applying changes.</p>
+<div class="table-wrap"><table class="data-table"><thead><tr><th>Command</th><th>What it does</th></tr></thead><tbody><tr><td><code>jarvis update</code></td><td>Check for updates on the active channel and apply them</td></tr><tr><td><code>jarvis update --check</code></td><td>Show current version, channel, latest stable tag, and edge commit count without modifying files (alias: <code>--status</code>)</td></tr><tr><td><code>jarvis update --channel stable</code></td><td>Track tagged stable releases (shorthand: <code>--stable</code>)</td></tr><tr><td><code>jarvis update --channel edge</code></td><td>Track latest <code>origin/main</code> commits (shorthand: <code>--edge</code>)</td></tr><tr><td><code>jarvis update --channel pinned</code></td><td>Freeze on the current commit and skip auto-updates (shorthand: <code>--pinned</code>)</td></tr><tr><td><code>jarvis update --rollback</code></td><td>Restore the previous recorded commit/version and backup (alias: <code>--revert</code>)</td></tr><tr><td><code>jarvis update --force</code></td><td>Force re-sync codebase and Python/Node dependencies even if hashes match (<code>-f</code>)</td></tr><tr><td><code>jarvis update --auto-update</code></td><td>Skip interactive update confirmation prompts (<code>--auto</code>, <code>--yes</code>, <code>-y</code>)</td></tr><tr><td><code>jarvis update --silent</code></td><td>Minimal output for scripted checks or automation (<code>--quiet</code>, <code>-q</code>)</td></tr><tr><td><code>jarvis update --cooldown &lt;days&gt;</code></td><td>Override the edge-channel suggestion cooldown in days (default <code>7</code>)</td></tr></tbody></table></div>
 <h2 id="update-powershell">Update via PowerShell one-liner<a href="#update-powershell" class="anchor" aria-label="Copy link to Update via PowerShell one-liner"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
-<p>Use this if the <code>jarvis</code> CLI is not on PATH, or you want to update without entering the virtual environment. The script is downloaded from the latest GitHub release and executed in-process:</p>
-<div class="code-block"><div class="code-block-header"><span class="code-block-lang"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17l6-6-6-6M12 19h8"/></svg>terminal</span><button type="button" class="code-copy" data-copy-target>Copy</button></div><pre><code>Set-ExecutionPolicy Bypass -Scope Process -Force; [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; &amp; ([scriptblock]::Create((Invoke-RestMethod -Uri &#39;https://github.com/thekaifansari01/Jarvis-OS-Agent/releases/latest/download/update.ps1&#39;)))</code></pre></div>
-<div class="callout info"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 16v-4M12 8h.01"/></svg><div class="callout-body"><p><strong>Same behavior as the CLI.</strong> The one-liner runs the exact same update logic as <code>jarvis update</code> — backup prompt, dependency refresh, and rollback safety net included. No admin rights required.</p></div></div>
+<p>Use this if the <code>jarvis</code> CLI is broken, missing from PATH, or unregistered:</p>
+<div class="code-block"><div class="code-block-header"><span class="code-block-lang"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17l6-6-6-6M12 19h8"/></svg>terminal</span><button type="button" class="code-copy" data-copy-target>Copy</button></div><pre><code><span class="code-kw">Set-ExecutionPolicy</span> Bypass -Scope Process -Force; [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; &amp; ([scriptblock]::Create((<span class="code-kw">Invoke-RestMethod</span> -Uri <span class="code-str">&#39;[https://github.com/thekaifansari01/Jarvis-OS-Agent/releases/latest/download/update.ps1](https://github.com/thekaifansari01/Jarvis-OS-Agent/releases/latest/download/update.ps1)&#39;</span>)))</code></pre></div>
+<div class="callout info"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 16v-4M12 8h.01"/></svg><div class="callout-body"><p><strong>Same updater engine.</strong> The one-liner runs the exact same <code>update.ps1</code> logic as <code>jarvis update</code> — auto-detecting your install path from the Registry (<code>Software\Classes\jarvis</code>), CLI shims, or standard folders like <code>%USERPROFILE%\Jarvis-OS-Agent</code>.</p></div></div>
 <h2 id="update-channels">Update channels<a href="#update-channels" class="anchor" aria-label="Copy link to Update channels"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
-<p>Channels let you trade stability for bleeding-edge features. Switch any time — your data is preserved.</p>
-<div class="table-wrap"><table class="data-table"><thead><tr><th>Channel</th><th>Best for</th><th>Frequency</th></tr></thead><tbody><tr><td><strong>stable</strong></td><td>Everyday use — tested, tagged releases</td><td>Weekly to monthly</td></tr><tr><td><strong>edge</strong></td><td>Early adopters — latest features, minor regressions possible</td><td>Daily to weekly</td></tr><tr><td><strong>pinned</strong></td><td>Air-gapped installs, frozen deployments</td><td>Manual only</td></tr></tbody></table></div>
-<h2 id="update-what-preserved">What gets preserved<a href="#update-what-preserved" class="anchor" aria-label="Copy link to What gets preserved"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
-<p>The updater never touches your personal data. Before any file is changed, everything below is copied to <code>Desktop\Jarvis_Backup_yyyyMMdd_HHmmss\</code>:</p>
-<ul class="bullets"><li><strong><code>.env</code></strong> — all your API keys and provider config</li><li><strong><code>Data\jarvis_memory\</code></strong> — lifelong memory graph, behavioral patterns, RAG index, chat history, retry queue</li><li><strong><code>Data\jarvis_indexer\</code></strong> — indexer folders, filters, settings</li><li><strong><code>Data\mcp_servers.json</code></strong> — MCP configs, including tokens</li><li><strong><code>Data\model\</code></strong> — wake word models (Azure + Vosk)</li><li><strong><code>Data\fonts\</code></strong> — custom fonts for the UI</li></ul>
-<p>Only the <code>.venv</code>, <code>node_modules</code>, and source code are replaced. Dependencies are reinstalled fresh on the new release.</p>
+<div class="table-wrap"><table class="data-table"><thead><tr><th>Channel</th><th>Target Ref</th><th>Best for</th></tr></thead><tbody><tr><td><strong>stable</strong></td><td>Latest non-prerelease <code>v*</code> Git tag</td><td>Everyday use — tagged releases</td></tr><tr><td><strong>edge</strong></td><td><code>origin/main</code> HEAD</td><td>Early adopters testing bleeding-edge commits</td></tr><tr><td><strong>pinned</strong></td><td>Current local commit</td><td>Frozen deployments (manual <code>--force</code> only)</td></tr></tbody></table></div>
+<p>When running <code>jarvis update</code> on <code>stable</code> and <code>origin/main</code> has newer commits ahead of the current tag, the updater shows an optional interactive prompt offering: <code>[1]</code> stay on stable, <code>[2]</code> try edge, <code>[3]</code> remind in 30 days, or <code>[4]</code> never ask again.</p>
+<h2 id="update-what-preserved">What gets preserved &amp; backed up<a href="#update-what-preserved" class="anchor" aria-label="Copy link to What gets preserved &amp; backed up"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
+<p>Before modifying code, <code>update.ps1</code> saves a timestamped snapshot to <strong><code>%LOCALAPPDATA%\Jarvis\Backups\Update_yyyyMMdd_HHmmss\</code></strong> (automatically retaining the latest <strong>5</strong> backups and pruning older ones):</p>
+<ul class="bullets"><li><strong><code>.env</code></strong> — API keys and settings (new keys from <code>.env.example</code> are appended without overwriting existing values or writing <code>your_key_here</code> placeholders)</li><li><strong><code>Data\jarvis_memory\</code></strong> — <code>memories.jsonl</code>, chat history, daily summaries, retry queue, and RAG index</li><li><strong><code>Data\jarvis_indexer\</code></strong> — indexed folders, filters, and settings</li><li><strong><code>Data\mcp_servers.json</code></strong> — MCP server configurations</li><li><strong><code>Data\SessionCookies\</code></strong> — encrypted tokens, <code>secret.key</code>, WhatsApp/Telegram sessions, and mobile bridge token</li></ul>
+<p>Local uncommitted modifications outside runtime lock/state files are automatically stashed (<code>jarvis-pre-update-*</code>) and re-applied after the update completes. Models (<code>Data\model\</code>) and fonts (<code>Data\fonts\</code>) stay in place untouched.</p>
 <h2 id="update-rollback">Rolling back<a href="#update-rollback" class="anchor" aria-label="Copy link to Rolling back"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
-<p>If the new version introduces a regression, rollback is a single command:</p>
-<div class="code-block"><div class="code-block-header"><span class="code-block-lang"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17l6-6-6-6M12 19h8"/></svg>terminal</span><button type="button" class="code-copy" data-copy-target>Copy</button></div><pre><code>jarvis update --rollback</code></pre></div>
-<p>This restores the last known-good version from the most recent backup, then reinstalls dependencies against the previous <code>requirements.txt</code>. State files are restored from the backup taken during the original update.</p>
-<div class="callout warning"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0zM12 9v4M12 17h.01"/></svg><div class="callout-body"><p><strong>Only one step back.</strong> Rollback restores the single previous version, not a full history. For older states, unpack a manual backup from <code>Desktop\Jarvis_Backup_*</code>.</p></div></div>
+<p>If an update introduces a regression, restore the previous working commit and user-data snapshot in one command:</p>
+<div class="code-block"><div class="code-block-header"><span class="code-block-lang"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17l6-6-6-6M12 19h8"/></svg>terminal</span><button type="button" class="code-copy" data-copy-target>Copy</button></div><pre><code><span class="code-kw">jarvis</span> update --rollback</code></pre></div>
+<p>Rollback checks out the previous recorded commit/version from <code>.jarvis_state.json</code>, restores the backup snapshot, force-reinstalls Python dependencies matching that commit's <code>requirements.txt</code>, syncs Node packages, refreshes the native launcher if stale, and updates <code>.jarvis_state.json</code>.</p>
+<div class="callout warning"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0zM12 9v4M12 17h.01"/></svg><div class="callout-body"><p><strong>Single-step automatic rollback.</strong> <code>.jarvis_state.json</code> records the single previous commit/version. For older snapshots, inspect the retained folders under <code>%LOCALAPPDATA%\Jarvis\Backups\Update_*\</code> (up to 5 kept).</p></div></div>
 <h2 id="update-sequence">What happens step by step<a href="#update-sequence" class="anchor" aria-label="Copy link to What happens step by step"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
-<ol class="steps"><li><strong>Version check</strong> — queries the latest GitHub release and compares against local version.</li><li><strong>Backup</strong> — copies <code>.env</code>, memory, indexer, MCP config, models, and fonts to a timestamped Desktop folder.</li><li><strong>Fetch</strong> — downloads the new release archive and verifies its checksum.</li><li><strong>Replace code</strong> — swaps source files, preserves user data directories.</li><li><strong>Refresh Python env</strong> — reinstalls <code>requirements.txt</code> against the existing venv (CPU-optimized PyTorch re-applied).</li><li><strong>Refresh Node bridge</strong> — runs <code>npm install</code> inside <code>tools/Messanger/whatsapp/BaileysServer</code>.</li><li><strong>Sanity check</strong> — imports the new code and validates all required modules load.</li><li><strong>Success banner</strong> — prints the new version and reminder to restart.</li></ol>
+<ol class="steps"><li><strong>Fetch remote metadata</strong> — runs <code>git fetch --tags --prune --force origin</code> (automatically unshallowing shallow clones when needed).</li><li><strong>Determine target version</strong> — selects latest stable <code>v*</code> tag, <code>origin/main</code> (edge), or stops if pinned / already current; shows recent changelog commits for stable upgrades.</li><li><strong>Create safety backup</strong> — stashes dirty working tree changes if present and copies <code>.env</code>, <code>Data\mcp_servers.json</code>, <code>Data\jarvis_memory</code>, <code>Data\jarvis_indexer</code>, and <code>Data\SessionCookies</code> to <code>%LOCALAPPDATA%\Jarvis\Backups\Update_&lt;timestamp&gt;\</code>.</li><li><strong>Stop active processes</strong> — terminates running JARVIS <code>python.exe</code>, <code>pythonw.exe</code>, <code>node.exe</code>, <code>jarvis.exe</code>, and <code>pip.exe</code> processes and clears lock files.</li><li><strong>Apply update &amp; merge <code>.env.example</code></strong> — resets Git to the target ref and appends any newly introduced keys from <code>.env.example</code> without clobbering existing settings.</li><li><strong>Smart dependency sync</strong> — compares SHA-256 hashes of <code>requirements.txt</code> (<code>deps_hash</code>) and <code>BaileysServer/package*.json</code> (<code>npm_hash</code>), skipping <code>pip install</code> / <code>npm ci</code> when unchanged unless <code>--force</code> is passed.</li><li><strong>Health check &amp; launcher refresh</strong> — verifies <code>.venv</code> Python responds and <code>import JarvisProtocol</code> succeeds (auto-rolling back on failure), re-runs <code>SetupRegistry.py --non-interactive</code> if <code>Data\bin\jarvis.exe</code> or <code>Jarvis.lnk</code> is missing/outdated, restores any stash, and writes <code>.jarvis_state.json</code>.</li></ol>
 <h2 id="update-trouble">Troubleshooting<a href="#update-trouble" class="anchor" aria-label="Copy link to Troubleshooting"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
 <details class="faq">
-          <summary>Update fails with "JARVIS is still running"<svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary>
-          <div class="faq-body">Stop JARVIS with <code>Ctrl+C</code> first. The updater refuses to touch files while the process tree is alive. If Ctrl+C hangs, close the terminal window — the lock file will be cleared on the next successful update.</div>
-        </details>
+  <summary>"Another update is already running" error<svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary>
+  <div class="faq-body"><code>update.ps1</code> guards concurrent runs with <code>.jarvis_update.lock</code>. Wait for the active PowerShell updater window to finish; stale locks from dead PIDs are cleared automatically on the next run.</div>
+</details>
 <details class="faq">
-          <summary>Rollback restores code but dependencies still broken<svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary>
-          <div class="faq-body">Manually activate the venv and run <code>pip install -r requirements.txt</code>. In rare cases, a transitive dependency cache becomes stale — delete <code>.venv</code> and re-run the installer.</div>
-        </details>
+  <summary>Health check failed and updater rolled back automatically<svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary>
+  <div class="faq-body">Your previous version and data backup were restored safely. Inspect the Python dependency or <code>JarvisProtocol</code> error printed above rollback, or retry with <code>jarvis update --force</code> once resolved.</div>
+</details>
 <details class="faq">
-          <summary>Backup folder is huge on Desktop<svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary>
-          <div class="faq-body">Backups include the full memory graph and models. After a successful update, old <code>Jarvis_Backup_*</code> folders can be safely deleted — keep only the most recent one for rollback safety.</div>
-        </details>
+  <summary>Local modifications caused a stash pop warning<svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary>
+  <div class="faq-body">If your local edits conflicted with the updated release, your edits remain preserved safely in Git stash (<code>git stash list</code>). Resolve conflicts manually or discard if no longer needed.</div>
+</details>
 <details class="faq">
-          <summary>Update downloaded but JARVIS won't start<svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary>
-          <div class="faq-body">Check the startup error. Most failures are missing Python packages. Run <code>.\.venv\Scripts\Activate.ps1</code> then <code>pip install -r requirements.txt</code>. If persistent, run <code>jarvis update --rollback</code> to restore the previous version.</div>
-        </details>
+  <summary>Where are old update backups stored?<svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary>
+  <div class="faq-body">Inside <code>%LOCALAPPDATA%\Jarvis\Backups\</code>. The updater automatically keeps only the 5 most recent <code>Update_*</code> directories so disk usage stays bounded.</div>
+</details>
 <details class="faq">
-          <summary>PowerShell one-liner is blocked by antivirus<svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary>
-          <div class="faq-body">Add PowerShell to the exclusion list temporarily, or download <code>update.ps1</code> manually from the latest GitHub release and run <code>&amp; .\update.ps1</code>. Same script, just bypasses the Invoke-RestMethod pattern that AV flags.</div>
-        </details>
+  <summary>PowerShell one-liner is blocked by antivirus<svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary>
+  <div class="faq-body">Download <code>update.ps1</code> directly from the latest GitHub release, inspect it in Notepad, and run <code>powershell -ExecutionPolicy Bypass -File .\update.ps1</code>.</div>
+</details>
 
         <div class="feedback-bar" data-feedback="update">
           <div class="feedback-main">
@@ -332,7 +333,7 @@
       <li><a href="#update-cli" data-id="update-cli">Update via CLI (recommended)</a></li>
       <li><a href="#update-powershell" data-id="update-powershell">Update via PowerShell one-liner</a></li>
       <li><a href="#update-channels" data-id="update-channels">Update channels</a></li>
-      <li><a href="#update-what-preserved" data-id="update-what-preserved">What gets preserved</a></li>
+      <li><a href="#update-what-preserved" data-id="update-what-preserved">What gets preserved &amp; backed up</a></li>
       <li><a href="#update-rollback" data-id="update-rollback">Rolling back</a></li>
       <li><a href="#update-sequence" data-id="update-sequence">What happens step by step</a></li>
       <li><a href="#update-trouble" data-id="update-trouble">Troubleshooting</a></li>
@@ -387,7 +388,7 @@
     <a href="#update-cli" data-id="update-cli">Update via CLI (recommended)</a>
     <a href="#update-powershell" data-id="update-powershell">Update via PowerShell one-liner</a>
     <a href="#update-channels" data-id="update-channels">Update channels</a>
-    <a href="#update-what-preserved" data-id="update-what-preserved">What gets preserved</a>
+    <a href="#update-what-preserved" data-id="update-what-preserved">What gets preserved &amp; backed up</a>
     <a href="#update-rollback" data-id="update-rollback">Rolling back</a>
     <a href="#update-sequence" data-id="update-sequence">What happens step by step</a>
     <a href="#update-trouble" data-id="update-trouble">Troubleshooting</a>

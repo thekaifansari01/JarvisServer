@@ -1,83 +1,87 @@
 > Source: https://jarvis-os-agent.vercel.app/documentation/uninstall
-> Updated: 2026-11-13
+> Updated: 2027-01-01
 
 # Uninstall
-Complete removal of JARVIS with a single PowerShell command. The uninstaller stops all background services, cleans the Windows registry and PATH, removes the global CLI, and deletes the install folder. It also prompts to back up your `.env` API keys, Lifelong Memory Graph, and MCP config to the Desktop *before* deleting anything.
+Remove JARVIS cleanly from Windows with a single command. The uninstaller stops active processes, offers a timestamped Desktop backup *before* deleting anything, cleans the native launcher, Start Menu shortcut, Windows auto-start entry, registry keys, and User PATH, removes `%LOCALAPPDATA%\Jarvis`, and verifies no residual artifacts remain.
 
 <div class="prereq-box">
-          
-          <div class="prereq-body">
-            <div class="prereq-label">Before you start</div>
-            <ul class="prereq-list">
-              <li><strong>PowerShell</strong> (elevated not required, but recommended)</li>
-              <li><strong>Close all terminals</strong> running JARVIS</li>
-              <li><strong>Backup decision ready</strong> — uninstaller will ask</li>
-            </ul>
-          </div>
-        </div>
+  
+  <div class="prereq-body">
+    <div class="prereq-label">Before you start</div>
+    <ul class="prereq-list">
+      <li><strong>PowerShell</strong> (no admin required)</li>
+      <li><strong>Close editors/terminals</strong> open inside the install directory so files aren't locked</li>
+      <li><strong>Backup decision ready</strong> — you will be prompted before deletion</li>
+    </ul>
+  </div>
+</div>
 
 > [!INFO]
-> **Prefer the CLI?** Run `jarvis uninstall` — same behavior as the PowerShell one-liner below, including the backup prompt. Use this if the `jarvis` command is still working.
+> **Using the CLI?** Run `jarvis uninstall` — it copies `uninstall.ps1` to your temp directory and launches it in a separate console window so the install folder is not locked by its own process.
 
 ## Run the uninstaller
-Open PowerShell and paste this single command. The script downloads fresh from the main branch and runs in-process:
+If the CLI is broken or missing, paste this one-liner in PowerShell:
 
-```text
-Set-ExecutionPolicy Bypass -Scope Process -Force; [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; & ([scriptblock]::Create((Invoke-RestMethod -Uri 'https://github.com/thekaifansari01/Jarvis-OS-Agent/releases/latest/download/uninstall.ps1')))
+```powershell
+Set-ExecutionPolicy Bypass -Scope Process -Force; [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; & ([scriptblock]::Create((Invoke-RestMethod -Uri '[https://github.com/thekaifansari01/Jarvis-OS-Agent/releases/latest/download/uninstall.ps1](https://github.com/thekaifansari01/Jarvis-OS-Agent/releases/latest/download/uninstall.ps1)')))
 ```
 
 > [!WARNING]
-> **Backup prompt is default Yes.** When the uninstaller finds `.env`, `Data/jarvis_memory/`, or `Data/mcp_servers.json`, it will ask to back them up to `Desktop\Jarvis_Backup_yyyyMMdd_HHmmss\`. Press **Enter** to accept the backup, or **n** to skip (data will be permanently deleted).
+> **Backup prompt defaults to Yes.** When `.env`, `Data\jarvis_memory`, `Data\jarvis_indexer`, `Data\mcp_servers.json`, or `Data\SessionCookies` exist, `uninstall.ps1` asks to copy them to `Desktop\Jarvis_Backup_yyyyMMdd_HHmmss\`. Press **Enter** to back up, or **n** to delete permanently.
 
 ## What gets removed
-- **Running processes** — kills all JARVIS-related Python/Node processes, plus the `jarvis.lock` file
-- **User PATH entries** — removes `~/.local/bin`, WindowsApps shims, and any entry containing `jarvis-os-agent`
-- **CLI shims** — `jarvis.cmd`, `jarvis.bat`, `jarvis.ps1` from common install paths
-- **Registry keys** — `App Paths\jarvis.*` and `HKCU:\Software\Classes\jarvis`
-- **Install folder** — `%USERPROFILE%\Jarvis-OS-Agent` including `.venv`, `node_modules`, and codebase
-- **HuggingFace cache** — `~/.cache/huggingface/hub/models--BAAI--bge-small-en-v1.5` (~130 MB, optional prompt)
-- **Documents media** — `Documents\Jarvis` (WhatsApp downloads, shared files) — optional prompt
+- **Running processes &amp; locks** — stops JARVIS `python.exe`, `pythonw.exe`, `node.exe`, `jarvis.exe`, and `pip.exe` processes plus `.jarvis.lock`, `jarvis.lock`, and `.jarvis_update.lock`
+- **Legacy pip package** — runs `pip uninstall jarvis-cli -y` inside `.venv`
+- **Launcher &amp; CLI shims** — removes `Data\bin\jarvis.exe`, `Data\bin\jarvis.exe.old`, `.venv\Scripts\jarvis.*`, and any resolved `jarvis` shims in common locations
+- **Registry keys** — removes `HKCU:\Software\Classes\jarvis` (`jarvis://` URL protocol), `HKCU:\Software\Microsoft\Windows\CurrentVersion\App Paths\jarvis.*`, and Windows auto-start **`HKCU:\Software\Microsoft\Windows\CurrentVersion\Run\Jarvis`**
+- **Start Menu shortcut** — deletes `%APPDATA%\Microsoft\Windows\Start Menu\Programs\Jarvis.lnk`
+- **User PATH entries** — removes entries pointing to the install directory, `.venv\Scripts`, or `Data\bin` and broadcasts environment changes
+- **Install directory &amp; updater backups** — removes `%USERPROFILE%\Jarvis-OS-Agent` (or detected custom path) and `%LOCALAPPDATA%\Jarvis`
+- **Optional prompt (default No):** `Documents\Jarvis` (downloaded WhatsApp media, email attachments, generated images, Deep Research reports, and shared files)
+- **Optional prompt (default No):** `~/.cache/huggingface/hub/models--BAAI--bge-small-en-v1.5` (~130 MB)
 
 ## What gets backed up first
 > [!SUCCESS]
-> Before deleting the install folder, the uninstaller prompts to copy these to `Desktop\Jarvis_Backup_yyyyMMdd_HHmmss\`:
+> Before removing the install folder, accepting the backup prompt copies the following into `Desktop\Jarvis_Backup_yyyyMMdd_HHmmss\`:
 
-| File | What it holds |
+| Path | What it holds |
 | --- | --- |
-| `.env` | All your API keys and provider config |
-| `Data\jarvis_memory\` | Lifelong memory graph, behavioral patterns, RAG index, chat history |
-| `Data\jarvis_indexer\` | Indexer folder list, filters, and settings |
-| `Data\mcp_servers.json` | MCP server configs (including any tokens/keys) |
+| `.env` | API keys and runtime configuration |
+| `Data\jarvis_memory\` | `memories.jsonl`, chat history, daily summaries, retry queue, and RAG index |
+| `Data\jarvis_indexer\` | Indexed folder paths, filters, and settings |
+| `Data\mcp_servers.json` | MCP server configs and custom env vars |
+| `Data\SessionCookies\` | Encrypted session files, WhatsApp/Telegram sessions, mobile bridge token, and `secret.key` |
 
-> [!INFO]
-> **Session credentials are not backed up.** Encrypted session files in `Data/SessionCookies/` (Gmail IMAP/SMTP App Password, Calendar token, Telegram/WhatsApp sessions) are intentionally excluded from backups for security. Re-authenticate via `jarvis login --all` after a fresh install.
+> [!DANGER]
+> **Keep the Desktop backup folder private.** Because it contains `.env` and `Data\SessionCookies\secret.key`, do not upload or share it publicly. Delete it once you no longer need a restore copy.
 
 ## What happens step by step
-1. **Stopping processes** — scans `Win32_Process` for anything with executable path or command line inside `%USERPROFILE%\Jarvis-OS-Agent` and kills them (2s wait for handles to release).
-2. **Backup prompt** — if `.env`, memory, or MCP config exists, asks to back up to Desktop (default Yes).
-3. **Registry + PATH cleanup** — removes User PATH entries matching JARVIS folders or `jarvis-os-agent`, deletes CLI shims, and cleans `App Paths` + `Classes\jarvis` registry keys.
-4. **Core folder deletion** — uses `Remove-Item -Recurse -Force` with read-only bit clearing. Falls back to `cmd /c rmdir /s /q` for stubborn locked files.
-5. **External media prompt** — asks whether to also delete `Documents\Jarvis` (default No).
-6. **Embedding cache prompt** — asks to remove `~/.cache/huggingface/hub/models--BAAI--bge-small-en-v1.5` (~130 MB, default No).
-7. **Success banner** — "J.A.R.V.I.S. OS Agent Uninstalled Successfully!"
+1. **Stop active processes** — terminates running JARVIS processes and removes lock files.
+2. **Backup prompt** — optionally copies `.env`, memory, indexer data, MCP config, and `SessionCookies` to Desktop (default Yes).
+3. **Unregister pip CLI** — removes `jarvis-cli` from `.venv` if installed.
+4. **Clean shims, registry, shortcut &amp; PATH** — deletes `Data\bin\jarvis.exe` and legacy shims, removes `jarvis://`, `App Paths`, `Run\Jarvis`, and `Jarvis.lnk`, and strips matching User PATH entries.
+5. **Remove core directory &amp; `%LOCALAPPDATA%\Jarvis`** — clears read-only attributes and deletes the folder tree (scheduling hidden deferred cleanup after exit if files remain briefly locked).
+6. **Check `Documents\Jarvis`** — optional prompt to delete external media/shared files (default No).
+7. **Check HuggingFace cache** — optional prompt to delete `models--BAAI--bge-small-en-v1.5` (~130 MB, default No).
+8. **Post-uninstall verification** — checks registry keys, `Run\Jarvis`, `Jarvis.lnk`, install directory, `where.exe jarvis`, and User PATH, reporting any residual items clearly.
 
 ## Troubleshooting
 <details class="faq">
-          <summary>Some files in <code>Jarvis-OS-Agent</code> couldn't be deleted</summary>
-          <div class="faq-body">A process is still holding the files (usually <code>python.exe</code> or <code>node.exe</code>). Close all terminals and editors (VS Code, Notepad++) that have files open inside that folder. Then manually delete <code>%USERPROFILE%\Jarvis-OS-Agent</code> via File Explorer — the uninstaller already cleaned everything else.</div>
-        </details>
+  <summary>Install folder shows deferred cleanup queued</summary>
+  <div class="faq-body">Expected if a shell or file handle still referenced the directory while uninstalling. Close the window and open a new terminal — the deferred cleanup command finishes removing the directory automatically a few seconds later.</div>
+</details>
 
 <details class="faq">
-          <summary><code>jarvis</code> command still works after uninstall</summary>
-          <div class="faq-body">Open a <strong>new</strong> terminal — the old one still has the stale PATH in memory. If it still runs, check <code>Get-Command jarvis</code> to find the shim location and delete it manually.</div>
-        </details>
+  <summary><code>jarvis</code> still resolves in an open terminal</summary>
+  <div class="faq-body">Existing terminals keep the old PATH cached in memory. Open a <strong>new</strong> terminal window; if it still resolves, run <code>where.exe jarvis</code> to inspect any leftover shim path.</div>
+</details>
 
 <details class="faq">
-          <summary>Windows Defender blocked the script</summary>
-          <div class="faq-body">Antivirus flags <code>Invoke-RestMethod</code> + <code>scriptblock</code> patterns sometimes. Add PowerShell to the exclusion list temporarily, or download the raw script manually and run it with <code>&amp; .\uninstall.ps1</code>.</div>
-        </details>
+  <summary>Windows Defender blocked the PowerShell one-liner</summary>
+  <div class="faq-body">Download <code>uninstall.ps1</code> from the latest GitHub release, review it in Notepad, and run <code>powershell -ExecutionPolicy Bypass -File .\uninstall.ps1</code>.</div>
+</details>
 
 <details class="faq">
-          <summary>I skipped the backup by mistake</summary>
-          <div class="faq-body">If the install folder is already gone, your <code>.env</code> and memory graph are unrecoverable — they were stored <em>inside</em> that folder. Next time, accept the backup prompt (default Yes) before proceeding.</div>
-        </details>
+  <summary>I skipped the backup prompt by mistake</summary>
+  <div class="faq-body">Once the install folder and <code>%LOCALAPPDATA%\Jarvis</code> are removed, local <code>.env</code> keys and memories cannot be recovered automatically. Accept the default-Yes backup prompt if you plan to reinstall later.</div>
+</details>

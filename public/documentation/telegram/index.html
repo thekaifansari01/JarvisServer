@@ -4,7 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <title>Telegram Bot — JARVIS OS Agent Docs</title>
-<meta name="description" content="Control your PC remotely via Telegram bot with live step updates, /silent voice-mute mode, /status checks, and mid-run live feedback." />
+<meta name="description" content="Control your Windows PC remotely via JARVIS Telegram Remote Bot: BotFather token + mandatory Chat ID lock, encrypted storage, /silent voice-mute mode, /status checks, live mid-run feedback, and Windows sleep/wake reconnect." />
 <meta name="keywords" content="JARVIS OS Agent, Telegram Bot, Windows AI agent, documentation" />
 <meta name="author" content="Kaif Ansari" />
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
@@ -38,7 +38,7 @@
 <meta property="og:site_name" content="JARVIS OS Agent" />
 <meta property="og:locale" content="en_US" />
 <meta property="og:title" content="Telegram Bot — JARVIS OS Agent Docs" />
-<meta property="og:description" content="Control your PC remotely via Telegram bot with live step updates, /silent voice-mute mode, /status checks, and mid-run live feedback." />
+<meta property="og:description" content="Control your Windows PC remotely via JARVIS Telegram Remote Bot: BotFather token + mandatory Chat ID lock, encrypted storage, /silent voice-mute mode, /status checks, live mid-run feedback, and Windows sleep/wake reconnect." />
 <meta property="og:url" content="https://jarvis-os-agent.vercel.app/documentation/telegram" />
 <meta property="og:image" content="https://jarvis-os-agent.vercel.app/screenshots/ui/agent-panel-hero.png" />
 <meta property="og:image:width" content="1200" />
@@ -47,7 +47,7 @@
 <meta name="twitter:site" content="@thekaifansari01" />
 <meta name="twitter:creator" content="@thekaifansari01" />
 <meta name="twitter:title" content="Telegram Bot — JARVIS OS Agent Docs" />
-<meta name="twitter:description" content="Control your PC remotely via Telegram bot with live step updates, /silent voice-mute mode, /status checks, and mid-run live feedback." />
+<meta name="twitter:description" content="Control your Windows PC remotely via JARVIS Telegram Remote Bot: BotFather token + mandatory Chat ID lock, encrypted storage, /silent voice-mute mode, /status checks, live mid-run feedback, and Windows sleep/wake reconnect." />
 <meta name="twitter:image" content="https://jarvis-os-agent.vercel.app/screenshots/ui/agent-panel-hero.png" />
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg' role='img' aria-label='JARVIS Infinity-J'%3E%3Cdefs%3E%3ClinearGradient id='jg1' x1='16' y1='16' x2='496' y2='496' gradientUnits='userSpaceOnUse'%3E%3Cstop offset='0%25' stop-color='%2300f0ff'/%3E%3Cstop offset='52%25' stop-color='%230066ff'/%3E%3Cstop offset='100%25' stop-color='%23a855f7'/%3E%3C/linearGradient%3E%3ClinearGradient id='jg2' x1='496' y1='16' x2='16' y2='496' gradientUnits='userSpaceOnUse'%3E%3Cstop offset='0%25' stop-color='%23a855f7'/%3E%3Cstop offset='52%25' stop-color='%230066ff'/%3E%3Cstop offset='100%25' stop-color='%2300f0ff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M168 24 L348 14 Q298 44 252 60 L204 92 L168 24 Z' fill='url(%23jg1)' fill-rule='evenodd' stroke='rgba(6%2C8%2C18%2C0.55)' stroke-width='1.15' stroke-linejoin='round'/%3E%3Cpath d='M348 14 C338 72 338 176 340 272 L298 232 L298 136 L260 186 L260 92 L302 58 C314 38 330 24 348 14 Z' fill='url(%23jg2)' fill-rule='evenodd' stroke='rgba(6%2C8%2C18%2C0.55)' stroke-width='1.15' stroke-linejoin='round'/%3E%3Cpath d='M172 110 C84 94 12 152 12 232 C12 310 70 350 132 346 C76 330 38 286 38 230 C38 164 98 118 172 110 Z' fill='url(%23jg1)' fill-rule='evenodd' stroke='rgba(6%2C8%2C18%2C0.55)' stroke-width='1.15' stroke-linejoin='round'/%3E%3Cpath d='M128 326 C74 322 46 280 46 230 C46 156 98 112 156 114 C194 115 224 138 258 172 L352 266 C392 306 434 300 456 266 C446 314 402 344 352 328 C316 316 288 288 216 214 C188 186 168 164 146 160 C104 154 78 188 78 230 C78 274 100 308 128 326 Z' fill='url(%23jg2)' fill-rule='evenodd' stroke='rgba(6%2C8%2C18%2C0.55)' stroke-width='1.15' stroke-linejoin='round'/%3E%3Cpath d='M346 114 C420 94 500 150 500 228 C500 302 448 354 386 348 C442 336 476 292 476 228 C476 164 412 122 346 138 L346 168 C402 152 450 184 450 236 C450 290 416 326 370 332 C410 318 432 284 432 236 C432 192 396 170 346 184 Z' fill='url(%23jg1)' fill-rule='evenodd' stroke='rgba(6%2C8%2C18%2C0.55)' stroke-width='1.15' stroke-linejoin='round'/%3E%3Cpath d='M228 234 L256 262 L176 346 C176 392 204 414 234 408 C256 404 260 378 260 342 L260 276 L300 314 L336 342 C332 422 282 478 216 478 C154 478 110 426 108 352 Z' fill='url(%23jg2)' fill-rule='evenodd' stroke='rgba(6%2C8%2C18%2C0.55)' stroke-width='1.15' stroke-linejoin='round'/%3E%3C/svg%3E" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -56,7 +56,7 @@
 <link rel="stylesheet" href="/documentation/css/docs.css" />
 
 <script type="application/ld+json">
-{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://jarvis-os-agent.vercel.app/"},{"@type":"ListItem","position":2,"name":"Documentation","item":"https://jarvis-os-agent.vercel.app/documentation"},{"@type":"ListItem","position":3,"name":"Telegram Bot","item":"https://jarvis-os-agent.vercel.app/documentation/telegram"}]},{"@type":"TechArticle","headline":"Telegram Bot","description":"Control your PC remotely via Telegram bot with live step updates, /silent voice-mute mode, /status checks, and mid-run live feedback.","articleSection":"Integrations","url":"https://jarvis-os-agent.vercel.app/documentation/telegram","datePublished":"2026-11-01","dateModified":"2026-12-10","proficiencyLevel":"Intermediate","inLanguage":"en-US","isAccessibleForFree":true,"author":{"@type":"Person","name":"Kaif Ansari","url":"https://github.com/thekaifansari01"}}]}
+{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://jarvis-os-agent.vercel.app/"},{"@type":"ListItem","position":2,"name":"Documentation","item":"https://jarvis-os-agent.vercel.app/documentation"},{"@type":"ListItem","position":3,"name":"Telegram Bot","item":"https://jarvis-os-agent.vercel.app/documentation/telegram"}]},{"@type":"TechArticle","headline":"Telegram Bot","description":"Control your Windows PC remotely via JARVIS Telegram Remote Bot: BotFather token + mandatory Chat ID lock, encrypted storage, /silent voice-mute mode, /status checks, live mid-run feedback, and Windows sleep/wake reconnect.","articleSection":"Integrations","url":"https://jarvis-os-agent.vercel.app/documentation/telegram","datePublished":"2026-11-01","dateModified":"2027-01-01","proficiencyLevel":"Intermediate","inLanguage":"en-US","isAccessibleForFree":true,"author":{"@type":"Person","name":"Kaif Ansari","url":"https://github.com/thekaifansari01"}}]}
 </script>
 </head>
 <body data-page="telegram" data-brand-state="listening" data-prev-url="/documentation/android" data-next-url="/documentation/cli" data-raw-md="/documentation/telegram.md">
@@ -87,7 +87,7 @@
       </button>
     </div>
     <div class="topbar-right">
-      <a href="/documentation/changelog" class="topbar-version">v2.0</a>
+      <a href="/documentation/changelog" class="topbar-version">v3.0</a>
       <a href="/llms.txt" class="topbar-link topbar-llm" rel="nofollow" title="AI-friendly documentation index">
         <svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M8 16v-4l2 2 2-2v4M15 14h2"/></svg>
         <span>llms.txt</span>
@@ -161,6 +161,7 @@
       <li><a href="/documentation/typing-popup" data-page="typing-popup"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H9l-5 3V6z"/></svg>Typing Popup</a></li>
       <li><a href="/documentation/stt-popup" data-page="stt-popup"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M8 7v10M16 7v10M4 10v4M20 10v4"/></svg>STT Popup</a></li>
       <li><a href="/documentation/input-popup" data-page="input-popup"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M8 14h8"/></svg>Input Popup</a></li>
+      <li><a href="/documentation/screen-canvas" data-page="screen-canvas"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="8.5" cy="10" r="1"/><circle cx="12" cy="8" r="1"/><circle cx="15.5" cy="10" r="1"/><circle cx="9.5" cy="14.5" r="1"/></svg>Screen Canvas</a></li>
       <li><a href="/documentation/ui-comparison" data-page="ui-comparison"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="8" height="16" rx="1.5"/><rect x="13" y="4" width="8" height="16" rx="1.5"/></svg>UI Comparison</a></li>
     </ul>
   </div>
@@ -230,8 +231,8 @@
             <strong class="breadcrumb-current">Telegram Bot</strong>
           </div>
           <div class="breadcrumb-actions">
-            <span class="page-updated">Updated Dec 10, 2026</span>
-            <span class="page-read">~1 min read</span>
+            <span class="page-updated">Updated Jan 1, 2027</span>
+            <span class="page-read">~2 min read</span>
             <a href="/documentation/telegram.md" class="raw-md-btn" target="_blank" rel="noopener nofollow" title="View raw Markdown">
               <svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M8 16v-4l2 2 2-2v4M15 14h2"/></svg>
               <span class="copy-page-label">Raw .md</span>
@@ -244,28 +245,34 @@
         </nav>
 
 <h1 id="telegram">Telegram Bot</h1>
-<p class="lead">Trigger silent background PC commands from anywhere via Telegram. Perfect for when you're away from your desk.</p>
-<div class="callout info"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 16v-4M12 8h.01"/></svg><div class="callout-body"><p><strong>Telegram Remote Bot vs. Telegram Messenger Tool:</strong> This page covers the <strong>Remote Bot</strong> (<code>jarvis bot --activate</code> with a BotFather token) used to control your PC remotely. To send messages or read personal Telegram chats via <code>telegram_action</code> and Proactive alerts, authenticate your personal account separately using <code>TELEGRAM_API_ID</code>, <code>TELEGRAM_API_HASH</code>, and <code>jarvis login --telegram</code>. See <a href="/documentation/tools#tools-comms">Communication Tools</a>.</p></div></div>
+<p class="lead">Control your Windows PC remotely from anywhere using a private Telegram bot backed by live status updates, <code>/silent</code> voice-muted commands, and mid-execution feedback.</p>
+<div class="callout info"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 16v-4M12 8h.01"/></svg><div class="callout-body"><p><strong>Telegram Remote Bot vs. Telegram Messenger Tool:</strong> This page covers the <strong>Remote Bot</strong> (<code>jarvis bot --activate</code> using a BotFather token) for controlling your PC remotely. To read personal Telegram chats, receive personal DM proactive alerts, or send messages via <code>telegram_action</code>, authenticate your personal account separately using <code>TELEGRAM_API_ID</code>, <code>TELEGRAM_API_HASH</code>, and <code>jarvis login --telegram</code>. See <a href="/documentation/tools#tools-comms">Communication Tools</a>.</p></div></div>
 <div class="prereq-box">
-          <svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M3 6l1.5 1.5L7 5M3 12l1.5 1.5L7 11M3 18l1.5 1.5L7 17"/></svg>
-          <div class="prereq-body">
-            <div class="prereq-label">Before you start</div>
-            <ul class="prereq-list">
-              <li><strong>Telegram account</strong> on your phone</li>
-              <li><strong>BotFather bot</strong> created (saves token)</li>
-              <li><strong>JARVIS stopped</strong> for activation</li>
-            </ul>
-          </div>
-        </div>
+  <svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M3 6l1.5 1.5L7 5M3 12l1.5 1.5L7 11M3 18l1.5 1.5L7 17"/></svg>
+  <div class="prereq-body">
+    <div class="prereq-label">Before you start</div>
+    <ul class="prereq-list">
+      <li><strong>Telegram account</strong> on your phone or desktop</li>
+      <li><strong>Bot token</strong> created via <code>@BotFather</code> (<code>/newbot</code>)</li>
+      <li><strong>Your numeric Telegram Chat ID</strong> (message <code>@userinfobot</code> on Telegram)</li>
+      <li><strong>JARVIS stopped</strong> while running <code>--activate</code> or <code>--deactivate</code></li>
+    </ul>
+  </div>
+</div>
 <h2 id="telegram-setup">Setup<a href="#telegram-setup" class="anchor" aria-label="Copy link to Setup"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
-<ol class="steps"><li><strong>Create a bot</strong> — message <a href="https://t.me/BotFather" target="_blank" rel="noopener noreferrer">@BotFather</a> on Telegram, send <code>/newbot</code>, follow the prompts, and copy the token.</li><li><strong>Stop JARVIS</strong> on your PC. The bot activation command requires it to be offline.</li><li><strong>Run activation:</strong> <code>jarvis bot --activate</code></li><li><strong>Paste your BotFather token</strong> when prompted.</li><li><strong>Start JARVIS</strong> again. Send any message to your bot on Telegram to confirm.</li></ol>
+<ol class="steps"><li><strong>Create a bot:</strong> Message <a href="https://t.me/BotFather" target="_blank" rel="noopener noreferrer">@BotFather</a>, send <code>/newbot</code>, and copy the API token.</li><li><strong>Find your Chat ID:</strong> Message <code>@userinfobot</code> on Telegram and copy your numeric ID (mandatory for access control).</li><li><strong>Stop JARVIS</strong> if it is currently running — <code>jarvis bot --activate</code> enforces that the agent is offline before updating credentials.</li><li><strong>Run activation:</strong></li></ol>
+<div class="code-block"><div class="code-block-header"><span class="code-block-lang"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17l6-6-6-6M12 19h8"/></svg>terminal</span><button type="button" class="code-copy" data-copy-target>Copy</button></div><pre><code><span class="code-kw">jarvis</span> bot --activate</code></pre></div>
+<ol class="steps"><li><strong>Enter the Bot Token and Chat ID</strong> when prompted. JARVIS verifies the token live against Telegram's <code>getMe</code> API and saves the token, bot metadata, and <code>allowed_chat_id</code> encrypted locally to <code>Data/SessionCookies/telegram_bot_token.enc</code>.</li><li><strong>Start JARVIS.</strong> The remote bot listener starts automatically in the background (and reconnects automatically after Windows wakes from sleep).</li></ol>
+<div class="callout danger"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg><div class="callout-body"><p><strong>Locked to your Chat ID.</strong> Only messages coming from your configured numeric <code>allowed_chat_id</code> are accepted — keeping random users from issuing commands to your PC even if they discover your bot username.</p></div></div>
 <h2 id="telegram-commands">Remote commands<a href="#telegram-commands" class="anchor" aria-label="Copy link to Remote commands"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
-<p>Once connected, you can message your bot on Telegram the same way you'd talk to JARVIS at your desk. Examples:</p>
+<p>Message your bot just like you would speak or type to JARVIS on your PC:</p>
 <ul class="bullets"><li><em>"Open VS Code"</em></li><li><em>"What's my CPU usage?"</em></li><li><em>"Summarize my last 3 emails"</em></li><li><em>"Take a screenshot and send it"</em></li><li><em>"Lock the PC"</em></li></ul>
-<div class="table-wrap"><table class="data-table"><thead><tr><th>Telegram Command</th><th>Behavior</th></tr></thead><tbody><tr><td><code>&lt;any message&gt;</code></td><td>Runs the command on your PC, suppresses desktop popups, streams Agentic step updates to Telegram, and mirrors execution in the PC terminal</td></tr><tr><td><code>/silent &lt;command&gt;</code></td><td>Runs the command with both desktop popups and PC speaker TTS muted (tagged <code>[TELEGRAM · SILENT]</code> in terminal)</td></tr><tr><td><code>/status</code></td><td>Reports whether JARVIS is currently idle or busy executing a task</td></tr><tr><td><em>Message while busy</em></td><td>Automatically injected into the active AgenticBrain run as live mid-execution feedback</td></tr></tbody></table></div>
-<h2 id="telegram-status">Status & control<a href="#telegram-status" class="anchor" aria-label="Copy link to Status &amp; control"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
-<div class="code-block"><div class="code-block-header"><span class="code-block-lang"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17l6-6-6-6M12 19h8"/></svg>terminal</span><button type="button" class="code-copy" data-copy-target>Copy</button></div><pre><code>jarvis bot --status      # show live status
-jarvis bot --deactivate  # revoke &amp; offline the bot</code></pre></div>
+<div class="table-wrap"><table class="data-table"><thead><tr><th>Telegram Command</th><th>Behavior</th></tr></thead><tbody><tr><td><code>&lt;any message&gt;</code></td><td>Runs on your PC with desktop popups suppressed (<code>force_silent_agentic=true</code>), mirrors status in the PC terminal, and streams updates back to Telegram</td></tr><tr><td><code>/silent &lt;command&gt;</code></td><td>Runs with <strong>both</strong> desktop popups and PC speaker TTS muted (<code>command_mute_voice=true</code>, tagged <code>telegram · silent</code> in the terminal UI)</td></tr><tr><td><code>/status</code></td><td>Reports whether JARVIS is idle or busy executing a task</td></tr><tr><td><em>Message while busy</em></td><td>Routes directly into the running AgenticBrain task as live mid-execution feedback</td></tr></tbody></table></div>
+<h2 id="telegram-status">Status &amp; control<a href="#telegram-status" class="anchor" aria-label="Copy link to Status &amp; control"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
+<p><code>jarvis bot --status</code> runs safely while JARVIS is active. <code>--deactivate</code> requires JARVIS to be stopped — it calls Telegram's <code>deleteWebhook</code> endpoint (<code>drop_pending_updates=true</code>) and removes the encrypted token file:</p>
+<div class="code-block"><div class="code-block-header"><span class="code-block-lang"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17l6-6-6-6M12 19h8"/></svg>terminal</span><button type="button" class="code-copy" data-copy-target>Copy</button></div><pre><code><span class="code-kw">jarvis</span> bot --status
+<span class="code-kw">jarvis</span> bot --deactivate</code></pre></div>
+<div class="callout info"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17l6-6-6-6M12 19h8"/></svg><div class="callout-body"><p><strong>Diagnostics:</strong> Run <code>jarvis doctor</code> anytime to confirm <code>RemoteBot:on</code> under <code>Integrations → Sessions</code>.</p></div></div>
 
         <div class="feedback-bar" data-feedback="telegram">
           <div class="feedback-main">

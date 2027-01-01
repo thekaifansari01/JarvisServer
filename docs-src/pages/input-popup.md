@@ -1,32 +1,32 @@
 ---
 title: "Input Popup"
-description: "JARVIS Input Popup: Ctrl+Shift+J keyboard command surface with pulse-on-type animation, auto-height growth, Base64-safe subprocess IPC, and paste sanitization."
-updated: "2026-11-07"
+description: "JARVIS OS Agent v3.0 Input Popup: warm persistent --daemon command surface with <30ms Ctrl+Shift+J launch, GUI snapshot prewarm, dual-mode ask_user clarification, Fast Chain / live feedback routing, and JSON + Base64 IPC."
+updated: "2027-01-01"
 published: "2026-11-01"
 proficiency: "Intermediate"
 ---
 # Input Popup {#input-popup}
 
 <div class="ui-hero-banner">
-          <div class="badge-row">
-            <span class="ui-hero-badge live"><span class="dot"></span>Dual-Mode</span>
-            <span class="ui-hero-badge">{{icon:keyboard_command_key}}Ctrl+Shift+J</span>
-            <span class="ui-hero-badge">{{icon:help}}ask_user Clarification</span>
-            <span class="ui-hero-badge">{{icon:code}}Subprocess IPC</span>
-          </div>
-          <div class="ui-hero-title">The Input Popup</div>
-          <p>The Input Popup is JARVIS's dual-mode glassmorphic command surface. In <strong>Command Mode</strong>, it appears at the bottom of your screen when you press Ctrl+Shift+J, accepts a text command, and closes with Enter. In <strong>Clarification Mode</strong>, it's summoned automatically by the AgenticBrain's <code>ask_user</code> tool when critical parameters are missing mid-mission — pausing the loop timeout, muting background STT, and pinning your answer to confirmed facts without restarting the loop.</p>
-        </div>
+  <div class="badge-row">
+    <span class="ui-hero-badge live"><span class="dot"></span>Warm Daemon · v3.0</span>
+    <span class="ui-hero-badge">{{icon:keyboard_command_key}}Ctrl+Shift+J</span>
+    <span class="ui-hero-badge">{{icon:speed}}&lt;30ms Launch</span>
+    <span class="ui-hero-badge">{{icon:help}}ask_user Clarification</span>
+  </div>
+  <div class="ui-hero-title">The Input Popup</div>
+  <p>The Input Popup is JARVIS's dual-mode glassmorphic keyboard surface. In v3.0, it runs as a <strong>warm background daemon</strong> (<code>InputPopup.py --daemon</code>) pre-started at boot so pressing <code>Ctrl+Shift+J</code> opens it in <strong>under 30ms</strong> — while automatically prewarming the active window's GUI snapshot behind the scenes and restoring focus on submit.</p>
+</div>
 
 <div class="ui-feature-grid">
-          <div class="ui-feature-card"><div class="icon-wrap">{{icon:bolt}}</div><h4>Global Hotkey</h4><p>Ctrl+Shift+J from anywhere in Windows.</p></div>
-          <div class="ui-feature-card"><div class="icon-wrap">{{icon:help}}</div><h4>Clarification Mode</h4><p><code>ask_user</code> pauses the loop and asks you instead of guessing.</p></div>
-          <div class="ui-feature-card"><div class="icon-wrap">{{icon:auto_awesome}}</div><h4>Pulse-on-Type</h4><p>Border glows purple when text is entered.</p></div>
-          <div class="ui-feature-card"><div class="icon-wrap">{{icon:check_circle}}</div><h4>Enter to Send</h4><p>Shift+Enter for newline, Enter to submit.</p></div>
-        </div>
+  <div class="ui-feature-card"><div class="icon-wrap">{{icon:bolt}}</div><h4>Warm &lt;30ms Launch</h4><p>Pre-warmed at startup via <code>warmup_input_popup()</code> with automatic one-shot subprocess fallback if the daemon exits.</p></div>
+  <div class="ui-feature-card"><div class="icon-wrap">{{icon:help}}</div><h4>Clarification Mode</h4><p><code>ask_user</code> pauses AgenticBrain's timeout clock, hides STT listening, and collects missing details mid-task.</p></div>
+  <div class="ui-feature-card"><div class="icon-wrap">{{icon:desktop_windows}}</div><h4>GUI Snapshot Prewarm</h4><p>Captures <code>prev_hwnd</code> and triggers <code>prewarm_fast_snapshot</code> right as you hit <code>Ctrl+Shift+J</code> so Fast GUI runs immediately.</p></div>
+  <div class="ui-feature-card"><div class="icon-wrap">{{icon:sync}}</div><h4>Smart Busy Routing</h4><p>Submits queue into Fast Chain when FastBrain is running, or inject directly as live mid-run feedback during AgenticBrain tasks.</p></div>
+</div>
 
 :::info icon=info
-**Modal by design.** Unlike the STT Popup (which is click-through), the Input Popup is modal — it steals focus and blocks interaction with the app underneath until you send, answer, or cancel. This is intentional: you're committing to a command or a clarification answer, not accidentally pressing a hotkey.
+**Modal by design.** Unlike the click-through STT Popup, the Input Popup steals keyboard focus intentionally when opened so you can type immediately. When submitted or cancelled, `HotKeyManager.py` restores focus back to your previous window (`prev_hwnd`).
 :::
 
 <figure class="screenshot-frame"><img src="/screenshots/ui/input-popup-hero.png" alt="Input Popup in typing state with pulsing border, enter indicator, and text visible" loading="lazy"><figcaption><span class="badge">Live</span>Input Popup — keyboard command surface</figcaption></figure>
@@ -34,214 +34,118 @@ proficiency: "Intermediate"
 ## The States {#input-popup-states}
 
 <div class="gallery-row">
-          <figure class="screenshot-frame"><img src="/screenshots/ui/input-popup-idle.png" alt="Idle state with static border and placeholder" loading="lazy"><figcaption><span class="badge">Idle</span>Static border, "What do you need?" placeholder</figcaption></figure>
-          <figure class="screenshot-frame"><img src="/screenshots/ui/input-popup-typing.png" alt="Typing state with pulsing border and visible enter indicator" loading="lazy"><figcaption><span class="badge">Typing</span>Pulsing border + enter indicator</figcaption></figure>
-          <figure class="screenshot-frame"><img src="/screenshots/ui/input-popup-clarification.png" alt="Clarification mode with cyan-accented ask_user banner" loading="lazy"><figcaption><span class="badge">Clarification</span>ask_user banner, loop paused</figcaption></figure>
-          <figure class="screenshot-frame"><img src="/screenshots/ui/input-popup-multiline.png" alt="Multi-line input with auto-expanded height" loading="lazy"><figcaption><span class="badge">Multi-line</span>Auto-expanded to 5 lines</figcaption></figure>
-        </div>
+  <figure class="screenshot-frame"><img src="/screenshots/ui/input-popup-idle.png" alt="Idle state with static border and placeholder" loading="lazy"><figcaption><span class="badge">Idle</span>Static border, placeholder text</figcaption></figure>
+  <figure class="screenshot-frame"><img src="/screenshots/ui/input-popup-typing.png" alt="Typing state with pulsing border and visible enter indicator" loading="lazy"><figcaption><span class="badge">Typing</span>Pulsing border + enter indicator</figcaption></figure>
+  <figure class="screenshot-frame"><img src="/screenshots/ui/input-popup-clarification.png" alt="Clarification mode with cyan-accented ask_user banner" loading="lazy"><figcaption><span class="badge">Clarification</span>ask_user banner, loop paused</figcaption></figure>
+  <figure class="screenshot-frame"><img src="/screenshots/ui/input-popup-multiline.png" alt="Multi-line input with auto-expanded height" loading="lazy"><figcaption><span class="badge">Multi-line</span>Auto-expanded to 5 lines</figcaption></figure>
+</div>
 
 | Trigger | State | Border | Indicator | Accent |
 | --- | --- | --- | --- | --- |
-| Empty | Idle | Static 100 alpha | Hidden (0%) | `#BF5AF2` |
-| 1+ chars | Typing | Pulsing 100–190 alpha | Visible (95%) | `#C864FC` |
-| ask_user fired | Clarification | Cyan static accent | Visible (95%) | `#00D4FF` |
-| Cleared | Idle | Returns to static | Fades to 0% | `#BF5AF2` |
-
-:::success icon=check_circle
-**Pulse animation** (1200ms up + 1200ms down loop) is subtle but unmistakable — your eye locks onto the popup when text is entered. It signals "I'm ready, send me" without needing a button press.
-:::
+| Empty | Idle | Static alpha | Hidden | `#BF5AF2` |
+| 1+ chars | Typing | Pulsing glow | Visible | `#C864FC` |
+| `ask_user` fired | Clarification | Cyan accent banner | Visible | `#00D4FF` |
+| Cleared | Idle | Returns to static | Fades out | `#BF5AF2` |
 
 ## Anatomy of the Popup {#input-popup-anatomy}
 
 <div class="shot-annotated">
-          <img src="/screenshots/ui/input-popup-anatomy.png" alt="Input Popup anatomy with numbered pins" loading="lazy">
-          <span class="pin" style="top: 45%; left: 6%;">1</span>
-          <span class="pin" style="top: 55%; left: 45%;">2</span>
-          <span class="pin" style="top: 45%; left: 92%;">3</span>
-          <span class="pin" style="top: 15%; left: 50%;">4</span>
-          <span class="pin" style="top: 88%; left: 50%;">5</span>
-        </div>
+  <img src="/screenshots/ui/input-popup-anatomy.png" alt="Input Popup anatomy with numbered pins" loading="lazy">
+  <span class="pin" style="top: 45%; left: 6%;">1</span>
+  <span class="pin" style="top: 55%; left: 45%;">2</span>
+  <span class="pin" style="top: 45%; left: 92%;">3</span>
+  <span class="pin" style="top: 15%; left: 50%;">4</span>
+  <span class="pin" style="top: 88%; left: 50%;">5</span>
+</div>
 
 <ul class="anatomy-legend">
-          <li><span class="num">1</span>JARVIS Icon</li>
-          <li><span class="num">2</span>Text Input</li>
-          <li><span class="num">3</span>Enter Indicator</li>
-          <li><span class="num">4</span>Glass Container</li>
-          <li><span class="num">5</span>Border Pulse</li>
-        </ul>
+  <li><span class="num">1</span>JARVIS Icon</li>
+  <li><span class="num">2</span>Text Input</li>
+  <li><span class="num">3</span>Enter Indicator</li>
+  <li><span class="num">4</span>Glass Container</li>
+  <li><span class="num">5</span>Border Pulse</li>
+</ul>
 
 ## The Enter Indicator {#input-popup-indicator}
 
-A circular indicator that appears when text is entered:
-
-- **28×28 circle** with two nested glow rings
-- **Arrow-in-circle glyph** — stylized ↵ rendered as path
-- **Hidden when empty** — 0% opacity
-- **Appears when 1+ chars typed** — 95% opacity, 400ms fade-in
-- **Pulses color** with the container's accent
-- **Click it** to submit (same as Enter)
+A minimal 28×28 circular submit indicator fades in when at least one character is typed (hidden when empty). Clicking it submits the prompt just like pressing `Enter`.
 
 <figure class="screenshot-frame"><img src="/screenshots/ui/input-popup-indicator.png" alt="Enter indicator close-up showing circle with arrow glyph" loading="lazy"><figcaption><span class="badge">Indicator</span>Arrow-in-circle enter glyph</figcaption></figure>
 
-:::info icon=info
-**Only button.** The enter indicator is the popup's only button — no Send/Cancel buttons here, unlike the Agent Panel's HITL cards. Intentional minimalism — you shouldn't have to aim your mouse to send a text command.
-:::
+## Clarification Mode — the `ask_user` channel {#input-popup-clarification}
 
-## Clarification Mode — the ask_user channel {#input-popup-clarification}
-
-Mid-task, the AgenticBrain sometimes hits a hard stop: it needs a specific phone number, a file path, or a design choice that no amount of reasoning can invent. Instead of hallucinating a value, it calls `ask_user`. The Input Popup is summoned automatically in Clarification Mode — a cyan-accented variant of the same glassmorphic island.
+When AgenticBrain hits a missing required parameter (a phone number, email, file path, or ambiguous choice), it calls `ask_user` instead of guessing. `HotKeyManager.py` closes any active STT follow-up window, opens the warm popup with a cyan question banner, pauses the loop timeout clock, and restores focus to your previous app after you reply.
 
 | Behavior | Command Mode | Clarification Mode |
 | --- | --- | --- |
-| **Trigger** | User presses `Ctrl+Shift+J` | AgenticBrain calls `ask_user` |
-| **Banner** | None | Cyan-accented question banner showing the agent's exact question |
-| **Loop timeout** | Normal | Paused while you type |
-| **Background STT** | Active | Muted (no accidental voice injection) |
-| **Answer destination** | Router → FastBrain or AgenticBrain | Current step Observation + `<Confirmed_Facts>` block, then loop resumes |
-| **Restart required** | — | No — loop continues from the same step |
-
-:::success icon=check_circle
-**Ask, don't guess.** When the agent doesn't know a required value, it's much cheaper to ask once than to hallucinate and fail three steps later. Clarification Mode turns a stuck mission into a 15-second question.
-:::
-
-:::warning icon=warning
-**AgenticBrain only.** `ask_user` is only available in AgenticBrain mode. FastBrain is stateless — it can't pause mid-run because it doesn't have a mid-run.
-:::
+| **Trigger** | `Ctrl+Shift+J` | AgenticBrain calls `ask_user` |
+| **Question Banner** | None | Cyan banner with exact question &amp; optional placeholder |
+| **Timeout** | `1800s` popup timeout | `1800s` popup timeout (wait excluded from agent loop timeout) |
+| **Background STT** | Follow-up window closed &amp; hidden | Follow-up window closed &amp; hidden |
+| **On submit (while idle)** | Sent to `main_command_processor` (`source="popup"`) | Returned directly as `ask_user` tool observation |
+| **On submit (while busy)** | Queued in Fast Chain (FastBrain) or injected as live feedback (AgenticBrain) | Replaces any active command popup cleanly |
 
 ## Smart Input Behaviors {#input-popup-input}
 
-### Keyboard shortcuts
-
 | Key | Action |
 | --- | --- |
-| <kbd class="kbd-key" style="display: inline-block; padding: 2px 8px; font-size: 0.75rem;">Enter</kbd> | Accept — submit command, fade out |
-| <kbd class="kbd-key" style="display: inline-block; padding: 2px 8px; font-size: 0.75rem;">Shift + Enter</kbd> | New line — multi-line commands |
-| <kbd class="kbd-key" style="display: inline-block; padding: 2px 8px; font-size: 0.75rem;">Esc</kbd> | Reject — cancel, fade out with no submit |
-| <kbd class="kbd-key" style="display: inline-block; padding: 2px 8px; font-size: 0.75rem;">Ctrl + V</kbd> | Paste as plain text (rich formatting stripped) |
-| <kbd class="kbd-key" style="display: inline-block; padding: 2px 8px; font-size: 0.75rem;">Tab</kbd> | Focus cycler |
+| <kbd class="kbd-key" style="display: inline-block; padding: 2px 8px; font-size: 0.75rem;">Enter</kbd> | Submit text and close |
+| <kbd class="kbd-key" style="display: inline-block; padding: 2px 8px; font-size: 0.75rem;">Shift + Enter</kbd> | Insert newline (multi-line commands) |
+| <kbd class="kbd-key" style="display: inline-block; padding: 2px 8px; font-size: 0.75rem;">Esc</kbd> | Cancel and dismiss without submitting |
+| <kbd class="kbd-key" style="display: inline-block; padding: 2px 8px; font-size: 0.75rem;">Ctrl + V</kbd> | Paste plain text (rich formatting stripped, Unicode &amp; newlines preserved) |
 
-### Paste sanitization
+## Auto-Resize &amp; Layout {#input-popup-resize}
 
-- Any rich text (from Word, browser, etc.) is **stripped to plain text** on paste
-- Preserves **Unicode** (Devanagari, emoji)
-- **Preserves line breaks** — multi-line pastes stay multi-line
-- No HTML, no formatting, no images
-
-:::success icon=check_circle
-**Safe paste from anywhere.** Paste from Discord, Word, code snippet — it becomes clean text. No hidden formatting leaking into the agent prompt.
-:::
-
-## Auto-Resize & Layout {#input-popup-resize}
-
-| Content | Height |
-| --- | --- |
-| Empty / 1 line | 30px (min) |
-| 2 lines | 54px |
-| 3 lines | 78px |
-| 4 lines | 102px |
-| 5 lines | 126px |
-| 6 lines | 150px |
-| 7 lines | 174px |
-| 8+ lines | **180px max + scrollbar** |
+The popup grows **upward** from a fixed bottom anchor (`720px` width, positioned above the taskbar) from a compact single-line height up to `180px` max with vertical scrolling for long inputs.
 
 <div class="storyboard">
-          <div class="frame"><div class="frame-time">0ms</div><div class="frame-desc">1 line, 30px</div></div>
-          <span class="arrow">→</span>
-          <div class="frame"><div class="frame-time">340ms</div><div class="frame-desc">3 lines, 78px</div></div>
-          <span class="arrow">→</span>
-          <div class="frame"><div class="frame-time">680ms</div><div class="frame-desc">5 lines, 126px</div></div>
-          <span class="arrow">→</span>
-          <div class="frame"><div class="frame-time">1020ms</div><div class="frame-desc">8+ lines, 180px + scroll</div></div>
-        </div>
+  <div class="frame"><div class="frame-time">Line 1</div><div class="frame-desc">30px min height</div></div>
+  <span class="arrow">→</span>
+  <div class="frame"><div class="frame-time">Line 3</div><div class="frame-desc">78px height</div></div>
+  <span class="arrow">→</span>
+  <div class="frame"><div class="frame-time">Line 5</div><div class="frame-desc">126px height</div></div>
+  <span class="arrow">→</span>
+  <div class="frame"><div class="frame-time">Line 8+</div><div class="frame-desc">180px max + scroll</div></div>
+</div>
 
-:::info icon=info
-**Bottom-anchored growth.** When you type a long command, the popup grows **upward** — bottom edge stays fixed, so your input line stays in your natural gaze. You don't have to look down to keep typing.
-:::
+## Architecture — Warm Daemon + One-Shot Fallback {#input-popup-arch}
 
-## Architecture — Subprocess Stdout {#input-popup-arch}
-
-The Input Popup runs as a **subprocess** per invocation and returns via stdout:
+In v3.0, `_InputPopupDaemon` in `core/main/HotKeyManager.py` keeps `InputPopup.py --daemon` alive using newline-delimited JSON over `stdin`/`stdout`, with an automatic one-shot subprocess fallback:
 
 <div class="arch-flow">
-          <div class="arch-flow-row"><span class="arch-flow-label">Launch</span><span class="arch-flow-node accent">Parent Process</span><span class="arch-flow-arrow">→</span><span class="arch-flow-node">Subprocess</span></div>
-          <div class="arch-flow-row"><span class="arch-flow-label">Wait</span><span class="arch-flow-node">User types</span><span class="arch-flow-arrow">→</span><span class="arch-flow-node green">Presses Enter</span></div>
-          <div class="arch-flow-row"><span class="arch-flow-label">Reply</span><span class="arch-flow-node purple">stdout</span><span class="arch-flow-arrow">→</span><span class="arch-flow-node accent">Parent decodes</span></div>
-        </div>
+  <div class="arch-flow-row"><span class="arch-flow-label">Boot</span><span class="arch-flow-node accent">main.py</span><span class="arch-flow-arrow">→</span><span class="arch-flow-node">InputPopup.py --daemon</span><span class="arch-flow-arrow">→</span><span class="arch-flow-node green">{"event":"ready"}</span></div>
+  <div class="arch-flow-row"><span class="arch-flow-label">Summon</span><span class="arch-flow-node purple">Ctrl+Shift+J / ask_user</span><span class="arch-flow-arrow">→</span><span class="arch-flow-node">stdin JSON ("show")</span><span class="arch-flow-arrow">→</span><span class="arch-flow-node accent">&lt;30ms appear</span></div>
+  <div class="arch-flow-row"><span class="arch-flow-label">Reply</span><span class="arch-flow-node green">Enter</span><span class="arch-flow-arrow">→</span><span class="arch-flow-node">stdout JSON ("result" + command_b64)</span><span class="arch-flow-arrow">→</span><span class="arch-flow-node purple">Base64 UTF-8 decode</span></div>
+</div>
 
-```text title="terminal"
-JARVIS_CMD_B64::<base64-encoded-utf8-command>
+```text title="One-shot fallback stdout marker"
+JARVIS_CMD_B64:::<base64-encoded-utf8-command>
 ```
 
-Example: user types `Open VS Code and find the test file` → popup outputs `JARVIS_CMD_B64::T3BlbiBWUyBDb2RlIGFuZCBmaW5kIHRoZSB0ZXN0IGZpbGU=` → parent decodes back to the original command.
+If the daemon crashes or fails to start within timeout, `_spawn_and_capture_oneshot` spawns a fresh popup automatically and parses `JARVIS_CMD_B64:::` (or legacy `JARVIS_CMD:::`). On shutdown, `main.py` calls `shutdown_input_popup()`, sending `{"cmd": "quit"}` cleanly.
 
-### Why stdout, not file/IPC?
+## Positioning &amp; Animations {#input-popup-anim}
 
-- **Modal subprocess** — popup's lifetime is exactly one command
-- **No persistent state** — no file cleanup needed
-- **Base64 wrapping** — handles any Unicode/emoji/newline safely
-- **Exit code:** `0` on accept, `1` on reject or error
-- **Stderr:** captured for debugging (traceback on crash)
+- Centered horizontally, bottom-anchored above the taskbar, fixed `720px` width
+- Smooth fade/slide entry, pulsing active border (`1200ms` cycle), synchronized height resize, and clean fade-out exit
+- Font substitution chain supports English, Devanagari, and emoji cleanly
 
-:::success icon=check_circle
-**Base64 encoding.** Commands with emoji 😀, Devanagari, Arabic, newlines, or even null bytes all survive the IPC intact. No encoding headaches, no character corruption.
-:::
-
-## Positioning & Animations {#input-popup-anim}
-
-### Position
-
-- Horizontally centered on primary screen
-- **160px above taskbar** (higher than STT Popup)
-- Width: fixed **720px** — doesn't reflow on text
-- Vertical position: **bottom-anchored** — bottom edge fixed, grows up
-
-### Animation choreography
-
-| Phase | Duration | Easing | Effect |
-| --- | --- | --- | --- |
-| Entry fade | 280ms | OutCubic | 0 → 1 opacity |
-| Entry slide | 360ms | OutQuint | +28px → target Y |
-| Pulse up | 1200ms | InOutSine | Border 100 → 190 alpha |
-| Pulse down | 1200ms | InOutSine | Border 190 → 100 alpha |
-| Indicator fade | 400ms | InOutSine | 0 → 95% |
-| Resize | 340ms | OutQuart | Height grows |
-| Exit fade | 260ms | InCubic | 1 → 0 opacity |
-| Exit slide | 300ms | InQuart | Y → Y + 24px |
-
-<div class="storyboard">
-          <div class="frame"><div class="frame-time">0ms</div><div class="frame-desc">Fade in start</div></div>
-          <span class="arrow">→</span>
-          <div class="frame"><div class="frame-time">180ms</div><div class="frame-desc">Slide mid</div></div>
-          <span class="arrow">→</span>
-          <div class="frame"><div class="frame-time">360ms</div><div class="frame-desc">Entry complete</div></div>
-          <span class="arrow">→</span>
-          <div class="frame"><div class="frame-time">Long</div><div class="frame-desc">Pulse loop (2400ms)</div></div>
-        </div>
-
-:::info icon=info
-**360ms entry.** Fast enough to feel instant, slow enough to feel premium. macOS Spotlight opens in ~150ms but feels less ceremonial. JARVIS's popup is deliberately slightly slower — a tool you invoke deliberately.
-:::
-
-## Performance & Premium Details {#input-popup-perf}
+## Performance &amp; Premium Details {#input-popup-perf}
 
 | Technique | Impact |
 | --- | --- |
-| Single `QDialog` instance per invocation | Zero memory leak across runs |
-| `pulseIntensity` pyqtProperty | Smooth 2s loop, no QTimer jitter |
-| `indicatorOpacity` pyqtProperty | Independent animation from container |
-| Parallel animation group for resize | Window + text input resize in sync |
-| QSS for text input (not per-paint) | Native performance |
-| Base64 stdout (no sockets) | Zero IPC infrastructure |
-| Font substitution chain | Segoe UI → Nirmala UI → Mangal (Hinglish safe) |
+| Persistent `--daemon` process | Eliminates cold Python/PyQt startup delay (`<30ms` summon) |
+| Automatic `prewarm_fast_snapshot` | Foreground UIA snapshot runs asynchronously while you type |
+| `AllowSetForegroundWindow` | Reliable focus handoff into the popup on Windows 10/11 |
+| Base64 UTF-8 payload | Zero corruption for emojis, Hindi/Devanagari, and multiline text |
+| One-shot fallback | Resilient even if the daemon process is killed externally |
 
 ## Troubleshooting {#input-popup-trouble}
 
-<details class="faq"><summary>Ctrl+Shift+J doesn't open the popup{{icon:add}}</summary><div class="faq-body">Global hotkey registration failed — usually because another app grabbed it. Check Task Manager → Startup → is JARVIS disabled? Or check if another app (VS Code, Discord) uses the same hotkey.</div></details>
+<details class="faq"><summary>Ctrl+Shift+J doesn't open the popup{{icon:add}}</summary><div class="faq-body">Another app may already hold the global hotkey, or hotkey registration failed at boot. Check <code>jarvis logs --warnings</code> for <code>Hotkey</code> warnings.</div></details>
 
-<details class="faq"><summary>Popup opens but I can't type{{icon:add}}</summary><div class="faq-body">Focus delay (150ms) may not have fired. Click into the input area once. If persistent, verify no other modal window is stealing focus.</div></details>
+<details class="faq"><summary>Popup takes a second to open instead of feeling instant{{icon:add}}</summary><div class="faq-body">If the warm daemon exited, JARVIS falls back to one-shot subprocess launch automatically. Check <code>jarvis logs --grep "InputPopup"</code> for daemon stderr output and restart JARVIS to restore the warm daemon.</div></details>
 
-<details class="faq"><summary>Enter submits but nothing happens{{icon:add}}</summary><div class="faq-body">Parent process isn't reading stdout. Check that the launcher is waiting on <code>input_popup.communicate()</code> or similar. If the agent crashed, the command is lost — no persistence layer exists.</div></details>
+<details class="faq"><summary>Popup opens behind another window or I can't type{{icon:add}}</summary><div class="faq-body">Windows focus rules can block elevation-mismatched foreground switches. Click inside the text field once, or make sure the target app and JARVIS run at the same privilege level.</div></details>
 
-<details class="faq"><summary>Multi-line commands get cut off{{icon:add}}</summary><div class="faq-body">Text input maxes at 180px. For very long inputs, write to a file and reference it: <code>Read file C:\commands\my_task.txt</code>. Or increase <code>MAX_TEXT_HEIGHT</code> in source.</div></details>
-
-<details class="faq"><summary>Popup stays open forever{{icon:add}}</summary><div class="faq-body"><code>isClosing</code> flag stuck. Report as bug — should never happen. If urgent, press Esc to force reject, or kill the process via Task Manager.</div></details>
+<details class="faq"><summary>Multi-line input stops expanding{{icon:add}}</summary><div class="faq-body">The input box caps visually at <code>180px</code> with vertical scrolling — all extra lines are still captured and Base64-encoded safely on submit.</div></details>

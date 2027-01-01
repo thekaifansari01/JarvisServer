@@ -4,7 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <title>FAQ — JARVIS OS Agent</title>
-<meta name="description" content="Answers to the most common questions about JARVIS OS Agent — cost, hardware, offline local LLMs, privacy, Android bridge, MCP hot-reload, updates, and clean uninstallation." />
+<meta name="description" content="Answers to the most common questions about JARVIS OS Agent v3.0 — cost, hardware, offline local LLMs, Deepgram Nova-3 + Flux TTS, Screen Canvas, Live Vision, privacy, Android bridge, MCP hot-reload, updates, and clean uninstallation." />
 <meta name="author" content="Kaif Ansari" />
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
 <meta name="theme-color" content="#05050a" />
@@ -29,22 +29,22 @@
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="JARVIS OS Agent" />
 <meta property="og:url" content="https://jarvis-os-agent.vercel.app/faq" />
-<meta property="og:title" content="FAQ — JARVIS OS Agent" />
-<meta property="og:description" content="Everything you need to know about installing, securing, customizing, and running JARVIS OS Agent." />
+<meta property="og:title" content="FAQ — JARVIS OS Agent v3.0" />
+<meta property="og:description" content="Everything you need to know about installing, securing, customizing, and running JARVIS OS Agent v3.0." />
 <meta property="og:image" content="https://jarvis-os-agent.vercel.app/screenshots/ui/agent-panel-hero.png" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:site" content="@thekaifansari01" />
 <meta name="twitter:creator" content="@thekaifansari01" />
-<meta name="twitter:title" content="FAQ — JARVIS OS Agent" />
-<meta name="twitter:description" content="Everything you need to know about installing, securing, customizing, and running JARVIS OS Agent." />
+<meta name="twitter:title" content="FAQ — JARVIS OS Agent v3.0" />
+<meta name="twitter:description" content="Everything you need to know about installing, securing, customizing, and running JARVIS OS Agent v3.0." />
 <meta name="twitter:image" content="https://jarvis-os-agent.vercel.app/screenshots/ui/agent-panel-hero.png" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
 <script type="application/ld+json">
-{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://jarvis-os-agent.vercel.app/"},{"@type":"ListItem","position":2,"name":"FAQ","item":"https://jarvis-os-agent.vercel.app/faq"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is JARVIS completely free to use?","acceptedAnswer":{"@type":"Answer","text":"Yes, the core JARVIS software is 100% free and open-source under GPLv3. It can run entirely on local Ollama, LM Studio, or vLLM models for zero API cost."}},{"@type":"Question","name":"Can I run it completely offline?","acceptedAnswer":{"@type":"Answer","text":"Yes. Point PRIMARY_BASE_URL and FALLBACK_BASE_URL at a local OpenAI-compatible server like Ollama or LM Studio. Embeddings (BAAI/bge-small-en-v1.5) and wake-word detection already run locally."}},{"@type":"Question","name":"What hardware do I need to run JARVIS?","acceptedAnswer":{"@type":"Answer","text":"Verified on an Intel i5-3210M with 4 GB RAM and CPU-only local embeddings. No dedicated GPU is required when using cloud LLM endpoints."}},{"@type":"Question","name":"What is Live Mid-Execution Correction?","acceptedAnswer":{"@type":"Answer","text":"The AgenticBrain loop is interruptible. Inject a correction mid-task and JARVIS adapts its plan in-place while preserving completed steps without restarting."}},{"@type":"Question","name":"What is Mid-Task Agent Clarification (ask_user)?","acceptedAnswer":{"@type":"Answer","text":"When critical parameters are missing mid-task, AgenticBrain pauses loop timeouts, mutes background STT, and opens the Input Popup in Clarification Mode to pin your reply to Confirmed_Facts."}},{"@type":"Question","name":"What is the Contributor License Agreement (CLA)?","acceptedAnswer":{"@type":"Answer","text":"Submitting a Pull Request grants the maintainer rights to distribute the contribution under both GPLv3 and potential future commercial licenses."}},{"@type":"Question","name":"Does it work on macOS and Linux?","acceptedAnswer":{"@type":"Answer","text":"Currently Windows 10 and 11 only because desktop GUI automation, DPAPI storage, and native overlays depend on Windows APIs. Cross-platform agent loop support is on the roadmap."}},{"@type":"Question","name":"How does Android control work?","acceptedAnswer":{"@type":"Answer","text":"A token-authenticated LAN-only WebSocket bridge using Termux and Termux:API from F-Droid, paired via the Unified Portal at http://127.0.0.1:8000 with 15 structured actions, resumable multi-GB background transfers, OTP auto-clipboard, and UDP LAN auto-discovery."}},{"@type":"Question","name":"Will it accidentally delete my files?","acceptedAnswer":{"@type":"Answer","text":"file_operations does not expose file deletion, built-in terminal and Python safety guards block destructive OS and disk wipes, and all 5 outgoing communication actions require explicit ZMQ HITL confirmation with a 300-second timeout."}},{"@type":"Question","name":"Why are WhatsApp and Telegram separate systems?","acceptedAnswer":{"@type":"Answer","text":"WhatsApp uses the Baileys Node.js WebSocket bridge while Telegram uses MTProto via Telethon and Bot API for remote commands, both supervised by ServiceWatchdog."}},{"@type":"Question","name":"How does MCP integration work?","acceptedAnswer":{"@type":"Answer","text":"Add any of 18,000+ community MCP servers via jarvis mcp add or Data/mcp_servers.json. Servers hot-reload within 2 seconds and expose tools as mcp__server__tool."}},{"@type":"Question","name":"Is my data safe?","acceptedAnswer":{"@type":"Answer","text":"Gmail IMAP/SMTP App Passwords, Calendar tokens, and Telegram bot tokens are encrypted locally via Fernet AES inside Data/SessionCookies/, memory graphs and RAG vectors stay on disk, and there is zero telemetry. Local LLMs eliminate outbound model calls entirely."}},{"@type":"Question","name":"How long does installation take?","acceptedAnswer":{"@type":"Answer","text":"Typically 5 to 10 minutes on first run as the PowerShell installer configures Git, Python 3.11, Node.js, CPU PyTorch, and the local embedding model."}},{"@type":"Question","name":"How do I update JARVIS?","acceptedAnswer":{"@type":"Answer","text":"Run jarvis update or the update.ps1 PowerShell one-liner. Both automatically back up .env, memory graph, and MCP config to Desktop first and support rollback via jarvis update --rollback."}},{"@type":"Question","name":"How do I completely uninstall JARVIS?","acceptedAnswer":{"@type":"Answer","text":"Run jarvis uninstall or the uninstall.ps1 PowerShell one-liner to stop services, clean Windows registry and PATH entries, and delete install files after prompting to back up your config and memory."}},{"@type":"Question","name":"How do Proactive Alerts protect my privacy?","acceptedAnswer":{"@type":"Answer","text":"Calendar Reminders and device system alerts announce directly, while every incoming Gmail, WhatsApp, Telegram message, Android phone SMS, missed call, notification, OTP, or bank alert emits only a 1-line sender-and-channel teaser (TEASE_AND_ASK). Full payloads stay in a 20-minute RAM-only Pending Inbox Buffer until you confirm, then FastBrain reveals them in under 1 second without marking Gmail emails as read."}}]}]}
+{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://jarvis-os-agent.vercel.app/"},{"@type":"ListItem","position":2,"name":"FAQ","item":"https://jarvis-os-agent.vercel.app/faq"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is JARVIS completely free to use?","acceptedAnswer":{"@type":"Answer","text":"Yes, the core JARVIS software is 100% free and open-source under GPLv3 with no subscriptions, feature gates, or telemetry. Run it on free-tier OpenAI-compatible APIs or local Ollama, LM Studio, or vLLM models."}},{"@type":"Question","name":"Can I run JARVIS completely offline?","acceptedAnswer":{"@type":"Answer","text":"Yes. Point all six core LLM groups (PRIMARY_*, FALLBACK_*, FAST_BRAIN_*, ROUTER_*, LTM_EXTRACTION_*, PROACTIVE_*) to a local OpenAI-compatible server like Ollama or LM Studio and leave DEEPGRAM_API_KEY blank. Local BAAI/bge-small-en-v1.5 embeddings, Silero ONNX VAD, RapidOCR, and Azure/Vosk wake-word detection run on-device."}},{"@type":"Question","name":"What hardware do I need to run JARVIS?","acceptedAnswer":{"@type":"Answer","text":"Verified on an Intel i5-3210M with 4 GB RAM using CPU-only local embeddings, Silero ONNX VAD, RapidOCR, and cloud LLM endpoints. No dedicated GPU is required."}},{"@type":"Question","name":"What is Live Mid-Execution Correction?","acceptedAnswer":{"@type":"Answer","text":"The 200-step AgenticBrain loop is interruptible in-place. Inject feedback mid-task via voice, Ctrl+Shift+J, or Telegram and JARVIS adapts without restarting. Extra commands issued while FastBrain is busy queue into a FIFO Fast Chain (up to 8 steps)."}},{"@type":"Question","name":"What is Mid-Task Agent Clarification (ask_user)?","acceptedAnswer":{"@type":"Answer","text":"When critical parameters are missing mid-task, AgenticBrain pauses loop timeouts, hides background STT, and opens the warm InputPopup in cyan Clarification Mode to capture your answer and restore previous window focus without restarting."}},{"@type":"Question","name":"What is the Contributor License Agreement (CLA)?","acceptedAnswer":{"@type":"Answer","text":"Submitting a Pull Request grants the maintainer rights to distribute the contribution under both GPLv3 and potential future commercial licenses while the community release remains GPLv3."}},{"@type":"Question","name":"Does it work on macOS and Linux?","acceptedAnswer":{"@type":"Answer","text":"Currently Windows 10 and 11 (x64) only because native jarvis.exe compilation, Win32 single-instance wake, close-to-tray hooks, WM_POWERBROADCAST sleep recovery, UI Automation GUI grounding, and capture-excluded overlays rely on Windows APIs."}},{"@type":"Question","name":"How does Android control work?","acceptedAnswer":{"@type":"Answer","text":"A token-authenticated LAN-only WebSocket bridge using Termux and Termux:API from F-Droid, paired via the Unified Portal at http://127.0.0.1:8000 with 15 structured actions, resumable multi-GB background transfers, OTP auto-clipboard, and UDP LAN auto-discovery on port 8091."}},{"@type":"Question","name":"Will it accidentally delete my files?","acceptedAnswer":{"@type":"Answer","text":"file_operations does not expose file deletion, terminal and Python safety guards block destructive OS and disk wipes, high-stakes GUI clicks pause behind [SAFETY_BRAKE] (with instant Esc or mouse-move abort), and all 5 outgoing communication actions require explicit ZMQ HITL confirmation with a 300-second timeout."}},{"@type":"Question","name":"Why are WhatsApp and Telegram separate systems?","acceptedAnswer":{"@type":"Answer","text":"WhatsApp uses the Baileys Node.js WebSocket bridge on port 3000 while Telegram uses MTProto via Telethon plus a Bot API remote channel locked to your numeric Chat ID, both supervised by ServiceWatchdog and Windows sleep/wake recovery."}},{"@type":"Question","name":"How does MCP integration work?","acceptedAnswer":{"@type":"Answer","text":"MCPManager auto-creates Data/mcp_servers.json and connects stdio, HTTP, and SSE servers via jarvis mcp add with activity-aware startup timeouts up to 300s, 2-second live hot-reload, and sleep/wake recovery, exposing tools as mcp__server__tool."}},{"@type":"Question","name":"Is my data safe?","acceptedAnswer":{"@type":"Answer","text":"JARVIS has zero telemetry. Gmail IMAP/SMTP App Passwords, Calendar tokens, and Telegram bot tokens are encrypted locally via Fernet AES inside Data/SessionCookies/ using secret.key, while memories.jsonl, chat history, and RAG vectors stay on your disk."}},{"@type":"Question","name":"How long does installation take?","acceptedAnswer":{"@type":"Answer","text":"Typically 5 to 10 minutes on first run as install.ps1 sets up Git, VC++ x64, Python 3.11, portable admin-free Node.js, .venv with CPU PyTorch, the Baileys bridge, native Data\\bin\\jarvis.exe, Start Menu Jarvis.lnk, and optional tray auto-start. Verify anytime with jarvis doctor."}},{"@type":"Question","name":"How do I update JARVIS?","acceptedAnswer":{"@type":"Answer","text":"Run jarvis update or update.ps1. It automatically backs up .env, memories, indexer data, MCP config, and SessionCookies to %LOCALAPPDATA%\\Jarvis\\Backups\\Update_<timestamp>\\ (retaining the latest 5), merges new keys from .env.example, skips unchanged dependencies via SHA-256 hashes, and supports jarvis update --rollback."}},{"@type":"Question","name":"How do I completely uninstall JARVIS?","acceptedAnswer":{"@type":"Answer","text":"Run jarvis uninstall or uninstall.ps1 to stop active processes, optionally back up .env, memory, indexer data, MCP config, and SessionCookies to Desktop, and remove Data\\bin\\jarvis.exe, Run\\Jarvis auto-start, Jarvis.lnk, registry keys, PATH entries, and %LOCALAPPDATA%\\Jarvis."}},{"@type":"Question","name":"How do Proactive Alerts protect my privacy?","acceptedAnswer":{"@type":"Answer","text":"Calendar Reminders and device system alerts announce directly, while incoming Gmail, WhatsApp, Telegram messages, Android SMS, missed calls, notifications, OTPs, and bank alerts emit only a 1-line sender-and-channel teaser (TEASE_AND_ASK). Full payloads stay in a 20-minute RAM-only Pending Inbox Buffer until you ask FastBrain to reveal them via FastHudPill and Flux/Edge TTS."}},{"@type":"Question","name":"What are Screen Canvas and Live Vision Co-Pilot?","acceptedAnswer":{"@type":"Answer","text":"Screen Canvas is a 60fps click-through PyQt5 overlay driven by FastBrain (screen_draw) and AgenticBrain (screen_canvas) for auto-layout diagrams, live timers, checklists, scoreboards, code/diff cards, transparent PNG charts, SVG 1.2 Tiny graphics, and window-bound UI tutorials. Live Vision Co-Pilot (90s TTL) uses VisionFrameBuffer locked strictly to your configured FAST_BRAIN_MODEL for screen Q&A."}},{"@type":"Question","name":"How do the v3.0 voice stack, Ctrl+Shift+Space, jarvis doctor, and Close-to-Tray work?","acceptedAnswer":{"@type":"Answer","text":"A single DEEPGRAM_API_KEY powers both Deepgram Nova-3 streaming STT (with Silero ONNX VAD and HinglishNormalizer) and 48kHz Flux TTS (with barge-in and automatic Edge-TTS fallback). Press Ctrl+Shift+Space for instant voice without wake word, run jarvis doctor for a full local health report, and use Tray -> Exit Jarvis or Ctrl+C to shut down since clicking the console X button hides JARVIS to the system tray."}}]}]}
 </script>
 <style>
 :root {
@@ -339,7 +339,7 @@ h3 { font-size: clamp(1.08rem, 1.5vw, 1.24rem); letter-spacing: -0.02em; }
     <a href="/" class="brand">
       <span class="brand-mark"><span data-jarvis-logo data-jarvis-group="global" data-jarvis-init="idle" style="width:26px;height:26px;display:block;"></span></span>
       <span>JARVIS</span>
-      <span class="brand-ver">v2.0 · GPLv3</span>
+      <span class="brand-ver">v3.0 · GPLv3</span>
     </a>
 
     <div class="nav-links" id="navLinks">
@@ -391,10 +391,10 @@ h3 { font-size: clamp(1.08rem, 1.5vw, 1.24rem); letter-spacing: -0.02em; }
     </div>
 
     <div class="hero-right hero-stagger" style="--delay:160ms">
-      <p>Direct answers covering setup, offline LLMs, security boundaries, MCP servers, updates, and clean uninstallation.</p>
+      <p>Direct answers covering v3.0 setup, offline LLMs, Deepgram Nova-3 + Flux voice, Screen Canvas, Live Vision, security boundaries, MCP servers, updates, and clean uninstallation.</p>
       <div class="search-bar" id="searchBar">
         <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg>
-        <input type="text" class="search-input" id="searchInput" placeholder="Search questions, CLI flags, MCP, privacy..." autocomplete="off" aria-label="Search FAQ" />
+        <input type="text" class="search-input" id="searchInput" placeholder="Search questions, CLI flags, Screen Canvas, voice, MCP..." autocomplete="off" aria-label="Search FAQ" />
         <kbd class="search-kbd">/</kbd>
         <button type="button" class="search-clear" id="searchClear" aria-label="Clear search">
           <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
@@ -407,14 +407,14 @@ h3 { font-size: clamp(1.08rem, 1.5vw, 1.24rem); letter-spacing: -0.02em; }
 <section class="band">
   <div class="filter-bar reveal">
     <div class="cat-tabs" role="tablist" aria-label="Filter questions by category">
-      <button type="button" class="cat-btn active" role="tab" aria-selected="true" data-cat="all">All <span class="cat-count" data-count="all">16</span></button>
-      <button type="button" class="cat-btn" role="tab" aria-selected="false" data-cat="setup">Setup <span class="cat-count" data-count="setup">5</span></button>
-      <button type="button" class="cat-btn" role="tab" aria-selected="false" data-cat="features">Features <span class="cat-count" data-count="features">5</span></button>
+      <button type="button" class="cat-btn active" role="tab" aria-selected="true" data-cat="all">All <span class="cat-count" data-count="all">18</span></button>
+      <button type="button" class="cat-btn" role="tab" aria-selected="false" data-cat="setup">Setup <span class="cat-count" data-count="setup">6</span></button>
+      <button type="button" class="cat-btn" role="tab" aria-selected="false" data-cat="features">Features <span class="cat-count" data-count="features">6</span></button>
       <button type="button" class="cat-btn" role="tab" aria-selected="false" data-cat="privacy">Privacy <span class="cat-count" data-count="privacy">4</span></button>
       <button type="button" class="cat-btn" role="tab" aria-selected="false" data-cat="hardware">Hardware <span class="cat-count" data-count="hardware">1</span></button>
       <button type="button" class="cat-btn" role="tab" aria-selected="false" data-cat="contributing">Contributing <span class="cat-count" data-count="contributing">1</span></button>
     </div>
-    <span class="match-meta" id="matchMeta">Showing 16 of 16 questions</span>
+    <span class="match-meta" id="matchMeta">Showing 18 of 18 questions</span>
   </div>
 
   <div class="faq-shell reveal" id="faqShell">
@@ -433,14 +433,14 @@ h3 { font-size: clamp(1.08rem, 1.5vw, 1.24rem); letter-spacing: -0.02em; }
       </div>
     </details>
 
-    <details class="faq-item" id="offline" data-cat="privacy" data-search="offline local private no cloud airgap ollama lm studio vllm">
+    <details class="faq-item" id="offline" data-cat="privacy" data-search="offline local private no cloud airgap ollama lm studio vllm deepgram">
       <summary>
         <span class="faq-summary-l"><span class="faq-idx">02</span><span class="faq-q-text">Can I run JARVIS completely offline?</span></span>
         <span class="faq-summary-r"><span class="faq-cat-tag">Privacy</span><span class="faq-plus">+</span></span>
       </summary>
       <div class="faq-body">
-        <p>Yes. Point <code class="inline-code">PRIMARY_BASE_URL</code> and <code class="inline-code">FALLBACK_BASE_URL</code> in <code class="inline-code">.env</code> to a local OpenAI-compatible server such as Ollama (<code class="inline-code">http://localhost:11434/v1</code>), LM Studio (<code class="inline-code">http://localhost:1234/v1</code>), or vLLM.</p>
-        <p>The local embedding model (<code class="inline-code">BAAI/bge-small-en-v1.5</code>), RapidOCR, and both wake-word engines (Azure Custom Keyword table and Vosk) already execute on-device with zero cloud round-trips.</p>
+        <p>Yes. Point all six core OpenAI-compatible LLM groups (<code class="inline-code">PRIMARY_*</code>, <code class="inline-code">FALLBACK_*</code>, <code class="inline-code">FAST_BRAIN_*</code>, <code class="inline-code">ROUTER_*</code>, <code class="inline-code">LTM_EXTRACTION_*</code>, and <code class="inline-code">PROACTIVE_*</code>) to a local server such as Ollama (<code class="inline-code">http://localhost:11434/v1</code>), LM Studio (<code class="inline-code">http://localhost:1234/v1</code>), or vLLM, and leave <code class="inline-code">DEEPGRAM_API_KEY</code> blank.</p>
+        <p>Local <code class="inline-code">BAAI/bge-small-en-v1.5</code> CPU embeddings, Silero ONNX VAD, RapidOCR, and both wake-word engines (Azure Custom Keyword <code class="inline-code">.table</code> and Vosk) already execute on-device with zero cloud round-trips.</p>
         <div class="faq-foot">
           <a href="/documentation/environment#env-local-llm" class="faq-doc-link">Local LLM setup →</a>
           <button type="button" class="permalink-btn" data-hash="offline"><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>Copy link</button>
@@ -454,8 +454,8 @@ h3 { font-size: clamp(1.08rem, 1.5vw, 1.24rem); letter-spacing: -0.02em; }
         <span class="faq-summary-r"><span class="faq-cat-tag">Hardware</span><span class="faq-plus">+</span></span>
       </summary>
       <div class="faq-body">
-        <p>JARVIS is verified on an <strong>Intel i5-3210M with 4 GB RAM</strong> using CPU-only embeddings and cloud LLM endpoints. No dedicated GPU is required.</p>
-        <p>If your machine runs Windows 10/11 and a modern browser, it can run JARVIS. Additional RAM improves cold boot times, local embedding indexing speed, and local LLM throughput if you choose Ollama or LM Studio.</p>
+        <p>Baseline development is verified on an <strong>Intel i5-3210M with 4 GB RAM</strong> using CPU-only PyTorch, local embeddings, Silero ONNX VAD, RapidOCR, and cloud LLM endpoints. No dedicated GPU is required.</p>
+        <p>If your machine runs Windows 10/11 and a modern browser, it can run JARVIS. Additional RAM improves cold boot times, RAG indexing speed, and local LLM throughput if you run Ollama or LM Studio.</p>
         <div class="faq-foot">
           <a href="/documentation/limitations" class="faq-doc-link">Hardware tradeoffs →</a>
           <button type="button" class="permalink-btn" data-hash="hardware"><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>Copy link</button>
@@ -463,14 +463,14 @@ h3 { font-size: clamp(1.08rem, 1.5vw, 1.24rem); letter-spacing: -0.02em; }
       </div>
     </details>
 
-    <details class="faq-item" id="live-correction" data-cat="features" data-search="live correction interrupt mid-execution adaptive re-plan agenticbrain">
+    <details class="faq-item" id="live-correction" data-cat="features" data-search="live correction interrupt mid-execution adaptive re-plan agenticbrain fast chain">
       <summary>
         <span class="faq-summary-l"><span class="faq-idx">04</span><span class="faq-q-text">What is Live Mid-Execution Correction?</span></span>
         <span class="faq-summary-r"><span class="faq-cat-tag">Features</span><span class="faq-plus">+</span></span>
       </summary>
       <div class="faq-body">
-        <p>The AgenticBrain execution loop is <strong>interruptible in-place</strong>. If you change requirements mid-task — for example, switching delivery from WhatsApp to Email or adding a new feature mid-build — JARVIS absorbs the override and mutates its active plan while preserving completed work.</p>
-        <p>No full restart and no lost scaffolds. Live correction applies to <strong>AgenticBrain</strong> runs; FastBrain is stateless for sub-2s replies.</p>
+        <p>The <strong>200-step AgenticBrain</strong> loop is interruptible in-place. If you change requirements mid-task via voice, <code class="inline-code">Ctrl+Shift+J</code>, or Telegram — for example, switching delivery from WhatsApp to Email or adding a new feature mid-build — JARVIS absorbs the live feedback and adapts its active plan while preserving completed work.</p>
+        <p>When <strong>FastBrain</strong> is busy instead, extra commands enter a FIFO <strong>Fast Chain queue</strong> (up to 8 steps) and merge cleanly into the final reply.</p>
         <div class="faq-foot">
           <a href="/documentation/architecture" class="faq-doc-link">Dual-brain architecture →</a>
           <button type="button" class="permalink-btn" data-hash="live-correction"><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>Copy link</button>
@@ -484,8 +484,8 @@ h3 { font-size: clamp(1.08rem, 1.5vw, 1.24rem); letter-spacing: -0.02em; }
         <span class="faq-summary-r"><span class="faq-cat-tag">Features</span><span class="faq-plus">+</span></span>
       </summary>
       <div class="faq-body">
-        <p>When AgenticBrain encounters a missing critical parameter mid-mission — such as an unknown recipient, target environment, or file path — it calls <code class="inline-code">ask_user</code> instead of guessing.</p>
-        <p>The Input Popup opens in cyan <strong>Clarification Mode</strong>, pauses the loop timeout clock, mutes background STT, pins your reply into <code class="inline-code">&lt;Confirmed_Facts&gt;</code>, and resumes directly from the same step without restarting.</p>
+        <p>When AgenticBrain encounters a missing critical parameter mid-mission — such as an unknown phone number, target environment, or file path — it calls <code class="inline-code">ask_user</code> instead of guessing.</p>
+        <p>The warm <code class="inline-code">InputPopup</code> opens in cyan <strong>Clarification Mode</strong> (&lt;30ms launch), pauses the loop timeout clock, closes any active STT follow-up window, pins your reply into the run context, restores previous window focus, and resumes from the same step without restarting.</p>
         <div class="faq-foot">
           <a href="/documentation/input-popup#input-popup-clarification" class="faq-doc-link">Clarification Mode docs →</a>
           <button type="button" class="permalink-btn" data-hash="ask-user"><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>Copy link</button>
@@ -514,8 +514,8 @@ h3 { font-size: clamp(1.08rem, 1.5vw, 1.24rem); letter-spacing: -0.02em; }
         <span class="faq-summary-r"><span class="faq-cat-tag">Setup</span><span class="faq-plus">+</span></span>
       </summary>
       <div class="faq-body">
-        <p>Currently JARVIS is <strong>Windows 10 and Windows 11 only</strong>. Desktop GUI automation, console signal handlers, DPAPI token protection, and native overlays depend on Windows APIs (<code class="inline-code">pywin32</code>, <code class="inline-code">comtypes</code>, Windows Registry).</p>
-        <p>Partial cross-platform support (agent loop without Windows GUI automation) is on the roadmap, and community ports are welcome via GitHub.</p>
+        <p>Currently JARVIS is <strong>Windows 10 and Windows 11 (x64) only</strong>. Native <code class="inline-code">jarvis.exe</code> compilation via .NET <code class="inline-code">csc.exe</code>, Win32 Named Mutex single-instance wake, close-to-tray hooks (<code class="inline-code">WH_MOUSE_LL</code>), <code class="inline-code">WM_POWERBROADCAST</code> sleep/wake recovery, UI Automation GUI grounding, and DWM capture-excluded overlays depend directly on Windows APIs.</p>
+        <p>Cross-platform agent loop support beyond Windows is planned for future releases.</p>
         <div class="faq-foot">
           <a href="/documentation/limitations#limitations-platform" class="faq-doc-link">Platform support matrix →</a>
           <button type="button" class="permalink-btn" data-hash="platforms"><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>Copy link</button>
@@ -530,7 +530,7 @@ h3 { font-size: clamp(1.08rem, 1.5vw, 1.24rem); letter-spacing: -0.02em; }
       </summary>
       <div class="faq-body">
         <p>Android control runs over a <strong>token-authenticated, LAN-only WebSocket bridge</strong> (<code class="inline-code">X-Jarvis-Token</code>) with UDP <code class="inline-code">:8091</code> auto-discovery — no SSH, no USB cable, and no cloud relay.</p>
-        <p>Install Termux and Termux:API from F-Droid, open the <strong>Unified Portal</strong> at <code class="inline-code">http://127.0.0.1:8000</code>, switch to the <strong>Mobile Bridge</strong> tab, and scan the QR code. Once paired, JARVIS exposes <strong>15 structured actions</strong> (contacts, HITL-guarded SMS &amp; calls, notifications, wallpaper, open-on-phone, loud find-phone, location, audio recording, dialogs), resumable multi-GB background file transfers, Android Share Sheet uploads, two-way clipboard sync, and context-aware OTP auto-clipboard.</p>
+        <p>Install Termux and Termux:API from F-Droid, open the <strong>Unified Portal</strong> at <code class="inline-code">http://127.0.0.1:8000</code>, switch to the <strong>Mobile Bridge</strong> tab, and scan the QR code. Once paired, JARVIS exposes <strong>15 structured actions</strong> (contacts, HITL-guarded SMS &amp; calls, notifications, wallpaper, open-on-phone, loud find-phone, location, audio recording, dialogs), resumable multi-GB background transfers, Android Share Sheet uploads, two-way clipboard sync, and context-aware OTP auto-clipboard.</p>
         <div class="faq-foot">
           <a href="/documentation/android" class="faq-doc-link">Android Bridge guide →</a>
           <button type="button" class="permalink-btn" data-hash="android"><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>Copy link</button>
@@ -538,13 +538,13 @@ h3 { font-size: clamp(1.08rem, 1.5vw, 1.24rem); letter-spacing: -0.02em; }
       </div>
     </details>
 
-    <details class="faq-item" id="file-safety" data-cat="privacy" data-search="safety files delete rm destructive guardrails hitl security">
+    <details class="faq-item" id="file-safety" data-cat="privacy" data-search="safety files delete rm destructive guardrails hitl security safety brake gui abort">
       <summary>
         <span class="faq-summary-l"><span class="faq-idx">09</span><span class="faq-q-text">Will it accidentally delete my files?</span></span>
         <span class="faq-summary-r"><span class="faq-cat-tag">Privacy</span><span class="faq-plus">+</span></span>
       </summary>
       <div class="faq-body">
-        <p><code class="inline-code">file_operations</code> intentionally exposes only <code class="inline-code">repo_map</code>, <code class="inline-code">view</code>, <code class="inline-code">replace_block</code>, and <code class="inline-code">create</code> — no file deletion action is exposed. <code class="inline-code">execute_terminal_command</code> and <code class="inline-code">run_python_code</code> enforce built-in destructive-command and unsafe-Python auto-blockers (blocking disk tools, system directories, and home-folder wipes), while all 5 outgoing communication actions (Email, WhatsApp, Telegram, Phone SMS, and Phone Calls) pause behind <strong>Human-in-the-Loop (HITL)</strong> confirmation cards in the Agent Panel with a 300-second timeout.</p>
+        <p><code class="inline-code">file_operations</code> intentionally exposes only <code class="inline-code">repo_map</code>, <code class="inline-code">view</code>, <code class="inline-code">replace_block</code>, and <code class="inline-code">create</code> — no file deletion action is exposed. <code class="inline-code">execute_terminal_command</code> and <code class="inline-code">run_python_code</code> enforce built-in destructive-command and unsafe-Python auto-blockers, risky GUI clicks (Delete, Uninstall, Format, Send, Payment, Logout) pause behind <code class="inline-code">[SAFETY_BRAKE]</code> + <code class="inline-code">ask_user</code> (with instant <code class="inline-code">Esc</code> or mouse-move abort), and all 5 outgoing communication actions pause behind <strong>ZMQ HITL</strong> confirmation cards with a 300-second timeout.</p>
         <p>Because JARVIS executes under your Windows user account rather than a container sandbox, review terminal and Python execution rules carefully on machines storing sensitive credentials.</p>
         <div class="faq-foot">
           <a href="/documentation/agent-panel#agent-panel-hitl" class="faq-doc-link">HITL safety gates →</a>
@@ -553,14 +553,14 @@ h3 { font-size: clamp(1.08rem, 1.5vw, 1.24rem); letter-spacing: -0.02em; }
       </div>
     </details>
 
-    <details class="faq-item" id="messengers" data-cat="features" data-search="whatsapp telegram baileys telethon messenger watchdog">
+    <details class="faq-item" id="messengers" data-cat="features" data-search="whatsapp telegram baileys telethon messenger watchdog chat id">
       <summary>
         <span class="faq-summary-l"><span class="faq-idx">10</span><span class="faq-q-text">Why are WhatsApp and Telegram separate systems?</span></span>
         <span class="faq-summary-r"><span class="faq-cat-tag">Features</span><span class="faq-plus">+</span></span>
       </summary>
       <div class="faq-body">
-        <p>WhatsApp connects through a <strong>Baileys Node.js WebSocket server</strong> (<code class="inline-code">:3000</code>) authenticated via a one-time QR scan, while Telegram uses native <strong>MTProto via Telethon</strong> plus an optional Bot API remote channel for silent off-desk PC control.</p>
-        <p>Both run as isolated background services supervised by <code class="inline-code">ServiceWatchdog</code>, which auto-recovers crashes and skips unauthenticated services cleanly.</p>
+        <p>WhatsApp connects through a <strong>Baileys Node.js WebSocket server</strong> (<code class="inline-code">:3000</code>) authenticated via a one-time QR scan, while Telegram uses native <strong>MTProto via Telethon</strong> plus an optional Bot API remote channel locked to your mandatory numeric <code class="inline-code">allowed_chat_id</code> for off-desk PC control (including <code class="inline-code">/silent</code> mode).</p>
+        <p>Both run as isolated background services supervised by <code class="inline-code">ServiceWatchdog</code> and automatically reconnected by Windows sleep/wake recovery.</p>
         <div class="faq-foot">
           <a href="/documentation/telegram" class="faq-doc-link">Telegram Bot docs →</a>
           <button type="button" class="permalink-btn" data-hash="messengers"><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>Copy link</button>
@@ -568,14 +568,14 @@ h3 { font-size: clamp(1.08rem, 1.5vw, 1.24rem); letter-spacing: -0.02em; }
       </div>
     </details>
 
-    <details class="faq-item" id="mcp" data-cat="features" data-search="mcp extension protocol tools plugin community hot-reload">
+    <details class="faq-item" id="mcp" data-cat="features" data-search="mcp extension protocol tools plugin community hot-reload timeout">
       <summary>
         <span class="faq-summary-l"><span class="faq-idx">11</span><span class="faq-q-text">How does MCP integration work?</span></span>
         <span class="faq-summary-r"><span class="faq-cat-tag">Features</span><span class="faq-plus">+</span></span>
       </summary>
       <div class="faq-body">
-        <p>Model Context Protocol connects JARVIS to <strong>18,000+ community tool servers</strong> (GitHub, Brave Search, SQLite, Postgres, Notion, Slack, Docker) via <code class="inline-code">jarvis mcp add &lt;name&gt; npx &lt;package&gt;</code> or <code class="inline-code">Data/mcp_servers.json</code>.</p>
-        <p><code class="inline-code">MCPWatcher</code> hot-reloads additions, edits, and removals within ~2 seconds with zero restarts, resolving Windows <code class="inline-code">npx</code> shims natively and exposing tools as <code class="inline-code">mcp__&lt;server&gt;__&lt;tool&gt;</code>.</p>
+        <p><code class="inline-code">MCPManager</code> automatically creates <code class="inline-code">Data/mcp_servers.json</code> and connects <code class="inline-code">stdio</code>, streamable HTTP, and SSE servers via <code class="inline-code">jarvis mcp add</code> (supporting <code class="inline-code">-e</code>, <code class="inline-code">-H</code>, <code class="inline-code">--cwd</code>, and <code class="inline-code">--timeout</code> / <code class="inline-code">--call-timeout</code> / <code class="inline-code">--max-timeout</code>).</p>
+        <p><code class="inline-code">MCPWatcher</code> hot-reloads additions, edits, and removals within ~2 seconds with zero restarts, uses activity-aware startup timeouts (up to 300s for first-run <code class="inline-code">npx</code>/<code class="inline-code">uvx</code> downloads), reconnects after Windows sleep/wake, and exposes tools as <code class="inline-code">mcp__&lt;server&gt;__&lt;tool&gt;</code>.</p>
         <div class="faq-foot">
           <a href="/documentation/mcp" class="faq-doc-link">MCP integration guide →</a>
           <button type="button" class="permalink-btn" data-hash="mcp"><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>Copy link</button>
@@ -583,14 +583,14 @@ h3 { font-size: clamp(1.08rem, 1.5vw, 1.24rem); letter-spacing: -0.02em; }
       </div>
     </details>
 
-    <details class="faq-item" id="privacy" data-cat="privacy" data-search="data privacy security local storage telemetry tracking dpapi aes">
+    <details class="faq-item" id="privacy" data-cat="privacy" data-search="data privacy security local storage telemetry tracking fernet aes memories.jsonl">
       <summary>
         <span class="faq-summary-l"><span class="faq-idx">12</span><span class="faq-q-text">Is my data safe?</span></span>
         <span class="faq-summary-r"><span class="faq-cat-tag">Privacy</span><span class="faq-plus">+</span></span>
       </summary>
       <div class="faq-body">
-        <p>JARVIS collects <strong>zero telemetry and zero analytics</strong>. Your NetworkX memory graph, rolling history, and ChromaDB vectors remain on local disk, and Gmail IMAP/SMTP App Passwords, Calendar tokens, and Telegram bot tokens (<code class="inline-code">Data/SessionCookies/*.enc</code>) are encrypted locally via <strong>Fernet AES</strong> (<code class="inline-code">secret.key</code>).</p>
-        <p>Only prompts sent to configured cloud LLM, STT, TTS, or web-search APIs leave your machine — and switching to local models eliminates cloud LLM calls completely. See the full <a href="/privacy">Privacy Policy</a> for the exact data boundary breakdown.</p>
+        <p>JARVIS collects <strong>zero telemetry and zero analytics</strong>. Your unified Mem0-style atomic memory store (<code class="inline-code">memories.jsonl</code>), rolling history, and ChromaDB vectors stay on local disk, and Gmail IMAP/SMTP App Passwords, Calendar tokens, and Telegram bot tokens (<code class="inline-code">Data/SessionCookies/*.enc</code>) are encrypted locally via <strong>Fernet AES</strong> (<code class="inline-code">secret.key</code>).</p>
+        <p>Only prompts or audio sent to configured cloud LLM, Tavily search, or Deepgram voice APIs leave your machine — and switching all six LLM groups to local models while leaving <code class="inline-code">DEEPGRAM_API_KEY</code> blank keeps processing local. See the full <a href="/privacy">Privacy Policy</a> for exact boundaries.</p>
         <div class="faq-foot">
           <a href="/privacy" class="faq-doc-link">Read Privacy Policy →</a>
           <button type="button" class="permalink-btn" data-hash="privacy"><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>Copy link</button>
@@ -598,13 +598,14 @@ h3 { font-size: clamp(1.08rem, 1.5vw, 1.24rem); letter-spacing: -0.02em; }
       </div>
     </details>
 
-    <details class="faq-item" id="install-time" data-cat="setup" data-search="install setup quick start clone pip npm winget time">
+    <details class="faq-item" id="install-time" data-cat="setup" data-search="install setup quick start clone pip npm winget time jarvis.exe doctor">
       <summary>
         <span class="faq-summary-l"><span class="faq-idx">13</span><span class="faq-q-text">How long does installation take?</span></span>
         <span class="faq-summary-r"><span class="faq-cat-tag">Setup</span><span class="faq-plus">+</span></span>
       </summary>
       <div class="faq-body">
-        <p>First-time setup takes roughly <strong>5–10 minutes</strong> depending on internet speed. The 1-click PowerShell installer auto-installs missing Git, Python 3.11, and Node.js runtimes via winget, sets up the virtual environment with CPU-optimized PyTorch, downloads the ~130 MB local embedding model, installs the Baileys bridge, and registers the global <code class="inline-code">jarvis</code> CLI.</p>
+        <p>First-time setup takes roughly <strong>5–10 minutes</strong> depending on internet speed. <code class="inline-code">install.ps1</code> checks or installs Git, Visual C++ Redistributable (x64), 64-bit Python 3.11, and portable admin-free Node.js, creates <code class="inline-code">.venv</code> with CPU-optimized PyTorch (including <code class="inline-code">mcp</code>), sets up the Baileys bridge, configures <code class="inline-code">.env</code> interactively, compiles the native <code class="inline-code">Data\bin\jarvis.exe</code> launcher, creates the Start Menu <code class="inline-code">Jarvis.lnk</code> shortcut, and optionally enables silent tray auto-start.</p>
+        <p>Open a new terminal and run <code class="inline-code">jarvis doctor</code> to verify every dependency, port, and audio device in one table.</p>
         <div class="faq-foot">
           <a href="/documentation/quick-start" class="faq-doc-link">Quick Start guide →</a>
           <button type="button" class="permalink-btn" data-hash="install-time"><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>Copy link</button>
@@ -612,13 +613,13 @@ h3 { font-size: clamp(1.08rem, 1.5vw, 1.24rem); letter-spacing: -0.02em; }
       </div>
     </details>
 
-    <details class="faq-item" id="update" data-cat="setup" data-search="update upgrade rollback channel stable edge pinned version update.ps1">
+    <details class="faq-item" id="update" data-cat="setup" data-search="update upgrade rollback channel stable edge pinned version update.ps1 backup">
       <summary>
         <span class="faq-summary-l"><span class="faq-idx">14</span><span class="faq-q-text">How do I update JARVIS?</span></span>
         <span class="faq-summary-r"><span class="faq-cat-tag">Setup</span><span class="faq-plus">+</span></span>
       </summary>
       <div class="faq-body">
-        <p>Stop JARVIS, then run <code class="inline-code">jarvis update</code> from PowerShell (or run the <code class="inline-code">update.ps1</code> one-liner). Before modifying any files, the updater automatically backs up <code class="inline-code">.env</code>, <code class="inline-code">Data/jarvis_memory/</code>, indexer settings, and <code class="inline-code">mcp_servers.json</code> to your Desktop.</p>
+        <p>Run <code class="inline-code">jarvis update</code> from PowerShell (or run the <code class="inline-code">update.ps1</code> one-liner). Before modifying code, the updater automatically saves a backup to <code class="inline-code">%LOCALAPPDATA%\Jarvis\Backups\Update_&lt;timestamp&gt;\</code> (retaining the latest 5), stops active JARVIS processes, merges new keys from <code class="inline-code">.env.example</code> without overwriting values, skips unchanged Python/Node dependencies via SHA-256 hashes, refreshes <code class="inline-code">Data\bin\jarvis.exe</code> if stale, and auto-rolls back if health checks fail.</p>
         <div class="code-box">
           <div class="code-top">
             <span>CLI Update Commands</span>
@@ -642,7 +643,7 @@ jarvis update --channel stable</code></pre>
         <span class="faq-summary-r"><span class="faq-cat-tag">Setup</span><span class="faq-plus">+</span></span>
       </summary>
       <div class="faq-body">
-        <p>Run <code class="inline-code">jarvis uninstall</code> or paste the PowerShell uninstaller below. Before deleting files, it prompts (default <strong>Yes</strong>) to back up your <code class="inline-code">.env</code>, memory graph, indexer settings, and <code class="inline-code">mcp_servers.json</code> to <code class="inline-code">Desktop\Jarvis_Backup_yyyyMMdd_HHmmss\</code>.</p>
+        <p>Run <code class="inline-code">jarvis uninstall</code> or paste the PowerShell uninstaller below. Before deleting files, it prompts (default <strong>Yes</strong>) to back up your <code class="inline-code">.env</code>, <code class="inline-code">Data\jarvis_memory</code>, <code class="inline-code">Data\jarvis_indexer</code>, <code class="inline-code">Data\mcp_servers.json</code>, and <code class="inline-code">Data\SessionCookies</code> to <code class="inline-code">Desktop\Jarvis_Backup_yyyyMMdd_HHmmss\</code> (keep this backup private).</p>
         <div class="code-box">
           <div class="code-top">
             <span>PowerShell · 1-Click Uninstaller</span>
@@ -651,9 +652,9 @@ jarvis update --channel stable</code></pre>
           <pre class="code-pre"><code>Set-ExecutionPolicy Bypass -Scope Process -Force; [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; &amp; ([scriptblock]::Create((Invoke-RestMethod -Uri 'https://github.com/thekaifansari01/Jarvis-OS-Agent/releases/latest/download/uninstall.ps1')))</code></pre>
         </div>
         <ul class="faq-bullets">
-          <li>Stops all running JARVIS Python/Node processes and removes <code class="inline-code">jarvis.lock</code></li>
-          <li>Cleans Windows Registry keys, User PATH entries, and global CLI shims</li>
-          <li>Deletes <code class="inline-code">%USERPROFILE%\Jarvis-OS-Agent</code> and optionally removes HuggingFace cache (~130 MB) and <code class="inline-code">Documents\Jarvis</code></li>
+          <li>Stops running JARVIS processes and removes <code class="inline-code">.jarvis.lock</code> / <code class="inline-code">.jarvis_update.lock</code></li>
+          <li>Cleans <code class="inline-code">Data\bin\jarvis.exe</code>, CLI shims, <code class="inline-code">Run\Jarvis</code> auto-start, <code class="inline-code">Jarvis.lnk</code> Start Menu shortcut, registry keys, and User PATH</li>
+          <li>Deletes the install folder and <code class="inline-code">%LOCALAPPDATA%\Jarvis</code>, plus optional prompts for <code class="inline-code">Documents\Jarvis</code> and HuggingFace cache (~130 MB)</li>
         </ul>
         <div class="faq-foot">
           <a href="/documentation/uninstall" class="faq-doc-link">Uninstall walkthrough →</a>
@@ -662,17 +663,47 @@ jarvis update --channel stable</code></pre>
       </div>
     </details>
 
-    <details class="faq-item" id="proactive-privacy" data-cat="privacy" data-search="proactive alerts teaser otp bank email whatsapp telegram calendar reminder privacy fastbrain reveal">
+    <details class="faq-item" id="proactive-privacy" data-cat="privacy" data-search="proactive alerts teaser otp bank email whatsapp telegram calendar reminder privacy fastbrain reveal fasthudpill">
       <summary>
         <span class="faq-summary-l"><span class="faq-idx">16</span><span class="faq-q-text">How do Proactive Alerts protect my privacy?</span></span>
         <span class="faq-summary-r"><span class="faq-cat-tag">Privacy</span><span class="faq-plus">+</span></span>
       </summary>
       <div class="faq-body">
         <p>JARVIS enforces a strict <strong>privacy-first proactive model</strong> across 5 real-time listeners (Gmail, WhatsApp, Telegram, Google Calendar, and paired Android phone). Only Calendar Reminders (<code class="inline-code">ANNOUNCE_FULL</code>) and device system alerts (<code class="inline-code">SYSTEM_ALERT</code> — low/full battery, background transfer status) announce directly. Every incoming email, WhatsApp, Telegram message, phone SMS, missed call, phone notification, OTP, or bank alert emits only a 1-line sender-and-channel teaser (<code class="inline-code">TEASE_AND_ASK</code>) — never reading private bodies, verification codes, or amounts aloud over speakers.</p>
-        <p>Full payloads stay inside a <strong>20-minute RAM-only Pending Inbox Buffer</strong> (never written to disk, and Gmail emails are never auto-marked as read). Say <em>"haan batao"</em> for an instant sub-second tool-free FastBrain reveal, say <em>"rehne de"</em> to dismiss silently, or command <em>"reply kar de"</em> to hand off directly to AgenticBrain with ZMQ HITL protection.</p>
+        <p>Full payloads stay inside a <strong>20-minute RAM-only Pending Inbox Buffer</strong> (never written to disk, and Gmail emails are never auto-marked as read). Say <em>"haan batao"</em> for an instant tool-free FastBrain reveal via <code class="inline-code">FastHudPill</code> and Flux/Edge TTS, say <em>"rehne de"</em> to dismiss silently, or command <em>"reply kar de"</em> to hand off to AgenticBrain with ZMQ HITL protection.</p>
         <div class="faq-foot">
           <a href="/documentation/proactive" class="faq-doc-link">Proactive Engine docs →</a>
           <button type="button" class="permalink-btn" data-hash="proactive-privacy"><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>Copy link</button>
+        </div>
+      </div>
+    </details>
+
+    <details class="faq-item" id="screen-canvas-vision" data-cat="features" data-search="screen canvas live vision co-pilot overlay diagram timer widget svg 1.2 tiny fast_brain_model">
+      <summary>
+        <span class="faq-summary-l"><span class="faq-idx">17</span><span class="faq-q-text">What are Screen Canvas and Live Vision Co-Pilot?</span></span>
+        <span class="faq-summary-r"><span class="faq-cat-tag">Features</span><span class="faq-plus">+</span></span>
+      </summary>
+      <div class="faq-body">
+        <p><strong>Screen Canvas</strong> (<code class="inline-code">JarvisScreenCanvas</code>) is a 60fps click-through PyQt5 desktop overlay driven by FastBrain (<code class="inline-code">screen_draw</code>) and AgenticBrain (<code class="inline-code">screen_canvas</code>). It renders auto-layout diagrams, live ticking Pomodoro timers, checklists, rolling scoreboards, rich code/diff cards, transparent PNG charts, validated SVG 1.2 Tiny graphics, and window-bound UI tutorial highlights (<code class="inline-code">bind_hwnd</code>) while staying excluded from screen capture by default.</p>
+        <p><strong>Live Vision Co-Pilot</strong> (<code class="inline-code">LIVE_VISION_ENABLED=true</code>, <code class="inline-code">LIVE_VISION_TTL_SECONDS=90</code>) uses <code class="inline-code">VisionFrameBuffer</code> for visual screen Q&amp;A and is locked strictly to your configured <code class="inline-code">FAST_BRAIN_MODEL</code> (set a vision-capable model in <code class="inline-code">.env</code> to use it).</p>
+        <div class="faq-foot">
+          <a href="/documentation/screen-canvas" class="faq-doc-link">Screen Canvas docs →</a>
+          <button type="button" class="permalink-btn" data-hash="screen-canvas-vision"><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>Copy link</button>
+        </div>
+      </div>
+    </details>
+
+    <details class="faq-item" id="voice-tray-doctor" data-cat="setup" data-search="voice deepgram nova-3 flux tts edge-tts ctrl+shift+space jarvis doctor tray close x startup">
+      <summary>
+        <span class="faq-summary-l"><span class="faq-idx">18</span><span class="faq-q-text">How do the v3.0 voice stack, Ctrl+Shift+Space, jarvis doctor, and Close-to-Tray work?</span></span>
+        <span class="faq-summary-r"><span class="faq-cat-tag">Setup</span><span class="faq-plus">+</span></span>
+      </summary>
+      <div class="faq-body">
+        <p>In v3.0, one <code class="inline-code">DEEPGRAM_API_KEY</code> powers both <strong>Deepgram Nova-3 streaming STT</strong> (paired with Silero ONNX VAD and <code class="inline-code">HinglishNormalizer</code>) and <strong>Deepgram Flux 48kHz streaming TTS</strong> (<code class="inline-code">flux-vikram-hi</code>) with barge-in tracking. If Deepgram is omitted or hits quota, TTS automatically falls back to zero-key <strong>Edge-TTS</strong> (<code class="inline-code">hi-IN-MadhurNeural</code>). Press <code class="inline-code">Ctrl+Shift+Space</code> anytime for instant voice input without saying the wake word.</p>
+        <p>Run <code class="inline-code">jarvis doctor</code> for a full local diagnostic table, and manage silent login auto-start with <code class="inline-code">jarvis startup --on | --off | --status</code>. Clicking the console <strong>X</strong> button hides JARVIS silently to the Windows system tray — use <strong>Tray → Exit Jarvis</strong> or <code class="inline-code">Ctrl+C</code> to shut down completely.</p>
+        <div class="faq-foot">
+          <a href="/documentation/voice" class="faq-doc-link">Voice Setup docs →</a>
+          <button type="button" class="permalink-btn" data-hash="voice-tray-doctor"><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>Copy link</button>
         </div>
       </div>
     </details>
@@ -680,13 +711,13 @@ jarvis update --channel stable</code></pre>
 
   <div class="empty-state" id="emptyState">
     <h3>No matching questions</h3>
-    <p>Try a different keyword or reset the category filter to view all 16 questions.</p>
+    <p>Try a different keyword or reset the category filter to view all 18 questions.</p>
     <button type="button" class="btn btn-ghost" id="resetFiltersBtn">Reset filters</button>
   </div>
 
   <div class="cta-panel reveal">
     <h2>Still need an answer?</h2>
-    <p>Search the 29-topic developer documentation or open an issue directly on GitHub.</p>
+    <p>Search the 30-topic developer documentation or open an issue directly on GitHub.</p>
     <div class="cta-btns">
       <a href="/documentation" class="btn btn-primary btn-lg">Read the Docs <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
       <a href="https://github.com/thekaifansari01/Jarvis-OS-Agent/issues" class="btn btn-ghost btn-lg" target="_blank" rel="noopener noreferrer">Open an Issue</a>
@@ -722,8 +753,8 @@ jarvis update --channel stable</code></pre>
         </span>
         <span>JARVIS</span>
       </a>
-      <p>Open-source autonomous AI operating system for Windows. Local-first memory, isolated desktop surfaces, and full model freedom.</p>
-      <div class="footer-pills"><span class="footer-pill">GPLv3</span><span class="footer-pill">Windows 10/11</span><span class="footer-pill">Local-First</span></div>
+      <p>Open-source autonomous AI operating system for Windows. Unified Mem0 memory, Liquid Obsidian overlays, Screen Canvas, and full model freedom.</p>
+      <div class="footer-pills"><span class="footer-pill">v3.0</span><span class="footer-pill">GPLv3</span><span class="footer-pill">Windows 10/11</span><span class="footer-pill">Local-First</span></div>
     </div>
     <div class="footer-col">
       <h5>Product</h5>
@@ -739,6 +770,7 @@ jarvis update --channel stable</code></pre>
       <h5>Documentation</h5>
       <ul>
         <li><a href="/documentation">Developer Guide</a></li>
+        <li><a href="/documentation/screen-canvas">Screen Canvas</a></li>
         <li><a href="/documentation/tools">Native Tools</a></li>
         <li><a href="/documentation/proactive">Proactive Engine</a></li>
         <li><a href="/documentation/mcp">MCP Servers</a></li>
@@ -771,7 +803,7 @@ jarvis update --channel stable</code></pre>
     </div>
   </div>
   <div class="footer-bar">
-    <div>&copy; 2026 JARVIS OS Agent · Built by <a href="https://github.com/thekaifansari01" target="_blank" rel="noopener noreferrer">Kaif Ansari</a></div>
+    <div>&copy; 2027 JARVIS OS Agent · Built by <a href="https://github.com/thekaifansari01" target="_blank" rel="noopener noreferrer">Kaif Ansari</a></div>
     <button type="button" class="back-top" id="backTop">
       <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
       Back to top
@@ -786,7 +818,7 @@ jarvis update --channel stable</code></pre>
     <div class="popup-head">
       <span class="popup-head-l">
         <span class="popup-logo" data-jarvis-logo data-jarvis-group="popup" data-jarvis-init="idle" aria-hidden="true"></span>
-        <span class="popup-mode" id="popupMode">INPUT POPUP · COMMAND MODE (Ctrl+Shift+J)</span>
+        <span class="popup-mode" id="popupMode">INPUT POPUP · WARM DAEMON (Ctrl+Shift+J)</span>
       </span>
       <span>ESC to close</span>
     </div>
@@ -798,6 +830,7 @@ jarvis update --channel stable</code></pre>
     </div>
     <div class="popup-prompts" id="popupPrompts">
       <button type="button" class="sample-q" data-q="Mute volume and open VS Code">Mute volume &amp; open VS Code</button>
+      <button type="button" class="sample-q" data-q="Draw a 25 minute Pomodoro timer on screen">Draw Pomodoro timer (Screen Canvas)</button>
       <button type="button" class="sample-q" data-q="Email the pytest summary to client">Email pytest summary (HITL)</button>
       <button type="button" class="sample-q" data-q="Deploy build to server">Deploy build (ask_user 2-step)</button>
     </div>
@@ -1108,7 +1141,7 @@ jarvis update --channel stable</code></pre>
     function resetPaletteState() {
       awaitingClarify = false;
       popup.classList.remove('clarify');
-      modeEl.textContent = 'INPUT POPUP · COMMAND MODE (Ctrl+Shift+J)';
+      modeEl.textContent = 'INPUT POPUP · WARM DAEMON (Ctrl+Shift+J)';
       input.placeholder = 'Type a command or pick a sample below...';
       prompts.innerHTML = defaultPromptsHTML;
       bindPromptButtons();
@@ -1128,7 +1161,7 @@ jarvis update --channel stable</code></pre>
         awaitingClarify = false;
         popup.classList.remove('clarify');
         modeEl.textContent = 'AGENTICBRAIN · RESUMED IN-PLACE';
-        out.innerHTML = '◆ Confirmed_Facts pinned: target="' + safe + '"<br/>▶ Resumed Step 03/50 without restarting · STT unmuted<br/>✓ Deployed build to ' + safe + ' · Typing Popup notified';
+        out.innerHTML = '◆ Confirmed_Facts pinned: target="' + safe + '"<br/>▶ Resumed Step 03/200 without restarting · focus restored<br/>✓ Deployed build to ' + safe + ' · resident Typing Popup notified';
         out.classList.add('show');
         input.value = '';
         input.placeholder = 'Type a command or pick a sample below...';
@@ -1143,7 +1176,7 @@ jarvis update --channel stable</code></pre>
         awaitingClarify = true;
         popup.classList.add('clarify');
         modeEl.textContent = 'CLARIFICATION MODE · ask_user PAUSED LOOP';
-        out.innerHTML = '◆ Router → AGENTIC (0.79s)<br/>ask_user: "Target environment missing — deploy to staging or production?"<br/>Loop timeout paused · background STT muted · reply below to resume';
+        out.innerHTML = '◆ Router → AGENTIC<br/>ask_user: "Target environment missing — deploy to staging or production?"<br/>Loop timeout paused · STT follow-up hidden · reply below to resume';
         input.value = '';
         input.placeholder = 'Reply to ask_user (e.g. staging or production)...';
         prompts.innerHTML = '<button type="button" class="sample-q" data-q="staging">Reply: staging</button><button type="button" class="sample-q" data-q="production">Reply: production</button>';
@@ -1154,9 +1187,13 @@ jarvis update --channel stable</code></pre>
         modeEl.textContent = 'AGENT PANEL · HITL CONSENT GATE';
         out.innerHTML = '◆ Router → AGENTIC · email_action queued<br/>ZMQ :5556 raised recipient-locked HITL card (300s TTL)<br/>Press Ctrl+Enter to send or Esc to abort — never auto-approved';
         syncPopupBrand('hitl');
+      } else if (low.indexOf('timer') !== -1 || low.indexOf('pomodoro') !== -1 || low.indexOf('draw') !== -1 || low.indexOf('canvas') !== -1) {
+        modeEl.textContent = 'FASTBRAIN · SCREEN CANVAS';
+        out.innerHTML = '◆ Router → FASTBRAIN · screen_draw<br/>JarvisScreenCanvas: rendered live ticking timer at top_right (60fps, capture-excluded)<br/>FastHudPill status updated · 48kHz Flux TTS reply';
+        syncPopupBrand('fast');
       } else {
-        modeEl.textContent = 'FASTBRAIN · STATELESS EXECUTION';
-        out.innerHTML = '◆ Router → FASTBRAIN (0.68s)<br/>system_controller: executed "' + safe + '"<br/>Completed in 1.1s · Typing Popup synced with TTS';
+        modeEl.textContent = 'LOCAL REFLEX · 0ms EXECUTION';
+        out.innerHTML = '◆ 0ms Local Reflex (zero LLM round-trip)<br/>Executed "' + safe + '" directly on Windows<br/>FastHudPill updated · Flux/Edge TTS ready';
         syncPopupBrand('fast');
       }
       out.classList.add('show');

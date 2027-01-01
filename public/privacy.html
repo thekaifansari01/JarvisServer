@@ -4,7 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <title>Privacy Policy — JARVIS OS Agent</title>
-<meta name="description" content="Exact data boundaries for JARVIS OS Agent — local disk storage, Fernet AES credential encryption, direct IMAP/SMTP email, optional outbound APIs, ZMQ-enforced HITL consent gates, and zero telemetry." />
+<meta name="description" content="Exact data boundaries for JARVIS OS Agent v3.0 — local disk storage (memories.jsonl and hybrid RAG), Fernet AES credential encryption, direct IMAP/SMTP email, optional outbound APIs, ZMQ HITL and GUI safety gates, and zero telemetry." />
 <meta name="author" content="Kaif Ansari" />
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
 <meta name="theme-color" content="#05050a" />
@@ -29,22 +29,22 @@
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="JARVIS OS Agent" />
 <meta property="og:url" content="https://jarvis-os-agent.vercel.app/privacy" />
-<meta property="og:title" content="Privacy Policy — JARVIS OS Agent" />
-<meta property="og:description" content="Local-first storage, transparent outbound API boundaries, ZMQ-enforced HITL consent gates, and zero telemetry." />
+<meta property="og:title" content="Privacy Policy — JARVIS OS Agent v3.0" />
+<meta property="og:description" content="Local-first storage, transparent outbound API boundaries, ZMQ HITL and GUI safety gates, and zero telemetry." />
 <meta property="og:image" content="https://jarvis-os-agent.vercel.app/screenshots/ui/agent-panel-hero.png" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:site" content="@thekaifansari01" />
 <meta name="twitter:creator" content="@thekaifansari01" />
-<meta name="twitter:title" content="Privacy Policy — JARVIS OS Agent" />
-<meta name="twitter:description" content="Local-first storage, transparent outbound API boundaries, ZMQ-enforced HITL consent gates, and zero telemetry." />
+<meta name="twitter:title" content="Privacy Policy — JARVIS OS Agent v3.0" />
+<meta name="twitter:description" content="Local-first storage, transparent outbound API boundaries, ZMQ HITL and GUI safety gates, and zero telemetry." />
 <meta name="twitter:image" content="https://jarvis-os-agent.vercel.app/screenshots/ui/agent-panel-hero.png" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
 <script type="application/ld+json">
-{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://jarvis-os-agent.vercel.app/"},{"@type":"ListItem","position":2,"name":"Privacy Policy","item":"https://jarvis-os-agent.vercel.app/privacy"}]},{"@type":"WebPage","name":"Privacy Policy — JARVIS OS Agent","description":"Exact data boundaries for JARVIS OS Agent: local storage, Fernet AES credential encryption, direct IMAP/SMTP email, optional outbound APIs, ZMQ-enforced HITL consent gates, and zero telemetry.","url":"https://jarvis-os-agent.vercel.app/privacy","inLanguage":"en-US","isAccessibleForFree":true}]}
+{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://jarvis-os-agent.vercel.app/"},{"@type":"ListItem","position":2,"name":"Privacy Policy","item":"https://jarvis-os-agent.vercel.app/privacy"}]},{"@type":"WebPage","name":"Privacy Policy — JARVIS OS Agent","description":"Exact data boundaries for JARVIS OS Agent v3.0: local storage (memories.jsonl and hybrid RAG), Fernet AES credential encryption, direct IMAP/SMTP email, optional outbound APIs, ZMQ HITL and GUI safety gates, and zero telemetry.","url":"https://jarvis-os-agent.vercel.app/privacy","inLanguage":"en-US","isAccessibleForFree":true}]}
 </script>
 <style>
 :root {
@@ -347,7 +347,7 @@ h3 { font-size: clamp(1.02rem, 1.4vw, 1.16rem); letter-spacing: -0.02em; }
     <a href="/" class="brand">
       <span class="brand-mark"><span data-jarvis-logo data-jarvis-group="global" data-jarvis-init="idle" style="width:26px;height:26px;display:block;"></span></span>
       <span>JARVIS</span>
-      <span class="brand-ver">v2.0 · GPLv3</span>
+      <span class="brand-ver">v3.0 · GPLv3</span>
     </a>
 
     <div class="nav-links" id="navLinks">
@@ -402,7 +402,7 @@ h3 { font-size: clamp(1.02rem, 1.4vw, 1.16rem); letter-spacing: -0.02em; }
       <p>No vague legal fluff. Below is the exact breakdown of what stays on your Windows disk, what leaves only when you enable an external API, and what JARVIS never collects.</p>
       <div class="meta-row">
         <span class="meta-chip"><span class="dot"></span>Zero Telemetry</span>
-        <span class="meta-chip">Updated Dec 2026</span>
+        <span class="meta-chip">Updated Jan 2027</span>
         <span class="meta-chip">Auditable · GPLv3</span>
       </div>
     </div>
@@ -417,11 +417,11 @@ h3 { font-size: clamp(1.02rem, 1.4vw, 1.16rem); letter-spacing: -0.02em; }
         <span class="matrix-tag local">Local</span>
       </div>
       <ul class="matrix-list">
-        <li><svg class="icon ok" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span>NetworkX memory graph, behavioral patterns, and rolling chat logs</span></li>
+        <li><svg class="icon ok" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span>Unified Mem0-style atomic memory store (<code class="inline-code">memories.jsonl</code>), rolling chat logs, and daily summaries</span></li>
         <li><svg class="icon ok" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span>ChromaDB RAG vectors &amp; <code class="inline-code">BAAI/bge-small-en-v1.5</code> CPU embeddings</span></li>
-        <li><svg class="icon ok" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span>Azure Custom Keyword &amp; Vosk wake-word detection models</span></li>
+        <li><svg class="icon ok" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span>Offline Azure Custom Keyword &amp; Vosk wake models, Silero ONNX VAD (<code class="inline-code">silero_vad.onnx</code>), and RapidOCR</span></li>
         <li><svg class="icon ok" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span>Token-authenticated Android Termux WebSocket bridge (LAN <code class="inline-code">:8090</code> + UDP discovery <code class="inline-code">:8091</code>)</span></li>
-        <li><svg class="icon ok" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span>20-minute RAM-only Pending Proactive Inbox Buffer (never written to disk)</span></li>
+        <li><svg class="icon ok" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span>20-minute RAM-only Pending Proactive Inbox Buffer, <code class="inline-code">VisionFrameBuffer</code>, and Screen Canvas scene state</span></li>
       </ul>
     </article>
 
@@ -431,9 +431,9 @@ h3 { font-size: clamp(1.02rem, 1.4vw, 1.16rem); letter-spacing: -0.02em; }
         <span class="matrix-tag opt">Opt-In API</span>
       </div>
       <ul class="matrix-list">
-        <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg><span>Prompt context &amp; proactive batch checks to your configured LLM / <code class="inline-code">PROACTIVE_MODEL</code> (zero if local Ollama/LM Studio)</span></li>
-        <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg><span>Spoken audio to Deepgram Nova-2 &amp; response text to Sarvam/Edge TTS</span></li>
-        <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg><span>Web queries to Tavily and link-card metadata fetches via Microlink/OG</span></li>
+        <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg><span>Prompt context &amp; proactive batch checks to your configured LLM / <code class="inline-code">PROACTIVE_MODEL</code> (zero if local Ollama/LM Studio/vLLM)</span></li>
+        <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg><span>Spoken audio to Deepgram Nova-3 STT &amp; response text to 48kHz Deepgram Flux TTS (shared <code class="inline-code">DEEPGRAM_API_KEY</code>; falls back to Edge-TTS if omitted)</span></li>
+        <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg><span>Web queries to Tavily and link-card metadata fetches via Microlink/OpenGraph</span></li>
         <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg><span>Authenticated Gmail (direct IMAP/SMTP), Calendar, WhatsApp, Telegram, or MCP calls</span></li>
       </ul>
     </article>
@@ -446,7 +446,7 @@ h3 { font-size: clamp(1.02rem, 1.4vw, 1.16rem); letter-spacing: -0.02em; }
       <ul class="matrix-list">
         <li><svg class="icon ok" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg><span>No central JARVIS cloud database or user accounts</span></li>
         <li><svg class="icon ok" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg><span>No usage analytics, crash telemetry, or background phone-home pings</span></li>
-        <li><svg class="icon ok" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg><span>No training on your files, memory graph, or conversations</span></li>
+        <li><svg class="icon ok" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg><span>No training on your files, <code class="inline-code">memories.jsonl</code>, or conversations</span></li>
         <li><svg class="icon ok" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg><span>No auto-approved outgoing messages or speaker leakage of private messages, OTPs, or bank alerts</span></li>
       </ul>
     </article>
@@ -484,7 +484,7 @@ h3 { font-size: clamp(1.02rem, 1.4vw, 1.16rem); letter-spacing: -0.02em; }
           <h2>Local storage &amp; encryption transparency</h2>
           <button type="button" class="anchor-btn" data-hash="storage"><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>#storage</button>
         </div>
-        <p>JARVIS operates with no central backend. Everything it remembers or indexes lives inside your local <code class="inline-code">Data/</code> folder. Rather than claiming blanket encryption where it does not exist, below is the exact on-disk protection state matching the <a href="/documentation/data-model">Data Model Reference</a>:</p>
+        <p>JARVIS operates with no central backend. Everything it remembers or indexes lives inside your local <code class="inline-code">Data/</code> folder (plus <code class="inline-code">.jarvis_state.json</code> at the repo root and update backups in <code class="inline-code">%LOCALAPPDATA%\Jarvis\Backups\</code>). Rather than claiming blanket encryption where it does not exist, below is the exact on-disk protection state matching the <a href="/documentation/data-model">Data Model Reference</a>:</p>
         <div class="table-shell">
           <table class="spec-table">
             <thead>
@@ -498,7 +498,7 @@ h3 { font-size: clamp(1.02rem, 1.4vw, 1.16rem); letter-spacing: -0.02em; }
               </tr>
               <tr>
                 <td><code class="inline-code">Data/jarvis_memory/</code></td>
-                <td><code class="inline-code">lifetime_graph.json</code>, <code class="inline-code">behavioral_patterns.jsonl</code>, rolling history, ChromaDB vectors</td>
+                <td><code class="inline-code">memories.jsonl</code>, <code class="inline-code">master_chat_history.jsonl</code>, <code class="inline-code">daily_summaries.jsonl</code>, <code class="inline-code">extraction_retry_queue.jsonl</code>, ChromaDB vectors</td>
                 <td><span class="badge-plain">Local plaintext</span></td>
               </tr>
               <tr>
@@ -518,7 +518,12 @@ h3 { font-size: clamp(1.02rem, 1.4vw, 1.16rem); letter-spacing: -0.02em; }
               </tr>
               <tr>
                 <td><code class="inline-code">Data/logs/</code></td>
-                <td>Rotating core logs (<code class="inline-code">jarvis.log</code>) and isolated per-service subprocess logs</td>
+                <td>Rotating core logs (<code class="inline-code">jarvis.log</code>), isolated subprocess logs, and native crash traces (<code class="inline-code">faulthandler.log</code>)</td>
+                <td><span class="badge-plain">Local plaintext</span></td>
+              </tr>
+              <tr>
+                <td><code class="inline-code">%LOCALAPPDATA%\Jarvis\Backups\</code></td>
+                <td>Rolling update safety snapshots (latest 5 retained) managed by <code class="inline-code">jarvis update</code></td>
                 <td><span class="badge-plain">Local plaintext</span></td>
               </tr>
               <tr>
@@ -531,7 +536,7 @@ h3 { font-size: clamp(1.02rem, 1.4vw, 1.16rem); letter-spacing: -0.02em; }
         </div>
         <div class="callout">
           <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v4M12 16h.01"/></svg>
-          <div><strong>Local credential encryption &amp; direct mail transport:</strong> <code class="inline-code">Data/SessionCookies/*.enc</code> files are encrypted locally with Fernet (AES) using <code class="inline-code">Data/SessionCookies/secret.key</code> and never leave your machine. Gmail connects directly from your PC to <code class="inline-code">imap.gmail.com</code> and <code class="inline-code">smtp.gmail.com</code> via your Google App Password with no middleman server. For <code class="inline-code">.env</code> and local JSONL memory files, enable OS-level disk encryption (such as Windows BitLocker) if you work with sensitive records.</div>
+          <div><strong>Local credential encryption &amp; direct mail transport:</strong> <code class="inline-code">Data/SessionCookies/*.enc</code> files are encrypted locally with Fernet (AES) using <code class="inline-code">Data/SessionCookies/secret.key</code> and never leave your machine. Gmail connects directly from your PC to <code class="inline-code">imap.gmail.com</code> and <code class="inline-code">smtp.gmail.com</code> via your Google App Password with no middleman server. For <code class="inline-code">.env</code>, update backups, and local JSONL memory files, enable OS-level disk encryption (such as Windows BitLocker) if you handle sensitive records.</div>
         </div>
       </section>
 
@@ -540,12 +545,12 @@ h3 { font-size: clamp(1.02rem, 1.4vw, 1.16rem); letter-spacing: -0.02em; }
           <h2>Outbound APIs &amp; 100% offline mode</h2>
           <button type="button" class="anchor-btn" data-hash="apis"><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>#apis</button>
         </div>
-        <p>When you configure cloud providers (Groq, OpenRouter, Regolo, Gemini, Deepgram, Tavily, or Sarvam), JARVIS sends only the minimal prompt context or audio required to execute that specific request. Those calls are governed by the privacy policy of the provider you chose.</p>
-        <p>Because both the LTM semantic graph and RAG index embed locally on CPU via <code class="inline-code">BAAI/bge-small-en-v1.5</code>, pointing your LLM endpoints to a local server eliminates outbound model calls completely:</p>
+        <p>When you configure cloud providers (Groq, OpenRouter, Regolo, Gemini, OpenAI, Tavily, or Deepgram Nova-3 STT &amp; Flux TTS), JARVIS sends only the minimal prompt context or audio required to execute that specific request. Those calls are governed by the privacy policy of the provider you chose. Leaving <code class="inline-code">DEEPGRAM_API_KEY</code> empty disables cloud STT and falls back to Edge-TTS (or silent text mode via <code class="inline-code">Ctrl+Shift+J</code>).</p>
+        <p>Because both the unified memory store and hybrid RAG vault embed locally on CPU via <code class="inline-code">BAAI/bge-small-en-v1.5</code>, pointing all six core LLM groups to a local server eliminates outbound LLM calls completely:</p>
         <div class="code-box">
           <div class="code-top">
             <span>.env · Zero-Cloud Local Inference (Ollama)</span>
-            <button type="button" class="copy-btn copy-trigger" data-toast="Local .env config copied" data-copy="PRIMARY_API_KEY=ollama&#10;PRIMARY_BASE_URL=http://localhost:11434/v1&#10;PRIMARY_MODEL=llama3.1&#10;FALLBACK_API_KEY=ollama&#10;FALLBACK_BASE_URL=http://localhost:11434/v1&#10;FALLBACK_MODEL=llama3.1">Copy</button>
+            <button type="button" class="copy-btn copy-trigger" data-toast="Local .env config copied" data-copy="PRIMARY_API_KEY=ollama&#10;PRIMARY_BASE_URL=http://localhost:11434/v1&#10;PRIMARY_MODEL=llama3.1&#10;&#10;FALLBACK_API_KEY=ollama&#10;FALLBACK_BASE_URL=http://localhost:11434/v1&#10;FALLBACK_MODEL=llama3.1&#10;&#10;FAST_BRAIN_API_KEY=ollama&#10;FAST_BRAIN_ENDPOINT=http://localhost:11434/v1&#10;FAST_BRAIN_MODEL=llama3.1&#10;&#10;ROUTER_API_KEY=ollama&#10;ROUTER_ENDPOINT=http://localhost:11434/v1&#10;ROUTER_MODEL=llama3.1&#10;&#10;LTM_EXTRACTION_API_KEY=ollama&#10;LTM_EXTRACTION_ENDPOINT=http://localhost:11434/v1&#10;LTM_EXTRACTION_MODEL=llama3.1&#10;&#10;PROACTIVE_API_KEY=ollama&#10;PROACTIVE_ENDPOINT=http://localhost:11434/v1&#10;PROACTIVE_MODEL=llama3.1">Copy</button>
           </div>
           <pre class="code-pre"><code>PRIMARY_API_KEY=ollama
 PRIMARY_BASE_URL=http://localhost:11434/v1
@@ -553,7 +558,23 @@ PRIMARY_MODEL=llama3.1
 
 FALLBACK_API_KEY=ollama
 FALLBACK_BASE_URL=http://localhost:11434/v1
-FALLBACK_MODEL=llama3.1</code></pre>
+FALLBACK_MODEL=llama3.1
+
+FAST_BRAIN_API_KEY=ollama
+FAST_BRAIN_ENDPOINT=http://localhost:11434/v1
+FAST_BRAIN_MODEL=llama3.1
+
+ROUTER_API_KEY=ollama
+ROUTER_ENDPOINT=http://localhost:11434/v1
+ROUTER_MODEL=llama3.1
+
+LTM_EXTRACTION_API_KEY=ollama
+LTM_EXTRACTION_ENDPOINT=http://localhost:11434/v1
+LTM_EXTRACTION_MODEL=llama3.1
+
+PROACTIVE_API_KEY=ollama
+PROACTIVE_ENDPOINT=http://localhost:11434/v1
+PROACTIVE_MODEL=llama3.1</code></pre>
         </div>
       </section>
 
@@ -562,10 +583,10 @@ FALLBACK_MODEL=llama3.1</code></pre>
           <h2>HITL consent gates &amp; OS permission boundaries</h2>
           <button type="button" class="anchor-btn" data-hash="hitl"><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>#hitl</button>
         </div>
-        <p>Integrations for Gmail, WhatsApp, Telegram, and Google Calendar are strictly opt-in — background listeners do not boot unless you authenticate them via <code class="inline-code">jarvis login</code>. All 5 irreversible outgoing communication actions (Email, WhatsApp, Telegram, Android Phone SMS, and Android Phone Calls) are intercepted at the <strong>ZMQ PUSH/PULL boundary</strong> (<code class="inline-code">:5556 / :5557</code>) with a locked recipient field and a 300-second automatic timeout.</p>
+        <p>Integrations for Gmail, WhatsApp, Telegram, and Google Calendar are strictly opt-in — background listeners do not boot unless you authenticate them via <code class="inline-code">jarvis login</code>. All 5 irreversible outgoing communication actions (Email, WhatsApp, Telegram, Android Phone SMS, and Android Phone Calls) are intercepted at the <strong>ZMQ PUSH/PULL boundary</strong> (<code class="inline-code">:5556 / :5557</code>) with a locked recipient field and a 300-second automatic timeout. In GUI automation, high-stakes clicks (Delete, Uninstall, Format, Send, Payment, Logout, System Reset) trigger <code class="inline-code">[SAFETY_BRAKE]</code> and require explicit <code class="inline-code">ask_user</code> approval — and pressing <code class="inline-code">Esc</code> or moving your mouse aborts automation immediately.</p>
         <div class="callout warn">
           <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><path d="M12 9v4M12 17h.01"/></svg>
-          <div><strong>Not a sandbox:</strong> JARVIS runs with your Windows user privileges. ZMQ HITL gates protect all 5 outgoing communication actions, <code class="inline-code">file_operations</code> does not expose file deletion, and <code class="inline-code">execute_terminal_command</code> + <code class="inline-code">run_python_code</code> enforce built-in destructive-command and unsafe-Python auto-blockers — but non-lethal local terminal commands are not container-isolated. Review <a href="/documentation/limitations#limitations-security">Known Security Boundaries</a> before deploying on sensitive workstations.</div>
+          <div><strong>Not a sandbox:</strong> JARVIS runs with your Windows user privileges. ZMQ HITL gates protect all 5 outgoing communication actions, GUI automation enforces <code class="inline-code">[SAFETY_BRAKE]</code>, <code class="inline-code">file_operations</code> does not expose file deletion, and <code class="inline-code">execute_terminal_command</code> + <code class="inline-code">run_python_code</code> enforce built-in destructive-command and unsafe-Python auto-blockers — but non-lethal local terminal commands are not container-isolated. Review <a href="/documentation/limitations#limitations-security">Known Security Boundaries</a> before deploying on sensitive workstations.</div>
         </div>
       </section>
 
@@ -574,7 +595,7 @@ FALLBACK_MODEL=llama3.1</code></pre>
           <h2>Zero telemetry &amp; open-source auditability</h2>
           <button type="button" class="anchor-btn" data-hash="telemetry"><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>#telemetry</button>
         </div>
-        <p>JARVIS ships with zero analytics SDKs, zero crash-reporting beacons, and zero background license checks. The update checker runs only when you explicitly invoke <code class="inline-code">jarvis update</code>. Because the entire runtime is released under <strong>GPLv3</strong>, every outbound socket and HTTP call can be audited directly on <a href="https://github.com/thekaifansari01/Jarvis-OS-Agent" target="_blank" rel="noopener noreferrer">GitHub</a>.</p>
+        <p>JARVIS ships with zero analytics SDKs, zero crash-reporting beacons, and zero background license checks. Native crash traces stay locally inside <code class="inline-code">Data/logs/faulthandler.log</code>, and the update checker runs only when you explicitly invoke <code class="inline-code">jarvis update</code>. Because the entire runtime is released under <strong>GPLv3</strong>, every outbound socket and HTTP call can be audited directly on <a href="https://github.com/thekaifansari01/Jarvis-OS-Agent" target="_blank" rel="noopener noreferrer">GitHub</a>.</p>
       </section>
 
       <section class="p-section reveal" id="cla">
@@ -592,10 +613,10 @@ FALLBACK_MODEL=llama3.1</code></pre>
         </div>
         <p>Because your data never sits on our servers, you hold full local authority over retention and removal:</p>
         <ul class="rights-list">
-          <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span><strong>Clear contextual memory:</strong> Run <code class="inline-code">jarvis memory --clear</code> (keeps login sessions) or delete <code class="inline-code">Data/jarvis_memory/</code> directly.</span></li>
+          <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span><strong>Clear contextual memory:</strong> Run <code class="inline-code">jarvis memory --clear</code> while JARVIS is stopped (keeps login sessions) or delete <code class="inline-code">Data/jarvis_memory/</code> directly.</span></li>
           <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span><strong>Revoke any integration:</strong> Run <code class="inline-code">jarvis logout --all</code> (or per service, e.g. <code class="inline-code">jarvis logout --mail</code>) to delete local encrypted credentials, sync state, and messenger sessions immediately. For Gmail, you can also revoke the 16-character App Password anytime in your Google Account settings.</span></li>
-          <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span><strong>Factory reset:</strong> Run <code class="inline-code">jarvis reset --hard</code> to wipe memory graphs, ChromaDB vectors, and sessions in one command.</span></li>
-          <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span><strong>Full system uninstall:</strong> Run <code class="inline-code">jarvis uninstall</code> (or the PowerShell <a href="/documentation/uninstall">uninstaller</a>) to remove processes, Registry keys, PATH entries, and install folders with an optional Desktop backup prompt first.</span></li>
+          <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span><strong>Factory reset:</strong> Run <code class="inline-code">jarvis reset --hard</code> to wipe <code class="inline-code">memories.jsonl</code>, ChromaDB vectors, sessions, and the Telegram bot token in one command.</span></li>
+          <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span><strong>Full system uninstall:</strong> Run <code class="inline-code">jarvis uninstall</code> (or the PowerShell <a href="/documentation/uninstall">uninstaller</a>) to remove processes, <code class="inline-code">Data\bin\jarvis.exe</code>, <code class="inline-code">Run\Jarvis</code> auto-start, <code class="inline-code">Jarvis.lnk</code>, Registry keys, PATH entries, install files, and <code class="inline-code">%LOCALAPPDATA%\Jarvis</code> (after an optional Desktop backup prompt — keep that backup private if accepted).</span></li>
         </ul>
       </section>
 
@@ -647,8 +668,8 @@ FALLBACK_MODEL=llama3.1</code></pre>
         </span>
         <span>JARVIS</span>
       </a>
-      <p>Open-source autonomous AI operating system for Windows. Local-first memory, isolated desktop surfaces, and full model freedom.</p>
-      <div class="footer-pills"><span class="footer-pill">GPLv3</span><span class="footer-pill">Windows 10/11</span><span class="footer-pill">Local-First</span></div>
+      <p>Open-source autonomous AI operating system for Windows. Unified Mem0 memory, Liquid Obsidian overlays, Screen Canvas, and full model freedom.</p>
+      <div class="footer-pills"><span class="footer-pill">v3.0</span><span class="footer-pill">GPLv3</span><span class="footer-pill">Windows 10/11</span><span class="footer-pill">Local-First</span></div>
     </div>
     <div class="footer-col">
       <h5>Product</h5>
@@ -664,6 +685,7 @@ FALLBACK_MODEL=llama3.1</code></pre>
       <h5>Documentation</h5>
       <ul>
         <li><a href="/documentation">Developer Guide</a></li>
+        <li><a href="/documentation/screen-canvas">Screen Canvas</a></li>
         <li><a href="/documentation/tools">Native Tools</a></li>
         <li><a href="/documentation/proactive">Proactive Engine</a></li>
         <li><a href="/documentation/mcp">MCP Servers</a></li>
@@ -696,7 +718,7 @@ FALLBACK_MODEL=llama3.1</code></pre>
     </div>
   </div>
   <div class="footer-bar">
-    <div>&copy; 2026 JARVIS OS Agent · Built by <a href="https://github.com/thekaifansari01" target="_blank" rel="noopener noreferrer">Kaif Ansari</a></div>
+    <div>&copy; 2027 JARVIS OS Agent · Built by <a href="https://github.com/thekaifansari01" target="_blank" rel="noopener noreferrer">Kaif Ansari</a></div>
     <button type="button" class="back-top" id="backTop">
       <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
       Back to top
@@ -711,7 +733,7 @@ FALLBACK_MODEL=llama3.1</code></pre>
     <div class="popup-head">
       <span class="popup-head-l">
         <span class="popup-logo" data-jarvis-logo data-jarvis-group="popup" data-jarvis-init="idle" aria-hidden="true"></span>
-        <span class="popup-mode" id="popupMode">INPUT POPUP · COMMAND MODE (Ctrl+Shift+J)</span>
+        <span class="popup-mode" id="popupMode">INPUT POPUP · WARM DAEMON (Ctrl+Shift+J)</span>
       </span>
       <span>ESC to close</span>
     </div>
@@ -723,6 +745,7 @@ FALLBACK_MODEL=llama3.1</code></pre>
     </div>
     <div class="popup-prompts" id="popupPrompts">
       <button type="button" class="sample-q" data-q="Mute volume and open VS Code">Mute volume &amp; open VS Code</button>
+      <button type="button" class="sample-q" data-q="Draw a 25 minute Pomodoro timer on screen">Draw Pomodoro timer (Screen Canvas)</button>
       <button type="button" class="sample-q" data-q="Email the pytest summary to client">Email pytest summary (HITL)</button>
       <button type="button" class="sample-q" data-q="Deploy build to server">Deploy build (ask_user 2-step)</button>
     </div>
@@ -935,7 +958,7 @@ FALLBACK_MODEL=llama3.1</code></pre>
     function resetPaletteState() {
       awaitingClarify = false;
       popup.classList.remove('clarify');
-      modeEl.textContent = 'INPUT POPUP · COMMAND MODE (Ctrl+Shift+J)';
+      modeEl.textContent = 'INPUT POPUP · WARM DAEMON (Ctrl+Shift+J)';
       input.placeholder = 'Type a command or pick a sample below...';
       prompts.innerHTML = defaultPromptsHTML;
       bindPromptButtons();
@@ -955,7 +978,7 @@ FALLBACK_MODEL=llama3.1</code></pre>
         awaitingClarify = false;
         popup.classList.remove('clarify');
         modeEl.textContent = 'AGENTICBRAIN · RESUMED IN-PLACE';
-        out.innerHTML = '◆ Confirmed_Facts pinned: target="' + safe + '"<br/>▶ Resumed Step 03/50 without restarting · STT unmuted<br/>✓ Deployed build to ' + safe + ' · Typing Popup notified';
+        out.innerHTML = '◆ Confirmed_Facts pinned: target="' + safe + '"<br/>▶ Resumed Step 03/200 without restarting · focus restored<br/>✓ Deployed build to ' + safe + ' · resident Typing Popup notified';
         out.classList.add('show');
         input.value = '';
         input.placeholder = 'Type a command or pick a sample below...';
@@ -970,7 +993,7 @@ FALLBACK_MODEL=llama3.1</code></pre>
         awaitingClarify = true;
         popup.classList.add('clarify');
         modeEl.textContent = 'CLARIFICATION MODE · ask_user PAUSED LOOP';
-        out.innerHTML = '◆ Router → AGENTIC (0.79s)<br/>ask_user: "Target environment missing — deploy to staging or production?"<br/>Loop timeout paused · background STT muted · reply below to resume';
+        out.innerHTML = '◆ Router → AGENTIC<br/>ask_user: "Target environment missing — deploy to staging or production?"<br/>Loop timeout paused · STT follow-up hidden · reply below to resume';
         input.value = '';
         input.placeholder = 'Reply to ask_user (e.g. staging or production)...';
         prompts.innerHTML = '<button type="button" class="sample-q" data-q="staging">Reply: staging</button><button type="button" class="sample-q" data-q="production">Reply: production</button>';
@@ -981,9 +1004,13 @@ FALLBACK_MODEL=llama3.1</code></pre>
         modeEl.textContent = 'AGENT PANEL · HITL CONSENT GATE';
         out.innerHTML = '◆ Router → AGENTIC · email_action queued<br/>ZMQ :5556 raised recipient-locked HITL card (300s TTL)<br/>Press Ctrl+Enter to send or Esc to abort — never auto-approved';
         syncPopupBrand('hitl');
+      } else if (low.indexOf('timer') !== -1 || low.indexOf('pomodoro') !== -1 || low.indexOf('draw') !== -1 || low.indexOf('canvas') !== -1) {
+        modeEl.textContent = 'FASTBRAIN · SCREEN CANVAS';
+        out.innerHTML = '◆ Router → FASTBRAIN · screen_draw<br/>JarvisScreenCanvas: rendered live ticking timer at top_right (60fps, capture-excluded)<br/>FastHudPill status updated · 48kHz Flux TTS reply';
+        syncPopupBrand('fast');
       } else {
-        modeEl.textContent = 'FASTBRAIN · STATELESS EXECUTION';
-        out.innerHTML = '◆ Router → FASTBRAIN (0.68s)<br/>system_controller: executed "' + safe + '"<br/>Completed in 1.1s · Typing Popup synced with TTS';
+        modeEl.textContent = 'LOCAL REFLEX · 0ms EXECUTION';
+        out.innerHTML = '◆ 0ms Local Reflex (zero LLM round-trip)<br/>Executed "' + safe + '" directly on Windows<br/>FastHudPill updated · Flux/Edge TTS ready';
         syncPopupBrand('fast');
       }
       out.classList.add('show');

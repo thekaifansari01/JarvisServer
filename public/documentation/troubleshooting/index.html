@@ -4,7 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <title>Troubleshooting — JARVIS OS Agent Docs</title>
-<meta name="description" content="JARVIS troubleshooting guide with interactive diagnostic decision tree covering startup issues, voice problems, Agent Panel, MCP servers, WhatsApp, Telegram, and performance tuning." />
+<meta name="description" content="JARVIS OS Agent v3.0 troubleshooting guide with jarvis doctor diagnostics, live isolated log commands, and an interactive decision tree covering startup, native launcher, voice, Live Vision, Screen Canvas, overlays, MCP, messaging, Android, and performance." />
 <meta name="keywords" content="JARVIS OS Agent, Troubleshooting, Windows AI agent, documentation" />
 <meta name="author" content="Kaif Ansari" />
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
@@ -38,7 +38,7 @@
 <meta property="og:site_name" content="JARVIS OS Agent" />
 <meta property="og:locale" content="en_US" />
 <meta property="og:title" content="Troubleshooting — JARVIS OS Agent Docs" />
-<meta property="og:description" content="JARVIS troubleshooting guide with interactive diagnostic decision tree covering startup issues, voice problems, Agent Panel, MCP servers, WhatsApp, Telegram, and performance tuning." />
+<meta property="og:description" content="JARVIS OS Agent v3.0 troubleshooting guide with jarvis doctor diagnostics, live isolated log commands, and an interactive decision tree covering startup, native launcher, voice, Live Vision, Screen Canvas, overlays, MCP, messaging, Android, and performance." />
 <meta property="og:url" content="https://jarvis-os-agent.vercel.app/documentation/troubleshooting" />
 <meta property="og:image" content="https://jarvis-os-agent.vercel.app/screenshots/ui/agent-panel-hero.png" />
 <meta property="og:image:width" content="1200" />
@@ -47,7 +47,7 @@
 <meta name="twitter:site" content="@thekaifansari01" />
 <meta name="twitter:creator" content="@thekaifansari01" />
 <meta name="twitter:title" content="Troubleshooting — JARVIS OS Agent Docs" />
-<meta name="twitter:description" content="JARVIS troubleshooting guide with interactive diagnostic decision tree covering startup issues, voice problems, Agent Panel, MCP servers, WhatsApp, Telegram, and performance tuning." />
+<meta name="twitter:description" content="JARVIS OS Agent v3.0 troubleshooting guide with jarvis doctor diagnostics, live isolated log commands, and an interactive decision tree covering startup, native launcher, voice, Live Vision, Screen Canvas, overlays, MCP, messaging, Android, and performance." />
 <meta name="twitter:image" content="https://jarvis-os-agent.vercel.app/screenshots/ui/agent-panel-hero.png" />
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg' role='img' aria-label='JARVIS Infinity-J'%3E%3Cdefs%3E%3ClinearGradient id='jg1' x1='16' y1='16' x2='496' y2='496' gradientUnits='userSpaceOnUse'%3E%3Cstop offset='0%25' stop-color='%2300f0ff'/%3E%3Cstop offset='52%25' stop-color='%230066ff'/%3E%3Cstop offset='100%25' stop-color='%23a855f7'/%3E%3C/linearGradient%3E%3ClinearGradient id='jg2' x1='496' y1='16' x2='16' y2='496' gradientUnits='userSpaceOnUse'%3E%3Cstop offset='0%25' stop-color='%23a855f7'/%3E%3Cstop offset='52%25' stop-color='%230066ff'/%3E%3Cstop offset='100%25' stop-color='%2300f0ff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M168 24 L348 14 Q298 44 252 60 L204 92 L168 24 Z' fill='url(%23jg1)' fill-rule='evenodd' stroke='rgba(6%2C8%2C18%2C0.55)' stroke-width='1.15' stroke-linejoin='round'/%3E%3Cpath d='M348 14 C338 72 338 176 340 272 L298 232 L298 136 L260 186 L260 92 L302 58 C314 38 330 24 348 14 Z' fill='url(%23jg2)' fill-rule='evenodd' stroke='rgba(6%2C8%2C18%2C0.55)' stroke-width='1.15' stroke-linejoin='round'/%3E%3Cpath d='M172 110 C84 94 12 152 12 232 C12 310 70 350 132 346 C76 330 38 286 38 230 C38 164 98 118 172 110 Z' fill='url(%23jg1)' fill-rule='evenodd' stroke='rgba(6%2C8%2C18%2C0.55)' stroke-width='1.15' stroke-linejoin='round'/%3E%3Cpath d='M128 326 C74 322 46 280 46 230 C46 156 98 112 156 114 C194 115 224 138 258 172 L352 266 C392 306 434 300 456 266 C446 314 402 344 352 328 C316 316 288 288 216 214 C188 186 168 164 146 160 C104 154 78 188 78 230 C78 274 100 308 128 326 Z' fill='url(%23jg2)' fill-rule='evenodd' stroke='rgba(6%2C8%2C18%2C0.55)' stroke-width='1.15' stroke-linejoin='round'/%3E%3Cpath d='M346 114 C420 94 500 150 500 228 C500 302 448 354 386 348 C442 336 476 292 476 228 C476 164 412 122 346 138 L346 168 C402 152 450 184 450 236 C450 290 416 326 370 332 C410 318 432 284 432 236 C432 192 396 170 346 184 Z' fill='url(%23jg1)' fill-rule='evenodd' stroke='rgba(6%2C8%2C18%2C0.55)' stroke-width='1.15' stroke-linejoin='round'/%3E%3Cpath d='M228 234 L256 262 L176 346 C176 392 204 414 234 408 C256 404 260 378 260 342 L260 276 L300 314 L336 342 C332 422 282 478 216 478 C154 478 110 426 108 352 Z' fill='url(%23jg2)' fill-rule='evenodd' stroke='rgba(6%2C8%2C18%2C0.55)' stroke-width='1.15' stroke-linejoin='round'/%3E%3C/svg%3E" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -56,7 +56,7 @@
 <link rel="stylesheet" href="/documentation/css/docs.css" />
 
 <script type="application/ld+json">
-{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://jarvis-os-agent.vercel.app/"},{"@type":"ListItem","position":2,"name":"Documentation","item":"https://jarvis-os-agent.vercel.app/documentation"},{"@type":"ListItem","position":3,"name":"Troubleshooting","item":"https://jarvis-os-agent.vercel.app/documentation/troubleshooting"}]},{"@type":"TechArticle","headline":"Troubleshooting","description":"JARVIS troubleshooting guide with interactive diagnostic decision tree covering startup issues, voice problems, Agent Panel, MCP servers, WhatsApp, Telegram, and performance tuning.","articleSection":"Help","url":"https://jarvis-os-agent.vercel.app/documentation/troubleshooting","datePublished":"2026-11-01","dateModified":"2026-12-09","proficiencyLevel":"Beginner","inLanguage":"en-US","isAccessibleForFree":true,"author":{"@type":"Person","name":"Kaif Ansari","url":"https://github.com/thekaifansari01"}}]}
+{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://jarvis-os-agent.vercel.app/"},{"@type":"ListItem","position":2,"name":"Documentation","item":"https://jarvis-os-agent.vercel.app/documentation"},{"@type":"ListItem","position":3,"name":"Troubleshooting","item":"https://jarvis-os-agent.vercel.app/documentation/troubleshooting"}]},{"@type":"TechArticle","headline":"Troubleshooting","description":"JARVIS OS Agent v3.0 troubleshooting guide with jarvis doctor diagnostics, live isolated log commands, and an interactive decision tree covering startup, native launcher, voice, Live Vision, Screen Canvas, overlays, MCP, messaging, Android, and performance.","articleSection":"Help","url":"https://jarvis-os-agent.vercel.app/documentation/troubleshooting","datePublished":"2026-11-01","dateModified":"2027-01-01","proficiencyLevel":"Beginner","inLanguage":"en-US","isAccessibleForFree":true,"author":{"@type":"Person","name":"Kaif Ansari","url":"https://github.com/thekaifansari01"}}]}
 </script>
 </head>
 <body data-page="troubleshooting" data-brand-state="interrupt" data-prev-url="/documentation/lifecycle-shutdown" data-next-url="/documentation/faq" data-raw-md="/documentation/troubleshooting.md">
@@ -87,7 +87,7 @@
       </button>
     </div>
     <div class="topbar-right">
-      <a href="/documentation/changelog" class="topbar-version">v2.0</a>
+      <a href="/documentation/changelog" class="topbar-version">v3.0</a>
       <a href="/llms.txt" class="topbar-link topbar-llm" rel="nofollow" title="AI-friendly documentation index">
         <svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M8 16v-4l2 2 2-2v4M15 14h2"/></svg>
         <span>llms.txt</span>
@@ -161,6 +161,7 @@
       <li><a href="/documentation/typing-popup" data-page="typing-popup"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H9l-5 3V6z"/></svg>Typing Popup</a></li>
       <li><a href="/documentation/stt-popup" data-page="stt-popup"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M8 7v10M16 7v10M4 10v4M20 10v4"/></svg>STT Popup</a></li>
       <li><a href="/documentation/input-popup" data-page="input-popup"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M8 14h8"/></svg>Input Popup</a></li>
+      <li><a href="/documentation/screen-canvas" data-page="screen-canvas"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="8.5" cy="10" r="1"/><circle cx="12" cy="8" r="1"/><circle cx="15.5" cy="10" r="1"/><circle cx="9.5" cy="14.5" r="1"/></svg>Screen Canvas</a></li>
       <li><a href="/documentation/ui-comparison" data-page="ui-comparison"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="8" height="16" rx="1.5"/><rect x="13" y="4" width="8" height="16" rx="1.5"/></svg>UI Comparison</a></li>
     </ul>
   </div>
@@ -230,8 +231,8 @@
             <strong class="breadcrumb-current">Troubleshooting</strong>
           </div>
           <div class="breadcrumb-actions">
-            <span class="page-updated">Updated Dec 9, 2026</span>
-            <span class="page-read">~6 min read</span>
+            <span class="page-updated">Updated Jan 1, 2027</span>
+            <span class="page-read">~8 min read</span>
             <a href="/documentation/troubleshooting.md" class="raw-md-btn" target="_blank" rel="noopener nofollow" title="View raw Markdown">
               <svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M8 16v-4l2 2 2-2v4M15 14h2"/></svg>
               <span class="copy-page-label">Raw .md</span>
@@ -244,182 +245,196 @@
         </nav>
 
 <h1 id="troubleshooting">Troubleshooting</h1>
-<p class="lead">Common issues and their fixes. For anything not listed here, <a href="https://github.com/thekaifansari01/Jarvis-OS-Agent/issues" target="_blank" rel="noopener noreferrer">open an issue on GitHub</a>.</p>
-<div class="callout info"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17l6-6-6-6M12 19h8"/></svg><div class="callout-body"><p><strong>Start with live logs.</strong> Run <code>jarvis logs --follow --errors</code> in a second terminal (or open <code>http://127.0.0.1:8000</code> → <strong>Live Logs</strong>) to inspect <code>Data/logs/jarvis.log</code>, <code>mobile_bridge.log</code>, <code>portal.log</code>, <code>baileys.log</code>, <code>agent_panel.log</code>, <code>stt_popup.log</code>, and <code>faulthandler.log</code> in real time. For deeper run-time tracing, launch with <code>jarvis --verbose</code> or <code>jarvis --debug</code>.</p></div></div>
+<p class="lead">Start every diagnosis with <code>jarvis doctor</code>, then narrow down specific services using isolated logs. For issues not listed here, <a href="https://github.com/thekaifansari01/Jarvis-OS-Agent/issues" target="_blank" rel="noopener noreferrer">open an issue on GitHub</a>.</p>
+<div class="callout info"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17l6-6-6-6M12 19h8"/></svg><div class="callout-body"><p><strong>Start with <code>jarvis doctor</code> and live logs.</strong> Run <code>jarvis doctor</code> for an instant Rich diagnostic table covering Python 3.11 64-bit, active PID, <code>Data\bin\jarvis.exe</code> freshness, Start Menu shortcut, auto-start, <code>.env</code> keys &amp; endpoint mismatches, mic/speaker, wake/VAD models, ports (<code>8000</code>, <code>8090</code>, <code>5556</code>, <code>5557</code>), Node/Baileys, MCP JSON validity, sessions, and <code>faulthandler.log</code>. For live streams, run <code>jarvis logs --follow --errors</code> (or open <code>http://127.0.0.1:8000</code> → <strong>Live Logs</strong>), or launch with <code>jarvis --verbose</code> / <code>jarvis --debug</code>.</p></div></div>
 <h2 id="trouble-tree">Diagnostic decision tree<a href="#trouble-tree" class="anchor" aria-label="Copy link to Diagnostic decision tree"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
-<p>Start with the symptom you're seeing. Each branch shows the most common cause and the fix.</p>
+<p>Pick the symptom you are seeing to jump straight to the most likely cause and fix.</p>
 <div class="decision-tree">
 
-          <details class="decision-node">
-            <summary>
-              <svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09zM12 15l-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/></svg>
-              <span>JARVIS won't start</span>
-              <svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
-            </summary>
-            <div class="decision-body">
-              <div class="decision-symptom"><strong>Python not found:</strong> Running <code>jarvis</code> returns "command not recognized".</div>
-              <div class="decision-fix"><strong>Fix:</strong> Run <code>python SetupRegistry.py</code> from the repo root with virtual environment active. Then open a <strong>new</strong> terminal.</div>
-              <div class="decision-symptom"><strong>ModuleNotFoundError:</strong> Missing dependency.</div>
-              <div class="decision-fix"><strong>Fix:</strong> Activate venv, then <code>pip install -r requirements.txt</code>.</div>
-              <div class="decision-symptom"><strong>"Already running":</strong> Lock file is stale from a previous crash.</div>
-              <div class="decision-fix"><strong>Fix:</strong> Delete the lock file in repo root. Check Task Manager for orphan <code>python.exe</code>.</div>
-              <div class="decision-symptom"><strong>Instantly closes:</strong> Some DLL or C extension failed to load.</div>
-              <div class="decision-fix"><strong>Fix:</strong> Run from PowerShell directly (not via .bat) to see the error. Most common cause: missing Visual C++ Redistributable.</div>
-            </div>
-          </details>
+  <details class="decision-node">
+    <summary>
+      <svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09zM12 15l-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/></svg>
+      <span>JARVIS won't start or exits immediately</span>
+      <svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+    </summary>
+    <div class="decision-body">
+      <div class="decision-symptom"><strong><code>jarvis</code> not recognized:</strong> Running <code>jarvis</code> returns "command not recognized".</div>
+      <div class="decision-fix"><strong>Fix:</strong> Activate <code>.venv</code>, run <code>python SetupRegistry.py</code> from the repo root to rebuild <code>Data\bin\jarvis.exe</code> and refresh User PATH, then open a <strong>new</strong> terminal.</div>
+      <div class="decision-symptom"><strong>Re-running <code>jarvis</code> closes right away:</strong> Single-instance Mutex detected an existing instance.</div>
+      <div class="decision-fix"><strong>Fix:</strong> Expected behavior — re-launching wakes the existing tray/console window via <code>Local\JarvisOSAgent_Wake_*</code>. Check the active PID with <code>jarvis doctor</code>. Delete <code>.jarvis.lock</code> only if no <code>jarvis.exe</code> or <code>python.exe</code> process is running.</div>
+      <div class="decision-symptom"><strong><code>ModuleNotFoundError</code> or DLL load failure:</strong> Missing package or Visual C++ runtime.</div>
+      <div class="decision-fix"><strong>Fix:</strong> Activate <code>.venv</code> and run <code>pip install -r requirements.txt</code>. Install Microsoft Visual C++ Redistributable (x64) if C extensions fail to load.</div>
+      <div class="decision-symptom"><strong>Standalone window paused on crash:</strong> Unexpected non-zero exit code.</div>
+      <div class="decision-fix"><strong>Fix:</strong> Inspect <code>jarvis logs --errors</code> and <code>jarvis logs --source fault</code> (<code>Data/logs/faulthandler.log</code>). Run <code>jarvis doctor</code> to catch missing core API keys or Groq-key/OpenAI-URL mismatches.</div>
+    </div>
+  </details>
 
-          <details class="decision-node">
-            <summary>
-              <svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="2" width="6" height="11" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 17v5M8 22h8"/></svg>
-              <span>Voice not working</span>
-              <svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
-            </summary>
-            <div class="decision-body">
-              <div class="decision-symptom"><strong>No wake word response:</strong> Saying "Jarvis" does nothing.</div>
-              <div class="decision-fix"><strong>Fix:</strong> Check startup logs for <code>Azure keyword recognition started</code> or <code>Vosk initialized</code>. If neither, no wake model is present. Install one at <code>Data/model/azure/jarvis.table</code> OR <code>Data/model/vosk-model-small/</code>.</div>
-              <div class="decision-symptom"><strong>Wake fires but no transcription:</strong> STT popup shows "Listening..." forever.</div>
-              <div class="decision-fix"><strong>Fix:</strong> Verify <code>DEEPGRAM_API_KEY</code> in <code>.env</code>. Check UDP port 5556 not blocked by firewall.</div>
-              <div class="decision-symptom"><strong>High false wake triggers:</strong> JARVIS triggers on random words.</div>
-              <div class="decision-fix"><strong>Fix:</strong> Vosk fallback is ~66% accurate. Build an Azure Custom Keyword model for 97%+ accuracy (see Voice Setup).</div>
-            </div>
-          </details>
+  <details class="decision-node">
+    <summary>
+      <svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="2" width="6" height="11" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 17v5M8 22h8"/></svg>
+      <span>Voice, wake word, or TTS not working</span>
+      <svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+    </summary>
+    <div class="decision-body">
+      <div class="decision-symptom"><strong>No wake word response:</strong> Saying "Jarvis" does nothing.</div>
+      <div class="decision-fix"><strong>Fix:</strong> Run <code>jarvis doctor</code> and check the <code>Voice Models</code> row (<code>Azure (jarvis.table)</code> or <code>Vosk fallback</code>). Test instant capture anytime with <code>Ctrl+Shift+Space</code> (requires a detected microphone).</div>
+      <div class="decision-symptom"><strong>STT popup stuck on "Listening...":</strong> No transcript arrives.</div>
+      <div class="decision-fix"><strong>Fix:</strong> Confirm <code>DEEPGRAM_API_KEY</code> is set in <code>.env</code> (shared by Nova-3 STT and Flux TTS). Allow local UDP <code>5556</code> in Windows Firewall and inspect <code>jarvis logs --source stt --follow</code>.</div>
+      <div class="decision-symptom"><strong>False triggers or clipped words:</strong> Background noise wakes or cuts off speech.</div>
+      <div class="decision-fix"><strong>Fix:</strong> Tune <code>STT_VAD_START_THRESHOLD</code> (default <code>0.55</code>), <code>STT_VAD_WAKE_THRESHOLD</code> (<code>0.42</code>), <code>STT_MIN_CONFIDENCE</code> (<code>0.50</code>), and <code>STT_MIN_VOICED_S</code> (<code>0.14</code>), or train an offline Azure <code>.table</code> model at <code>Data/model/azure/jarvis.table</code>.</div>
+      <div class="decision-symptom"><strong>No spoken audio or Deepgram Flux error:</strong> Silent replies.</div>
+      <div class="decision-fix"><strong>Fix:</strong> Verify your default speaker via <code>jarvis doctor</code>. If <code>DEEPGRAM_API_KEY</code> is missing or hits quota, TTS automatically falls back to Edge-TTS (<code>EDGE_TTS_VOICE=hi-IN-MadhurNeural</code>).</div>
+      <div class="decision-symptom"><strong>Audio died after PC sleep:</strong> Mic or speaker unresponsive after resume.</div>
+      <div class="decision-fix"><strong>Fix:</strong> Wait ~5 seconds for <code>JarvisPowerMonitor</code> sleep/wake recovery to reinitialize audio. Inspect <code>jarvis logs --grep "resume"</code> if it stays offline.</div>
+    </div>
+  </details>
 
-          <details class="decision-node">
-            <summary>
-              <svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 9h18M9 14h6"/></svg>
-              <span>Agent Panel not appearing</span>
-              <svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
-            </summary>
-            <div class="decision-body">
-              <div class="decision-symptom"><strong>Command runs but no panel:</strong> Response works, no floating UI.</div>
-              <div class="decision-fix"><strong>Fix:</strong> Check startup log for <code>ZmqListener loop error</code>. Verify ports 5555–5557 not firewalled. Whitelist <code>python.exe</code> in Windows Defender.</div>
-              <div class="decision-symptom"><strong>Panel shows stale "Step 03":</strong> Frozen mid-loop.</div>
-              <div class="decision-fix"><strong>Fix:</strong> Agent likely crashed. Restart JARVIS. Panel resets on next status update.</div>
-              <div class="decision-symptom"><strong>Text unreadable:</strong> Thought stream shows boxes or garbled.</div>
-              <div class="decision-fix"><strong>Fix:</strong> Missing fonts. Ensure <code>english.ttf</code>, <code>devangri.ttf</code>, <code>code.ttf</code> exist in <code>Data/fonts/</code>.</div>
-            </div>
-          </details>
+  <details class="decision-node">
+    <summary>
+      <svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 9h18M9 14h6"/></svg>
+      <span>Agent Panel, Typing Popup, or Input Popup issues</span>
+      <svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+    </summary>
+    <div class="decision-body">
+      <div class="decision-symptom"><strong>Clicking console X didn't close JARVIS:</strong> Window vanished but app still runs.</div>
+      <div class="decision-fix"><strong>Fix:</strong> Expected in v3.0 — the close-to-tray hook hides JARVIS to the system tray. Right-click the tray icon and select <strong>Exit Jarvis</strong>, or press <code>Ctrl+C</code> inside the console.</div>
+      <div class="decision-symptom"><strong>FastBrain replies don't open Typing Popup:</strong> Only a compact bar appears.</div>
+      <div class="decision-fix"><strong>Fix:</strong> Expected in v3.0 — FastBrain uses the <code>48px</code> Stage 2 <code>FastHudPill</code>; the resident <code>TypingPopup</code> handles richer AgenticBrain responses.</div>
+      <div class="decision-symptom"><strong>Panel missing or HITL card never shows:</strong> Commands run with no overlay.</div>
+      <div class="decision-fix"><strong>Fix:</strong> Check ports <code>5556</code> and <code>5557</code> with <code>jarvis doctor</code> and inspect <code>jarvis logs --source panel</code>. Allow <code>python.exe</code> through Windows Defender Firewall.</div>
+      <div class="decision-symptom"><strong><code>Ctrl+Shift+J</code> slow or doesn't trigger:</strong> Warm InputPopup daemon missing or hotkey conflict.</div>
+      <div class="decision-fix"><strong>Fix:</strong> Check <code>jarvis logs --grep "InputPopup"</code> and <code>jarvis logs --warnings</code> for hotkey registration conflicts with other apps.</div>
+      <div class="decision-symptom"><strong>Panel crashed on local image or shows garbled Hindi:</strong> Crash or missing glyphs.</div>
+      <div class="decision-fix"><strong>Fix:</strong> v3.0 fixes the Qt re-entrant document crash on local images; check <code>jarvis logs --source fault</code> for any native trace. Verify <code>english.ttf</code>, <code>devangri.ttf</code>, and <code>code.ttf</code> exist in <code>Data/fonts/</code>.</div>
+    </div>
+  </details>
 
-          <details class="decision-node">
-            <summary>
-              <svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 11h-1V7a2 2 0 0 0-2-2h-4V4a2 2 0 1 0-4 0v1H4a2 2 0 0 0-2 2v3.8h1.5a2.2 2.2 0 1 1 0 4.4H2V19a2 2 0 0 0 2 2h3.8v-1.5a2.2 2.2 0 1 1 4.4 0V21H16a2 2 0 0 0 2-2v-4h1a2 2 0 1 0 0-4z"/></svg>
-              <span>MCP tools not appearing</span>
-              <svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
-            </summary>
-            <div class="decision-body">
-              <div class="decision-symptom"><strong>Zero MCP tools:</strong> No <code>mcp__*</code> functions in agent's tool list.</div>
-              <div class="decision-fix"><strong>Fix:</strong> Run <code>jarvis mcp list</code>. Confirm <code>pip install mcp</code> succeeded. Check <code>Data/mcp_servers.json</code> is valid JSON.</div>
-              <div class="decision-symptom"><strong>"Connection closed" in logs:</strong> Server crashes on startup.</div>
-              <div class="decision-fix"><strong>Fix:</strong> Run <code>jarvis mcp test &lt;name&gt;</code> to see exact <code>stderr</code>. Verify Node.js 18+ (24+ for latest servers).</div>
-              <div class="decision-symptom"><strong>Tools appear then disappear:</strong> Server unstable mid-session.</div>
-              <div class="decision-fix"><strong>Fix:</strong> Check <code>MCPWatcher</code> logs. MCP client auto-reconnects once; if it keeps failing, the server has a bug.</div>
-            </div>
-          </details>
+  <details class="decision-node">
+    <summary>
+      <svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="8.5" cy="10" r="1"/><circle cx="12" cy="8" r="1"/><circle cx="15.5" cy="10" r="1"/><circle cx="9.5" cy="14.5" r="1"/></svg>
+      <span>Live Vision, GUI Automation &amp; Screen Canvas</span>
+      <svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+    </summary>
+    <div class="decision-body">
+      <div class="decision-symptom"><strong>Live Vision says configured model lacks vision:</strong> Refuses screen Q&amp;A.</div>
+      <div class="decision-fix"><strong>Fix:</strong> Live Vision locks strictly to your configured <code>FAST_BRAIN_MODEL</code> with no hardcoded override. Set a vision-capable model in <code>.env</code> and restart JARVIS.</div>
+      <div class="decision-symptom"><strong>GUI automation stopped unexpectedly:</strong> Returns <code>[GUI_ABORTED]</code> or <code>[SAFETY_BRAKE]</code>.</div>
+      <div class="decision-fix"><strong>Fix:</strong> Moving the mouse or pressing <code>Esc</code> aborts automation by design. High-stakes buttons (Delete, Uninstall, Format, Send, Pay, Logout) pause behind <code>[SAFETY_BRAKE]</code> until confirmed via <code>ask_user</code>.</div>
+      <div class="decision-symptom"><strong>Custom SVG blank on Screen Canvas:</strong> Missing diagram or rejected markup.</div>
+      <div class="decision-fix"><strong>Fix:</strong> Screen Canvas uses Qt SVG 1.2 Tiny — avoid <code>&lt;style&gt;</code>, <code>&lt;marker&gt;</code>, <code>&lt;filter&gt;</code>, and <code>rgba()</code> colors. See <a href="/documentation/screen-canvas#canvas-svg-rules">Screen Canvas SVG Rules</a> or let AgenticBrain render a dark transparent PNG via <code>run_python_code</code>.</div>
+    </div>
+  </details>
 
-          <details class="decision-node">
-            <summary>
-              <svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
-              <span>WhatsApp / Telegram issues</span>
-              <svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
-            </summary>
-            <div class="decision-body">
-              <div class="decision-symptom"><strong>WhatsApp won't connect:</strong> Baileys subprocess exits immediately.</div>
-              <div class="decision-fix"><strong>Fix:</strong> Verify Node.js 18+. Run <code>npm install</code> inside <code>tools/Messanger/whatsapp/BaileysServer</code>. Port 3000 must be free.</div>
-              <div class="decision-symptom"><strong>Telegram bot unresponsive:</strong> Messages to bot get no reply.</div>
-              <div class="decision-fix"><strong>Fix:</strong> Run <code>jarvis bot --status</code>. If unconfigured, run <code>jarvis bot --activate</code> with JARVIS off.</div>
-              <div class="decision-symptom"><strong>Login popups on every boot:</strong> Annoying QR prompts.</div>
-              <div class="decision-fix"><strong>Fix:</strong> Run <code>jarvis logout --service</code> for unused integrations. Listeners only start if credentials exist.</div>
-            </div>
-          </details>
+  <details class="decision-node">
+    <summary>
+      <svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 11h-1V7a2 2 0 0 0-2-2h-4V4a2 2 0 1 0-4 0v1H4a2 2 0 0 0-2 2v3.8h1.5a2.2 2.2 0 1 1 0 4.4H2V19a2 2 0 0 0 2 2h3.8v-1.5a2.2 2.2 0 1 1 4.4 0V21H16a2 2 0 0 0 2-2v-4h1a2 2 0 1 0 0-4z"/></svg>
+      <span>MCP tools not appearing</span>
+      <svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+    </summary>
+    <div class="decision-body">
+      <div class="decision-symptom"><strong>Zero MCP tools or invalid JSON:</strong> No <code>mcp__*</code> tools loaded.</div>
+      <div class="decision-fix"><strong>Fix:</strong> Run <code>jarvis doctor</code> to validate <code>Data/mcp_servers.json</code> and run <code>jarvis mcp list</code>. Note <code>mcp</code> is already included in <code>requirements.txt</code>.</div>
+      <div class="decision-symptom"><strong>First-run timeout or "Connection closed":</strong> Server exits while downloading packages.</div>
+      <div class="decision-fix"><strong>Fix:</strong> Run <code>jarvis mcp test &lt;name&gt; --timeout 180</code> to view live initialization output (activity-aware startup allows up to 300s for <code>npx</code>/<code>uvx</code> downloads). Verify Node.js 18+ is installed.</div>
+      <div class="decision-symptom"><strong>Server dropped after sleep/wake:</strong> Tools stop responding after resume.</div>
+      <div class="decision-fix"><strong>Fix:</strong> <code>BackgroundServices.recover_after_sleep()</code> automatically triggers <code>mcp_manager.recover()</code>. Re-check with <code>jarvis logs --grep "MCP"</code> or toggle with <code>jarvis mcp disable/enable &lt;name&gt;</code>.</div>
+    </div>
+  </details>
 
-          <details class="decision-node">
-            <summary>
-              <svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
-              <span>Gmail / Email issues</span>
-              <svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
-            </summary>
-            <div class="decision-body">
-              <div class="decision-symptom"><strong>IMAP or SMTP authentication failed:</strong> Regular Google account password is rejected.</div>
-              <div class="decision-fix"><strong>Fix:</strong> Enable 2-Step Verification on Google Account, generate a 16-character App Password at <code>myaccount.google.com/apppasswords</code>, stop JARVIS, and run <code>jarvis login --mail</code>.</div>
-              <div class="decision-symptom"><strong>Legacy OAuth token detected:</strong> Upgraded from an older OAuth-based release.</div>
-              <div class="decision-fix"><strong>Fix:</strong> Run <code>jarvis logout --mail</code> followed by <code>jarvis login --mail</code> to switch to IMAP/SMTP App Password.</div>
-              <div class="decision-symptom"><strong>Proactive email alerts not firing:</strong> Incoming mail does not show up.</div>
-              <div class="decision-fix"><strong>Fix:</strong> Confirm IMAP access is enabled in Gmail settings and verify <code>Data/SessionCookies/token.enc</code> exists. Only new unread emails arriving after startup trigger proactive events.</div>
-            </div>
-          </details>
+  <details class="decision-node">
+    <summary>
+      <svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+      <span>WhatsApp / Telegram issues</span>
+      <svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+    </summary>
+    <div class="decision-body">
+      <div class="decision-symptom"><strong>WhatsApp won't connect:</strong> Baileys subprocess exits immediately.</div>
+      <div class="decision-fix"><strong>Fix:</strong> Run <code>jarvis doctor</code> to check <code>Node / Baileys</code>. Re-run <code>npm install</code> inside <code>tools/Messanger/whatsapp/BaileysServer</code>, ensure port <code>3000</code> is free, and inspect <code>jarvis logs --source baileys</code>.</div>
+      <div class="decision-symptom"><strong>Telegram Remote Bot unresponsive:</strong> Messages get no reply.</div>
+      <div class="decision-fix"><strong>Fix:</strong> Run <code>jarvis bot --status</code> to confirm your numeric <code>allowed_chat_id</code> matches your account. If unconfigured, stop JARVIS and run <code>jarvis bot --activate</code>.</div>
+      <div class="decision-symptom"><strong>Unused service warnings:</strong> Trying to disable an integration cleanly.</div>
+      <div class="decision-fix"><strong>Fix:</strong> Run <code>jarvis logout --&lt;service&gt;</code> while JARVIS is stopped. Listeners only boot when session credentials exist.</div>
+    </div>
+  </details>
 
-          <details class="decision-node">
-            <summary>
-              <svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M11 18h2"/></svg>
-              <span>Android / Mobile Bridge issues</span>
-              <svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
-            </summary>
-            <div class="decision-body">
-              <div class="decision-symptom"><strong>Termux pairing times out or fails to reconnect after IP change:</strong> Firewall blocking TCP 8090 or UDP 8091.</div>
-              <div class="decision-fix"><strong>Fix:</strong> Confirm both devices are on the same WiFi, pick your WiFi LAN IP in the Unified Portal dropdown and click Refresh, and allow inbound TCP <code>8090</code> + UDP <code>8091</code> in Windows Defender Firewall.</div>
-              <div class="decision-symptom"><strong>HTTP 401 Unauthorized on Mobile Bridge:</strong> Pairing token rotated or old Termux script running.</div>
-              <div class="decision-fix"><strong>Fix:</strong> Re-run the latest QR / pairing command from Unified Portal → Mobile Bridge so <code>~/.jarvis_bridge.py</code> picks up the current <code>X-Jarvis-Token</code>.</div>
-              <div class="decision-symptom"><strong>SMS, Call Logs, Contacts, or Open File fails on phone:</strong> Play Store build or missing Android permissions.</div>
-              <div class="decision-fix"><strong>Fix:</strong> Install Termux and Termux:API from <strong>F-Droid</strong> (not Play Store), run <code>pkg install termux-api</code> and <code>termux-setup-storage</code>, and grant <em>Display over other apps</em> if <code>open_on_phone</code> doesn't open while minimized.</div>
-              <div class="decision-symptom"><strong>Mobile Bridge shows Down in portal:</strong> Server crashed or port 8090 is busy.</div>
-              <div class="decision-fix"><strong>Fix:</strong> Inspect <code>Data/logs/mobile_bridge.log</code> for bind or startup errors.</div>
-            </div>
-          </details>
+  <details class="decision-node">
+    <summary>
+      <svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
+      <span>Gmail / Email issues</span>
+      <svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+    </summary>
+    <div class="decision-body">
+      <div class="decision-symptom"><strong>IMAP or SMTP authentication failed:</strong> Regular Google password is rejected.</div>
+      <div class="decision-fix"><strong>Fix:</strong> Enable 2-Step Verification on your Google Account, generate a 16-character App Password at <code>myaccount.google.com/apppasswords</code>, stop JARVIS, and run <code>jarvis login --mail</code>.</div>
+      <div class="decision-symptom"><strong>Legacy OAuth token detected:</strong> Upgraded from an older OAuth-based release.</div>
+      <div class="decision-fix"><strong>Fix:</strong> Run <code>jarvis logout --mail</code> followed by <code>jarvis login --mail</code> to switch to IMAP/SMTP App Password.</div>
+      <div class="decision-symptom"><strong>Proactive email alerts silent:</strong> Incoming emails aren't announced.</div>
+      <div class="decision-fix"><strong>Fix:</strong> Confirm IMAP is enabled in Gmail, <code>Data/SessionCookies/token.enc</code> exists, and <code>PROACTIVE_API_KEY</code> is set. Only new unread mail arriving after startup is evaluated.</div>
+    </div>
+  </details>
 
-          <details class="decision-node">
-            <summary>
-              <svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 14l4-4M3.34 19a10 10 0 1 1 17.32 0"/></svg>
-              <span>Performance / slow responses</span>
-              <svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
-            </summary>
-            <div class="decision-body">
-              <div class="decision-symptom"><strong>Every reply takes 30+ seconds:</strong> Timeouts on every command.</div>
-              <div class="decision-fix"><strong>Fix:</strong> Check provider status page. Verify <code>PRIMARY_BASE_URL</code> ends with <code>/v1</code>. FastBrain should respond under 2s — if not, it's a network issue.</div>
-              <div class="decision-symptom"><strong>Cold start is 60+ seconds:</strong> Every reboot is slow.</div>
-              <div class="decision-fix"><strong>Fix:</strong> That's the embedding model load (~14s) + service boots. Disable unused integrations via <code>jarvis logout --service</code> to reduce boot time.</div>
-              <div class="decision-symptom"><strong>CPU pegged at 100%:</strong> System feels sluggish.</div>
-              <div class="decision-fix"><strong>Fix:</strong> Long agentic runs (8+ min reasoning) hog a core. Use FastBrain for quick commands. On 4GB RAM hardware, this is expected.</div>
-            </div>
-          </details>
+  <details class="decision-node">
+    <summary>
+      <svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M11 18h2"/></svg>
+      <span>Android / Mobile Bridge issues</span>
+      <svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+    </summary>
+    <div class="decision-body">
+      <div class="decision-symptom"><strong>Pairing times out or IP change breaks reconnect:</strong> Firewall blocking bridge or discovery.</div>
+      <div class="decision-fix"><strong>Fix:</strong> Put both devices on the same WiFi, choose your WiFi LAN IP in the Portal dropdown, and allow inbound TCP <code>8090</code> and UDP <code>8091</code> (or adjusted <code>JARVIS_MOBILE_PORT</code>) in Windows Defender Firewall.</div>
+      <div class="decision-symptom"><strong>HTTP 401 Unauthorized:</strong> Stale pairing token on phone.</div>
+      <div class="decision-fix"><strong>Fix:</strong> Re-scan the latest QR / pairing command from Unified Portal → Mobile Bridge so <code>~/.jarvis_bridge.py</code> picks up the current <code>X-Jarvis-Token</code>.</div>
+      <div class="decision-symptom"><strong>SMS, Call Logs, Contacts, or Open File fails:</strong> Play Store build or missing permissions.</div>
+      <div class="decision-fix"><strong>Fix:</strong> Install Termux and Termux:API from <strong>F-Droid</strong>, run <code>pkg install termux-api</code> and <code>termux-setup-storage</code>, and grant <em>Display over other apps</em> on Android 10+.</div>
+      <div class="decision-symptom"><strong>Bridge shows Down in Portal:</strong> Port busy or subprocess crashed.</div>
+      <div class="decision-fix"><strong>Fix:</strong> Check port <code>:8090</code> in <code>jarvis doctor</code> and inspect <code>jarvis logs --source mobile</code> (<code>Data/logs/mobile_bridge.log</code>).</div>
+    </div>
+  </details>
 
-        </div>
+  <details class="decision-node">
+    <summary>
+      <svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 14l4-4M3.34 19a10 10 0 1 1 17.32 0"/></svg>
+      <span>Performance, billing errors, or slow responses</span>
+      <svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+    </summary>
+    <div class="decision-body">
+      <div class="decision-symptom"><strong>Responses suddenly stall or switch provider:</strong> Rate limits or HTTP <code>402</code> billing error.</div>
+      <div class="decision-fix"><strong>Fix:</strong> Inspect <code>jarvis logs --warnings</code>. v3.0 places providers hitting HTTP <code>402</code> / billing errors into cooldown and fails over to <code>FALLBACK_*</code> automatically. Verify all base URLs end with <code>/v1</code>.</div>
+      <div class="decision-symptom"><strong>Slow simple commands:</strong> OS toggles waiting on an LLM.</div>
+      <div class="decision-fix"><strong>Fix:</strong> Keep <code>FAST_LOCAL_REFLEX_ENABLED=true</code> and <code>FAST_PREWARM_ENABLED=true</code> in <code>.env</code> so volume, brightness, app open/close, and canvas clears execute locally with zero LLM latency.</div>
+      <div class="decision-symptom"><strong>Long CPU spike on cold start:</strong> Initial embedding/model load.</div>
+      <div class="decision-fix"><strong>Fix:</strong> Expected while CPU-only <code>BAAI/bge-small-en-v1.5</code>, Silero ONNX VAD, and RapidOCR initialize. Log out of unused services to lighten startup.</div>
+    </div>
+  </details>
+
+</div>
 <h2 id="trouble-modules">ModuleNotFoundError on startup<a href="#trouble-modules" class="anchor" aria-label="Copy link to ModuleNotFoundError on startup"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
-<p>Your virtual environment isn't active, or dependencies are missing:</p>
+<p>Activate the project's virtual environment and sync packages from <code>requirements.txt</code>:</p>
 <div class="code-block"><div class="code-block-header"><span class="code-block-lang"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17l6-6-6-6M12 19h8"/></svg>terminal</span><button type="button" class="code-copy" data-copy-target>Copy</button></div><pre><code>.\.venv\Scripts\Activate.ps1
-pip install -r requirements.txt</code></pre></div>
+<span class="code-kw">pip</span> install -r requirements.txt</code></pre></div>
 <h2 id="trouble-wake">Wake word not working<a href="#trouble-wake" class="anchor" aria-label="Copy link to Wake word not working"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
-<p>JARVIS requires at least one wake-word model:</p>
-<ul class="bullets"><li>Azure: <code>Data/model/azure/jarvis.table</code></li><li>Vosk: <code>Data/model/vosk-model-small/</code> (auto-downloads on first run)</li></ul>
-<p>If both are missing, JARVIS boots with voice disabled — no crash, just text mode via <code>Ctrl+Shift+J</code>.</p>
+<p>Run <code>jarvis doctor</code> to verify both microphone detection and wake/VAD model status:</p>
+<ul class="bullets"><li><strong>Azure (offline):</strong> <code>Data/model/azure/jarvis.table</code></li><li><strong>Vosk fallback:</strong> <code>Data/model/vosk-model-small/</code> (auto-downloads on first run)</li><li><strong>Silero VAD:</strong> <code>Data/model/vad/silero_vad.onnx</code> (auto-downloads on first run; falls back to WebRTC VAD)</li></ul>
+<p>If no microphone is detected, JARVIS automatically runs in text-only mode via <code>Ctrl+Shift+J</code>.</p>
 <h2 id="trouble-whatsapp">WhatsApp won't start<a href="#trouble-whatsapp" class="anchor" aria-label="Copy link to WhatsApp won&#39;t start"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
-<ol class="steps"><li><strong>Verify Node.js 18+</strong> — run <code>node --version</code>.</li><li><strong>Reinstall the bridge</strong> — <code>cd tools/Messanger/whatsapp/BaileysServer &amp;&amp; npm install</code>.</li><li><strong>Check port 3000</strong> — if busy, kill the process or change the port.</li></ol>
+<ol class="steps"><li><strong>Verify Node.js 18+</strong> with <code>node --version</code>.</li><li><strong>Install bridge dependencies:</strong> <code>cd tools/Messanger/whatsapp/BaileysServer &amp;&amp; npm install</code>.</li><li><strong>Inspect logs:</strong> <code>jarvis logs --source baileys</code> and verify port <code>3000</code> is free.</li></ol>
 <h2 id="trouble-mcp">MCP tools not appearing<a href="#trouble-mcp" class="anchor" aria-label="Copy link to MCP tools not appearing"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
 <ol class="steps">
-          <li><strong>Confirm <code>pip install mcp</code></strong> succeeded.</li>
-          <li><strong>Verify <code>Data/mcp_servers.json</code></strong> exists and is valid JSON. Check with:
-            <div class="code-block">
-              <div class="code-block-header">
-                <span class="code-block-lang"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17l6-6-6-6M12 19h8"/></svg>powershell</span>
-                <button type="button" class="code-copy" data-copy-target>Copy</button>
-              </div>
-<pre><code>python -c <span class="code-str">"import json; json.load(open('Data/mcp_servers.json'))"</span></code></pre>
-            </div>
-          </li>
-          <li><strong>Check startup logs</strong> for <code>MCP: ready with N tools</code>.</li>
-        </ol>
+  <li><strong>Run <code>jarvis doctor</code></strong> to verify <code>Data/mcp_servers.json</code> is valid JSON and check enabled server count.</li>
+  <li><strong>Confirm active entries</strong> with <code>jarvis mcp list</code> (remember <code>mcp</code> is already bundled in <code>requirements.txt</code>).</li>
+  <li><strong>Inspect startup logs</strong> via <code>jarvis logs --grep "MCP"</code> for <code>MCP: ready with N tools</code>.</li>
+</ol>
 <h2 id="trouble-mcp-win">MCP server logs "Connection closed"<a href="#trouble-mcp-win" class="anchor" aria-label="Copy link to MCP server logs &quot;Connection closed&quot;"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
-<p>Run <code>jarvis mcp test &lt;name&gt;</code> to inspect the exact <code>stderr</code> output from the server:</p>
-<div class="code-block"><div class="code-block-header"><span class="code-block-lang"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17l6-6-6-6M12 19h8"/></svg>terminal</span><button type="button" class="code-copy" data-copy-target>Copy</button></div><pre><code>jarvis mcp test everything</code></pre></div>
+<p>Test the server directly with live stdout/stderr timestamps (up to <code>300s</code> activity-aware timeout for first-run package downloads):</p>
+<div class="code-block"><div class="code-block-header"><span class="code-block-lang"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17l6-6-6-6M12 19h8"/></svg>terminal</span><button type="button" class="code-copy" data-copy-target>Copy</button></div><pre><code><span class="code-kw">jarvis</span> mcp test everything --timeout 180</code></pre></div>
 <h2 id="trouble-rag">RAG indexer stuck<a href="#trouble-rag" class="anchor" aria-label="Copy link to RAG indexer stuck"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
-<p>If indexing hangs on a folder, check startup logs for <code>permission_denied=N</code>. Windows legacy junctions (My Music, My Pictures) are auto-skipped. Reduce scope via the dashboard filters.</p>
+<p>Check <code>jarvis logs --grep &quot;permission_denied&quot;</code> or reduce scope in the Unified Portal's <strong>Filters</strong> tab. Legacy Windows junctions and build folders (<code>node_modules</code>, <code>.git</code>, <code>.venv</code>) are skipped automatically.</p>
 <h2 id="trouble-providers">Primary provider keeps failing<a href="#trouble-providers" class="anchor" aria-label="Copy link to Primary provider keeps failing"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
-<ul class="bullets"><li>Verify <code>PRIMARY_BASE_URL</code> ends with <code>/v1</code>.</li><li>Check <code>PRIMARY_API_KEY</code> is valid (not expired).</li><li>Confirm model name exists at that provider.</li><li>JARVIS auto-falls back to <code>FALLBACK_*</code> if primary fails — check logs for confirmation.</li></ul>
+<ul class="bullets"><li>Run <code>jarvis doctor</code> to catch missing keys or Groq <code>gsk_</code> keys paired with OpenAI URLs.</li><li>Verify <code>PRIMARY_BASE_URL</code>, <code>FALLBACK_BASE_URL</code>, and <code>FAST_BRAIN_ENDPOINT</code> all end with <code>/v1</code>.</li><li>Confirm each model ID exists on the configured endpoint.</li><li>Check <code>jarvis logs --warnings</code> for HTTP <code>402</code> billing cooldowns or failover notices.</li></ul>
 <h2 id="trouble-correction">Live correction is ignored<a href="#trouble-correction" class="anchor" aria-label="Copy link to Live correction is ignored"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
-<p>Live correction only works in <strong>AgenticBrain</strong> mode. FastBrain is stateless and doesn't support mid-run re-planning. Check the router decision at the top of any log — you'll see <code>Decision -&gt; AGENTIC</code> when the agentic loop is active.</p>
+<p>Live mid-execution feedback applies only to <strong>AgenticBrain</strong> tasks. When <strong>FastBrain</strong> is active, extra commands queue into the FIFO <strong>Fast Chain</strong> (up to 8 steps) instead of interrupting a multi-step plan.</p>
 <h2 id="trouble-dashboard">Portal won't open<a href="#trouble-dashboard" class="anchor" aria-label="Copy link to Portal won&#39;t open"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
-<p>The Unified Portal at <code>http://127.0.0.1:8000</code> needs both the Indexer Dashboard (Flask, port 8080) and Mobile Bridge (FastAPI, port 8090) alive. Verify all three Python dependencies:</p>
-<div class="code-block"><div class="code-block-header"><span class="code-block-lang"><svg class="doc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17l6-6-6-6M12 19h8"/></svg>terminal</span><button type="button" class="code-copy" data-copy-target>Copy</button></div><pre><code>pip install flask fastapi uvicorn httpx jinja2</code></pre></div>
-<p>If ports <code>8000</code>, <code>8080</code>, or <code>8090</code> are busy, JARVIS auto-shifts them (8080→8081–8095). Check startup logs for actual ports. Symptom of only one backend being down: portal loads, but one status pill shows <strong>Down</strong> and its tab shows an offline overlay.</p>
+<p>The Unified Portal serves at <code>http://127.0.0.1:8000</code> and aggregates the Indexer Dashboard (internal backend port <code>8080</code> default) and Mobile Bridge (<code>8090</code> via <code>JARVIS_MOBILE_PORT</code>). Run <code>jarvis doctor</code> to check <code>:8000</code> and <code>:8090</code>, then inspect <code>jarvis logs --source portal</code> (<code>Data/logs/portal.log</code>) and <code>jarvis logs --source mobile</code>.</p>
 
         <div class="feedback-bar" data-feedback="troubleshooting">
           <div class="feedback-main">

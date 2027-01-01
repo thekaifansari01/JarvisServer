@@ -1,32 +1,34 @@
 > Source: https://jarvis-os-agent.vercel.app/documentation
-> Updated: 2026-12-11
+> Updated: 2027-01-01
 
 # Introduction
-JARVIS is an open-source autonomous AI operating system for Windows. It reads codebases, sends emails, monitors incoming messages and reminders proactively without leaking private content aloud, controls your Android phone, remembers you across months, and re-plans mid-task when you interrupt. This documentation covers everything from installation to advanced configuration.
+JARVIS is an open-source autonomous AI operating system for Windows. It controls desktop apps, draws interactive overlays directly on your screen, watches your screen live with vision, reads codebases, sends emails and messages, monitors incoming alerts proactively without leaking private content aloud, controls your Android phone, remembers durable facts and preferences across sessions, and re-plans mid-task when you interrupt. This documentation covers everything from setup to advanced configuration.
 
 <div class="feature-grid">
-          <div class="feature-tile"><h4>Live Correction + ask_user</h4><p>Interrupt mid-run. Missing info? The agent pauses and asks.</p></div>
-          <div class="feature-tile"><h4>Lifelong Memory</h4><p>Five-tier memory with weighted graph + hybrid RAG.</p></div>
-          <div class="feature-tile"><h4>MCP Native</h4><p>18,000+ community servers via a single JSON entry.</p></div>
-          <div class="feature-tile"><h4>Dual-Engine Voice</h4><p>Azure on-device + Vosk fallback, zero cloud round-trip.</p></div>
-          <div class="feature-tile"><h4>4GB RAM</h4><p>Verified on a 2012 Intel i5-3210M laptop.</p></div>
-          <div class="feature-tile"><h4>Android Bridge</h4><p>Token-auth Termux:API bridge — contacts, SMS, calls, live OTPs, resumable multi-GB transfers.</p></div>
-        </div>
+  <div class="feature-tile"><h4>Dual-Brain + Live Correction</h4><p>Instant local reflexes, FastBrain for quick actions, and a 200-step AgenticBrain you can interrupt mid-run.</p></div>
+  <div class="feature-tile"><h4>60fps Screen Canvas</h4><p>Click-through overlay for auto-layout diagrams, live timers, checklists, diff cards, images, and window-bound tutorials.</p></div>
+  <div class="feature-tile"><h4>Nova-3 STT + Flux TTS</h4><p>Streaming Deepgram Nova-3 Hinglish STT with Silero VAD and 48kHz Flux TTS with barge-in and Edge-TTS fallback.</p></div>
+  <div class="feature-tile"><h4>Unified GUI + Live Vision</h4><p>UIA-first adaptive RapidOCR automation with cursor glides, safety brakes, and a 90s Live Vision Co-Pilot.</p></div>
+  <div class="feature-tile"><h4>Unified Mem0-Style Memory</h4><p>Atomic fact and preference store with two-stage reconciliation, hybrid retrieval, and local CPU RAG.</p></div>
+  <div class="feature-tile"><h4>Hot-Reload MCP Native</h4><p>Connect external stdio, HTTP, and SSE MCP servers with live config reload and activity-aware timeouts.</p></div>
+  <div class="feature-tile"><h4>CPU-First, No GPU Needed</h4><p>Local embeddings, Silero ONNX VAD, and RapidOCR run on CPU via OpenAI-compatible or local LLMs.</p></div>
+  <div class="feature-tile"><h4>Android Bridge</h4><p>Token-auth Termux:API bridge for contacts, SMS, calls, live OTPs, and resumable file transfers.</p></div>
+</div>
 
 ## Who is this for?
-JARVIS is built for developers and power users who want an AI that actually does things — not just chats. If you want to:
+JARVIS is built for developers and power users who want an AI operating layer that executes real work — not just chats. If you want to:
 
-- Automate real work across your PC, phone, and communications
-- Receive privacy-first background alerts for Gmail, WhatsApp, Telegram, Calendar, and Android phone SMS, missed calls, and notifications without leaking private content over speakers
-- Run an AI agent on modest hardware (no GPU required)
-- Extend capabilities without touching code (via MCP)
-- Keep all memory and data on your own disk
-- Use any OpenAI-compatible LLM, including local models
+- Automate real multi-step workflows across Windows desktop apps, files, code, phone, and messaging
+- Annotate, diagram, and place live floating HUD widgets right over active apps with [Screen Canvas](/documentation/screen-canvas)
+- Receive privacy-first background alerts for Gmail, WhatsApp, Telegram, Google Calendar, and paired Android phones without reading private content aloud
+- Keep all memory, vectors, and sessions strictly on your own disk
+- Run with any OpenAI-compatible LLM API (Groq, OpenRouter, Gemini, OpenAI) or local models via Ollama, LM Studio, or vLLM
+- Extend capabilities cleanly via MCP without modifying core code
 
-Then this is for you. If you need a polished IDE copilot, use Claude Code or Cursor.
+Then JARVIS is built for you. If you only need a managed IDE coding copilot, tools like Claude Code or Cursor are designed specifically for that.
 
 > [!INFO]
-> **Windows-only.** JARVIS relies on Windows APIs for GUI automation, PC monitoring, and the Termux bridge. Mac/Linux support is on the roadmap.
+> **Windows-only.** JARVIS relies on Win32, UI Automation, DWM, and Windows process/power APIs for native launcher integration, GUI automation, capture-excluded overlays, sleep/wake recovery, and the Termux bridge. Mac and Linux support are not currently available.
 
 > [!SUCCESS]
-> **About the voice examples.** JARVIS responds in your language. Some voice commands and agent responses in these docs appear in **Hinglish** (Hindi + English) — that's because the developer is Indian and this is the language he actually uses daily. You can configure JARVIS to respond in any language you prefer.
+> **About the voice examples.** JARVIS understands and responds naturally in English, Hindi, and **Hinglish** (mixed Hindi + English) with built-in Devanagari, Gurmukhi, Gujarati, and Urdu normalization for voice input. You can speak or type in English, Hindi, or Hinglish interchangeably.
