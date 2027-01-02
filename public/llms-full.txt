@@ -1340,7 +1340,7 @@ Colors match the subsystem boundaries: **runtime** in blue, **memory** in amber,
 ---
 
 > Source: https://jarvis-os-agent.vercel.app/documentation/agent-panel
-> Updated: 2027-01-01
+> Updated: 2027-01-02
 
 # Agent Panel
 <div class="ui-hero-banner">
@@ -1349,57 +1349,68 @@ Colors match the subsystem boundaries: **runtime** in blue, **memory** in amber,
     <span class="ui-hero-badge">ZMQ Powered</span>
     <span class="ui-hero-badge">HITL Gates</span>
     <span class="ui-hero-badge">Capture Excluded</span>
-    <span class="ui-hero-badge">16 Orb Modes</span>
+    <span class="ui-hero-badge">18 Morph States</span>
   </div>
   <div class="ui-hero-title">The Agent Panel</div>
-  <p>The Agent Panel is JARVIS's floating Liquid Obsidian command center — an always-on-top, non-activating overlay that shows live AgenticBrain reasoning, active tools, token counts, and unbypassable permission prompts. In v3.0, it also hosts the resident <a href="/documentation/typing-popup">Typing Popup</a> with seamless morphing handoff, alongside FastBrain's Stage 2 <code>FastHudPill</code> and the 60fps <code>ScreenActionOverlay</code>.</p>
+  <p>The Agent Panel is JARVIS's floating Liquid Obsidian command center — an always-on-top, non-activating overlay that displays live AgenticBrain reasoning, active tools, token counts, and unbypassable permission prompts. In v3.0, it runs as a unified host process managing the resident <a href="/documentation/typing-popup">Typing Popup</a>, FastBrain's dual-mode <code>FastHudPill</code>, the 60fps <code>ScreenActionOverlay</code>, and the embedded <a href="/documentation/screen-canvas">Screen Canvas</a>.</p>
 </div>
 
 <div class="ui-feature-grid">
-  <div class="ui-feature-card"><div class="icon-wrap"></div><h4>Live Thought Stream</h4><p>Watch AgenticBrain reasoning unfold in real time with syntax-highlighted markdown and kinetic 60fps beam rendering.</p></div>
-  <div class="ui-feature-card"><div class="icon-wrap"></div><h4>HITL Consent Gates</h4><p>Approve, edit, or cancel outgoing Email, WhatsApp, Telegram, SMS, and phone calls before execution.</p></div>
-  <div class="ui-feature-card"><div class="icon-wrap"></div><h4>Capture Exclusion &amp; Click-Dodge</h4><p>Excluded from GUI screen captures and automatically dodges out of the way when clicks target coordinates underneath it.</p></div>
-  <div class="ui-feature-card"><div class="icon-wrap"></div><h4>Resident Morph Handoff</h4><p>Hosts the resident TypingPopup inside the same Liquid Obsidian <code>IslandContainer</code> for smooth transitions with zero process flash.</p></div>
+  <div class="ui-feature-card"><div class="icon-wrap"></div><h4>Live Thought Stream</h4><p>Watch AgenticBrain reasoning stream in real time with auto-healing markdown, syntax-highlighted code cards, and kinetic 60fps borders.</p></div>
+  <div class="ui-feature-card"><div class="icon-wrap"></div><h4>HITL Consent Gates</h4><p>Approve, edit, or cancel outgoing Email, WhatsApp, Telegram, SMS, and phone calls behind a locked-recipient ZMQ confirmation card.</p></div>
+  <div class="ui-feature-card"><div class="icon-wrap"></div><h4>Capture Exclusion &amp; Click-Dodge</h4><p>Excluded from GUI screen captures via Win32 <code>WDA_EXCLUDEFROMCAPTURE</code> and automatically dodges out of the way of GUI click targets.</p></div>
+  <div class="ui-feature-card"><div class="icon-wrap"></div><h4>Unified Overlay Host</h4><p>Hosts <code>TypingPopup</code>, <code>FastHudPill</code>, <code>ScreenActionOverlay</code>, and <code>ScreenCanvasOverlay</code> in one shared Qt process for instant, flash-free handoffs.</p></div>
 </div>
 
 > [!INFO]
-> **Read-only by design.** You cannot type commands into the Agent Panel. Input arrives via voice, `Ctrl+Shift+Space`, `Ctrl+Shift+J`, or Telegram Remote Bot. The panel observes execution and raises approval cards when required.
+> **Read-only by design.** You cannot type commands into the Agent Panel. Input arrives via voice, `Ctrl+Shift+Space`, `Ctrl+Shift+J`, or Telegram Remote Bot. The panel observes execution and only takes keyboard focus when an approval card opens for inline editing.
 
 <figure class="screenshot-frame">
-  <img src="/screenshots/ui/agent-panel-hero.png" alt="Agent Panel showing live thinking state with purple status orb, thought stream, step counter, and token count" loading="lazy">
-  <figcaption><span class="badge">Live</span>Agent Panel in active thinking state — Step 03, 1.2k tokens, purple orb</figcaption>
+  <img src="/screenshots/ui/agent-panel-hero.png" alt="Agent Panel showing live thinking state with morphing purple StatusOrb, thought stream, step counter, and token count" loading="lazy">
+  <figcaption><span class="badge">Live</span>Agent Panel in active thinking state — Step 03, 1.2k tok, morphing purple StatusOrb</figcaption>
 </figure>
 
 ## What's New in v3.0
-- **Resident TypingPopup handoff:** `AgentPanel.py` now hosts `TypingPopup` inside the shared `IslandContainer` / `StatusOrb` shell with non-activating Win32 flags, DPI-safe HITL sizing, and `TYPING_UPDATE` ZMQ transport.
-- **Stage 2 `FastHudPill` (`48px`):** FastBrain responses and quick tool statuses render inside a compact `FastHudPill` (`core/ui/AgentPanel/widgets/FastHudPill.py`), keeping the full `TypingPopup` reserved for AgenticBrain outputs.
-- **60fps `ScreenActionOverlay`:** GUI automation runs through `core/ui/AgentPanel/widgets/ScreenActionOverlay.py` with dirty-rect 60fps rendering, Bezier cursor comet trails, optical scan curtain, obsidian keycap HUD, and safety-brake warning reticles.
-- **Capture exclusion & click-dodge:** `GuiTools.py` excludes overlays from capture and temporarily moves blocking overlays away from click targets (`_dodge_overlays_for_points`).
-- **60fps Theme cadence & micro-SFX:** Smooth `Theme.py` updates with optional synthesized audio cues (`core/ui/sound_fx.py`, toggle with `JARVIS_UI_SFX=true`).
-- **Dedicated log stream:** Subprocess output writes directly to `Data/logs/agent_panel.log` (view live with `jarvis logs --source panel`).
+- **18 live 6-layer morph orb states:** `StatusOrb.py` replaces static icons with a `30×30` 60fps vector morph engine (`620ms` quintic transitions, diagonal sheen sweeps, and state-aware scanlines across 18 distinct glyphs).
+- **Dual-mode `FastHudPill` (`48px` pill → interactive reply card):** FastBrain tool statuses render inside a spring-animated `48px` click-through pill (`172–480px`) that expands smoothly into a `320–504px` interactive reply card with live streaming cursor, mood badge, and Copy/Close buttons.
+- **Unified 4-overlay host (`AgentPanel.py`):** Hosts `FastHudPill`, `ScreenActionOverlay`, embedded `ScreenCanvasOverlay`, and resident `TypingPopup` inside one non-activating PyQt5 process with zero process flash during handoffs.
+- **60fps `ScreenActionOverlay`:** Dirty-region rendered GUI feedback featuring window-tracking corner brackets, Bezier cursor comet trails, click/drag/scroll ripples, optical scan curtains, obsidian keycap HUDs, and `[SAFETY_BRAKE]` warning reticles.
+- **Tri-color Liquid Obsidian theme & micro-SFX:** Action-coded tri-color gradients (`Theme.py`), kinetic top-edge light beams, completion sweep waves, and optional synthesized UI cues (`core/ui/sound_fx.py`, toggle with `JARVIS_UI_SFX=true`).
+- **Capture exclusion & click-dodge:** Native `WDA_EXCLUDEFROMCAPTURE` hides overlays from screenshots, while `GuiTools.py` temporarily shifts blocking overlays away from target coordinates (`_dodge_overlays_for_points`).
+- **Isolated panel & fault logs:** Subprocess output streams to `Data/logs/agent_panel.log` (live tail via `jarvis logs --source panel`; native traces in `faulthandler.log`).
+
+## Hosted Companion Overlays
+Rather than spawning separate Python processes for every visual surface, `AgentPanel.py` instantiates and coordinates four companion overlays over one shared ZMQ listener. See [UI Comparison](/documentation/ui-comparison) for how each surface fits into daily workflows.
+
+| Overlay | Module | Mode &amp; Behavior | ZMQ Topic |
+| --- | --- | --- | --- |
+| **FastHudPill** | `widgets/FastHudPill.py` | Click-through `48px` spring pill (`172–480px`) for FastBrain status whispers and optical spark recoil; morphs into an interactive `320–504px` reply card with streaming cursor, mood badge, Copy/Close, and hover-to-pause timer (`5.5–14s`) | `FAST_UPDATE` |
+| **ScreenActionOverlay** | `widgets/ScreenActionOverlay.py` | Full-screen click-through, dirty-region 60fps overlay for window/screen aura, Bezier cursor comets, click/type/drag/scroll FX, scan curtain, hotkey keycap HUD, and `[SAFETY_BRAKE]` reticles | `GUI_OVERLAY` |
+| **ScreenCanvasOverlay** | `widgets/ScreenCanvasOverlay.py` | Embedded DWM-composited drawing canvas for shapes, spotlights, callout cards, diagrams, widgets, and images; supports `Ctrl+Shift+X` clear and `Esc×2` spotlight dismiss ([Screen Canvas docs](/documentation/screen-canvas)) | `SCREEN_CANVAS` (+ `:5558` feedback) |
+| **TypingPopup** | `core/ui/Popup/PopupUI.py` | Resident voice/text response popup receiving geometry handoff directly from the Agent Panel with zero flash ([Typing Popup docs](/documentation/typing-popup)) | `TYPING_UPDATE` |
 
 ## When It Appears
-- **Auto-surfaces** on AgenticBrain runs from voice, `Ctrl+Shift+J`, `Ctrl+Shift+Space`, Telegram Bot, or MCP calls
-- **Stays visible** during the 4-second idle cooldown timer
-- **Fades out** after 4 seconds of inactivity — unless awaiting HITL confirmation
-- **Reappears** immediately on the next ZMQ update
-- **Non-activating** (`Qt.Tool` + non-activating Win32 flags) — no taskbar clutter and no focus steal except when editing a confirmation card
+- **Auto-surfaces** on AgenticBrain runs triggered by voice, `Ctrl+Shift+J`, `Ctrl+Shift+Space`, Telegram Bot, or MCP calls
+- **Holds during completion:** Stays visible for **2.4 seconds** (`2400ms`) after task completion (`step == 0`) with a completion light-wave sweep
+- **Hover &amp; interaction pause:** If your cursor is over the panel, or while dragging/resizing, auto-hide defers in **4-second** (`4000ms`) intervals — and never auto-hides while awaiting HITL confirmation
+- **Instant handoff:** Slides out smoothly (`140ms` fast handoff) when handing control to the resident `TypingPopup`, and hides `FastHudPill` immediately whenever an AgenticBrain run starts
+- **Non-activating** (`Qt.Tool` + `WS_EX_NOACTIVATE` + `WS_EX_TOOLWINDOW`) — zero taskbar clutter and zero focus steal except when editing a confirmation card
 
 > [!WARNING]
-> The panel cannot be closed manually while the agent loop is running — it dismisses itself after completion. To shut everything down, exit JARVIS from the system tray or CLI.
+> The panel cannot be closed manually while the agent loop is running — it dismisses itself after completion. To shut everything down, exit JARVIS from the system tray or [CLI](/documentation/cli).
 
 ## The States
-The panel cycles through four visual states, each with its own orb color, status text, and animation:
+The panel transitions smoothly across four primary lifecycle states, each with its own tri-color accent, morphing orb geometry, and motion cadence:
 
 <div class="gallery-row">
-  <figure class="screenshot-frame"><img src="/screenshots/ui/agent-panel-idle.png" alt="Idle state with grey orb and neutral palette" loading="lazy"><figcaption><span class="badge">Idle</span>Neutral grey orb — ready</figcaption></figure>
-  <figure class="screenshot-frame"><img src="/screenshots/ui/agent-panel-thinking.png" alt="Thinking state with purple orb and thought stream" loading="lazy"><figcaption><span class="badge">Thinking</span>Purple orb, live reasoning</figcaption></figure>
-  <figure class="screenshot-frame"><img src="/screenshots/ui/agent-panel-confirm.png" alt="Confirmation state with WhatsApp preview card" loading="lazy"><figcaption><span class="badge">HITL</span>WhatsApp preview card with Send/Cancel</figcaption></figure>
-  <figure class="screenshot-frame"><img src="/screenshots/ui/agent-panel-done.png" alt="Done state with green checkmark" loading="lazy"><figcaption><span class="badge">Done</span>Green check, task complete</figcaption></figure>
+  <figure class="screenshot-frame"><img src="/screenshots/ui/agent-panel-idle.png" alt="Idle state with cyan Infinity-J StatusOrb and ambient glow" loading="lazy"><figcaption><span class="badge">Idle</span>Cyan Infinity-J orb — ready</figcaption></figure>
+  <figure class="screenshot-frame"><img src="/screenshots/ui/agent-panel-thinking.png" alt="Thinking state with purple orbital StatusOrb and live thought stream" loading="lazy"><figcaption><span class="badge">Thinking</span>Purple orbital orb, live reasoning</figcaption></figure>
+  <figure class="screenshot-frame"><img src="/screenshots/ui/agent-panel-confirm.png" alt="Confirmation state with emerald HITL lock orb and WhatsApp preview card" loading="lazy"><figcaption><span class="badge">HITL</span>WhatsApp preview card with Send/Cancel</figcaption></figure>
+  <figure class="screenshot-frame"><img src="/screenshots/ui/agent-panel-done.png" alt="Done state with green verified checkmark orb" loading="lazy"><figcaption><span class="badge">Done</span>Green verified orb, task complete</figcaption></figure>
 </div>
 
 ## Anatomy of the Panel
-Seven distinct regions compose the panel:
+Seven distinct regions compose the Liquid Obsidian shell, separated from the body by a chromatic hairline gradient:
 
 <div class="shot-annotated">
   <img src="/screenshots/ui/agent-panel-anatomy.png" alt="Agent Panel anatomy with numbered pins overlaid on screenshot" loading="lazy">
@@ -1424,103 +1435,109 @@ Seven distinct regions compose the panel:
 
 | Region | Purpose | Updates |
 | --- | --- | --- |
-| **Status Orb** | 24×24 icon reflecting current action | Per action change |
-| **Status Tag** | Human-readable label ("Thinking", "Gmail") | Per action change |
-| **Detail Pill** | Elided tool name (e.g., `whatsapp_send`) | Per tool call |
-| **Meta Capsule** | Step counter (`step/200`) + token count | Per step |
-| **Thought Stream** | Markdown-rendered reasoning | Throttled at 90ms |
-| **Observation Card** | Collapsible tool result (max 90px) | Per tool result |
-| **Preview Card** | DPI-safe HITL confirmation UI | Per confirmation |
+| **Status Orb** | `30×30` 6-layer live vector morph widget (`StatusOrb.py`) | 60fps continuous + `620ms` morph |
+| **Status Tag** | Human-readable label (`Thinking`, `Gmail`, `Web Search +1`) | Per action change |
+| **Detail Pill** | Action-tinted pill with elided detail (hidden during `THINKING` / `Done`) | Per tool call |
+| **Meta Capsule** | Pulsing live dot + step label (`Step 01` / `Done`) + token count (`1.2k tok`) | Per step &amp; token update |
+| **Thought Stream** | Auto-healing markdown reasoning inside `ThoughtViewer` | Throttled at `90ms` |
+| **Observation Card** | Compact tool result card (`32–84px`, 155-char cap) with glowing dot &amp; top hairline | Per tool result |
+| **Preview Card** | Translucent glass HITL confirmation card (`_GlassPreviewCard`) | Per confirmation |
 
-## The Status Orb — 16 Action Icons
-Every tool category carries its own orb glyph and accent color:
+## The Status Orb — 18 Live Morph States
+Every tool category and lifecycle phase morphs smoothly between 6 vector layers inside `StatusOrb.py`. Multi-tool turns (`tool_a | tool_b`) display the primary tool's orb with a `+N` counter on the status tag:
 
 <div class="ui-mode-grid">
-  <div class="ui-mode-item"><div class="icon-circle"></div><div class="label">Thinking</div><div class="trigger">Initial planning</div></div>
-  <div class="ui-mode-item"><div class="icon-circle"></div><div class="label">Search</div><div class="trigger">search_actions</div></div>
-  <div class="ui-mode-item"><div class="icon-circle"></div><div class="label">Deep Task</div><div class="trigger">deep_research</div></div>
-  <div class="ui-mode-item"><div class="icon-circle"></div><div class="label">Terminal</div><div class="trigger">execute_terminal</div></div>
-  <div class="ui-mode-item"><div class="icon-circle"></div><div class="label">Python</div><div class="trigger">run_python_code</div></div>
-  <div class="ui-mode-item"><div class="icon-circle"></div><div class="label">GUI Control</div><div class="trigger">gui_controller</div></div>
-  <div class="ui-mode-item"><div class="icon-circle"></div><div class="label">Memory</div><div class="trigger">memory_actions</div></div>
-  <div class="ui-mode-item"><div class="icon-circle"></div><div class="label">Files</div><div class="trigger">file_operations</div></div>
-  <div class="ui-mode-item"><div class="icon-circle"></div><div class="label">Mobile</div><div class="trigger">mobile_action</div></div>
-  <div class="ui-mode-item"><div class="icon-circle"></div><div class="label">Transfer</div><div class="trigger">file_transfer_action</div></div>
-  <div class="ui-mode-item"><div class="icon-circle"></div><div class="label">Image Gen</div><div class="trigger">image_command</div></div>
+  <div class="ui-mode-item"><div class="icon-circle"></div><div class="label">Idle</div><div class="trigger">Infinity-J · standby</div></div>
+  <div class="ui-mode-item"><div class="icon-circle"></div><div class="label">Thinking</div><div class="trigger">THINKING / planning</div></div>
+  <div class="ui-mode-item"><div class="icon-circle"></div><div class="label">HITL Gate</div><div class="trigger">Awaiting approval</div></div>
+  <div class="ui-mode-item"><div class="icon-circle"></div><div class="label">Verified</div><div class="trigger">Done · step = 0</div></div>
+  <div class="ui-mode-item"><div class="icon-circle"></div><div class="label">Web Search</div><div class="trigger">search_actions</div></div>
+  <div class="ui-mode-item"><div class="icon-circle"></div><div class="label">Deep Research</div><div class="trigger">deep_research / ABORT</div></div>
+  <div class="ui-mode-item"><div class="icon-circle"></div><div class="label">Terminal</div><div class="trigger">execute_terminal_command</div></div>
+  <div class="ui-mode-item"><div class="icon-circle"></div><div class="label">Python Engine</div><div class="trigger">run_python_code</div></div>
+  <div class="ui-mode-item"><div class="icon-circle"></div><div class="label">Screen Control</div><div class="trigger">gui_controller</div></div>
+  <div class="ui-mode-item"><div class="icon-circle"></div><div class="label">Memory Graph</div><div class="trigger">memory_actions</div></div>
+  <div class="ui-mode-item"><div class="icon-circle"></div><div class="label">Files &amp; Code</div><div class="trigger">file_operations</div></div>
+  <div class="ui-mode-item"><div class="icon-circle"></div><div class="label">Mobile Bridge</div><div class="trigger">mobile_action</div></div>
+  <div class="ui-mode-item"><div class="icon-circle"></div><div class="label">Wi-Fi Transfer</div><div class="trigger">file_transfer_action</div></div>
+  <div class="ui-mode-item"><div class="icon-circle"></div><div class="label">Image / Canvas</div><div class="trigger">image_command / screen_canvas</div></div>
   <div class="ui-mode-item"><div class="icon-circle"></div><div class="label">Clipboard</div><div class="trigger">clipboard_action</div></div>
   <div class="ui-mode-item"><div class="icon-circle"></div><div class="label">Calendar</div><div class="trigger">calendar_action</div></div>
-  <div class="ui-mode-item"><div class="icon-circle"></div><div class="label">Workspace</div><div class="trigger">system_controller</div></div>
-  <div class="ui-mode-item"><div class="icon-circle"></div><div class="label">Comms</div><div class="trigger">communication</div></div>
-  <div class="ui-mode-item"><div class="icon-circle"></div><div class="label">Done</div><div class="trigger">step = 0</div></div>
+  <div class="ui-mode-item"><div class="icon-circle"></div><div class="label">System Control</div><div class="trigger">system_controller</div></div>
+  <div class="ui-mode-item"><div class="icon-circle"></div><div class="label">Comms</div><div class="trigger">email / whatsapp / telegram</div></div>
 </div>
 
 > [!INFO]
-> **Cached by RGB bucket + DPR.** Static icons are pre-rendered as `QPixmap` assets for near-zero paint cost. Only live animated states re-render the halo pulse.
+> **Live vector morphing, zero sprite sheets.** Each of the 18 states pre-samples 6 contours (`64` outer + `32` inner vertices) in `512×512` space and renders onto a DPR-scaled offscreen buffer at 60fps. State switches align vertex rings for minimal travel, run a `620ms` quintic morph with staggered swirl, and pause the timer automatically whenever the panel hides.
 
-## Color Palette — Action-Coded Theming
-The border gradient, ambient glow, observation bar, and orb shift per action using `ACCENT_PALETTE` in `core/ui/AgentPanel/core/Theme.py`:
+## Color Palette — Tri-Color Action Theming
+Border gradients, ambient orb halos, detail pills, code header accents, and observation hairlines interpolate smoothly across tri-color palettes defined in `core/ui/AgentPanel/core/Theme.py` (`ACCENT_PALETTE` and `MORPH_STATES`):
 
 <div class="color-swatch-row">
-  <span class="color-swatch" style="color: #0A84FF;"><span class="dot" style="background: #0A84FF;"></span>Search</span>
-  <span class="color-swatch" style="color: #FF4169;"><span class="dot" style="background: #FF4169;"></span>Deep Task</span>
-  <span class="color-swatch" style="color: #3082C8;"><span class="dot" style="background: #3082C8;"></span>Python</span>
+  <span class="color-swatch" style="color: #00F0FF;"><span class="dot" style="background: #00F0FF;"></span>Idle</span>
   <span class="color-swatch" style="color: #BF5AF2;"><span class="dot" style="background: #BF5AF2;"></span>Thinking</span>
-  <span class="color-swatch" style="color: #FF9F0A;"><span class="dot" style="background: #FF9F0A;"></span>Workspace</span>
-  <span class="color-swatch" style="color: #30D158;"><span class="dot" style="background: #30D158;"></span>Comms</span>
+  <span class="color-swatch" style="color: #00E5FF;"><span class="dot" style="background: #00E5FF;"></span>Search</span>
+  <span class="color-swatch" style="color: #FF2D55;"><span class="dot" style="background: #FF2D55;"></span>Deep Task</span>
+  <span class="color-swatch" style="color: #38BDF8;"><span class="dot" style="background: #38BDF8;"></span>Python / Workspace</span>
+  <span class="color-swatch" style="color: #10B981;"><span class="dot" style="background: #10B981;"></span>Comms / HITL</span>
   <span class="color-swatch" style="color: #25D366;"><span class="dot" style="background: #25D366;"></span>WhatsApp</span>
   <span class="color-swatch" style="color: #0098EA;"><span class="dot" style="background: #0098EA;"></span>Telegram</span>
-  <span class="color-swatch" style="color: #5E5CE6;"><span class="dot" style="background: #5E5CE6;"></span>GUI</span>
-  <span class="color-swatch" style="color: #00D4B2;"><span class="dot" style="background: #00D4B2;"></span>Mobile</span>
-  <span class="color-swatch" style="color: #FFD60A;"><span class="dot" style="background: #FFD60A;"></span>File Ops</span>
-  <span class="color-swatch" style="color: #32D74B;"><span class="dot" style="background: #32D74B;"></span>Terminal</span>
-  <span class="color-swatch" style="color: #FF6E8C;"><span class="dot" style="background: #FF6E8C;"></span>Clipboard</span>
-  <span class="color-swatch" style="color: #F04664;"><span class="dot" style="background: #F04664;"></span>Image Gen</span>
-  <span class="color-swatch" style="color: #5AC8FA;"><span class="dot" style="background: #5AC8FA;"></span>Calendar</span>
-  <span class="color-swatch" style="color: #AF52DE;"><span class="dot" style="background: #AF52DE;"></span>Memory</span>
+  <span class="color-swatch" style="color: #FF9F0A;"><span class="dot" style="background: #FF9F0A;"></span>Email</span>
+  <span class="color-swatch" style="color: #F5A623;"><span class="dot" style="background: #F5A623;"></span>Fast GUI</span>
+  <span class="color-swatch" style="color: #E2E8F0;"><span class="dot" style="background: #E2E8F0;"></span>Agentic GUI</span>
+  <span class="color-swatch" style="color: #14B8A6;"><span class="dot" style="background: #14B8A6;"></span>Mobile</span>
+  <span class="color-swatch" style="color: #06B6D4;"><span class="dot" style="background: #06B6D4;"></span>Transfer</span>
+  <span class="color-swatch" style="color: #F59E0B;"><span class="dot" style="background: #F59E0B;"></span>File Ops</span>
+  <span class="color-swatch" style="color: #22C55E;"><span class="dot" style="background: #22C55E;"></span>Terminal</span>
+  <span class="color-swatch" style="color: #60A5FA;"><span class="dot" style="background: #60A5FA;"></span>Clipboard</span>
+  <span class="color-swatch" style="color: #EC4899;"><span class="dot" style="background: #EC4899;"></span>Image / Canvas</span>
+  <span class="color-swatch" style="color: #818CF8;"><span class="dot" style="background: #818CF8;"></span>Calendar</span>
+  <span class="color-swatch" style="color: #A855F7;"><span class="dot" style="background: #A855F7;"></span>Memory</span>
+  <span class="color-swatch" style="color: #30D158;"><span class="dot" style="background: #30D158;"></span>Done</span>
 </div>
 
 > [!SUCCESS]
-> **60fps crossfades.** Theme transitions run on the unified 60fps `Theme.py` cadence with `PreciseTimer` kinetic beams and smoothly drift back to neutral grey (`idle`) on completion.
+> **60fps tri-color crossfades.** `IslandContainer` runs on a `16ms` `PreciseTimer` with rotating chromatic borders, a kinetic top-edge sweep beam during active execution, and a completion light-wave when `step == 0` lands.
 
 ## The Thought Stream
-The main panel body renders live AgenticBrain reasoning as formatted markdown:
+`ThoughtViewer.py` paired with `MarkdownRenderer.py` renders streaming AgenticBrain reasoning inside a frameless `QTextBrowser`:
 
-- **Fenced code blocks** with syntax highlighting (Python, JS, SQL, C++, Go, Rust, Shell)
-- **Tables** with alignment detection
-- **Headings, bold, italic, strikethrough**, inline code chips, and clickable links
-- **Bullet + numbered lists**, nested blockquotes, and checkbox lists (`[ ]` / `[x]`)
+- **Custom-painted code cards:** Fenced code blocks render inside rounded dark containers with a language header, vertical tri-color accent pill, and Dracula-inspired syntax highlighting (Python, JS/TS, SQL, C++, Go, Rust, Shell)
+- **Streaming auto-healing:** Unclosed triple-backtick fences and partial markdown table rows are closed dynamically mid-stream so partial tokens never break layout
+- **Rich markdown elements:** Headings (`H1–H6`), bold/italic/strikethrough, inline code chips, clickable external links, nested blockquotes, bullet/numbered lists, checkbox items (`☐` / `☑`), horizontal rules, and bordered tables
+- **Smooth wheel scroll &amp; fades:** `110ms` `OutQuad` wheel scrolling with subtle top/bottom edge fades and a bottom chromatic cue bar whenever you scroll upward to read earlier reasoning
 
 <div class="gallery-row">
-  <figure class="screenshot-frame"><img src="/screenshots/ui/agent-panel-thought-code.png" alt="Thought stream showing Python code block with syntax highlighting" loading="lazy"><figcaption><span class="badge">Code</span>Python syntax highlighted in thought stream</figcaption></figure>
-  <figure class="screenshot-frame"><img src="/screenshots/ui/agent-panel-thought-table.png" alt="Thought stream showing a markdown table with proper formatting" loading="lazy"><figcaption><span class="badge">Table</span>Markdown table with aligned cells</figcaption></figure>
+  <figure class="screenshot-frame"><img src="/screenshots/ui/agent-panel-thought-code.png" alt="Thought stream showing Python code block inside rounded card with syntax highlighting" loading="lazy"><figcaption><span class="badge">Code</span>Syntax-highlighted Python card in thought stream</figcaption></figure>
+  <figure class="screenshot-frame"><img src="/screenshots/ui/agent-panel-thought-table.png" alt="Thought stream showing a markdown table with clean bordered formatting" loading="lazy"><figcaption><span class="badge">Table</span>Bordered markdown table with inline styling</figcaption></figure>
 </div>
 
 > [!INFO]
-> **Scroll lock & secret masking.** Auto-scroll locks if you scroll upward and releases on the next step increment. `AgenticBrain.py` masks API keys/tokens before streaming thoughts to the UI, and older content trims cleanly past 5,000 chars without breaking open code fences.
+> **Scroll lock, secret masking &amp; safe trimming.** Auto-scroll locks immediately if you scroll upward (showing a subtle accent bar at the bottom edge) and releases automatically on the next step increment. `AgenticBrain.py` masks API keys/tokens before streaming, and `_trim_thought_safely` caps content at 5,000 characters while preserving open code fences and table headers.
 
 ## The Observation Card
-When a tool finishes returning an `observation`, a compact card renders below the thought stream with a 90px max height (elided cleanly), an accent-colored left bar matching the active tool, and automatic dismissal when the next thought starts.
+When a tool returns an `observation`, `ObservationCard.py` renders a compact translucent summary card below the thought stream (`32–84px` dynamic height, truncated cleanly at 155 characters). It features a top chromatic hairline, a glowing accent dot with radial aura matching the active tool, and dismisses automatically once the next step clears or completes.
 
-<figure class="screenshot-frame"><img src="/screenshots/ui/agent-panel-observation.png" alt="Observation card showing test result summary with accent-colored left border" loading="lazy"><figcaption><span class="badge">Result</span>Tool observation — 12 tests passed, accent-bordered</figcaption></figure>
+<figure class="screenshot-frame"><img src="/screenshots/ui/agent-panel-observation.png" alt="Observation card showing tool result summary with accent-colored indicator" loading="lazy"><figcaption><span class="badge">Result</span>Tool observation summary — compact, accent-coded</figcaption></figure>
 
 ## Human-in-the-Loop Confirmation
-When JARVIS prepares an irreversible outgoing action, the panel raises a DPI-safe confirmation card enforced directly inside `executor.py` at the ZMQ boundary.
+When JARVIS prepares an irreversible outgoing action, the panel raises a translucent glass confirmation card (`_GlassPreviewCard`) enforced directly inside `executor.py` at the ZMQ boundary. See [Tools](/documentation/tools) for full tool specifications.
 
 > [!DANGER]
 > **Never bypassed.** Even if a voice command says *"just send it"*, outgoing `email_action`, `whatsapp_action`, `telegram_action`, and `mobile_action` (`send_sms`, `make_call`) always pause behind the confirmation card.
 
 ### Actions that trigger the gate
-| Platform / Scope | Tool & Action | Enforcement Mechanism | Gate Type |
+| Platform / Scope | Tool &amp; Action | Enforcement Mechanism | Gate Type |
 | --- | --- | --- | --- |
 | WhatsApp | `whatsapp_action` (`send`) | Locked recipient + inline body edit | ZMQ HITL Card |
 | Telegram | `telegram_action` (`send`) | Locked recipient + inline body edit | ZMQ HITL Card |
-| Email | `email_action` (`send`) | Locked recipient + inline subject & body edit | ZMQ HITL Card |
-| Phone SMS | `mobile_action` (`send_sms`) | Locked number + inline SMS body edit | ZMQ HITL Card |
-| Phone Call | `mobile_action` (`make_call`) | Locked number confirmation before dialing | ZMQ HITL Card |
-| Risky GUI Clicks | `gui_controller` / `gui` | High-stakes targets (Delete, Uninstall, Format, Send, Pay, Logout) trigger `[SAFETY_BRAKE]` | `ask_user` Clarification |
-| Terminal & Python | `execute_terminal_command`, `run_python_code` | Built-in destructive-command / safety blockers | Auto-blocked |
+| Email | `email_action` (`send`) | Locked recipient + inline subject &amp; body edit (+ attachment chip) | ZMQ HITL Card |
+| Phone SMS | `mobile_action` (`send_sms`) | Locked number + inline SMS body edit (`MESSAGE` theme) | ZMQ HITL Card |
+| Phone Call | `mobile_action` (`make_call`) | Locked number confirmation before dialing (`MESSAGE` theme) | ZMQ HITL Card |
+| Risky GUI Clicks | `gui_controller` / `gui` | High-stakes targets (Delete, Uninstall, Format, Send, Pay, Logout) trigger `[SAFETY_BRAKE]` reticle | `ask_user` Clarification |
+| Terminal &amp; Python | `execute_terminal_command`, `run_python_code` | Built-in destructive-command / safety blockers | Auto-blocked |
 | Files | `file_operations` | No delete action exposed | N/A |
-| Calendar & Image Gen | `calendar_action`, `image_command` | Direct API execution | Direct |
+| Calendar &amp; Image Gen | `calendar_action`, `image_command` | Direct API execution | Direct |
 
 ### Anatomy of the confirmation card
 <div class="shot-annotated">
@@ -1552,8 +1569,8 @@ When JARVIS prepares an irreversible outgoing action, the panel raises a DPI-saf
 | Recipient (`To:`) | No (locked) | — |
 | Subject (email) | Yes | Yes (tagged `[NOTE: User explicitly edited...]`) |
 | Body | Yes | Yes (tagged `[NOTE: User explicitly edited...]`) |
-| Attachments | No | — |
-| Platform | No | — |
+| Attachments | No (elided read-only chip shown if attached) | — |
+| Platform | No (`WHATSAPP`, `TELEGRAM`, `EMAIL`, or fallback `MESSAGE`) | — |
 
 > [!WARNING]
 > **Recipients stay locked.** You cannot redirect a queued message to another address from the card — this blocks prompt-injection hijacks. Cancel and re-issue the command to change the recipient.
@@ -1574,75 +1591,85 @@ When JARVIS prepares an irreversible outgoing action, the panel raises a DPI-saf
 </div>
 
 > [!INFO]
-> **Focus steal on arrival.** Focusing the body editor on confirmation arrival is the only moment the Agent Panel intentionally takes keyboard focus.
+> **Interactive focus on arrival.** On confirmation arrival, the panel temporarily clears `WS_EX_NOACTIVATE`, hides any active `TypingPopup` or `ObservationCard`, and focuses the body editor. Once resolved, non-activating behavior is immediately restored.
 
 ### The confirmation queue
-- Additional confirmations join an in-memory **FIFO queue** and slide in immediately once the current card is resolved.
+- Additional confirmations join an in-memory **FIFO queue** (`collections.deque`) and appear immediately once the current card is resolved.
 - Queued confirmations are never auto-approved if ignored.
 
 > [!DANGER]
-> **300-second expiry.** Enforced by `executor.py` (`consume_confirmation_wait_time()` excludes wait duration from the agent loop timeout). Ignoring a card cancels the outgoing action cleanly.
+> **300-second expiry.** Enforced by `executor.py` (`consume_confirmation_wait_time()` excludes confirmation wait duration from the agent loop timeout). Ignoring a card cancels the outgoing action cleanly.
 
-## Controls & Shortcuts
-- **Dragging:** Click and drag inside the top header zone (excluding buttons, inputs, links, and scrollbars); clamped to primary screen bounds.
-- **Resizing:** 9px edge grab-zone, 22px corner grab-zone, min `440 × 160`, max `1280 × 860`.
-- **Reset:** Double-click the header to restore `580 × 196` and re-center.
-- **Auto-hide:** 4-second cooldown after last status update (paused during confirmations, dragging, resizing, or hover).
+## Controls &amp; Shortcuts
+- **Dragging:** Click and drag from any non-interactive area of the panel (excluding buttons, text inputs, links, and scrollbars); shows an open-hand cursor in the top `68px` header zone. Position persists across updates and resets automatically if a monitor disconnects.
+- **Resizing:** `9px` edge grab-zone, `22px` corner grab-zone, clamped to primary screen bounds — min `440 × 160`, max `1280 × 860`.
+- **Reset:** Double-click the top `68px` header zone to animate back to `580 × 196` and restore auto-sizing.
+- **Auto-hide:** `2.4s` cooldown after task completion (`step == 0`), deferred in `4s` intervals while hovering, dragging, or resizing, and paused indefinitely during HITL confirmations.
 
 ## Architecture — ZMQ Bridge
-The Agent Panel communicates over ZeroMQ (`ZmqListener.py`). In v3.0, the same bridge also carries `TYPING_UPDATE` events for the resident TypingPopup and `SCREEN_CANVAS` payloads for the overlay canvas:
+All five visual surfaces communicate with the agent core over four local ZeroMQ sockets inside `core/ui/AgentPanel/net/ZmqListener.py`. See [Architecture](/documentation/architecture) for the full system topology:
 
 <div class="arch-flow">
   <div class="arch-flow-row">
-    <span class="arch-flow-label">Status</span>
+    <span class="arch-flow-label">Telemetry</span>
     <span class="arch-flow-node accent">Agent PUB :5555</span>
     <span class="arch-flow-arrow">→</span>
     <span class="arch-flow-node">Panel SUB</span>
-    <span style="font-family: 'JetBrains Mono', monospace; font-size: 0.7rem; color: var(--text-muted); margin-left: auto;">PUB/SUB · status, TYPING_UPDATE &amp; SCREEN_CANVAS</span>
+    <span style="font-family: 'JetBrains Mono', monospace; font-size: 0.7rem; color: var(--text-muted); margin-left: auto;">PUB/SUB · AGENT, FAST, GUI_OVERLAY, TYPING &amp; SCREEN_CANVAS</span>
   </div>
   <div class="arch-flow-row">
     <span class="arch-flow-label">Confirm In</span>
     <span class="arch-flow-node purple">Agent PUSH :5556</span>
     <span class="arch-flow-arrow">→</span>
     <span class="arch-flow-node">Panel PULL</span>
-    <span style="font-family: 'JetBrains Mono', monospace; font-size: 0.7rem; color: var(--text-muted); margin-left: auto;">PUSH/PULL · reliable</span>
+    <span style="font-family: 'JetBrains Mono', monospace; font-size: 0.7rem; color: var(--text-muted); margin-left: auto;">PUSH/PULL · HITL requests</span>
   </div>
   <div class="arch-flow-row">
     <span class="arch-flow-label">Confirm Out</span>
     <span class="arch-flow-node">Panel PUSH</span>
     <span class="arch-flow-arrow">→</span>
     <span class="arch-flow-node green">Agent PULL :5557</span>
-    <span style="font-family: 'JetBrains Mono', monospace; font-size: 0.7rem; color: var(--text-muted); margin-left: auto;">PUSH/PULL · decision reply</span>
+    <span style="font-family: 'JetBrains Mono', monospace; font-size: 0.7rem; color: var(--text-muted); margin-left: auto;">PUSH/PULL · decision + edits</span>
+  </div>
+  <div class="arch-flow-row">
+    <span class="arch-flow-label">Canvas Sync</span>
+    <span class="arch-flow-node">Panel PUSH</span>
+    <span class="arch-flow-arrow">→</span>
+    <span class="arch-flow-node accent">Agent PULL :5558</span>
+    <span style="font-family: 'JetBrains Mono', monospace; font-size: 0.7rem; color: var(--text-muted); margin-left: auto;">PUSH/PULL · canvas_ready &amp; user clear events</span>
   </div>
 </div>
 
 | Port | Direction | Protocol | Purpose |
 | --- | --- | --- | --- |
-| `5555` | Agent → Panel | PUB/SUB | Status telemetry, `TYPING_UPDATE`, and `SCREEN_CANVAS` payloads |
-| `5556` | Agent → Panel | PUSH/PULL | HITL confirmation requests (checked by `jarvis doctor`) |
-| `5557` | Panel → Agent | PUSH/PULL | Approve/cancel replies + edited content (checked by `jarvis doctor`) |
+| `5555` | Agent → Panel | PUB/SUB | Subscribes to 5 topics: `AGENT_UPDATE`, `FAST_UPDATE`, `GUI_OVERLAY`, `TYPING_UPDATE`, `SCREEN_CANVAS` |
+| `5556` | Agent → Panel | PUSH/PULL | HITL confirmation requests (bind-with-connect fallback; verified by `jarvis doctor`) |
+| `5557` | Panel → Agent | PUSH/PULL | Approve/cancel replies + edited subject/body (bind-with-connect fallback; verified by `jarvis doctor`) |
+| `5558` | Panel → Agent | PUSH/PULL | `canvas_ready` handshake and user dismiss feedback (`Ctrl+Shift+X` / `Esc×2`) from `ScreenCanvasOverlay` |
 
 > [!SUCCESS]
-> **Auto-recovery & batching.** The listener retries cleanly on `EADDRINUSE` so panel and agent can launch in any order, draining up to 100 status updates per cycle to keep Qt locked at 60fps.
+> **Coalesced 60fps draining &amp; order-independent startup.** Confirmation sockets bind with automatic `connect()` fallback so panel and agent can launch in any order. Each `16ms` poll cycle drains up to `120` status messages, coalescing rapid intermediate stream frames while forwarding terminal events (`step: 0`, `completed`, `target`, `hide`, `SCREEN_CANVAS`) immediately.
 
-## Performance & Premium Details
+## Performance &amp; Rendering Details
 | Technique | What it does | Impact |
 | --- | --- | --- |
-| **Island static pixmap cache** | Caches shell shadows, gradients, and shine per size/color bucket | Cuts static frame paint cost |
-| **Dirty-rect & border repaints** | Invalidates active border/cursor regions only | Smooth 60fps transitions and overlays |
-| **Thought throttling** | 90ms debounce on live markdown rendering | Token streams stay fluid |
-| **Icon pixmap cache** | Pre-renders 16 orb icons by RGB bucket + DPR | Near-zero orb paint overhead |
-| **Fast-mode resize** | Simplifies shadow layers during active drag | Smooth resize on CPU-only PCs |
-| **Isolated crash logs** | `Data/logs/agent_panel.log` + `faulthandler.log` | Clean debugging via `jarvis logs` |
+| **Island static pixmap cache** | Caches 5-layer shadows, background gradients, and orb bloom per size + 16-step RGB bucket + DPR | Cuts static frame paint cost dramatically |
+| **Dynamic border-only repaints** | Restricts 60fps `IslandContainer` repaints to `_dynamic_region()` (outer frame + orb corner halo) | Keeps kinetic beams smooth without repainting text |
+| **Dirty-region overlays** | `ScreenActionOverlay` and `ScreenCanvasOverlay` invalidate only active effect/item bounding regions | Low CPU overhead on full-screen overlays |
+| **4-tier Markdown cache** | Caches full HTML (`120`), code blocks (`200`), single code lines (`2,000`), and markdown lines (`1,500`) | Fluid `90ms`-throttled token streaming |
+| **Fast-mode interactive resize** | Drops to 3-layer shadows and throttles relayout to `60ms` during active resize drags | Jitter-free resizing on CPU-only PCs |
+| **Offscreen DPR orb buffer** | Renders 6-layer `StatusOrb` morphs into a reusable DPR-matched `QPixmap` and stops timer on hide | Zero idle CPU when hidden |
+| **DWM composited canvas** | `ScreenCanvasOverlay` uses native Win32 `BitBlt` DIB surfaces with automatic Qt translucent fallback | Tear-free multi-item canvas updates |
+| **Isolated crash logs** | Dedicated `Data/logs/agent_panel.log` + `faulthandler.log` | Clean debugging via `jarvis logs` |
 
 ## Troubleshooting the Panel
-<details class="faq"><summary>Panel doesn't appear when I run a command</summary><div class="faq-body">Run <code>jarvis doctor</code> to verify ports <code>5556</code> and <code>5557</code>, then inspect live errors with <code>jarvis logs --source panel</code>. Allow <code>python.exe</code> through Windows Defender Firewall if blocked.</div></details>
+<details class="faq"><summary>Panel doesn't appear when I run a command</summary><div class="faq-body">Run <code>jarvis doctor</code> to verify ports <code>5556</code> and <code>5557</code>, then inspect live errors with <code>jarvis logs --source panel</code>. Allow <code>python.exe</code> through Windows Defender Firewall if local loopback traffic is blocked.</div></details>
 
 <details class="faq"><summary>Panel or image preview crashed unexpectedly</summary><div class="faq-body">v3.0 fixes the Qt re-entrant document crash when displaying local images. If you hit any native crash, check <code>jarvis logs --source fault</code> (<code>Data/logs/faulthandler.log</code>) and share the trace on GitHub Issues.</div></details>
 
-<details class="faq"><summary>Confirmation card appears but Esc doesn't cancel</summary><div class="faq-body">Click inside the confirmation editor first so focus is on the card, or use the Cancel button directly.</div></details>
+<details class="faq"><summary>Confirmation card appears but Esc doesn't cancel</summary><div class="faq-body">Click inside the confirmation editor first so keyboard focus is on the card, or click the <strong>Cancel</strong> button directly.</div></details>
 
-<details class="faq"><summary>Text in thought stream renders Hindi boxes</summary><div class="faq-body">Ensure <code>english.ttf</code>, <code>devangri.ttf</code>, and <code>code.ttf</code> exist inside <code>Data/fonts/</code>.</div></details>
+<details class="faq"><summary>Text in thought stream renders Hindi boxes</summary><div class="faq-body"><code>FontRegistry.py</code> loads <code>english.ttf</code>, <code>devangri.ttf</code>, and <code>code.ttf</code> from <code>Data/fonts/</code> with automatic fallback to Segoe UI / Nirmala UI / Consolas. Verify those font files exist inside <code>Data/fonts/</code>.</div></details>
 
 
 ---
