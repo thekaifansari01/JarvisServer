@@ -114,7 +114,7 @@
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; overflow-x: hidden; }
 body { font-family: 'Inter', system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); font-size: 15px; line-height: 1.6; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; overflow-x: hidden; min-height: 100vh; }
-img, svg { display: block; max-width: 100%; }
+img, svg, video { display: block; max-width: 100%; }
 a { color: inherit; text-decoration: none; }
 button { font-family: inherit; cursor: pointer; border: none; background: none; color: inherit; }
 ul { list-style: none; }
@@ -264,8 +264,8 @@ h3 { font-size: clamp(1.18rem, 1.75vw, 1.44rem); letter-spacing: -0.024em; }
 
 .os-live-view, .os-capture-view { position: relative; z-index: 2; width: 100%; display: flex; flex-direction: column; align-items: center; gap: 22px; }
 .hidden { display: none !important; }
-.capture-main { width: 100%; max-width: 710px; border-radius: 13px; overflow: hidden; border: 1px solid rgba(255,255,255,0.12); box-shadow: 0 24px 64px -20px rgba(0,0,0,0.9); animation: fadeSlide 0.28s var(--ease); }
-.capture-stt { width: 100%; max-width: 410px; border-radius: 11px; overflow: hidden; border: 1px solid rgba(255,255,255,0.1); animation: fadeSlide 0.34s var(--ease); }
+.capture-main { width: 100%; max-width: 820px; border-radius: 14px; overflow: hidden; background: #07080f; border: 1px solid rgba(255,255,255,0.12); box-shadow: 0 24px 64px -20px rgba(0,0,0,0.9); animation: fadeSlide 0.28s var(--ease); }
+.capture-main video { width: 100%; height: auto; display: block; background: #07080f; }
 
 .agent-island { width: 100%; max-width: 680px; border-radius: 18px; background: linear-gradient(180deg, rgba(18,19,30,0.95), rgba(10,11,18,0.97)); border: 1px solid rgba(var(--stage-mode-rgb),0.48); box-shadow: inset 0 1px 0 rgba(255,255,255,0.14), 0 28px 74px -20px rgba(0,0,0,0.92), 0 0 46px -16px rgba(var(--stage-mode-rgb),0.4); overflow: hidden; transition: border-color 0.4s ease, box-shadow 0.4s ease; }
 .island-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 18px; border-bottom: 1px solid rgba(255,255,255,0.07); flex-wrap: wrap; }
@@ -331,7 +331,7 @@ h3 { font-size: clamp(1.18rem, 1.75vw, 1.44rem); letter-spacing: -0.024em; }
 .surface-pane.active { display: grid; animation: fadeSlide 0.28s var(--ease); }
 @keyframes fadeSlide { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
 .surface-visual { padding: clamp(20px,3vw,32px); background: radial-gradient(circle at 50% 0%, rgba(0,212,255,0.09), transparent 64%), #07080f; border-right: 1px solid var(--line); display: flex; align-items: center; justify-content: center; min-height: 340px; }
-.surface-visual img { width: 100%; border-radius: 12px; border: 1px solid rgba(255,255,255,0.11); box-shadow: 0 22px 54px -20px rgba(0,0,0,0.88); }
+.surface-visual img, .surface-visual video { width: 100%; height: auto; border-radius: 12px; border: 1px solid rgba(255,255,255,0.11); background: #07080f; box-shadow: 0 22px 54px -20px rgba(0,0,0,0.88); }
 .surface-copy { padding: clamp(24px,3.2vw,36px); display: flex; flex-direction: column; justify-content: center; gap: 16px; }
 .surface-proto { font-family: 'JetBrains Mono', monospace; font-size: 0.69rem; letter-spacing: 0.09em; text-transform: uppercase; color: var(--accent); }
 .surface-copy > p { color: var(--text-sub); font-size: 0.92rem; line-height: 1.65; }
@@ -406,7 +406,7 @@ h3 { font-size: clamp(1.18rem, 1.75vw, 1.44rem); letter-spacing: -0.024em; }
 .hitl-badge { display: inline-flex; align-items: center; gap: 5px; font-family: 'JetBrains Mono', monospace; font-size: 0.68rem; color: var(--text-muted); }
 .hitl-badge .icon { color: #30d158; }
 .hitl-stage { padding: 20px; background: #07080f; min-height: 280px; display: flex; align-items: center; justify-content: center; }
-.hitl-img { display: none; width: 100%; border-radius: 10px; border: 1px solid rgba(255,255,255,0.1); }
+.hitl-img { display: none; width: 100%; height: auto; border-radius: 10px; background: #07080f; border: 1px solid rgba(255,255,255,0.1); }
 .hitl-img.active { display: block; animation: fadeSlide 0.24s var(--ease); }
 .hitl-foot { padding: 11px 16px; border-top: 1px solid var(--line); font-family: 'JetBrains Mono', monospace; font-size: 0.69rem; color: var(--text-muted); display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
 
@@ -818,7 +818,7 @@ h3 { font-size: clamp(1.18rem, 1.75vw, 1.44rem); letter-spacing: -0.024em; }
       </div>
       <div class="view-switch" role="tablist" aria-label="Stage view mode">
         <button type="button" class="view-switch-btn active" role="tab" aria-selected="true" data-stage-view="live">Live Interactive</button>
-        <button type="button" class="view-switch-btn" role="tab" aria-selected="false" data-stage-view="capture"><span class="capture-dot" aria-hidden="true"></span>Real Capture</button>
+        <button type="button" class="view-switch-btn" role="tab" aria-selected="false" data-stage-view="capture"><span class="capture-dot" aria-hidden="true"></span>Real 60fps Demo</button>
       </div>
     </div>
 
@@ -883,8 +883,9 @@ h3 { font-size: clamp(1.18rem, 1.75vw, 1.44rem); letter-spacing: -0.024em; }
       </div>
 
       <div class="os-capture-view hidden" id="osCaptureView">
-        <div class="capture-main"><img src="/screenshots/ui/agent-panel-hero.png" alt="Real Windows capture of JARVIS Agent Panel streaming thoughts over ZMQ" data-zoom /></div>
-        <div class="capture-stt"><img src="/screenshots/ui/stt-popup-hero.png" alt="Real Windows capture of JARVIS click-through STT Pill" data-zoom /></div>
+        <div class="capture-main">
+          <video id="heroDemoVideo" src="https://vault.kaifansari.me/p/9lw7aDB-5g/01_hero_master_showcase.mp4" poster="/screenshots/ui/agent-panel-hero.png" loop muted playsinline preload="none" controls data-auto-video></video>
+        </div>
       </div>
     </div>
 
@@ -939,7 +940,9 @@ h3 { font-size: clamp(1.18rem, 1.75vw, 1.44rem); letter-spacing: -0.024em; }
 
   <div class="surface-shell reveal">
     <div class="surface-pane active" data-surface-pane="agent">
-      <div class="surface-visual"><img src="/screenshots/ui/agent-panel-hero.png" alt="JARVIS Agent Panel live thought stream on Windows" loading="lazy" data-zoom /></div>
+      <div class="surface-visual">
+        <video src="https://vault.kaifansari.me/p/4wjaKFMAdA/05_surface_agent_panel.mp4" poster="/screenshots/ui/agent-panel-hero.png" autoplay loop muted playsinline preload="metadata" data-auto-video></video>
+      </div>
       <div class="surface-copy">
         <span class="surface-proto">ZMQ TCP · Ports 5555–5557 · Capture Excluded</span>
         <h3>Live observability, resident morphing &amp; GUI HUDs.</h3>
@@ -955,33 +958,7 @@ h3 { font-size: clamp(1.18rem, 1.75vw, 1.44rem); letter-spacing: -0.024em; }
 
     <div class="surface-pane" data-surface-pane="canvas">
       <div class="surface-visual">
-        <div class="canvas-preview" aria-label="Screen Canvas 60fps overlay preview">
-          <div class="canvas-preview-top">
-            <span class="canvas-pill">JarvisScreenCanvas · 60fps · Click-Through</span>
-            <span class="canvas-timer-chip"><span class="canvas-live-dot" aria-hidden="true"></span><span id="canvasLiveClock">24:59</span> · Pomodoro</span>
-          </div>
-          <div class="canvas-diagram-row" id="canvasFlowRow">
-            <div class="canvas-node lit">Router</div>
-            <span class="canvas-arrow">→</span>
-            <div class="canvas-node violet">AgenticBrain</div>
-            <span class="canvas-arrow">→</span>
-            <div class="canvas-node mint">screen_canvas</div>
-          </div>
-          <div class="canvas-bottom-grid">
-            <div class="canvas-mini-card">
-              <div class="canvas-mini-head">Widget · Checklist</div>
-              <div class="canvas-check-row done">☑ Auto-layout diagram</div>
-              <div class="canvas-check-row done">☑ Bind to active HWND</div>
-              <div class="canvas-check-row">☐ 1-step visual verify</div>
-            </div>
-            <div class="canvas-mini-card">
-              <div class="canvas-mini-head">Rich Card · Diff</div>
-              <div class="canvas-diff-del">- timeout=30</div>
-              <div class="canvas-diff-add">+ timeout=120</div>
-              <div style="color:#7dd3fc">exclude_from_capture: true</div>
-            </div>
-          </div>
-        </div>
+        <video src="PASTE_06_SURFACE_SCREEN_CANVAS_URL" loop muted playsinline preload="none" data-auto-video></video>
       </div>
       <div class="surface-copy">
         <span class="surface-proto">New in v3.0.0 · Dual-Brain ZMQ · Spring Physics</span>
@@ -997,7 +974,9 @@ h3 { font-size: clamp(1.18rem, 1.75vw, 1.44rem); letter-spacing: -0.024em; }
     </div>
 
     <div class="surface-pane" data-surface-pane="typing">
-      <div class="surface-visual"><img src="/screenshots/ui/typing-popup-hero.png" alt="JARVIS Typing Popup streaming markdown and media preview cards" loading="lazy" data-zoom /></div>
+      <div class="surface-visual">
+        <video src="PASTE_07_SURFACE_TYPING_POPUP_URL" poster="/screenshots/ui/typing-popup-hero.png" loop muted playsinline preload="none" data-auto-video></video>
+      </div>
       <div class="surface-copy">
         <span class="surface-proto">Dual-Mode · TYPING_UPDATE ZMQ + File IPC</span>
         <h3>Resident AgenticBrain response surface with 60fps springs.</h3>
@@ -1012,7 +991,9 @@ h3 { font-size: clamp(1.18rem, 1.75vw, 1.44rem); letter-spacing: -0.024em; }
     </div>
 
     <div class="surface-pane" data-surface-pane="stt">
-      <div class="surface-visual"><img src="/screenshots/ui/stt-popup-hero.png" alt="JARVIS click-through STT voice pill with live waveform" loading="lazy" data-zoom /></div>
+      <div class="surface-visual">
+        <video src="PASTE_08_SURFACE_STT_PILL_URL" poster="/screenshots/ui/stt-popup-hero.png" loop muted playsinline preload="none" data-auto-video></video>
+      </div>
       <div class="surface-copy">
         <span class="surface-proto">UDP Datagram · Port 5556 · 60fps Optical Wave</span>
         <h3>Click-through voice feedback with follow-up dock.</h3>
@@ -1027,7 +1008,9 @@ h3 { font-size: clamp(1.18rem, 1.75vw, 1.44rem); letter-spacing: -0.024em; }
     </div>
 
     <div class="surface-pane" data-surface-pane="input">
-      <div class="surface-visual"><img src="/screenshots/ui/input-popup-clarification.png" alt="JARVIS Input Popup in cyan ask_user Clarification Mode" loading="lazy" data-zoom /></div>
+      <div class="surface-visual">
+        <video src="PASTE_09_SURFACE_INPUT_POPUP_URL" poster="/screenshots/ui/input-popup-clarification.png" loop muted playsinline preload="none" data-auto-video></video>
+      </div>
       <div class="surface-copy">
         <span class="surface-proto">Warm --daemon (&lt;30ms) · JSON + Base64 Fallback</span>
         <h3>Instant Ctrl+Shift+J launcher and ask_user channel.</h3>
@@ -1044,7 +1027,7 @@ h3 { font-size: clamp(1.18rem, 1.75vw, 1.44rem); letter-spacing: -0.024em; }
 
   <div class="surface-note reveal">
     <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
-    <span>Click any Windows overlay capture to inspect full-resolution UI details in lightbox view.</span>
+    <span>Real 60fps PyQt5 renders captured directly from the Windows Liquid Obsidian overlay runtime.</span>
   </div>
 </section>
 
@@ -1114,9 +1097,9 @@ h3 { font-size: clamp(1.18rem, 1.75vw, 1.44rem); letter-spacing: -0.024em; }
             </span>
           </div>
           <div class="hitl-stage">
-            <img src="/screenshots/ui/agent-panel-hitl-whatsapp.png" alt="WhatsApp HITL confirmation card with locked recipient" class="hitl-img active" data-hitl-img="whatsapp" loading="lazy" data-zoom />
-            <img src="/screenshots/ui/agent-panel-hitl-telegram.png" alt="Telegram HITL confirmation card with editable body" class="hitl-img" data-hitl-img="telegram" loading="lazy" data-zoom />
-            <img src="/screenshots/ui/agent-panel-hitl-email.png" alt="Email HITL confirmation card with editable subject and body" class="hitl-img" data-hitl-img="email" loading="lazy" data-zoom />
+            <video src="PASTE_11_HITL_WHATSAPP_URL" poster="/screenshots/ui/agent-panel-hitl-whatsapp.png" class="hitl-img active" data-hitl-img="whatsapp" autoplay loop muted playsinline preload="metadata" data-auto-video></video>
+            <video src="PASTE_12_HITL_TELEGRAM_URL" poster="/screenshots/ui/agent-panel-hitl-telegram.png" class="hitl-img" data-hitl-img="telegram" loop muted playsinline preload="none" data-auto-video></video>
+            <video src="PASTE_13_HITL_EMAIL_URL" poster="/screenshots/ui/agent-panel-hitl-email.png" class="hitl-img" data-hitl-img="email" loop muted playsinline preload="none" data-auto-video></video>
           </div>
           <div class="hitl-foot">
             <span>ZMQ PUSH/PULL · Ports 5556 / 5557</span>
@@ -1345,7 +1328,7 @@ h3 { font-size: clamp(1.18rem, 1.75vw, 1.44rem); letter-spacing: -0.024em; }
       <div class="run-foot">
         <span><strong>60fps</strong> overlay · <strong>ZMQ</strong> locked</span>
         <span class="run-actions">
-          <button type="button" class="run-trace-btn" data-demo-id="run1" data-demo-video="">Trace</button>
+          <button type="button" class="run-trace-btn" data-demo-id="run1" data-demo-video="https://vault.kaifansari.me/p/6769QrLksA/02_run01_canvas_vision_hitl.mp4">Watch Demo</button>
         </span>
       </div>
     </article>
@@ -1355,7 +1338,7 @@ h3 { font-size: clamp(1.18rem, 1.75vw, 1.44rem); letter-spacing: -0.024em; }
       <p>Built a SQLite todo app and pytest suite, self-corrected a Windows path error, absorbed a spoken priority-sorting override mid-flight, and passed every test without restarting.</p>
       <div class="run-foot">
         <span><strong>12/12</strong> tests · <strong>0</strong> restarts</span>
-        <button type="button" class="run-trace-btn" data-demo-id="run2" data-demo-video="">Trace</button>
+        <button type="button" class="run-trace-btn" data-demo-id="run2" data-demo-video="https://vault.kaifansari.me/p/keVIi8BuWQ/03_run02_override_ask_user.mp4">Watch Demo</button>
       </div>
     </article>
     <article class="run-card reveal" data-glow>
@@ -1364,7 +1347,7 @@ h3 { font-size: clamp(1.18rem, 1.75vw, 1.44rem); letter-spacing: -0.024em; }
       <p>One open-ended voice command triggered an autonomous multi-file reasoning pass with local RAG lookup, emitting a 12,513-char diagnostic utility verified via automatic py_compile checks.</p>
       <div class="run-foot">
         <span><strong>12.5K</strong> chars · <strong>0</strong> errors</span>
-        <button type="button" class="run-trace-btn" data-demo-id="run3" data-demo-video="">Trace</button>
+        <button type="button" class="run-trace-btn" data-demo-id="run3" data-demo-video="https://vault.kaifansari.me/p/bNNCZEnhMQ/04_run03_deep_planner_rag.mp4">Watch Demo</button>
       </div>
     </article>
   </div>
@@ -1958,6 +1941,7 @@ python SetupRegistry.py</code></pre>
       });
     }
 
+    var heroVid = document.getElementById('heroDemoVideo');
     viewBtns.forEach(function (btn) {
       btn.addEventListener('click', function () {
         var v = btn.dataset.stageView;
@@ -1969,6 +1953,15 @@ python SetupRegistry.py</code></pre>
         });
         if (liveView) liveView.classList.toggle('hidden', v !== 'live');
         if (captureView) captureView.classList.toggle('hidden', v !== 'capture');
+        if (heroVid) {
+          if (v === 'capture') {
+            heroVid.currentTime = 0;
+            var p = heroVid.play();
+            if (p && p.catch) p.catch(function () {});
+          } else {
+            heroVid.pause();
+          }
+        }
       });
     });
 
@@ -2021,7 +2014,19 @@ python SetupRegistry.py</code></pre>
           b.classList.toggle('active', a);
           b.setAttribute('aria-selected', a ? 'true' : 'false');
         });
-        panes.forEach(function (p) { p.classList.toggle('active', p.dataset.surfacePane === k); });
+        panes.forEach(function (p) {
+          var isAct = p.dataset.surfacePane === k;
+          p.classList.toggle('active', isAct);
+          var vid = p.querySelector('video');
+          if (!vid) return;
+          if (isAct) {
+            vid.currentTime = 0;
+            var pr = vid.play();
+            if (pr && pr.catch) pr.catch(function () {});
+          } else {
+            vid.pause();
+          }
+        });
       });
     });
   })();
@@ -2087,7 +2092,19 @@ python SetupRegistry.py</code></pre>
           b.classList.toggle('active', a);
           b.setAttribute('aria-selected', a ? 'true' : 'false');
         });
-        imgs.forEach(function (i) { i.classList.toggle('active', i.dataset.hitlImg === k); });
+        imgs.forEach(function (el) {
+          var isAct = el.dataset.hitlImg === k;
+          el.classList.toggle('active', isAct);
+          if (el.tagName === 'VIDEO') {
+            if (isAct) {
+              el.currentTime = 0;
+              var pr = el.play();
+              if (pr && pr.catch) pr.catch(function () {});
+            } else {
+              el.pause();
+            }
+          }
+        });
       });
     });
   })();
@@ -2527,7 +2544,7 @@ python SetupRegistry.py</code></pre>
         if (/youtube\.com|youtu\.be/i.test(videoSrc)) {
           videoWrap.innerHTML = '<iframe src="' + videoSrc + '" allow="autoplay; encrypted-media" allowfullscreen></iframe>';
         } else {
-          videoWrap.innerHTML = '<video controls autoplay muted playsinline src="' + videoSrc + '"></video>';
+          videoWrap.innerHTML = '<video controls autoplay loop muted playsinline src="' + videoSrc + '"></video>';
         }
         videoWrap.classList.add('show');
       } else {
@@ -2547,6 +2564,23 @@ python SetupRegistry.py</code></pre>
     document.addEventListener('keydown', function (e) {
       if (e.key === 'Escape' && modal.classList.contains('open')) closeDemo();
     });
+  })();
+
+  (function () {
+    var vids = Array.prototype.slice.call(document.querySelectorAll('video[data-auto-video]'));
+    if (!vids.length || reduced || typeof IntersectionObserver === 'undefined') return;
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        var v = entry.target;
+        if (entry.isIntersecting && v.offsetParent !== null) {
+          var p = v.play();
+          if (p && p.catch) p.catch(function () {});
+        } else {
+          v.pause();
+        }
+      });
+    }, { threshold: 0.25 });
+    vids.forEach(function (v) { io.observe(v); });
   })();
 })();
 </script>
