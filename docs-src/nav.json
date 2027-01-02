@@ -66,6 +66,7 @@
         { "slug": "stt-popup", "navTitle": "STT Popup", "icon": "graphic_eq", "brandState": "listening", "priority": "0.7", "changefreq": "monthly" },
         { "slug": "input-popup", "navTitle": "Input Popup", "icon": "keyboard", "brandState": "listening", "priority": "0.7", "changefreq": "monthly" },
         { "slug": "screen-canvas", "navTitle": "Screen Canvas", "icon": "palette", "brandState": "fast", "priority": "0.8", "changefreq": "weekly" },
+        { "slug": "fast-hud", "navTitle": "Fast HUD & Overlay", "icon": "bolt", "brandState": "fast", "priority": "0.8", "changefreq": "weekly" },
         { "slug": "ui-comparison", "navTitle": "UI Comparison", "icon": "compare", "brandState": "idle", "priority": "0.6", "changefreq": "monthly" }
       ]
     },
