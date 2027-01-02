@@ -2421,6 +2421,15 @@ When FastBrain returns a direct answer (`event: "reply"`), `FastHudPill` clears 
   <figcaption><span class="badge">GUI Actions</span>Window aura + Bezier click comet + type caret shimmer + obsidian keycap HUD</figcaption>
 </figure>
 
+### Dual-Brain Sync, Cursor Glide &amp; Abort Guard
+`tools/SystemTools/GuiTools.py` drives `ScreenActionOverlay` across **both** brains with isolated aura ownership so one brain never clears the other's frame:
+
+- **Dual-brain accents:** FastBrain (`owner="fast"`) renders in amber (`#F5A623`, `"Quick Scan"`), while AgenticBrain's `gui_controller` (`owner="agentic"`) renders in slate-silver (`#E2E8F0`, `"Scanning Window"` / `"Zoom Scan"`).
+- **Synced Bezier cursor glide:** `_glide_cursor_smooth()` moves the real Windows cursor (`SetCursorPos`) along the exact same `OutQuart` quadratic Bezier arc (`30–160ms`) as the overlay's 10-segment comet trail so cursor and trail stay locked together.
+- **Automatic click-dodge:** Click-through overlays (`FastHudPill`, `ScreenActionOverlay`, `ScreenCanvasOverlay`) never block clicks; if an interactive surface (`AgentPanel` or `TypingPopup`) overlaps a target coordinate, `_dodge_overlays_for_points()` temporarily shifts or hides it for the click and restores it immediately.
+- **Instant user abort guard:** While GUI automation runs, a `35ms` guard watches for **`Esc`** or manual mouse movement (**`>65px`** outside automated glides), plus PyAutoGUI's screen-corner FailSafe — halting the sequence immediately on user takeover.
+- **Destructive Safety Brake:** Clicking targets matching high-stakes labels (`Delete`, `Uninstall`, `Format`, `Pay`, `Buy`, `Checkout`, `Send`, `Publish`, `Sign out`, `Log out`, `Factory reset`) triggers a `3.2s` warning reticle and blocks execution until confirmed via `ask_user` (`confirmed_risky=true`).
+
 ### Supported Visual Effects (`GUI_OVERLAY`)
 | Event / `kind` | Visual Rendering | Default Duration &amp; SFX |
 | --- | --- | --- |
